@@ -147,7 +147,8 @@
   function initialize(){document.querySelectorAll(SELECTORS).forEach(create);synchronize()}
   document.addEventListener('pointerdown',event=>{if(opened&&!opened.wrapper.contains(event.target)&&!opened.menu.contains(event.target))close(opened)},true);
   document.addEventListener('change',()=>queueMicrotask(synchronize),true);
-  document.addEventListener('reset',()=>setTimeout(synchronize,0),true);
+  document.addEventListener('reset',event=>{if(opened&&event.target.contains(opened.select))close(opened);setTimeout(synchronize,0)},true);
+  document.addEventListener('kubumix:reset-transient',()=>{if(opened)close(opened);synchronize()});
   window.addEventListener('resize',schedulePosition);document.addEventListener('scroll',event=>{if(opened&&!opened.menu.contains(event.target))schedulePosition()},true);
   new MutationObserver(synchronize).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initialize,{once:true});else initialize();
