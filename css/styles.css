@@ -243,3 +243,5 @@
 
 @media(max-height:600px) and (min-width:601px){.dialog-base.dialog-game{width:min(calc(100vw - 32px),calc((100dvh - 104px)*16/9))}}
 .game-frame:focus{outline:none}
+
+.news-loading-indicator{grid-column:1/-1;min-height:92px;display:grid;place-items:center}.news-loading-indicator .auth-feedback-spinner{width:54px;height:54px}
