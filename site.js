@@ -89,7 +89,7 @@
     else if(!token)openAuth('login',true);
     else {openAuth('login',true);message('Не вдалося перевірити сесію. Увійди знову.',true)}
   }
-  for(const id of ['playButton','profilePlay','mapsPlay'])$(id).addEventListener('click',play);
+  for(const id of ['playButton','profilePlay'])$(id).addEventListener('click',play);
   $('accountChip').addEventListener('click',()=>{$('profile').scrollIntoView({behavior:'smooth'})});
   $('logout').addEventListener('click',async()=>{
     if(loading)return;loading=true;
@@ -145,7 +145,7 @@
   }
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const observer=new IntersectionObserver(entries=>{for(const item of entries){if(item.isIntersecting){item.target.classList.add('in-view');observer.unobserve(item.target)}}},{threshold:.12});
-    document.querySelectorAll('.section-heading,.features article,.map-grid figure,.section-action').forEach(el=>{el.classList.add('reveal');observer.observe(el)});
+    document.querySelectorAll('.section-heading,.features article').forEach(el=>{el.classList.add('reveal');observer.observe(el)});
   }
   const signInRequested=new URL(location.href).searchParams.get('signin')==='1';
   if(signInRequested){
