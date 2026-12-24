@@ -12,7 +12,7 @@
     document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n)});
     for(const attr of ['aria-label','placeholder','alt','content','title'])document.querySelectorAll('[data-i18n-'+attr+']').forEach(el=>el.setAttribute(attr,t(el.getAttribute('data-i18n-'+attr))));
     $('siteLanguage').value=locale;
-    const structured=$('siteStructuredData');if(structured){try{const data=JSON.parse(structured.textContent);data.description=t('description');structured.textContent=JSON.stringify(data)}catch{}}
+    const structured=$('siteStructuredData');if(structured){try{const data=JSON.parse(structured.textContent);data.description=t('description');data.alternativeHeadline=t('slogan');structured.textContent=JSON.stringify(data)}catch{}}
   }
   function setLocale(value,explicit=false){
     if(!Object.hasOwn(LANGUAGES,value))return;
