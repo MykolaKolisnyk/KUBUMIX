@@ -99,8 +99,9 @@
       'M12 1L22 5V13Q22 19 12 23Q2 19 2 13V5Z M12 5H17L13 11H18L9 19L11 13H6Z',
     navProfile:
       'M16 2.5A6.25 6.25 0 1 1 16 15A6.25 6.25 0 1 1 16 2.5ZM16 17.5C23.7 17.5 29 21.25 29 26V27.5A1.5 1.5 0 0 1 27.5 29H4.5A1.5 1.5 0 0 1 3 27.5V26C3 21.25 8.3 17.5 16 17.5Z',
+    // Підвісний прапор клану: поперечина з наконечниками, звужений низ і корона.
     navClan:
-      'M2.5 2H29.5V5H28V22.5L16 30L4 22.5V5H2.5ZM7 5V20.8L16 26.5L25 20.8V5Z',
+      'M1 4.5L3.5 2L6 3.5H26L28.5 2L31 4.5L28.5 7L26 5.5H25.5V23L16 30L6.5 23V5.5H6L3.5 7ZM9 7V21.5L16 26.8L23 21.5V7ZM10.2 12.5L13.6 14.8L16 10L18.4 14.8L21.8 12.5L20.4 19.7H11.6ZM11.6 21H20.4V22.5H11.6Z',
     navRank:
       'M3 14H10V28H3ZM12 4H20V28H12ZM22 18H29V28H22Z',
     // Візуально спрощений силует лопати BX06 для малих розмірів меню.
@@ -229,23 +230,6 @@
       svg.setAttribute('role', 'img');
       svg.setAttribute('aria-label', label);
     } else svg.setAttribute('aria-hidden', 'true');
-    if (key === 'navClan') {
-      p.setAttribute('d', d);
-      p.setAttribute('fill-rule', 'evenodd');
-      p.style.fill = 'currentColor';
-      p.style.stroke = 'none';
-      svg.append(p);
-      const shovel = 'M9.5 2H22.5V8L19.2 12H17.8V23.5H21.5V28L19 31H13L10.5 28V23.5H14.2V12H12.8L9.5 8Z';
-      for (const angle of [-42, 42]) {
-        const blade = document.createElementNS(NS, 'path');
-        blade.setAttribute('d', shovel);
-        blade.setAttribute('transform', 'translate(16 15.7) rotate(' + angle + ') scale(.53) translate(-16 -16)');
-        blade.style.fill = 'currentColor';
-        blade.style.stroke = 'none';
-        svg.append(blade);
-      }
-      return svg;
-    }
     if (key === 'navPlayShovels') {
       const shovel = 'M9.5 2H22.5V8L19.2 12H17.8V23.5H21.5V28L19 31H13L10.5 28V23.5H14.2V12H12.8L9.5 8ZM13 26V28H19V26Z';
       for (const angle of [-45, 45]) {

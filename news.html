@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" class="site-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#111c26">
+  <meta name="description" content="Announcements, updates and news from KUBUMIX." data-i18n-content="newsCenterIntro">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://mykolakolisnyk.github.io/KUBUMIX/news.html">
+  <title>News center | KUBUMIX</title>
+  <link rel="icon" href="assets/game-head.webp">
+  <link rel="preload" as="font" type="font/woff2" href="assets/sciencegothic-variable.woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css?v=20261224-54">
+  <link rel="stylesheet" href="css/news.css?v=20261224-news-center">
+  <script src="js/locales.js?v=20261224-54" defer></script>
+  <script src="js/flags.js?v=20261224-44" defer></script>
+  <script src="js/session.js?v=20261224-44" defer></script>
+  <script src="js/account-header.js?v=20261224-44" defer></script>
+  <script src="js/news.js?v=20261224-news-center" defer></script>
+  <script src="js/select.js?v=20261224-44" defer></script>
+  <script src="js/navigation.js?v=20261224-47" defer></script>
+</head>
+<body class="site-body news-center-page" data-news-view="center">
+  <header class="topbar site-header">
+    <a href="./" class="link-brand link-brand-logo link" aria-label="KUBUMIX home" data-i18n-aria-label="homeLabel"><img src="assets/game-logo.webp" alt="KUBUMIX" width="112" height="56" class="image-header-logo"></a>
+    <nav aria-label="Navigation" data-i18n-aria-label="navigation" class="header-nav">
+      <a href="./#home" data-i18n="home" class="link link-header">Home</a>
+      <a href="./#about" data-i18n="about" class="link link-header">About the game</a>
+      <a href="./#news" data-i18n="news" class="link link-header">News</a>
+      <a href="./#support" data-i18n="support" class="link link-header">Support</a>
+      <a href="documents.html" data-i18n="documents" class="link link-header link-header-documents">Documents</a>
+    </nav>
+    <div class="header-actions">
+      <div class="site-language">
+        <label class="sr-only" for="siteLanguage" data-i18n="language">Language</label>
+        <select id="siteLanguage" data-i18n-aria-label="language" aria-label="Language" class="field-select field-site-language-select">
+          <option value="en" selected class="select-option">English</option><option value="uk" class="select-option">Українська</option><option value="cs" class="select-option">Čeština</option><option value="de" class="select-option">Deutsch</option><option value="es" class="select-option">Español</option><option value="fr" class="select-option">Français</option><option value="id" class="select-option">Bahasa Indonesia</option><option value="it" class="select-option">Italiano</option><option value="pl" class="select-option">Polski</option><option value="pt-BR" class="select-option">Português (Brasil)</option><option value="ro" class="select-option">Română</option><option value="tr" class="select-option">Türkçe</option>
+        </select>
+      </div>
+      <div class="account-actions" id="accountActions" hidden>
+        <a href="./?auth=login" data-i18n="signIn" class="button button-secondary link button-header-account button-header-login">Sign in</a>
+        <a href="./?auth=register" data-i18n="register" class="button button-primary link button-header-account button-header-register">Register</a>
+      </div>
+      <div id="accountProfile" class="header-account-profile" hidden>
+    <button class="button-account-chip button-control" id="accountChip" type="button" aria-label="My profile" data-i18n-aria-label="myProfile" aria-expanded="false" aria-controls="accountMenu"><img id="headerAvatar" src="assets/game-head.webp" alt="" class="image-header-avatar image-account-chip-avatar"><span class="text-account-chip-copy"><b id="headerNickname" class="text-header-nickname"></b><span class="header-clan-line"><img id="clanEmblem" alt="" hidden class="image-header-clan"><small id="clanName" class="text-header-clan"></small></span></span><svg class="icon-account-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
+    <div id="accountMenu" class="header-account-menu" hidden>
+      <div class="header-menu-identity"><img id="menuAvatar" src="assets/game-head.webp" alt="" class="image-account-menu-avatar"><b id="menuNickname" class="text-account-menu-nickname"></b><span class="account-menu-clan-line"><img id="menuClanEmblem" alt="" hidden class="image-account-menu-clan"><small id="menuClan" class="text-account-menu-clan"></small></span></div>
+      <div class="header-account-details"><b id="profileId" class="text-account-id"></b></div>
+      <button type="button" id="logout" class="button-control button-header-logout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon"><path d="M9 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4m1-8h11m-4-4 4 4-4 4"/></svg><span data-i18n="signOut">Sign out</span></button>
+    </div>
+  </div>
+    </div>
+  </header>
+  <main id="newsCenterMain" class="site-main news-center-main">
+    <header class="news-center-heading">
+      <a href="./#news" class="news-center-back link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="m12 19-7-7 7-7m-7 7h14"/></svg><span data-i18n="newsBackHome">Back to home</span></a>
+      <h1 class="news-center-title" data-i18n="newsCenterTitle">News center</h1>
+      <p class="news-center-intro" data-i18n="newsCenterIntro">Announcements, updates and news from KUBUMIX.</p>
+    </header>
+    <div id="newsList" class="news-list news-center-list" aria-live="polite" aria-busy="true"></div>
+  </main>
+  <footer class="footer"><span data-i18n="copyright" class="text-footer-copyright">© 2026 KUBUMIX. MYKOLA KOLISNYK.</span></footer>
+  <noscript>JavaScript is required to view KUBUMIX news.</noscript>
+</body>
+</html>

@@ -67,6 +67,12 @@
         "body": "KUBUMIX, takım savaşlarını oyuncuların maç sırasında değiştirebildiği bloklardan oluşan bir dünyayla birleştirme isteğimden doğdu.\n\nOyunu geliştirmeye devam ediyorum: oyun mekaniklerini, haritaları, grafikleri ve çok oyunculu ağ bağlantılarını iyileştiriyorum. Geri bildiriminiz benim için önemli, çünkü eksikleri belirlememe ve gelecekteki geliştirmelerin yönünü seçmeme yardımcı oluyor.\n\nOyunda daha yapılacak çok iş var. Oyunu adım adım geliştirmeyi sürdürüyorum."
       }
     },
-    "published": true
+    "published": true,
+    "category": "announcement",
+    "cover": "assets/news/new-chapter-cover.webp",
+    "images": [
+      "assets/news/new-chapter-gameplay.webp",
+      "assets/news/new-chapter-map-flooded-archipelago.webp"
+    ]
   }
 ]
