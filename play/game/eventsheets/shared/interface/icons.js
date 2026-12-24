@@ -100,7 +100,7 @@
     navProfile:
       'M16 2.5A6.25 6.25 0 1 1 16 15A6.25 6.25 0 1 1 16 2.5ZM16 17.5C23.7 17.5 29 21.25 29 26V27.5A1.5 1.5 0 0 1 27.5 29H4.5A1.5 1.5 0 0 1 3 27.5V26C3 21.25 8.3 17.5 16 17.5Z',
     navClan:
-      'M3 2H29V5.5H3ZM4.5 7H27.5V22.5L16 30L4.5 22.5Z',
+      'M2.5 2H29.5V5H28V22.5L16 30L4 22.5V5H2.5ZM7 5V20.8L16 26.5L25 20.8V5Z',
     navRank:
       'M3 14H10V28H3ZM12 4H20V28H12ZM22 18H29V28H22Z',
     // Візуально спрощений силует лопати BX06 для малих розмірів меню.
@@ -198,7 +198,6 @@
     if (Object.hasOwn(languageFlagMarkup, code)) svg.innerHTML = languageFlagMarkup[code];
     return svg;
   };
-  let clanIconSequence = 0;
   window.createGameIcon = function (key, label) {
     key = aliases[key] || String(key);
     const d = solids[key] || paths[key] || statePaths[key] || paths.all,
@@ -231,32 +230,20 @@
       svg.setAttribute('aria-label', label);
     } else svg.setAttribute('aria-hidden', 'true');
     if (key === 'navClan') {
-      const id = 'kubumix-clan-mask-' + (++clanIconSequence);
-      const defs = document.createElementNS(NS, 'defs'),
-        mask = document.createElementNS(NS, 'mask'),
-        background = document.createElementNS(NS, 'rect');
-      mask.setAttribute('id', id);
-      mask.setAttribute('maskUnits', 'userSpaceOnUse');
-      mask.setAttribute('x', '0');mask.setAttribute('y', '0');
-      mask.setAttribute('width', '32');mask.setAttribute('height', '32');
-      mask.style.maskType = 'luminance';
-      background.setAttribute('width', '32');background.setAttribute('height', '32');
-      background.style.fill = '#fff';background.style.stroke = 'none';
-      mask.append(background);
-      const shovel = 'M9.5 2H22.5V8L19.2 12H17.8V23.5H21.5V28L19 31H13L10.5 28V23.5H14.2V12H12.8L9.5 8ZM13 26V28H19V26Z';
+      p.setAttribute('d', d);
+      p.setAttribute('fill-rule', 'evenodd');
+      p.style.fill = 'currentColor';
+      p.style.stroke = 'none';
+      svg.append(p);
+      const shovel = 'M9.5 2H22.5V8L19.2 12H17.8V23.5H21.5V28L19 31H13L10.5 28V23.5H14.2V12H12.8L9.5 8Z';
       for (const angle of [-42, 42]) {
         const blade = document.createElementNS(NS, 'path');
         blade.setAttribute('d', shovel);
-        blade.setAttribute('transform', 'translate(16 17.3) rotate(' + angle + ') scale(.59) translate(-16 -16)');
-        blade.setAttribute('fill-rule', 'evenodd');
-        blade.style.fill = '#000';blade.style.stroke = 'none';
-        mask.append(blade);
+        blade.setAttribute('transform', 'translate(16 15.7) rotate(' + angle + ') scale(.53) translate(-16 -16)');
+        blade.style.fill = 'currentColor';
+        blade.style.stroke = 'none';
+        svg.append(blade);
       }
-      defs.append(mask);
-      p.setAttribute('d', d);
-      p.setAttribute('mask', 'url(#' + id + ')');
-      p.style.fill = 'currentColor';p.style.stroke = 'none';
-      svg.append(defs, p);
       return svg;
     }
     if (key === 'navPlayShovels') {

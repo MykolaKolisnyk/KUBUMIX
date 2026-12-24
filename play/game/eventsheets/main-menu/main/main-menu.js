@@ -444,7 +444,6 @@
     const entering = view !== p;
     if (p !== 'options') lastMainPage = p;
     settingsButton.title = settingsButton.ariaLabel = tr("SETTINGS", "НАЛАШТУВАННЯ");
-    settingsButton.classList.toggle('active', p === 'options');
     settingsButton.setAttribute('aria-pressed', String(p === 'options'));
     if (entering) {
       openDropdown?.();

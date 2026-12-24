@@ -21,12 +21,12 @@
   let locale='en';
   try{const saved=localStorage.getItem(LOCALE_KEY);if(Object.hasOwn(LANGUAGES,saved))locale=saved}catch{}
   const t=(key,params={})=>{const index=extraKeys.indexOf(key);return (index>=0?extra[locale][index]:LANGUAGES[locale][key]??LANGUAGES.en[key]??key).replace(/\{([a-zA-Z]+)\}/g,(_,name)=>String(params[name]??''))};
-  const accountHeader=window.createKUBUMIXAccountHeader({translate:t,assetBase:'../assets/'});
+  const accountHeader=window.createKUBUMIXAccountHeader({translate:t,assetBase:'assets/'});
   const documentIds=['terms','rules','privacy','rights','safety'];
   const wanted=new URLSearchParams(location.search).get('doc');
   const docId=documentIds.includes(wanted)?wanted:null;
   const canonical=document.querySelector('link[rel=canonical]')||document.head.appendChild(Object.assign(document.createElement('link'),{rel:'canonical'}));
-  canonical.href='https://mykolakolisnyk.github.io/KUBUMIX/documents/'+(docId?'?doc='+encodeURIComponent(docId):'');
+  canonical.href='https://mykolakolisnyk.github.io/KUBUMIX/documents.html'+(docId?'?doc='+encodeURIComponent(docId):'');
   let pack=null;
   try{
     const embedded=JSON.parse($('documentsData').textContent);

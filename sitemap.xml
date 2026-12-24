@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://mykolakolisnyk.github.io/KUBUMIX/</loc></url>
-  <url><loc>https://mykolakolisnyk.github.io/KUBUMIX/documents/</loc></url>
-  <url><loc>https://mykolakolisnyk.github.io/KUBUMIX/documents/?doc=terms</loc></url>
-  <url><loc>https://mykolakolisnyk.github.io/KUBUMIX/documents/?doc=rules</loc></url>
-  <url><loc>https://mykolakolisnyk.github.io/KUBUMIX/documents/?doc=privacy</loc></url>
-  <url><loc>https://mykolakolisnyk.github.io/KUBUMIX/documents/?doc=rights</loc></url>
-  <url><loc>https://mykolakolisnyk.github.io/KUBUMIX/documents/?doc=safety</loc></url>
+  <url><loc>https://mykolakolisnyk.github.io/KUBUMIX/documents.html</loc></url>
+  <url><loc>https://mykolakolisnyk.github.io/KUBUMIX/documents.html?doc=terms</loc></url>
+  <url><loc>https://mykolakolisnyk.github.io/KUBUMIX/documents.html?doc=rules</loc></url>
+  <url><loc>https://mykolakolisnyk.github.io/KUBUMIX/documents.html?doc=privacy</loc></url>
+  <url><loc>https://mykolakolisnyk.github.io/KUBUMIX/documents.html?doc=rights</loc></url>
+  <url><loc>https://mykolakolisnyk.github.io/KUBUMIX/documents.html?doc=safety</loc></url>
 </urlset>
