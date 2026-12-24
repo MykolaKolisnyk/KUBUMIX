@@ -6,7 +6,7 @@ function uiElement(tag, role) {
   return node;
 }
 const GAME_VERSION = '2.0.713'; // Сумісний реліз клієнта й сервера; формат пакетів 184.
-const GAME_PUBLIC_VERSION = '2.0.770';
+const GAME_PUBLIC_VERSION = '2.0.771';
 const GAME_BUILD_VERSION = '2.0.770-no-inbox'; // Ключ кешу клієнтської збірки, незалежний від мережевого контракту.
 function gameCanvasFont(weight, size) {
   return weight + ' ' + size + 'px "Science Gothic", sans-serif';
@@ -19,7 +19,7 @@ const localeDictionaryRequests = new Map();
 async function loadLocaleDictionary(code) {
   if (!supportedStartupLocales.includes(code)) throw Error('Unknown locale: ' + code);
   if (!localeDictionaryRequests.has(code)) {
-    const request = fetch('game/assets/i18n/' + code.toLowerCase() + '.json?v=' + GAME_BUILD_VERSION)
+    const request = fetch('game/assets/i18n/' + code.toLowerCase() + '.json?v=20261224-47')
       .then(async response => {
         if (!response.ok) throw Error('Language pack unavailable');
         const dictionary = await response.json();
@@ -305,6 +305,7 @@ window.gameFullscreenActive = () => {
   const d = document;
   if (d.fullscreenElement || d.webkitFullscreenElement) return true;
   try {
+    if (window.parent !== window && window.parent.KUBUMIXGameFullscreen) return window.parent.KUBUMIXGameFullscreen.active();
     if (window.parent !== window && window.parent.document.fullscreenElement === window.frameElement)
       return true;
   } catch {}
@@ -318,6 +319,10 @@ window.toggleGameFullscreen = async () => {
   const d = document,
     e = d.documentElement;
   try {
+    if (window.parent !== window && window.parent.KUBUMIXGameFullscreen) {
+      await window.parent.KUBUMIXGameFullscreen.toggle();
+      return;
+    }
     if (window.gameFullscreenActive()) {
       let owner = d;
       try {

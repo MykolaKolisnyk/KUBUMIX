@@ -311,7 +311,7 @@ menu = function () {
 const frameAudio = frame;
 frame = function (now) {
   if (audio && (recoveryContext !== audio || !foleyPCM || audio.state !== 'running')) recoverAudio();
-  if (state !== 'play' || document.hidden || document.pointerLockElement !== canvas) {
+  if (state !== 'play' || document.hidden || !isCombatInputFocused()) {
     if (typeof adsAudio !== 'undefined')
       updateAdsAudio(adsAudio, null, 0, false, false, null, sound);
   }

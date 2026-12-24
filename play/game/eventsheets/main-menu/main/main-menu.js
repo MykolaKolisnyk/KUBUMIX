@@ -260,7 +260,6 @@
   profileTabs.append(accountTab, inventoryTab);
   profilePage.prepend(profileLayout);
 
-  q('.fullscreenButton').onclick = () => window.toggleGameFullscreen();
   q('.muteButton').onclick = () => {
     cfg.menuMusic = cfg.menuMusic === false;
     save();
@@ -422,8 +421,7 @@
       settings?.reset();
     }
     paintHeaderProfile(rankButton);
-    let mb = q('.muteButton'),
-      fb = q('.fullscreenButton');
+    let mb = q('.muteButton');
     const soundIcon = cfg.menuMusic === false ? 'musicOff' : 'music';
     if (mb.dataset.iconMainMenu !== soundIcon) {
       mb.dataset.iconMainMenu = soundIcon;
@@ -434,16 +432,6 @@
       cfg.menuMusic === false ? "УВІМКНУТИ МУЗИКУ МЕНЮ" : "ВИМКНУТИ МУЗИКУ МЕНЮ"
     );
     mb.setAttribute('aria-pressed', String(cfg.menuMusic !== false));
-    const isFull = window.gameFullscreenActive(),
-      fullIcon = isFull ? 'exitFull' : 'full';
-    if (fb.dataset.iconMainMenu !== fullIcon) {
-      fb.dataset.iconMainMenu = fullIcon;
-      fb.replaceChildren(icon(fullIcon));
-    }
-    fb.title = fb.ariaLabel = tr(
-      isFull ? "EXIT FULLSCREEN" : "FULLSCREEN",
-      isFull ? "ВИЙТИ З ПОВНОЕКРАННОГО РЕЖИМУ" : "НА ВЕСЬ ЕКРАН"
-    );
     syncMusic();
     const p = ['servers', 'options', 'stats', 'store', 'leaderboard', 'clans'].includes(page)
       ? page

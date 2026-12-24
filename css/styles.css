@@ -245,3 +245,75 @@
 .game-frame:focus{outline:none}
 
 .news-loading-indicator{grid-column:1/-1;min-height:92px;display:grid;place-items:center}.news-loading-indicator .auth-feedback-spinner{width:54px;height:54px}
+
+.game-toolbar{gap:4px}
+.game-window:fullscreen{background:#080e16;width:100%;height:100%;display:grid;grid-template-rows:38px minmax(0,1fr);overflow:hidden}
+.game-window:fullscreen .game-toolbar{position:relative;inset:auto;height:38px;min-height:38px;padding:0 8px;background:#0d141e}
+.game-window:fullscreen .game-stage{width:100%;height:100%;aspect-ratio:auto;border-radius:0;box-shadow:none}
+
+.site-root{--site-header-height:68px;scroll-padding-top:calc(var(--site-header-height) + 12px)}
+.hero{min-height:max(480px,calc(100svh - var(--site-header-height)))}
+.hero-content{margin-left:max(clamp(24px,8vw,140px),calc((100% - 1680px)/2));width:min(720px,calc(100% - 48px))}
+.site-main,.section,.support-form,.support-fields,.feature-card,.news-card{min-width:0}
+.text-support-email-address,.text-news-card-title,.text-news-article-paragraph{overflow-wrap:anywhere}
+@media(min-width:1800px){.section{max-width:1600px}.hero-content{max-width:780px}}
+@media(max-width:1050px){.hero-content{margin-left:clamp(20px,5vw,65px);width:min(720px,calc(100% - 2*clamp(20px,5vw,65px)))}}
+@media(max-width:790px){.hero{min-height:max(420px,calc(100svh - var(--site-header-height)))}.hero-content{padding-block:47px 74px}.text-hero-description{max-width:100%}.section{padding-inline:clamp(16px,4vw,28px)}}
+@media(max-width:550px){
+ .topbar,.topbar.header-wrapped{padding-inline:max(10px,env(safe-area-inset-left),env(safe-area-inset-right));gap:0 6px;min-height:0}
+ .topbar .link-brand-logo,.topbar.header-wrapped .link-brand-logo{height:52px;min-width:0}
+ .topbar .image-header-logo{width:clamp(68px,20vw,86px);height:42px}
+ .header-actions{min-width:0;gap:4px}.header-actions .account-actions{gap:4px;min-width:0}
+ .topbar .header-actions .button-header-account{height:auto;min-height:44px;max-width:100px;white-space:normal;overflow-wrap:anywhere;line-height:1.2;text-align:center;padding:5px 7px;font-size:11px}
+ .header-actions .button-select-trigger,.header-actions .button-account-chip{height:44px;min-height:44px}
+ .topbar .header-nav,.topbar.header-wrapped .header-nav{justify-content:safe center;gap:clamp(8px,2.5vw,15px)}
+ .topbar .header-nav .link-header{min-height:40px;padding:9px 0 11px;font-size:11px;flex-shrink:0}
+ .hero-content{margin-left:20px;width:calc(100% - 40px);padding-block:38px 64px}
+ .text-hero-title{font-size:clamp(32px,10.2vw,48px);overflow-wrap:break-word;margin:10px 0 17px}
+ .text-hero-description{font-size:14px;line-height:1.6}
+ .hero-actions{gap:8px}.hero-actions .button{min-height:46px;flex:1 1 auto;padding:10px 15px}
+ .hero-meta{gap:14px;margin-top:18px}.support-form{padding:16px}.support-fields{grid-template-columns:1fr}.footer{padding-inline:16px}
+ .field-auth-input,.field-support-input,.field-support-textarea,.button-select-trigger{font-size:16px}
+ .button-password-toggle,.button-close-auth{min-width:40px;min-height:40px}
+ .auth-panel-content{padding-inline:16px}.birth-date-fields .button-select-trigger{font-size:13px;min-height:44px}
+ .label-birth-month .text-select-value{white-space:normal}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .topbar,.topbar.header-wrapped{position:relative}
+ .hero{min-height:0}.hero-content{padding-block:24px 54px}
+ .text-hero-title{font-size:clamp(32px,5vw,48px);margin-block:8px 12px}
+ .text-hero-description{font-size:14px;line-height:1.5;margin-block:8px 15px}
+ .hero-meta{margin-top:12px}
+}
+.dialog-base.dialog-game.mobile-game{width:100vw;height:100dvh;inset:0;margin:0;max-width:none;max-height:none}
+.mobile-game .game-window{background:#080e16;width:100%;height:100%;display:grid;grid-template-rows:calc(44px + env(safe-area-inset-top)) minmax(0,1fr);overflow:hidden}
+.mobile-game .game-toolbar{position:relative;inset:auto;height:auto;min-height:0;padding:env(safe-area-inset-top) max(8px,env(safe-area-inset-right)) 0 max(8px,env(safe-area-inset-left));background:#0d141e}
+.mobile-game .game-toolbar .button-close-game{width:44px;height:44px}
+.mobile-game .game-stage{width:100%;height:100%;aspect-ratio:auto;border-radius:0;box-shadow:none}
+.mobile-game .game-frame{left:env(safe-area-inset-left);right:env(safe-area-inset-right);bottom:env(safe-area-inset-bottom);width:calc(100% - env(safe-area-inset-left) - env(safe-area-inset-right));height:calc(100% - env(safe-area-inset-bottom))}
+
+.site-root:has(.dialog-game[open]){scrollbar-gutter:auto}
+
+@media(max-width:420px){
+ .topbar.header-wrapped .button-header-account,.topbar .header-actions .button-header-account{width:clamp(62px,20vw,84px);max-width:84px;min-width:0;padding:4px 5px;font-size:10.5px;overflow-wrap:anywhere;white-space:normal}
+}
+.mobile-game .game-window:fullscreen .game-toolbar{height:auto;min-height:0;padding:env(safe-area-inset-top) max(8px,env(safe-area-inset-right)) 0 max(8px,env(safe-area-inset-left))}
+
+
+@media(max-width:550px){
+ .dialog-base.dialog-auth{height:calc(100dvh - 24px);max-height:calc(100dvh - 24px);width:min(460px,calc(100% - 20px))}
+ .birth-date-fields{grid-template-columns:minmax(0,1fr) minmax(0,1.55fr) minmax(0,1.05fr)}
+ .birth-date-fields .button-select-trigger{padding-inline:7px;gap:4px}
+ .label-birth-day .text-select-value,.label-birth-year .text-select-value{overflow:visible;text-overflow:clip;white-space:normal;overflow-wrap:anywhere}
+}
+@media(max-width:420px){
+ .topbar.header-wrapped .button-header-account,.topbar .header-actions .button-header-account{width:auto;min-width:46px;max-width:100px;padding:4px 7px;font-size:10.5px}
+ .topbar.header-wrapped .button-header-account[data-auth="login"]{max-width:76px}
+}
+@media(max-width:350px){
+ .topbar .image-header-logo{width:58px}
+ .topbar.header-wrapped .button-header-account,.topbar .header-actions .button-header-account{font-size:10px;max-width:90px;padding-inline:5px}
+ .topbar.header-wrapped .button-header-account[data-auth="login"]{max-width:68px}
+ .site-language .button-select-trigger:has(.icon-select-trigger-flag){min-width:51px;padding-inline:5px;gap:4px}
+}
+

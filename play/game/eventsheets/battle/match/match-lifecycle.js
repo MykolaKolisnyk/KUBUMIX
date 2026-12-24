@@ -109,7 +109,7 @@ function start() {
 // Захоплення і звільнення курсора.
 
 function lock() {
-  if (window.isBattleSettingsOpen?.() || document.pointerLockElement === canvas) return;
+  if (window.gameTouchInput?.enabled() || window.isBattleSettingsOpen?.() || document.pointerLockElement === canvas) return;
   try {
     canvas.focus({ preventScroll: true });
     let p = canvas.requestPointerLock();

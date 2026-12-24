@@ -1,0 +1,111 @@
+/* Сенсорний шар не змінює розкладку клавіатурного режиму чи звичайні ігрові форми. */
+#touchBattleControls {
+  --touch-scale: 1;
+  --touch-opacity: .8;
+  --touch-key: clamp(calc(40px * var(--touch-scale)), calc(8vmin * var(--touch-scale)), calc(60px * var(--touch-scale)));
+  --touch-gap: clamp(4px, 1vmin, 8px);
+  --touch-edge: max(8px, env(safe-area-inset-left));
+  position: fixed;
+  inset: 0;
+  z-index: 22;
+  pointer-events: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#touchBattleControls[hidden] { display: none !important; }
+.touchBattleLook { position: absolute; inset: 0 0 0 38%; pointer-events: auto; touch-action: none; }
+.touchBattleJoystick {
+  position: absolute;
+  left: var(--touch-edge);
+  bottom: max(60px, calc(env(safe-area-inset-bottom) + 50px));
+  width: clamp(calc(100px * var(--touch-scale)), calc(25vmin * var(--touch-scale)), calc(164px * var(--touch-scale)));
+  opacity: var(--touch-opacity);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--ui-surface-deep) 45%, transparent);
+  border: 2px solid var(--ui-line);
+  border-radius: 50%;
+  pointer-events: auto;
+  touch-action: none;
+}
+.touchBattleJoystick i {
+  width: 45%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ui-blue-edge) 75%, transparent);
+  border: 1px solid var(--ui-blue-edge);
+  pointer-events: none;
+}
+.touchBattleGroup {
+  opacity: var(--touch-opacity);
+  position: absolute;
+  display: grid;
+  gap: var(--touch-gap);
+  pointer-events: none;
+}
+.touchBattleGroup button {
+  min-width: var(--touch-key);
+  min-height: var(--touch-key);
+  padding: 4px;
+  color: var(--ui-text);
+  background: color-mix(in srgb, var(--ui-surface-deep) 68%, transparent);
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-radius);
+  font-size: clamp(9px, 2.25vmin, 12px);
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: auto;
+  touch-action: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.touchBattleGroup button[aria-pressed="true"] {
+  background: var(--ui-blue-edge);
+  border-color: var(--ui-blue-edge);
+}
+.touchBattleGroup button.touchSelected { border-color: var(--ui-orange); }
+.touchBattleGroup button.touchEmpty { opacity: .55; }
+.touchBattleActions {
+  right: max(8px, env(safe-area-inset-right));
+  bottom: max(60px, calc(env(safe-area-inset-bottom) + 50px));
+  grid-template-columns: repeat(2, var(--touch-key));
+}
+.touchBattleActions [data-touch-action="fire"] { grid-column: span 2; min-height: calc(var(--touch-key) * 1.2); }
+.touchBattleInventory {
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: max(40px, calc(env(safe-area-inset-bottom) + 34px));
+  grid-template-columns: repeat(4, var(--touch-key));
+}
+.touchBattleMovement {
+  left: var(--touch-edge);
+  bottom: max(8px, env(safe-area-inset-bottom));
+  grid-template-columns: repeat(2, var(--touch-key));
+}
+.touchBattleSystem {
+  right: max(8px, env(safe-area-inset-right));
+  top: max(8px, env(safe-area-inset-top));
+  grid-template-columns: repeat(2, var(--touch-key));
+}
+.touchScoreOnly .touchBattleLook,
+.touchScoreOnly .touchBattleJoystick,
+.touchScoreOnly .touchBattleActions,
+.touchScoreOnly .touchBattleInventory,
+.touchScoreOnly .touchBattleMovement,
+.touchScoreOnly [data-touch-action="pause"],
+.touchScoreOnly [data-touch-action="chat"],
+.touchScoreOnly [data-touch-action="team"],
+.touchChatOnly .touchBattleLook,
+.touchChatOnly .touchBattleJoystick,
+.touchChatOnly .touchBattleActions,
+.touchChatOnly .touchBattleInventory,
+.touchChatOnly .touchBattleMovement,
+.touchChatOnly [data-touch-action="pause"],
+.touchChatOnly [data-touch-action="score"],
+.touchChatOnly [data-touch-action="team"] { display: none; }
+@media (orientation: portrait) {
+  .touchBattleInventory { bottom: max(145px, calc(env(safe-area-inset-bottom) + 140px)); }
+  .touchBattleActions { bottom: max(230px, calc(env(safe-area-inset-bottom) + 220px)); }
+}

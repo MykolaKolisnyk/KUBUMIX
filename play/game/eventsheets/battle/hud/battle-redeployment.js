@@ -86,7 +86,7 @@ window.addEventListener(
       if (!teamWaiting) closeBattleRedeploy();
       return;
     }
-    if (state !== 'play' || !$('modal').hidden || document.pointerLockElement !== canvas) return;
+    if (state !== 'play' || !$('modal').hidden || !isCombatInputFocused()) return;
     // input168 уже перетворив фізичну клавішу на дію у play; повторно remap не викликаємо.
     const action = e.code,
       kind = action === 'KeyE' && canRedeploy() ? 'loadout' : action === 'KeyM' && canSwitchTeam() ? 'team' : null;

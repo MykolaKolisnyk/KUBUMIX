@@ -17,6 +17,7 @@
     const sideWidth=Math.max(logo.getBoundingClientRect().width,actions.getBoundingClientRect().width);
     const needed=(already?navWidth*1.08:navWidth)+2*sideWidth+32;
     header.classList.toggle('header-wrapped',width<=1300||(already?needed>available-32:needed>available-4));
+    document.documentElement.style.setProperty('--site-header-height',Math.ceil(header.getBoundingClientRect().height)+'px');
   }
   function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(balance)}}
   if(typeof ResizeObserver==='function'){const observer=new ResizeObserver(schedule);observer.observe(header);observer.observe(actions);observer.observe(logo);for(const link of navigation.children)observer.observe(link)}

@@ -4,13 +4,37 @@
   window.createKUBUMIXGameModal=({translate:t,onClosed=()=>{},onReturn=()=>{}})=>{
     const $=id=>document.getElementById(id);
     const dialog=$('gameDialog'),stage=$('gameStage'),loader=$('gameInitialLoading'),button=$('closeGame'),notice=$('gameCloseNotice');
+    const gameWindow=dialog.querySelector('.game-window'),fullButton=$('fullscreenGame'),fullIcon=$('gameFullscreenIcon');
     let frame=null,closing=false,forceClose=false,generation=0,noticeKey='';
-    function translate(){notice.textContent=noticeKey?t(noticeKey):'';if(frame)frame.title=t('gameWindowTitle')}
+    const activeFull=()=>document.fullscreenElement===gameWindow;
+    const mobile=()=>matchMedia('(pointer:coarse) and (hover:none)').matches;
+    function syncFullscreen(){
+      const active=activeFull(),label=t(active?'gameFullscreenExit':'gameFullscreen');
+      fullButton.hidden=!document.fullscreenEnabled;
+      fullButton.setAttribute('aria-pressed',String(active));
+      fullButton.setAttribute('aria-label',label);fullButton.title=label;
+      fullIcon.setAttribute('d',active?'M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5':'M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5');
+    }
+    async function toggleFullscreen(automatic=false){
+      if(!dialog.open||closing||!document.fullscreenEnabled)return false;
+      try{
+        if(activeFull())await document.exitFullscreen();
+        else{await gameWindow.requestFullscreen();frame?.focus({preventScroll:true})}
+        if(noticeKey==='gameFullscreenFailed')setState('');
+        return true;
+      }catch{if(!automatic)setState('gameFullscreenFailed');return false}
+      finally{syncFullscreen()}
+    }
+    window.KUBUMIXGameFullscreen=Object.freeze({active:activeFull,toggle:toggleFullscreen});
+    fullButton.addEventListener('click',()=>toggleFullscreen());
+    document.addEventListener('fullscreenchange',syncFullscreen);
+    syncFullscreen();
+    function translate(){notice.textContent=noticeKey?t(noticeKey):'';if(frame)frame.title=t('gameWindowTitle');syncFullscreen()}
     function setState(key){noticeKey=key;translate()}
     function open(){
       if(dialog.open)return false;
       ++generation;closing=false;forceClose=false;loader.hidden=false;button.disabled=false;setState('');
-      dialog.showModal();button.focus({preventScroll:true});return true;
+      dialog.classList.toggle('mobile-game',mobile());dialog.showModal();syncFullscreen();button.focus({preventScroll:true});if(mobile()&&document.fullscreenEnabled&&navigator.userActivation?.isActive)void toggleFullscreen(true);return true;
     }
     function mount(){
       if(!dialog.open||frame)return false;
@@ -23,6 +47,7 @@
     }
     function dismiss(reason='user'){
       if(!dialog.open)return;
+      if(activeFull())document.exitFullscreen().catch(()=>{});
       const mounted=!!frame;++generation;closing=false;forceClose=false;button.disabled=false;setState('');
       const node=frame;frame=null;
       if(node){try{const d=node.contentDocument;d?.exitPointerLock?.()}catch{}node.remove()}

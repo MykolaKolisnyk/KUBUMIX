@@ -2,7 +2,14 @@
 'use strict';
 
 function createMenuSettings({ root, tr, el, btn, openDropdown, ui, q, nav, options, other, syncMusic, resetScroll, paint, createMenuChoiceButtons, getSectionState }) {
-  let settingsTab = 3, lastSettings = '';
+  let settingsTab = 3, lastSettings = '', controlsDeviceOverride = null;
+  // Вибір профілю керування не змінює фактичний пристрій, тому ПК може
+  // налаштувати сенсорний профіль наперед і навпаки.
+  function selectedControlsDevice() {
+    if (controlsDeviceOverride) return controlsDeviceOverride;
+    return (window.gameTouchInput?.enabled?.() ??
+      window.matchMedia?.('(pointer: coarse) and (hover: none)').matches) ? 'touch' : 'pc';
+  }
   function pairSettingsCards(cards) {
     const children = Array.from(cards.children),
       sections = children.filter((n) => n.tagName === 'SECTION'),
@@ -127,6 +134,7 @@ function createMenuSettings({ root, tr, el, btn, openDropdown, ui, q, nav, optio
     return JSON.stringify([
       gameLanguage,
       settingsTab,
+      settingsTab === 1 ? selectedControlsDevice() : null,
       cfg,
       keyboardBindings,
       mouseButtonBindings,
@@ -161,6 +169,7 @@ function createMenuSettings({ root, tr, el, btn, openDropdown, ui, q, nav, optio
         () => {
           if (settingsTab === id) return;
           settingsTab = id;
+          controlsDeviceOverride = null;
           lastSettings = '';
           resetScroll(options);
           paint();
@@ -172,7 +181,7 @@ function createMenuSettings({ root, tr, el, btn, openDropdown, ui, q, nav, optio
       b.append(el('span', 'mainMenuSettingsTabLabel', tr(en, uk)));
       const descriptions = {
         crosshair: ["CROSSHAIR", "ПРИЦІЛ"],
-        controls: ["MOUSE AND KEY BINDINGS", "МИША ТА ПРИЗНАЧЕННЯ КЛАВІШ"],
+        controls: ["KEYBOARD, MOUSE AND TOUCH CONTROLS", "КЛАВІАТУРА, МИША ТА СЕНСОРНЕ КЕРУВАННЯ"],
         interface: ["INTERFACE", "ІНТЕРФЕЙС"],
         graphics: ["IMAGE QUALITY, FPS AND VISUAL EFFECTS", "ЯКІСТЬ ЗОБРАЖЕННЯ, FPS ТА ВІЗУАЛЬНІ ЕФЕКТИ"],
         audio: ["GAME SOUNDS, MENU SOUNDS AND MUSIC", "ЗВУКИ ГРИ, МЕНЮ ТА МУЗИКА"],
@@ -718,6 +727,35 @@ function createMenuSettings({ root, tr, el, btn, openDropdown, ui, q, nav, optio
       }
       cards.append(grid);
     } else if (settingsTab === 1) {
+      const device = selectedControlsDevice(), touchProfile = device === 'touch';
+      rows.dataset.controlsDevice = device;
+      // Доступні обидва незалежні профілі. На телефоні за замовчуванням
+      // відкривається сенсорний, на ПК — клавіатура та миша.
+      section("CONTROL DEVICE", "ПРИСТРІЙ КЕРУВАННЯ");
+      const deviceChoices = el('div', 'mainMenuChoices settingsDeviceChoices');
+      deviceChoices.setAttribute('role', 'group');
+      deviceChoices.setAttribute('aria-label', tr("CONTROL DEVICE", "ПРИСТРІЙ КЕРУВАННЯ"));
+      for (const [id, en, uk] of [
+        ['pc', "PC", "ПК"],
+        ['touch', "PHONE / TABLET", "ТЕЛЕФОН / ПЛАНШЕТ"]
+      ]) {
+        const button = btn(tr(en, uk), () => {
+          if (selectedControlsDevice() === id) {
+            controlsDeviceOverride = id;
+            return;
+          }
+          closeControlCapture();
+          controlsDeviceOverride = id;
+          lastSettings = '';
+          paintSettings();
+          options.querySelector('[data-control-device-choice="' + id + '"]')?.focus({ preventScroll: true });
+        }, id === device ? 'active' : '');
+        button.dataset.controlDeviceChoice = id;
+        button.setAttribute('aria-pressed', String(id === device));
+        deviceChoices.append(button);
+      }
+      card.append(deviceChoices);
+
       section("COMBAT", "БІЙ");
       row(
         tr("AIM MODE", "РЕЖИМ ПРИЦІЛЮВАННЯ"),
@@ -726,11 +764,16 @@ function createMenuSettings({ root, tr, el, btn, openDropdown, ui, q, nav, optio
             [0, tr("HOLD", "УТРИМУВАТИ КНОПКУ")],
             [1, tr("TOGGLE", "ПЕРЕМИКАТИ")]
           ],
-          Number(cfg.aimToggle),
+          Number(touchProfile ? cfg.touchAimToggle : cfg.aimToggle),
           (v) => {
-            cfg.aimToggle = v === '1';
-            mouse[1] = false;
-            aim = false;
+            if (touchProfile) {
+              cfg.touchAimToggle = v === '1';
+              window.gameTouchInput?.reset?.();
+            } else {
+              cfg.aimToggle = v === '1';
+              mouse[1] = false;
+              aim = false;
+            }
           }
         )
       );
@@ -741,13 +784,18 @@ function createMenuSettings({ root, tr, el, btn, openDropdown, ui, q, nav, optio
         tr("CROUCH MODE", "РЕЖИМ ПРИСІДАННЯ"),
         select(
           [
-            [0, tr("HOLD", "УТРИМУВАТИ КЛАВІШУ")],
+            [0, tr("HOLD", touchProfile ? "УТРИМУВАТИ КНОПКУ" : "УТРИМУВАТИ КЛАВІШУ")],
             [1, tr("TOGGLE", "ПЕРЕМИКАТИ")]
           ],
-          Number(cfg.crouchToggle),
+          Number(touchProfile ? cfg.touchCrouchToggle : cfg.crouchToggle),
           (v) => {
-            cfg.crouchToggle = v === '1';
-            keys.ControlLeft = keys.ControlRight = false;
+            if (touchProfile) {
+              cfg.touchCrouchToggle = v === '1';
+              window.gameTouchInput?.reset?.();
+            } else {
+              cfg.crouchToggle = v === '1';
+              keys.ControlLeft = keys.ControlRight = false;
+            }
           }
         )
       );
@@ -767,41 +815,65 @@ function createMenuSettings({ root, tr, el, btn, openDropdown, ui, q, nav, optio
           (v) => (cfg.leftHand = v === '1')
         )
       );
-      section("MOUSE", "МИША");
-      row(
-        tr("MOUSE SENSITIVITY", "ЧУТЛИВІСТЬ МИШІ"),
-        range(0.25, 2.5, 0.05, cfg.sensitivity, (v) => (cfg.sensitivity = v))
-      );
-      row(
-        tr("AIM SENSITIVITY", "ЧУТЛИВІСТЬ У ПРИЦІЛІ"),
-        range(0.25, 2, 0.05, cfg.aimSensitivity, (v) => (cfg.aimSensitivity = v), false, 'x')
-      );
-      {
+      if (touchProfile) {
+        section("TOUCH CONTROLS", "СЕНСОРНЕ КЕРУВАННЯ");
+        row(
+          tr("TOUCH SENSITIVITY", "ЧУТЛИВІСТЬ ДОТИКУ"),
+          range(0.25, 3, 0.05, cfg.touchSensitivity, (v) => (cfg.touchSensitivity = v))
+        );
+        row(
+          tr("TOUCH AIM SENSITIVITY", "ЧУТЛИВІСТЬ ДОТИКУ У ПРИЦІЛІ"),
+          range(0.25, 3, 0.05, cfg.touchAimSensitivity, (v) => (cfg.touchAimSensitivity = v), false, 'x')
+        );
+        const invert = toggleSetting('touchInvertY');
+        invert.checked = cfg.touchInvertY === true;
+        row(tr("INVERT VERTICAL TOUCH", "ІНВЕРСІЯ ДОТИКУ ПО ВЕРТИКАЛІ"), invert);
+        const horizontal = toggleSetting('touchInvertX');
+        horizontal.checked = cfg.touchInvertX === true;
+        row(tr("INVERT HORIZONTAL TOUCH", "ІНВЕРСІЯ ДОТИКУ ПО ГОРИЗОНТАЛІ"), horizontal);
+        row(
+          tr("TOUCH BUTTON SIZE", "РОЗМІР СЕНСОРНИХ КНОПОК"),
+          range(0.75, 1.4, 0.05, cfg.touchButtonScale, (v) => (cfg.touchButtonScale = v), true)
+        );
+        row(
+          tr("TOUCH BUTTON OPACITY", "НЕПРОЗОРІСТЬ СЕНСОРНИХ КНОПОК"),
+          range(0.35, 1, 0.05, cfg.touchOpacity, (v) => (cfg.touchOpacity = v), true)
+        );
+      } else {
+        section("MOUSE", "МИША");
+        row(
+          tr("MOUSE SENSITIVITY", "ЧУТЛИВІСТЬ МИШІ"),
+          range(0.25, 2.5, 0.05, cfg.sensitivity, (v) => (cfg.sensitivity = v))
+        );
+        row(
+          tr("AIM SENSITIVITY", "ЧУТЛИВІСТЬ У ПРИЦІЛІ"),
+          range(0.25, 2, 0.05, cfg.aimSensitivity, (v) => (cfg.aimSensitivity = v), false, 'x')
+        );
         const invert = toggleSetting('invertY');
         invert.checked = cfg.invertY === true;
         row(tr("INVERT VERTICAL MOUSE", "ІНВЕРСІЯ ПО ВЕРТИКАЛІ"), invert);
         const horizontal = toggleSetting('invertX');
         horizontal.checked = cfg.invertX === true;
         row(tr("INVERT HORIZONTAL MOUSE", "ІНВЕРСІЯ ПО ГОРИЗОНТАЛІ"), horizontal);
-      }
-      row(
-        tr("MOUSE SMOOTHING", "ЗГЛАДЖУВАННЯ МИШІ"),
-        range(0, 0.8, 0.05, cfg.mouseSmoothing, (v) => (cfg.mouseSmoothing = v), true, '')
-      );
-      for (const [enTitle, ukTitle, actions] of controlGroups) {
-        section(enTitle, ukTitle);
-        for (const [kind, id, en, uk] of actions) {
-          const label = tr(en, uk);
-          if (kind === 'fixed') {
-            row(label, el('kbd', '', controlLabel(kind, id, gameLanguage === 'uk')));
-            continue;
+        row(
+          tr("MOUSE SMOOTHING", "ЗГЛАДЖУВАННЯ МИШІ"),
+          range(0, 0.8, 0.05, cfg.mouseSmoothing, (v) => (cfg.mouseSmoothing = v), true, '')
+        );
+        for (const [enTitle, ukTitle, actions] of controlGroups) {
+          section(enTitle, ukTitle);
+          for (const [kind, id, en, uk] of actions) {
+            const label = tr(en, uk);
+            if (kind === 'fixed') {
+              row(label, el('kbd', '', controlLabel(kind, id, gameLanguage === 'uk')));
+              continue;
+            }
+            const b = btn(
+              controlLabel(kind, id, gameLanguage === 'uk'),
+              () => openControlCapture(kind, id, label, b, rows),
+              'settingsKey'
+            );
+            row(label, b);
           }
-          const b = btn(
-            controlLabel(kind, id, gameLanguage === 'uk'),
-            () => openControlCapture(kind, id, label, b, rows),
-            'settingsKey'
-          );
-          row(label, b);
         }
       }
     }
@@ -846,22 +918,33 @@ function createMenuSettings({ root, tr, el, btn, openDropdown, ui, q, nav, optio
           if (audio && master) master.gain.setTargetAtTime(cfg.volume * 0.78, audio.currentTime, 0.025);
         } else if (settingsTab === 1) {
           Object.assign(cfg, {
-            aimToggle: false,
-            crouchToggle: false,
             autoReload: true,
             autoPickup: false,
             leftHand: false,
             fov: 70
           });
-          mouse[1] = false;
-          aim = false;
-          keys.ControlLeft = keys.ControlRight = false;
-          Object.assign(cfg, { sensitivity: 1, aimSensitivity: 1, invertY: false, invertX: false, mouseSmoothing: 0 });
-          for (const k of ['spectatorPrev', 'spectatorNext', 'deathPrev', 'deathNext'])
-            cfg[k] = defaultGameSettings[k];
-          Object.assign(keyboardBindings, defaultKeys);
-          Object.assign(mouseButtonBindings, { fire: 0, aim: 2 });
-          saveKeys();
+          if (selectedControlsDevice() === 'touch') {
+            Object.assign(cfg, touchControlDefaults);
+            window.gameTouchInput?.reset?.();
+          } else {
+            Object.assign(cfg, {
+              aimToggle: false,
+              crouchToggle: false,
+              sensitivity: 1,
+              aimSensitivity: 1,
+              invertY: false,
+              invertX: false,
+              mouseSmoothing: 0
+            });
+            mouse[1] = false;
+            aim = false;
+            keys.ControlLeft = keys.ControlRight = false;
+            for (const k of ['spectatorPrev', 'spectatorNext', 'deathPrev', 'deathNext'])
+              cfg[k] = defaultGameSettings[k];
+            Object.assign(keyboardBindings, defaultKeys);
+            Object.assign(mouseButtonBindings, { fire: 0, aim: 2 });
+            saveKeys();
+          }
         } else if (settingsTab === 7) {
           for (const k of [
             'reticleLength',
@@ -961,6 +1044,7 @@ function createMenuSettings({ root, tr, el, btn, openDropdown, ui, q, nav, optio
     options.replaceChildren();
     lastSettings = '';
     settingsTab = previous.tab;
+    controlsDeviceOverride = previous.controlsDeviceOverride;
     battleSettingsTopBar.hidden = true;
     ui.classList.remove('battleSettingsView');
     ui.removeAttribute('role');
@@ -998,7 +1082,7 @@ function createMenuSettings({ root, tr, el, btn, openDropdown, ui, q, nav, optio
     if (state !== 'play' || !player || player.dead || player.awaitingDeployment) return false;
     const hiddenNodes = [q('.menuTop'), nav, q('.mainMenuPlay'), other, options, getSectionState()];
     battleSettingsView = {
-      state, tab: settingsTab, uiInert: ui.inert,
+      state, tab: settingsTab, controlsDeviceOverride, uiInert: ui.inert,
       visibility: hiddenNodes.map(n => [n, n.hidden, n.inert])
     };
     // Блокуємо введення, але продовжуємо симуляцію матчу.
@@ -1028,6 +1112,7 @@ function createMenuSettings({ root, tr, el, btn, openDropdown, ui, q, nav, optio
     battleSettingsCloseButton.textContent = tr("CLOSE", "ЗАКРИТИ");
     // Відкриває першу вкладку — інтерфейс. Оновлює lastSettings значенням ''. Викликає paintSettings ().
     settingsTab = 3;
+    controlsDeviceOverride = null;
     lastSettings = '';
     paintSettings();
     resetScroll(options);
@@ -1071,12 +1156,31 @@ function createMenuSettings({ root, tr, el, btn, openDropdown, ui, q, nav, optio
     }
   });
 
+  // Гібридний пристрій може змінити активний ввід під час відкритих
+  // налаштувань. Явно вибраний профіль не перемикається примусово.
+  document.addEventListener('game-input-device-changed', () => {
+    if (settingsTab !== 1 || controlsDeviceOverride || options.hidden || ui.hidden) return;
+    // Подія приходить під час pointerdown. Не прибираємо кнопку або
+    // повзунок, поки користувач ще тримає палець.
+    const refreshControlsProfile = () => {
+      window.removeEventListener('pointerup', refreshControlsProfile, true);
+      window.removeEventListener('pointercancel', refreshControlsProfile, true);
+      setTimeout(() => {
+        if (settingsTab !== 1 || controlsDeviceOverride || options.hidden || ui.hidden) return;
+        closeControlCapture();
+        lastSettings = '';
+        paintSettings();
+      }, 0);
+    };
+    window.addEventListener('pointerup', refreshControlsProfile, true);
+    window.addEventListener('pointercancel', refreshControlsProfile, true);
+  });
   return {
     paint: paintSettings,
     get active() { return !!battleSettingsView; },
     get title() { return battleSettingsHeading; },
     get closeButton() { return battleSettingsCloseButton; },
     close: closeInBattleSettings,
-    reset(tab) { if (tab !== undefined) settingsTab = tab; lastSettings = ''; }
+    reset(tab) { if (tab !== undefined) { settingsTab = tab; controlsDeviceOverride = null; } lastSettings = ''; }
   };
 }

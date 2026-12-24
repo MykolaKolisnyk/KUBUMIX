@@ -23,7 +23,7 @@ throwGrenade = function (quick = false) {
     holdEquipmentPreviews ||
     throwAction ||
     supplyBusy ||
-    document.pointerLockElement !== canvas ||
+    !isCombatInputFocused() ||
     performance.now() - grenadeLast < 900
   )
     return;
@@ -57,7 +57,7 @@ function releaseHold(quick) {
     player.zombie ||
     player.spawn !== h.spawn ||
     document.hidden ||
-    document.pointerLockElement !== canvas
+    !isCombatInputFocused()
   ) {
     throwAction = null;
     return;
@@ -100,7 +100,7 @@ tickThrow = function (now) {
       player.spawn !== holdEquipmentPreviews.spawn ||
       state !== 'play' ||
       document.hidden ||
-      document.pointerLockElement !== canvas)
+      !isCombatInputFocused())
   ) {
     clearHold();
     throwAction = null;

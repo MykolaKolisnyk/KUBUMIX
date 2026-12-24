@@ -1,0 +1,221 @@
+/* Compact-device adaptations: keep the existing desktop layout and avoid nested clipping. */
+@media (max-width: 760px), (max-height: 480px) {
+  #mainMenu:not(.battleSettingsView):not([hidden]) {
+    padding-inline: max(0px, env(safe-area-inset-left)) max(0px, env(safe-area-inset-right));
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  #modal:not([hidden]), #teamUI:not([hidden]), #accountGate:not([hidden]) {
+    padding-block: max(var(--ui-space-xs), env(safe-area-inset-top)) max(var(--ui-space-xs), env(safe-area-inset-bottom));
+    padding-inline: max(var(--ui-space-xs), env(safe-area-inset-left)) max(var(--ui-space-xs), env(safe-area-inset-right));
+    box-sizing: border-box;
+  }
+  #modal:not([hidden]) .dialog, #teamUI:not([hidden]) .deployDeploymentMenu {
+    max-width: 100% !important;
+    max-height: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+  }
+  #mainMenu:not(.battleSettingsView) > .mainMenuFrame > .mainMenuNav > .mainMenuNavbtn,
+  #mainMenu .commonSubtabs > button, #mainMenu .mainMenuSettings > .mainMenuTabs > button {
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+  #hud {
+    --hud-edge: max(6px, env(safe-area-inset-left), env(safe-area-inset-right));
+    --hud-bottom: max(6px, env(safe-area-inset-bottom));
+  }
+  #hud .minimap {
+    left: var(--hud-edge) !important;
+  }
+  #hud #matchBattleHud {
+    max-width: calc(100vw - 2 * var(--hud-edge));
+  }
+  #hud #slots#slots {
+    max-width: calc(100vw - 2 * var(--hud-edge));
+  }
+  #hud #slots#slots .slot {
+    min-width: 0 !important;
+    flex: 0 1 auto !important;
+  }
+  #hud #matchChat.editing {
+    width: min(480px, calc(100vw - 2 * var(--hud-edge)));
+  }
+}
+/* Short landscape windows retain the three useful server columns and one navigation row. */
+@media (orientation: landscape) and (max-height: 480px) and (max-width: 1000px) {
+  #mainMenu:not(.battleSettingsView) {
+    --menu-top-height: 42px;
+    --menu-toolbar-height: 42px;
+    --menu-frame-gap: 4px;
+    --menu-frame-gutter: 8px;
+  }
+  #mainMenu:not(.battleSettingsView) > .menuTop {
+    grid-template-columns: minmax(0, 1fr) minmax(166px, 35%) auto;
+    grid-template-rows: minmax(0, 1fr);
+    gap: 4px;
+    padding-inline: 0 4px;
+  }
+  #mainMenu:not(.battleSettingsView) > .menuTop > .headerAccountGroup {
+    grid-area: 1 / 1;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: 100%;
+    margin: 0;
+  }
+  #mainMenu:not(.battleSettingsView) > .menuTop > .shopTopWallet {
+    grid-area: 1 / 2;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    max-width: 100%;
+    position: static;
+    transform: none;
+    clip-path: none;
+    grid-template-columns: minmax(56px, .75fr) minmax(0, 1fr);
+  }
+  #mainMenu:not(.battleSettingsView) > .menuTop > .topMenuActions {
+    grid-area: 1 / 3;
+    --top-action-size: 34px;
+    --top-action-icon: 18px;
+    gap: 3px;
+  }
+  #mainMenu:not(.battleSettingsView) > .mainMenuFrame {
+    --menu-nav-columns: repeat(6, minmax(0, 1fr));
+  }
+  #mainMenu:not(.battleSettingsView) > .mainMenuFrame > .mainMenuNav {
+    --menu-nav-row: 38px;
+    --menu-nav-icon: 20px;
+    --menu-nav-font: 10px;
+    grid-template-rows: minmax(38px, auto);
+  }
+  #mainMenu:not(.battleSettingsView) > .mainMenuFrame > .mainMenuNav > .mainMenuNavbtn {
+    padding: 2px 3px;
+  }
+  #mainMenu:not(.battleSettingsView) > .mainMenuFrame > .mainMenuNav > .mainMenuNavbtn:nth-child(n + 4) {
+    border-top: 0 !important;
+  }
+  #mainMenu:not(.battleSettingsView) > .mainMenuFrame > .mainMenuNav > .mainMenuNavbtn:nth-child(4):not(.active) {
+    border-inline-start-color: var(--section-divider) !important;
+  }
+  #mainMenu .mainMenuSplit > .mainMenuBrowser {
+    overflow-y: auto;
+  }
+}
+@media (orientation: landscape) and (max-height: 480px) and (min-width: 600px) and (max-width: 760px) {
+  #mainMenu .mainMenuPlay > .mainMenuSplit {
+    display: grid;
+    grid-template-columns: minmax(104px, .75fr) minmax(0, 1.7fr) minmax(164px, 1.1fr);
+    grid-template-rows: minmax(0, 1fr);
+    overflow: hidden;
+  }
+  #mainMenu .mainMenuPlay > .mainMenuSplit > .mainMenuFilters {
+    display: flex;
+    flex-direction: column;
+    max-height: none;
+    min-width: 0;
+    min-height: 0;
+    border-bottom: 0;
+    border-right: var(--section-divider-width) solid var(--section-divider);
+  }
+  #mainMenu .mainMenuPlay > .mainMenuSplit > .mainMenuFilters > .mainMenuFilter {
+    flex-shrink: 0;
+  }
+  #mainMenu .mainMenuPlay > .mainMenuSplit > .mainMenuBrowser,
+  #mainMenu .mainMenuPlay > .mainMenuSplit > .mainMenuDetails {
+    min-height: 0;
+    min-width: 0;
+  }
+  #mainMenu .mainMenuPlay > .mainMenuSplit > .mainMenuDetails {
+    border-top: 0;
+    border-left: var(--section-divider-width) solid var(--section-divider);
+  }
+  #mainMenu .mainMenuPlay > .mainMenuSplit > .mainMenuDetails > .mainMenuDetailScroll {
+    min-height: 0;
+  }
+  #mainMenu .mainMenuPlay > .mainMenuSplit > .mainMenuBrowser > .mainMenuList {
+    flex: 1 0 90px;
+    min-height: 90px;
+  }
+}
+/* Narrow portrait: keep controls readable; use a scrollable single-column deployment view. */
+@media (orientation: portrait) and (max-width: 480px) {
+  #mainMenu .mainMenuPlay > .mainMenuSplit {
+    overscroll-behavior: contain;
+    min-height: 0;
+  }
+  #mainMenu .mainMenuPlay > .mainMenuSplit > .mainMenuFilters {
+    max-height: 160px;
+  }
+  #mainMenu .mainMenuPlay > .mainMenuSplit > .mainMenuBrowser {
+    flex: 0 0 clamp(210px, 43dvh, 340px);
+  }
+  #mainMenu .mainMenuPlay > .mainMenuSplit > .mainMenuDetails {
+    flex: 0 0 clamp(250px, 46dvh, 370px);
+  }
+  #mainMenu .profileHeroTools, #mainMenu .profileAvatarActions {
+    min-width: 0;
+    max-width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #mainMenu .profileAvatarActions > button {
+    width: 100%;
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  #teamUI .loadoutDeploymentMenu .loadoutGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+  }
+  #teamUI .loadoutDeploymentMenu .loadoutGrid > :is(.slotsDeploymentMenu, .itemsDeploymentMenu, .detailDeploymentMenu) {
+    grid-column: 1;
+    min-width: 0;
+    min-height: 0;
+    max-height: none;
+  }
+  #teamUI .loadoutDeploymentMenu .loadoutGrid > .slotsDeploymentMenu {
+    max-height: 200px;
+  }
+  #teamUI .loadoutDeploymentMenu .loadoutGrid > .itemsDeploymentMenu {
+    max-height: 250px;
+  }
+  #teamUI .actionsDeploymentMenu {
+    flex-wrap: wrap;
+  }
+  #teamUI .actionsDeploymentMenu > button {
+    flex: 1 1 125px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+  #hud {
+    --compact-battle-header: 40px;
+    --desktop-mini: min(25vw, 96px);
+    --hud-wing: 94px;
+  }
+  #hud .minimap {
+    width: var(--desktop-mini) !important;
+    top: max(var(--compact-battle-header), env(safe-area-inset-top)) !important;
+  }
+  #hud #feed {
+    max-width: calc(100vw - var(--desktop-mini) - 2 * var(--hud-edge) - 8px);
+    right: var(--hud-edge);
+  }
+  #hud #slots#slots .slot {
+    width: clamp(26px, 10vw, 40px) !important;
+    padding-inline: 2px !important;
+  }
+}
+@media (pointer: coarse) and (hover: none) {
+  #mainMenu .mainMenuSplit,
+  #mainMenu .mainMenuList,
+  #mainMenu .mainMenuDetailScroll,
+  #modal .dialog > #modalBody,
+  #teamUI .deployBody {
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+}

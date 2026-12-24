@@ -69,7 +69,7 @@ update = function (dt) {
     !player.dead &&
     state === 'play' &&
     !document.hidden &&
-    document.pointerLockElement === canvas &&
+    isCombatInputFocused() &&
     ((slot >= 1 && slot <= 2) || rocketOpticActive()) &&
     reload <= 0 &&
     !throwAction
