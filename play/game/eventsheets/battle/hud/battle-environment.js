@@ -2,7 +2,9 @@
 
 'use strict';
 
-const grenadeName = () => grenadeTypes[grenadeKey(selectedGrenadeKind)][gameLanguage === 'uk' ? 'uk' : 'name'];
+const grenadeName = () =>
+  grenadeTypes[selectedGrenadeKind]?.[gameLanguage === 'uk' ? 'uk' : 'name'] ||
+  (gameLanguage === 'uk' ? 'НЕ ВИБРАНО' : 'NONE');
 const specialName = () => specialLabel(selectedSpecialKind, gameLanguage === 'uk');
 function specialMesh() {
   throw Error('Special models not initialized');

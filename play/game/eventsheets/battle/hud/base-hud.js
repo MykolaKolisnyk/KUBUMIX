@@ -29,8 +29,9 @@ function battleSlotResource(id, supplyItem = null, readout = false) {
     return supply ? battleResourceState(shopEconomy.quantity(supply.id), null, 2)
       : battleResourceState(blocksLeft, getClassEquipmentKit(equipped).blocks, 2);
   }
-  if (id === 6) return battleResourceState(ownedEquipmentState.grenades, 2);
+  if (id === 6) return selectedGrenadeKind === 'none' ? 'normal' : battleResourceState(ownedEquipmentState.grenades, 2);
   if (id === 8) {
+    if (selectedSpecialKind === 'none') return 'normal';
     if (readout && selectedSpecialKind === 'lx10' && rocketReloadRemaining()) return 'empty';
     return battleResourceState(selectedSpecialAmmo, specialCapacity(selectedSpecialKind));
   }

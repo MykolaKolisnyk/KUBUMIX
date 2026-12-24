@@ -148,9 +148,9 @@ function paintHUD(force = false) {
             ? shopEconomy.quantity(supplyItem.id)
             : blocksLeft
           : id === 6
-              ? grenades
+              ? (selectedGrenadeKind === 'none' ? '' : grenades)
               : id === 8
-                ? selectedSpecialAmmo
+                ? (selectedSpecialKind === 'none' ? '' : selectedSpecialAmmo)
                 : '∞';
     // Лічильники змінюються тільки при зміні значення, а не на кожному проході HUD.
     setHudText(el.lastElementChild, amt);

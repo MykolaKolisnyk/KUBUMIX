@@ -70,8 +70,8 @@ function getNetworkLoadout() {
     vest: ownedEquipmentState.vest,
     grenades: ownedEquipmentState.grenades
   });
-  if (selectedGrenadeKind === 'none') selected.grenadeKind147 = 'none';
-  if (selectedSpecialKind === 'none') selected.specialKind147 = 'none';
+  if (!Object.hasOwn(grenadeTypes, selectedGrenadeKind) || shopEconomy.quantity('grenade:' + selectedGrenadeKind) <= 0) selected.grenadeKind147 = 'none';
+  if ((!isMine(selectedSpecialKind) && !isLauncher(selectedSpecialKind)) || shopEconomy.quantity('special:' + selectedSpecialKind) <= 0) selected.specialKind147 = 'none';
   return selected;
 }
 function allowedSlot(n) {
@@ -82,7 +82,7 @@ function allowedSlot(n) {
     n === 2 ||
     n === 4 ||
     n === 3 ||
-    (n === 6 && ownedEquipmentState.grenades > 0)
+    (n === 6 && Object.hasOwn(grenadeTypes, selectedGrenadeKind) && ownedEquipmentState.grenades > 0)
   );
 }
 function ownsFinish(k, i) {

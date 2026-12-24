@@ -613,7 +613,7 @@
     return take('knife/' + id, 'knife/bx01');
   };
   grenadeModel = function (id = 'gx01') {
-    return take('grenade/' + id, 'grenade/gx01');
+    return id === 'none' ? [] : take('grenade/' + id, 'grenade/gx01');
   };
   specialMesh = function (id = 'qx01') {
     return id === '' || id === 'none' ? take('gear/8') : take('special/' + id, 'gear/8');

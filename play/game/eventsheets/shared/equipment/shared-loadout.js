@@ -234,8 +234,8 @@ function sanitizeLoadout(l) {
   return {
     optic116: opticKey(l.optic116),
     sideOptic116: allowedOptic('PISTOL', l.sideOptic116),
-    grenadeKind147: grenadeKey(l.grenadeKind147),
-    specialKind147: specialKey(l.specialKind147),
+    grenadeKind147: l.grenadeKind147 === 'none' ? 'none' : grenadeKey(l.grenadeKind147),
+    specialKind147: l.specialKind147 === 'none' ? 'none' : specialKey(l.specialKind147),
     knife: ['bx01', 'bx02', 'bx03', 'bx04', 'bx05', 'bx06', 'bx07', 'bx08', 'bx09'].includes(l.knife)
       ? l.knife
       : 'bx06',
