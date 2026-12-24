@@ -3,32 +3,32 @@
 'use strict';
 (() => {
   const phrases = Object.freeze({
-    engine: ["PREPARING THE GAME ENGINE...", "ГОТУЄМО ІГРОВИЙ РУШІЙ..."],
-    worldModules: ["PREPARING THE GAME WORLD...", "ГОТУЄМО ІГРОВИЙ СВІТ..."],
-    graphicsModules: ["PREPARING THE GRAPHICS SYSTEM...", "ГОТУЄМО ГРАФІЧНУ СИСТЕМУ..."],
-    playerModules: ["PREPARING PLAYER CONTROLS...", "ГОТУЄМО КЕРУВАННЯ ГРАВЦЕМ..."],
-    networkModules: ["PREPARING MULTIPLAYER SYSTEMS...", "ГОТУЄМО МЕРЕЖЕВУ ГРУ..."],
-    audioModules: ["PREPARING THE SOUND SYSTEM...", "ГОТУЄМО ЗВУКОВУ СИСТЕМУ..."],
-    combatModules: ["PREPARING COMBAT MECHANICS...", "ГОТУЄМО БОЙОВІ МЕХАНІКИ..."],
-    interfaceModules: ["PREPARING THE BATTLE INTERFACE...", "ГОТУЄМО ІНТЕРФЕЙС БОЮ..."],
-    shopModules: ["PREPARING THE SHOP...", "ГОТУЄМО МАГАЗИН..."],
-    profileModules: ["PREPARING PLAYER PROFILES...", "ГОТУЄМО ПРОФІЛІ ГРАВЦІВ..."],
-    menu: ["PREPARING THE MAIN MENU...", "ГОТУЄМО ГОЛОВНЕ МЕНЮ..."],
-    weapons: ["CLEANING OUR WEAPONS...", "ЧИСТИМО ЗБРОЮ..."],
-    gear: ["CHECKING OUR EQUIPMENT...", "ПЕРЕВІРЯЄМО СПОРЯДЖЕННЯ..."],
-    characters: ["EQUIPPING OUR FIGHTERS...", "СПОРЯДЖАЄМО БІЙЦІВ..."],
-    animations: ["PREPARING CHARACTER ANIMATIONS...", "ГОТУЄМО АНІМАЦІЇ БІЙЦІВ..."],
-    textures: ["PAINTING THE WORLD...", "ПРОМАЛЬОВУЄМО СВІТ..."],
-    images: ["PREPARING MENU ARTWORK...", "ГОТУЄМО ЗОБРАЖЕННЯ МЕНЮ..."],
-    data: ["SYNCHRONIZING GAME DATA...", "СИНХРОНІЗУЄМО ІГРОВІ ДАНІ..."],
-    fonts: ["PREPARING FONTS...", "ГОТУЄМО ШРИФТИ..."],
-    portraits: ["PREPARING CHARACTER PORTRAITS...", "ГОТУЄМО ПОРТРЕТИ БІЙЦІВ..."],
-    items: ["PREPARING EQUIPMENT PREVIEWS...", "ГОТУЄМО ЗОБРАЖЕННЯ СПОРЯДЖЕННЯ..."],
-    map: ["PREPARING THE BATTLEFIELD...", "ГОТУЄМО ПОЛЕ БОЮ..."],
-    sound: ["PREPARING BATTLE SOUNDS...", "ГОТУЄМО ЗВУКИ БОЮ..."],
-    battle: ["PREPARING BATTLE RESOURCES...", "ГОТУЄМО РЕСУРСИ БОЮ..."],
-    deploy: ["PREPARING DEPLOYMENT...", "ГОТУЄМОСЯ ДО ВИСАДКИ..."],
-    final: ["FINISHING PREPARATIONS...", "ЗАВЕРШУЄМО ПІДГОТОВКУ..."]
+    engine: ["PREPARING THE GAME ENGINE...", "ПІДГОТОВКА ІГРОВОГО РУШІЯ..."],
+    worldModules: ["PREPARING THE GAME WORLD...", "ПІДГОТОВКА ІГРОВОГО СВІТУ..."],
+    graphicsModules: ["PREPARING THE GRAPHICS SYSTEM...", "ПІДГОТОВКА ГРАФІЧНОЇ СИСТЕМИ..."],
+    playerModules: ["PREPARING PLAYER CONTROLS...", "ПІДГОТОВКА КЕРУВАННЯ ГРАВЦЕМ..."],
+    networkModules: ["PREPARING MULTIPLAYER SYSTEMS...", "ПІДГОТОВКА МЕРЕЖЕВОЇ ГРИ..."],
+    audioModules: ["PREPARING THE SOUND SYSTEM...", "ПІДГОТОВКА ЗВУКОВОЇ СИСТЕМИ..."],
+    combatModules: ["PREPARING COMBAT MECHANICS...", "ПІДГОТОВКА БОЙОВИХ МЕХАНІК..."],
+    interfaceModules: ["PREPARING THE BATTLE INTERFACE...", "ПІДГОТОВКА ІНТЕРФЕЙСУ БОЮ..."],
+    shopModules: ["PREPARING THE SHOP...", "ПІДГОТОВКА МАГАЗИНУ..."],
+    profileModules: ["PREPARING PLAYER PROFILES...", "ПІДГОТОВКА ПРОФІЛІВ ГРАВЦІВ..."],
+    menu: ["PREPARING THE MAIN MENU...", "ПІДГОТОВКА ГОЛОВНОГО МЕНЮ..."],
+    weapons: ["CLEANING OUR WEAPONS...", "ПІДГОТОВКА ЗБРОЇ..."],
+    gear: ["CHECKING OUR EQUIPMENT...", "ПЕРЕВІРКА СПОРЯДЖЕННЯ..."],
+    characters: ["EQUIPPING OUR FIGHTERS...", "ПІДГОТОВКА БІЙЦІВ..."],
+    animations: ["PREPARING CHARACTER ANIMATIONS...", "ПІДГОТОВКА АНІМАЦІЙ БІЙЦІВ..."],
+    textures: ["PAINTING THE WORLD...", "ПІДГОТОВКА ТЕКСТУР СВІТУ..."],
+    images: ["PREPARING MENU ARTWORK...", "ПІДГОТОВКА ЗОБРАЖЕНЬ МЕНЮ..."],
+    data: ["SYNCHRONIZING GAME DATA...", "СИНХРОНІЗАЦІЯ ІГРОВИХ ДАНИХ..."],
+    fonts: ["PREPARING FONTS...", "ПІДГОТОВКА ШРИФТІВ..."],
+    portraits: ["PREPARING CHARACTER PORTRAITS...", "ПІДГОТОВКА ПОРТРЕТІВ БІЙЦІВ..."],
+    items: ["PREPARING EQUIPMENT PREVIEWS...", "ПІДГОТОВКА ЗОБРАЖЕНЬ СПОРЯДЖЕННЯ..."],
+    map: ["PREPARING THE BATTLEFIELD...", "ПІДГОТОВКА ПОЛЯ БОЮ..."],
+    sound: ["PREPARING BATTLE SOUNDS...", "ПІДГОТОВКА ЗВУКІВ БОЮ..."],
+    battle: ["PREPARING BATTLE RESOURCES...", "ПІДГОТОВКА РЕСУРСІВ БОЮ..."],
+    deploy: ["PREPARING DEPLOYMENT...", "ПІДГОТОВКА ДО ВИСАДКИ..."],
+    final: ["FINISHING PREPARATIONS...", "ЗАВЕРШЕННЯ ПІДГОТОВКИ..."]
   });
   // Спільний обмежувач для запуску й бою. Короткі проміжні етапи не
   // накопичуються в черзі: при оновленні показується лише поточна робота.
@@ -67,12 +67,13 @@
     displayedLang = lang;
     const ticket = ++localeRevision;
     const [en, uk] = phrases[next];
-    if (lang === 'uk' || lang === 'en') paint(lang === 'uk' ? uk : en, animate);
+    const english = en.replace(/\bOUR\b/g, 'THE');
+    if (lang === 'uk' || lang === 'en') paint(lang === 'uk' ? uk : english, animate);
     else {
-      paint(window.translateUiText?.(en) || en, animate);
+      paint(window.translateUiText?.(en) || english, animate);
       if (typeof loadLocaleDictionary === 'function') loadLocaleDictionary(lang).then(pack => {
         if (ticket === localeRevision && displayedStage === next && locale() === lang)
-          paint(pack.messages[en.toLowerCase()] || en, false);
+          paint(pack.messages[en.toLowerCase()] || english, false);
       }).catch(() => {});
     }
   }

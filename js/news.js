@@ -72,6 +72,23 @@
       section.append(card(item));
     }
   }
+  let deletionDialog=null;
+  function confirmDeletion(){
+    if(deletionDialog?.open)return Promise.resolve(false);
+    return new Promise(resolve=>{
+      const modal=node('dialog','dialog-base news-delete-dialog');deletionDialog=modal;
+      modal.setAttribute('aria-labelledby','newsDeleteTitle');
+      const title=node('h2','news-delete-title',t('newsDeleteConfirm'));title.id='newsDeleteTitle';
+      const actions=node('div','news-delete-actions');
+      const cancel=node('button','button button-secondary',t('newsCancel'));cancel.type='button';cancel.autofocus=true;
+      const confirmButton=node('button','button button-primary',t('newsDeleteComment'));confirmButton.type='button';
+      cancel.addEventListener('click',()=>modal.close('cancel'));
+      confirmButton.addEventListener('click',()=>modal.close('delete'));
+      modal.addEventListener('cancel',event=>{event.preventDefault();modal.close('cancel')});
+      modal.addEventListener('close',()=>{if(deletionDialog===modal)deletionDialog=null;resolve(modal.returnValue==='delete');setTimeout(()=>modal.remove(),260)},{once:true});
+      actions.append(cancel,confirmButton);modal.append(title,actions);document.body.append(modal);modal.showModal();cancel.focus({preventScroll:true});
+    });
+  }
   function discussion(item){
     const panel=node('section','news-discussion');
     const actions=node('div','news-discussion-actions');
@@ -83,23 +100,29 @@
     const status=node('div','news-discussion-status');status.setAttribute('role','status');
     const form=node('form','news-comment-form');form.hidden=true;
     const input=node('textarea','news-comment-input');input.placeholder=t('newsCommentPlaceholder');input.setAttribute('aria-label',t('newsCommentPlaceholder'));input.maxLength=1500;input.rows=3;input.required=true;
-    const submit=node('button','button button-primary',t('newsPostComment'));submit.type='submit';form.append(input,submit);
+    const submit=node('button','button button-primary',t('newsPostComment'));submit.type='submit';
+    const limit=node('div','news-comment-limit');const hint=node('span','',t('newsCommentLimit'));const remaining=node('span','news-comment-length','0 / 1500');remaining.id='newsCommentLength';input.setAttribute('aria-describedby',remaining.id);limit.append(hint,remaining);form.append(input,limit,submit);
     const guest=node('p','news-comment-guest');guest.hidden=true;const login=node('a','news-comment-login',t('signIn'));login.href='./?auth=login';guest.append(node('span','',t('newsCommentSignIn')+' '),login);
     const comments=node('div','news-comments-list');const more=node('button','button button-secondary news-comments-more',t('newsMoreComments'));more.type='button';more.hidden=true;
     panel.append(actions,heading,status,form,guest,comments,more);
     let busy=false,total=0,offset=0,liked=false,signedIn=false,request=null,commentId=null;
     const session=()=>window.KUBUMIXBrowserSession?.read()||'';
     const current=()=>panel.isConnected&&activeId===item.id;
-    const updateButtons=()=>{like.disabled=busy||!signedIn;submit.disabled=busy||!input.value.trim();more.disabled=busy;};
+    const updateButtons=()=>{like.disabled=busy||!signedIn;submit.disabled=busy||!input.value.trim();more.disabled=busy;remaining.textContent=input.value.length+' / '+input.maxLength;};
     const showStatus=(message,retry=false)=>{status.replaceChildren(node('span','',message));if(retry){const b=node('button','button button-secondary',t('newsRetry'));b.type='button';b.addEventListener('click',()=>run('read'));status.append(b)}status.hidden=!message;};
-    const date=value=>{try{return new Intl.DateTimeFormat(locale,{dateStyle:'medium',timeStyle:'short'}).format(new Date(value))}catch{return ''}};
+    const date=value=>{try{const stamp=new Date(value);const time=new Intl.DateTimeFormat(locale,{hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(stamp);const day=new Intl.DateTimeFormat(locale,{day:'numeric',month:'short',year:'numeric'}).formatToParts(stamp);
+      if(locale==='uk'){const parts=Object.fromEntries(day.map(x=>[x.type,x.value]));return parts.day+' '+parts.month.replace(/\.$/,'')+'. '+parts.year+'р ('+time+')'}
+      return day.map(x=>x.value).join('')+' ('+time+')';}catch{return ''}};
+    const validAvatar=value=>typeof value==='string'&&value.length<=60000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(value);
     function renderComment(c){
       const row=node('article','news-comment');
+      const header=node('div','news-comment-header');
+      const avatar=image(validAvatar(c.avatar)?c.avatar:'assets/game-head.webp','news-comment-avatar');avatar.alt='';avatar.addEventListener('error',()=>{if(avatar.getAttribute('src')!=='assets/game-head.webp')avatar.src='assets/game-head.webp'});
       const info=node('div','news-comment-info'),who=node('strong','news-comment-name',(c.nickname||'Player')+' ['+(Number(c.level)||1)+']');
       const clan=node('span','news-comment-clan',c.clan?(c.clan+(c.clanTag?' ['+c.clanTag+']':'')):t('noClan'));
       const timestamp=node('time','news-comment-date',date(c.createdAt));timestamp.dateTime=c.createdAt;
-      info.append(who,clan,timestamp);row.append(info,node('p','news-comment-body',c.body||''));
-      if(c.mine&&signedIn){const remove=node('button','news-comment-delete',t('newsDeleteComment'));remove.type='button';remove.addEventListener('click',()=>{if(confirm(t('newsDeleteConfirm')))void run('delete',{commentId:c.id})});row.append(remove)}
+      info.append(who,clan,timestamp);header.append(avatar,info);row.append(header,node('p','news-comment-body',c.body||''));
+      if(c.mine&&signedIn){const remove=node('button','news-comment-delete',t('newsDeleteComment'));remove.type='button';remove.addEventListener('click',async()=>{if(await confirmDeletion()&&current())void run('delete',{commentId:c.id})});row.append(remove)}
       return row;
     }
     function apply(data,append){
@@ -179,7 +202,7 @@
     if(activeId&&dialog?.d.open)openArticle(activeId,false,false);
   }
   document.addEventListener('kubumix:site-language-changed',event=>updateLanguage(event.detail?.locale||document.documentElement.lang));
-  document.addEventListener('kubumix:reset-transient',()=>{if(dialog?.d.open)dialog.d.close()});
+  document.addEventListener('kubumix:reset-transient',()=>{if(deletionDialog?.open)deletionDialog.close('cancel');if(dialog?.d.open)dialog.d.close()});
   window.addEventListener('popstate',applyRoute);
   function setupCenter(){
     if(!center)return;

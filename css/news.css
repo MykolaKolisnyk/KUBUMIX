@@ -1,4 +1,4 @@
-.news-center-main{width:min(1180px,100%);margin:0 auto;padding:clamp(38px,6vw,86px) clamp(18px,5vw,55px) 72px;min-height:calc(100dvh - 190px)}
+.news-center-main{width:min(1180px,100%);margin:0 auto;padding:clamp(38px,6vw,86px) clamp(18px,5vw,55px) 72px;min-height:0}
 .news-center-heading{margin-bottom:34px}.news-center-heading .news-center-back{display:inline-flex;gap:8px;align-items:center;color:var(--muted);font-weight:620;font-size:13px;text-decoration:none;margin-bottom:18px}.news-center-back:hover{color:var(--text)}
 .news-center-back .icon{width:18px;height:18px}.news-center-title{font-size:clamp(32px,5vw,60px);line-height:1.12;font-weight:780;letter-spacing:-.03em;margin:0 0 14px;overflow-wrap:anywhere}.news-center-intro{font-size:clamp(14px,1.5vw,18px);color:var(--muted);margin:0;max-width:780px;line-height:1.6}
 #newsList.news-home-list,.news-center-main #newsList{display:grid;grid-template-columns:minmax(0,1fr);gap:30px;min-width:0}.news-home-actions{display:flex;justify-content:center;margin-top:24px}.news-view-all{display:inline-flex;align-items:center;justify-content:center;padding:12px 22px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);font-weight:650;text-decoration:none;transition:background .2s,border-color .2s;min-height:42px}.news-view-all:hover{background:var(--blue);border-color:var(--blue)}
@@ -13,21 +13,33 @@
 
 .news-home-heading .text-section-title{font-size:clamp(23px,2.4vw,32px)}
 
-.news-discussion{border-top:1px solid var(--line);margin-top:32px;padding-top:22px;display:grid;gap:15px}
+.news-discussion{border-top:1px solid var(--line);margin-top:21px;padding-top:15px;display:grid;gap:10px}
 .news-discussion-actions{display:flex;gap:10px;align-items:center}
-.news-like{display:flex;align-items:center;gap:9px;font-size:14px;min-height:42px}
+.news-like{display:flex;align-items:center;gap:9px;font-size:13px;min-height:37px}
 .news-like .icon{width:20px;height:20px}.news-like-count,.news-comment-count{font-weight:800;color:#b4c9df}.news-like.is-liked{background:#1c63be;border-color:#1c63be;color:white}.news-like.is-liked .news-like-count{color:white}
-.news-comments-title{font-size:20px;margin:3px 0 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.news-comments-title{font-size:19px;margin:0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .news-comment-count{font-size:15px}
-.news-comment-form{display:grid;gap:10px;justify-items:stretch}.news-comment-form[hidden],.news-comment-guest[hidden],.news-comments-more[hidden],.news-discussion-status[hidden]{display:none}
-.news-comment-input{width:100%;max-width:100%;min-height:88px;resize:vertical;background:#0e1722;color:var(--text,#fff);font:inherit;font-size:14px;border:1px solid var(--line);border-radius:9px;padding:12px;outline:none}
+.news-comment-form{display:grid;gap:7px;justify-items:stretch}.news-comment-form[hidden],.news-comment-guest[hidden],.news-comments-more[hidden],.news-discussion-status[hidden]{display:none}
+.news-comment-input{width:100%;max-width:100%;min-height:74px;resize:none;background:#0e1722;color:var(--text,#fff);font:inherit;font-size:14px;border:1px solid var(--line);border-radius:9px;padding:12px;outline:none}
 .news-comment-input:focus{border-color:#1c63be}.news-comment-form .button{justify-self:end}
 .news-comment-guest,.news-discussion-status,.news-comments-empty{font-size:14px;color:var(--muted);margin:0}
 .news-comment-login{color:#ff9f10}.news-discussion-status{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.news-comments-list{display:grid;gap:10px}
-.news-comment{background:#111b26;border:1px solid var(--line);padding:13px 15px;border-radius:9px;min-width:0;display:grid;gap:10px}
-.news-comment-info{display:grid;gap:3px;min-width:0}.news-comment-name{font-size:15px;color:#e6edf5;overflow-wrap:anywhere}.news-comment-clan,.news-comment-date{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
-.news-comment-body{font-size:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;color:#d0dbe6}
+.news-comments-list{display:grid;gap:8px}
+.news-comment{background:#111b26;border:1px solid var(--line);padding:11px 13px;border-radius:9px;min-width:0;display:grid;gap:7px}
+.news-comment-info{display:grid;gap:2px;min-width:0;align-content:center}.news-comment-name{font-size:15px;color:#e6edf5;overflow-wrap:anywhere}.news-comment-clan,.news-comment-date{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.news-comment-body{font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;color:#d0dbe6}
 .news-comment-delete{justify-self:end;background:none;border:0;color:var(--muted);font:inherit;font-size:11px;cursor:pointer}.news-comment-delete:hover{color:#ff9f10}
 .news-comments-more{justify-self:center}.news-comment-form .button{font-size:13px}
-@media(max-width:730px){.news-discussion{margin-top:23px;gap:12px}.news-comment{padding:12px}.news-comments-title{font-size:18px}.news-comment-input{font-size:16px}.news-comment-form .button{justify-self:stretch}.news-article-close.button-close{right:8px;top:8px}}
+@media(max-width:730px){.news-discussion{margin-top:17px;gap:8px}.news-comment{padding:10px}.news-comments-title{font-size:18px}.news-comment-input{font-size:16px}.news-comment-form .button{justify-self:stretch}.news-article-close.button-close{right:8px;top:8px}}
+
+.news-comment-header{display:flex;align-items:center;gap:10px;min-width:0}
+.news-comment-avatar{width:49px;height:49px;flex:0 0 49px;object-fit:cover;border:1px solid var(--line);border-radius:5px;background:#0e1722}
+.news-comment-name{line-height:1.3}.news-comment-clan,.news-comment-date{line-height:1.35}
+.news-comment-body{padding:0;margin-left:59px}.news-comments-empty{text-align:center;padding:7px 0}
+.news-comment-delete{line-height:1.3}
+.dialog-base.news-delete-dialog{width:min(410px,calc(100% - 32px));padding:24px;border-radius:14px;text-align:center;overflow:visible}
+.news-delete-title{font-size:19px;line-height:1.4;margin:0 0 20px}
+.news-delete-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.news-delete-actions .button{min-width:0;white-space:normal;overflow-wrap:anywhere;font-size:13px;padding:10px 12px}
+@media(max-width:480px){.news-comment-avatar{width:43px;height:43px;flex-basis:43px}.news-comment-body{margin-left:53px}.dialog-base.news-delete-dialog{padding:20px}.news-delete-title{font-size:17px}}
+
+.news-comment-limit{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font-size:12px;line-height:1.4}.news-comment-length{flex:none;font-variant-numeric:tabular-nums}
