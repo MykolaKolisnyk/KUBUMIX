@@ -26,7 +26,8 @@
     if(!control.open)return;
     const rect=control.button.getBoundingClientRect(),menu=control.menu;
     const vw=window.innerWidth,vh=window.innerHeight,gap=6,edge=8;
-    const width=Math.min(Math.max(rect.width,control.select.id==='siteLanguage'?188:rect.width),vw-2*edge);
+    const minimumWidth=control.select.id==='siteLanguage'?188:control.select.id==='birthMonth'?170:rect.width;
+    const width=Math.min(Math.max(rect.width,minimumWidth),vw-2*edge);
     menu.style.width=width+'px';
     menu.style.left=Math.max(edge,Math.min(rect.right-width,vw-width-edge))+'px';
     menu.style.maxHeight='272px';

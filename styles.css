@@ -86,7 +86,7 @@
 .footer{justify-content:center;align-items:center;text-align:center}.text-footer-copyright{display:block;width:100%;text-align:center}
 
 /* Three native-value custom date fields and independent top-right close control. */
-.birth-date-field{min-width:0;margin:10px 0 0;padding:0;border:0}.text-birth-date-label{font-size:13px;font-weight:600;color:#dce5ef;padding:0;margin-bottom:5px}.birth-date-fields{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:8px}.label-birth-day,.label-birth-month,.label-birth-year{display:block;min-width:0}.birth-date-fields .field-select{margin-top:0}.birth-date-fields .button-select-trigger{min-width:0;padding-inline:10px;gap:5px}.text-birth-date-info{margin:6px 0 0;font-size:10px;line-height:1.4;color:var(--muted);font-weight:400}.button-close-auth{top:7px;right:7px;width:32px;height:32px;border-radius:7px}.text-sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.birth-date-field{min-width:0;margin:10px 0 0;padding:0;border:0}.text-birth-date-label{font-size:13px;font-weight:600;color:#dce5ef;padding:0;margin-bottom:5px}.birth-date-fields{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.7fr) minmax(0,1.1fr);gap:8px}.label-birth-day,.label-birth-month,.label-birth-year{display:block;min-width:0}.birth-date-fields .field-select{margin-top:0}.birth-date-fields .button-select-trigger{min-width:0;padding-inline:10px;gap:5px}.text-birth-date-info{margin:6px 0 0;font-size:10px;line-height:1.4;color:var(--muted);font-weight:400}.button-close-auth{top:7px;right:7px;width:32px;height:32px;border-radius:7px}.text-sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
 .hero-meta-icon{display:grid;place-items:center;width:29px;height:29px;color:#c3d1e0}.icon-hero-meta{width:23px;height:23px;display:block}
 
@@ -156,4 +156,12 @@
   .dialog-auth .auth-art{display:none}
   .dialog-auth .image-mobile-auth-logo{display:block;width:105px;height:53px;object-fit:contain;margin:0 0 14px}
   .auth-panel-content{padding:25px 21px 22px}
+}
+
+/* Localized birthday months have extra room and can wrap rather than truncate. */
+.label-birth-month .text-select-value{white-space:normal;overflow:visible;overflow-wrap:anywhere;text-overflow:clip;line-height:1.12}
+.label-birth-month .button-select-trigger{padding-block:5px}
+@media(max-width:420px){
+  .birth-date-fields{gap:5px}
+  .birth-date-fields .button-select-trigger{padding-inline:7px;gap:4px;font-size:13px}
 }

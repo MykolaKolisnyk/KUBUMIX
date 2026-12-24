@@ -18,6 +18,7 @@
     if(!Object.hasOwn(LANGUAGES,value))return;
     locale=value;if(explicit)try{localStorage.setItem(LOCALE_KEY,locale)}catch{}
     translateStatic();
+    updateBirthMonthLabels();
     renderModeLabels();
     renderAuthNotice();
     paintProfileLanguage();
@@ -42,7 +43,16 @@
   const birthSelects=[daySelect,monthSelect,yearSelect];
   function addBirthOption(select,value,caption){const opt=document.createElement('option');opt.className='select-option option-birth-date';opt.value=String(value);opt.textContent=caption;select.append(opt)}
   for(let y=nowYear;y>=1900;y--)addBirthOption(yearSelect,y,String(y));
-  for(let m=1;m<=12;m++)addBirthOption(monthSelect,m,String(m).padStart(2,'0'));
+  function birthMonthNames(code){
+    const formatter=new Intl.DateTimeFormat(code,{month:'long',calendar:'gregory',timeZone:'UTC'});
+    return Array.from({length:12},(_,index)=>formatter.format(new Date(Date.UTC(2000,index,1))).replace(/^\p{L}/u,letter=>letter.toLocaleUpperCase(code)));
+  }
+  const initialBirthMonthNames=birthMonthNames(locale);
+  for(let m=1;m<=12;m++)addBirthOption(monthSelect,m,initialBirthMonthNames[m-1]);
+  function updateBirthMonthLabels(){
+    const monthNames=birthMonthNames(locale);
+    for(const option of monthSelect.options){const m=Number(option.value);if(m>=1&&m<=12)option.textContent=monthNames[m-1]}
+  }
   function updateBirthDays(){const year=Number(yearSelect.value),month=Number(monthSelect.value),prev=daySelect.value;const count=month?new Date(Date.UTC(year||2000,month,0)).getUTCDate():31;
     while(daySelect.options.length>1)daySelect.remove(1);for(let d=1;d<=count;d++)addBirthOption(daySelect,d,String(d).padStart(2,'0'));daySelect.value=Number(prev)<=count?prev:''}
   updateBirthDays();
