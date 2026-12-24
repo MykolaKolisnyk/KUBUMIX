@@ -26,28 +26,31 @@
   }
   function setMode(next){
     mode=next;
+    $('authDialog').dataset.mode=next;
+    const panel=$('authForm');if(panel.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)panel.animate([{opacity:.62,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],{duration:220,easing:'cubic-bezier(.2,.8,.2,1)'});
     const reg=next==='register',reset=next==='reset';
     $('loginTab').classList.toggle('active',!reg&&!reset);$('registerTab').classList.toggle('active',reg);
-    $('loginTab').setAttribute('aria-pressed',String(!reg));$('registerTab').setAttribute('aria-pressed',String(reg));
-    $('authTitle').textContent=reset?'Відновлення пароля':reg?'Реєстрація KUBUMIX':'Вхід до KUBUMIX';
-    $('authSubtitle').textContent=reset?'Створи новий пароль для свого KUBUMIX ID.':reg?'Створи власний KUBUMIX ID. Доступ із 16 років.':'Увійди до свого акаунта, щоб грати.';
-    $('emailRow').hidden=reset;$('email').required=!reset;$('registerFields').hidden=!(reg||reset);$('birthYearRow').hidden=reset;$('termsRow').hidden=reset;$('ageConfirmRow').hidden=reset||Number(yearSelect.value)!==nowYear-MIN_AGE;$('forgotPassword').hidden=reg||reset;
+    $('loginTab').setAttribute('aria-pressed',String(!reg&&!reset));$('registerTab').setAttribute('aria-pressed',String(reg));
+    $('authTitle').textContent=reset?'Відновлення пароля':reg?'Створи акаунт':'З поверненням!';
+    $('authSubtitle').textContent=reset?'Створи новий пароль для свого KUBUMIX ID.':reg?'Отримай свій KUBUMIX ID. Гра доступна з 16 років.':'Увійди до свого KUBUMIX ID.';
+    $('emailRow').hidden=reset;$('email').required=!reset;$('registerFields').hidden=!(reg||reset);$('birthYearRow').hidden=reset;$('registerNotice').hidden=!reg;$('ageConfirmRow').hidden=reset||Number(yearSelect.value)!==nowYear-MIN_AGE;$('forgotPassword').hidden=reg||reset;
     $('password').autocomplete=(reg||reset)?'new-password':'current-password';
     $('password').minLength=(reg||reset)?12:1;
-    $('repeatPassword').required=reg||reset;yearSelect.required=reg;$('termsAccepted').required=reg;
+    $('repeatPassword').required=reg||reset;yearSelect.required=reg;
     $('authSubmit').textContent=reset?'Зберегти пароль':reg?'Зареєструватися':'Увійти';$('authSubmit').disabled=loading||(reg&&!!yearSelect.value&&nowYear-Number(yearSelect.value)<MIN_AGE);
     $('repeatPassword').value='';$('password').value='';$('ageConfirm').checked=false;
+    document.querySelectorAll('[data-password]').forEach(b=>{const input=$(b.dataset.password);input.type='password';b.classList.remove('revealed');b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','Показати пароль')});
     message('');
   }
   function openAuth(next='login',forPlay=false){
     playAfterAuth=forPlay;setMode(next);
     if(!$('authDialog').open)$('authDialog').showModal();
-    (next==='reset'?$('password'):$('email')).focus();
+    (next==='reset'?$('password'):$('email')).focus({preventScroll:true});
   }
   document.querySelectorAll('[data-auth]').forEach(b=>b.addEventListener('click',()=>openAuth(b.dataset.auth)));
   $('loginTab').addEventListener('click',()=>setMode('login'));$('registerTab').addEventListener('click',()=>setMode('register'));
   $('closeAuth').addEventListener('click',()=>$('authDialog').close());$('authDialog').addEventListener('close',()=>{$('password').value='';$('repeatPassword').value='';message('')});
-  document.querySelectorAll('[data-password]').forEach(b=>b.addEventListener('click',()=>{const input=$(b.dataset.password),show=input.type==='password';input.type=show?'text':'password';b.textContent=show?'Сховати':'Показати';b.setAttribute('aria-label',b.textContent+' пароль')}));
+  document.querySelectorAll('[data-password]').forEach(b=>b.addEventListener('click',()=>{const input=$(b.dataset.password),show=input.type==='password';input.type=show?'text':'password';b.classList.toggle('revealed',show);b.setAttribute('aria-pressed',String(show));b.setAttribute('aria-label',show?'Сховати пароль':'Показати пароль')}));
   function avatar(id,src){$(id).src=validImage(src)?src:'assets/game-head.webp'}
   function paintSession(value){
     if(!value?.profile||!Number.isSafeInteger(Number(value.profile.playerId))||Number(value.profile.playerId)<1){profile=null;return false}
@@ -99,7 +102,6 @@
       if(pass.length<12){message('Пароль має містити щонайменше 12 символів.',true);return}
       if(pass!==$('repeatPassword').value){message('Паролі не збігаються.',true);return}
       if(reg&&!checkedAge()){message('KUBUMIX доступний з 16 років.',true);return}
-      if(reg&&!$('termsAccepted').checked){message('Потрібно прийняти умови користування.',true);return}
     }
     loading=true;$('authSubmit').disabled=true;message(reset?'Змінюємо пароль…':reg?'Створюємо акаунт…':'Перевіряємо акаунт…');
     try{
@@ -113,7 +115,7 @@
       storeSession(value.token);if(!paintSession(value)){signedOut();throw new Error('unavailable')}
       $('authDialog').close();if(playAfterAuth)await play();else $('profile').scrollIntoView({behavior:'smooth'});
     }catch(e){message(errorText(e.code||e.message),true)}
-    finally{loading=false;$('authSubmit').disabled=false;$('password').value='';$('repeatPassword').value=''}
+    finally{loading=false;$('authSubmit').disabled=mode==='register'&&!!yearSelect.value&&nowYear-Number(yearSelect.value)<MIN_AGE;$('password').value='';$('repeatPassword').value=''}
   });
   $('forgotPassword').addEventListener('click',async()=>{
     if(loading)return;const input=$('email');if(!input.value||!input.checkValidity()){message('Введи email для відновлення пароля.',true);input.focus();return}
@@ -140,6 +142,10 @@
       openAuth('login');message('Email підтверджено. Увійди до KUBUMIX.');return;
     }
     if(fragment.has('error_description')){openAuth('login');message('Посилання недійсне або його строк минув.',true);return;}
+  }
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observer=new IntersectionObserver(entries=>{for(const item of entries){if(item.isIntersecting){item.target.classList.add('in-view');observer.unobserve(item.target)}}},{threshold:.12});
+    document.querySelectorAll('.section-heading,.features article,.map-grid figure,.section-action').forEach(el=>{el.classList.add('reveal');observer.observe(el)});
   }
   const signInRequested=new URL(location.href).searchParams.get('signin')==='1';
   if(signInRequested){
