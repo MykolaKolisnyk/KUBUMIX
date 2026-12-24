@@ -519,6 +519,13 @@
     }
     if (account()?.signedIn && (loading || Date.now() - lastLoad >= 60000)) return load();
   };
+  // Оновлення подарунків працює незалежно від колишнього центру сповіщень.
+  const tickGiftInventory = () => {
+    if (typeof state === 'undefined' || state !== 'menu' || document.hidden) return;
+    window.refreshGiftAlerts();
+  };
+  setInterval(tickGiftInventory, 1500);
+  window.addEventListener('online', tickGiftInventory);
   window.renderGiftPage = (target) => {
     const id = String(account()?.profile?.playerId || 'signed-out');
     if (container !== target) {

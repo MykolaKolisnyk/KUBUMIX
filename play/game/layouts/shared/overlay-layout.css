@@ -9,7 +9,7 @@
   line-height: 1.2;
 }
 
-#modal .dialog :is(button, input, select, label, p):not(.notificationInbox *) {
+#modal .dialog :is(button, input, select, label, p) {
   letter-spacing: 0;
   font-size: var(--type-label);
 }
@@ -81,7 +81,7 @@
 }
 #modal:not(.battleResultsScreen)
   .dialog
-  button:not(.passwordVisibilityToggle):not(.notificationInbox button) {
+  button:not(.passwordVisibilityToggle) {
   font-size: var(--type-label) !important;
   letter-spacing: 0 !important;
 }

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /KUBUMIX/
+
+Sitemap: https://mykolakolisnyk.github.io/KUBUMIX/sitemap.xml

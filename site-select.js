@@ -6,12 +6,12 @@
   const languageControl=select=>select.id==='siteLanguage'||select.id==='documentLanguage';
   function paintLanguageFlag(container,code){
     if(typeof window.createGameLanguageFlag!=='function'||container.dataset.flag===code)return;
-    const flag=window.createGameLanguageFlag(code);flag.classList.add('ui-svg','language-flag-icon');flag.querySelectorAll('*').forEach(node=>node.classList.add('icon-shape'));container.replaceChildren(flag);container.dataset.flag=code;
+    const flag=window.createGameLanguageFlag(code);flag.classList.add('icon','language-flag-icon');flag.querySelectorAll('*').forEach(node=>node.classList.add('icon-shape'));container.replaceChildren(flag);container.dataset.flag=code;
   }
   function paintOption(control,item,option){
     if(languageControl(control.select)&&typeof window.createGameLanguageFlag==='function'){
-      let flag=item.querySelector('.k-select-option-flag'),label=item.querySelector('.k-select-option-label');
-      if(!flag){flag=document.createElement('span');flag.className='ui-span k-select-option-flag';label=document.createElement('span');label.className='ui-span k-select-option-label';item.replaceChildren(flag,label)}
+      let flag=item.querySelector('.icon-select-option-flag'),label=item.querySelector('.text-select-option');
+      if(!flag){flag=document.createElement('span');flag.className='icon-select-option-flag';label=document.createElement('span');label.className='text-select-option';item.replaceChildren(flag,label)}
       paintLanguageFlag(flag,option.value);label.textContent=option.textContent;
     }else item.textContent=option.textContent;
   }
@@ -56,7 +56,7 @@
   function sync(control){
     const {select,button,value,menu}=control,option=select.options[select.selectedIndex];
     const name=option?.textContent||'';
-    value.textContent=select.id==='siteLanguage'&&option?option.value.toUpperCase():name;
+    value.textContent=select.id==='siteLanguage'&&option?(option.value==='uk'?'UA':option.value.toUpperCase()):name;
     button.title=select.id==='siteLanguage'?name:'';
     if(control.flag&&option)paintLanguageFlag(control.flag,option.value);
     const label=labelOf(select);button.setAttribute('aria-label',label?label+': '+name:name);
@@ -90,7 +90,7 @@
     const {select,menu,button}=control;
     menu.replaceChildren();
     Array.from(select.options).forEach((option,index)=>{
-      const item=document.createElement('div');item.id=menu.id+'-opt-'+index;item.className='ui-div k-select-option';item.setAttribute('role','option');item.setAttribute('aria-selected',String(option.selected));item.setAttribute('aria-disabled',String(option.disabled));paintOption(control,item,option);
+      const item=document.createElement('div');item.id=menu.id+'-opt-'+index;item.className='select-list-option';item.setAttribute('role','option');item.setAttribute('aria-selected',String(option.selected));item.setAttribute('aria-disabled',String(option.disabled));paintOption(control,item,option);
       item.addEventListener('pointermove',()=>{if(!option.disabled)highlight(control,index,false)});
       item.addEventListener('pointerdown',event=>event.preventDefault());
       item.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();choose(control,index)});
@@ -115,15 +115,15 @@
   }
   function create(select){
     if(controls.has(select))return;
-    const wrapper=document.createElement('span');wrapper.className='ui-span k-select';
-    const trigger=document.createElement('button');trigger.type='button';trigger.className='ui-button k-select-trigger';trigger.setAttribute('role','combobox');trigger.setAttribute('aria-haspopup','listbox');trigger.setAttribute('aria-expanded','false');
-    let flag=null;if(languageControl(select)&&typeof window.createGameLanguageFlag==='function'){flag=document.createElement('span');flag.className='ui-span k-select-trigger-flag';trigger.append(flag)}
-    const display=document.createElement('span');display.className='ui-span k-select-value';trigger.append(display);
-    const chevron=document.createElement('span');chevron.className='ui-span k-select-arrow';chevron.setAttribute('aria-hidden','true');trigger.append(chevron);
-    const menu=document.createElement('div');menu.id='k-select-list-'+(++serial);menu.className='ui-div k-select-menu';menu.setAttribute('role','listbox');menu.hidden=true;
+    const wrapper=document.createElement('span');wrapper.className='select-control';
+    const trigger=document.createElement('button');trigger.type='button';trigger.className='button-control button-select-trigger';trigger.setAttribute('role','combobox');trigger.setAttribute('aria-haspopup','listbox');trigger.setAttribute('aria-expanded','false');
+    let flag=null;if(languageControl(select)&&typeof window.createGameLanguageFlag==='function'){flag=document.createElement('span');flag.className='icon-select-trigger-flag';trigger.append(flag)}
+    const display=document.createElement('span');display.className='text-select-value';trigger.append(display);
+    const chevron=document.createElement('span');chevron.className='icon-select-arrow';chevron.setAttribute('aria-hidden','true');trigger.append(chevron);
+    const menu=document.createElement('div');menu.id='k-select-list-'+(++serial);menu.className='select-menu';menu.setAttribute('role','listbox');menu.hidden=true;
     const popover=typeof menu.showPopover==='function';if(popover)menu.setAttribute('popover','manual');
     trigger.setAttribute('aria-controls',menu.id);
-    select.before(wrapper);wrapper.append(select,trigger,menu);select.classList.add('k-select-native');select.tabIndex=-1;select.setAttribute('aria-hidden','true');
+    select.before(wrapper);wrapper.append(select,trigger,menu);select.classList.add('field-select-native');select.tabIndex=-1;select.setAttribute('aria-hidden','true');
     const control={select,wrapper,button:trigger,value:display,flag,menu,popover,active:0,open:false};controls.set(select,control);
     trigger.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();open(control)});
     trigger.addEventListener('keydown',event=>{

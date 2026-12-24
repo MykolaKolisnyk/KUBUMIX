@@ -214,7 +214,7 @@
 #matchPanel button:not(:disabled):active:where(:not([aria-disabled='true'])),
 #teamUI button:not(:disabled):active:where(:not([aria-disabled='true'])),
 #modal
-  button:not(:disabled):not(.passwordVisibilityToggle):not(.notificationInbox button):active:where(
+  button:not(:disabled):not(.passwordVisibilityToggle):active:where(
     :not(:disabled, [aria-disabled='true'])
   ) {
   transform: scale(0.985);
@@ -247,7 +247,7 @@
 #mainMenu button:not(:disabled):hover:where(:not([aria-disabled='true'])):not(:where(.menuTop button, .mainMenuFilter, .mainMenuRow, .storeItemTile, .consumableWheelSlot, .consumableInventoryTile, .shopCategoryTile, .inventoryCategoryTile, .teamSelectionChip, .mainMenuNavbtn, .mainMenuTabs button, .commonSubtabs button, .sectionTopTabs button, .profileTabs button, .languageSelectionTile, .reticleShapeOption, .reticleColorSwatch, .reticleTrigger, .giftCard, .clanEmblemGrid button)),
 #matchPanel button:not(:disabled):hover:where(:not([aria-disabled='true'])),
 #teamUI button:not(:disabled):hover:where(:not([aria-disabled='true'])):not(:where(.roleDeploymentMenu, .slotDeploymentMenu, .weaponDeploymentMenu, .deploymentAttachmentCard, .protectOption, .protectionCard, .weaponTabs button, .teamSelectionChip, .portraitDeploymentMenu, .classic-cardCombatLoadout)),
-#modal button:not(:disabled):not(.notificationInbox button):hover:where(:not(:disabled, [aria-disabled='true'], .shopPurchasePresets button)) {
+#modal button:not(:disabled):hover:where(:not(:disabled, [aria-disabled='true'], .shopPurchasePresets button)) {
   filter: brightness(1.11);
 }
 
@@ -255,7 +255,7 @@
 #matchPanel button:not(:disabled):active:where(:not([aria-disabled='true'])),
 #teamUI button:not(:disabled):active:where(:not([aria-disabled='true'])):not(:where(.roleDeploymentMenu, .slotDeploymentMenu, .weaponDeploymentMenu, .deploymentAttachmentCard, .protectOption, .protectionCard, .weaponTabs button, .teamSelectionChip, .portraitDeploymentMenu, .classic-cardCombatLoadout)),
 #modal
-  button:not(:disabled):not(.passwordVisibilityToggle):not(.notificationInbox button):active:where(
+  button:not(:disabled):not(.passwordVisibilityToggle):active:where(
     :not(:disabled, [aria-disabled='true'], .shopPurchasePresets button)
   ) {
   filter: brightness(0.95);

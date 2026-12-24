@@ -106,7 +106,6 @@ function showGameError(title, message, retry = null, leave = menu, exitLabel = n
       $('menu').hidden = false;
     }
   }
-  window.notificationsCenter?.reportError?.(title);
   const t = window.localizeErrorText;
   const action = (fn) => () => {
     closeModal();

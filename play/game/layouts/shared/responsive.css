@@ -2323,10 +2323,10 @@ body.matchTransition #board {
 }
 /* Невисокі вікна зберігають доступні дії модальних форм і прокручувану панель. */
 @media (max-height: 480px) {
-  #modal:not([hidden]):not(.battleResultsScreen) .dialog:not(:has(.notificationInbox, .giftDialogContent, .shopPurchasePanel, .coinRewardPanel)) {
+  #modal:not([hidden]):not(.battleResultsScreen) .dialog:not(:has(.giftDialogContent, .shopPurchasePanel, .coinRewardPanel)) {
     overflow-y: auto !important;
   }
-  #modal:not([hidden]):not(.battleResultsScreen) .dialog:not(:has(.notificationInbox, .giftDialogContent, .shopPurchasePanel, .coinRewardPanel)) > #modalBody {
+  #modal:not([hidden]):not(.battleResultsScreen) .dialog:not(:has(.giftDialogContent, .shopPurchasePanel, .coinRewardPanel)) > #modalBody {
     flex: 0 0 auto;
     overflow: visible;
   }
@@ -2373,13 +2373,13 @@ body.matchTransition #board {
 }
 
 /* Дуже низьке вікно: одна прокручувана форма, включно з нижніми діями.
-   Застосовується лише до звичайних діалогів, не до складних сіток сповіщень і бою. */
+   Застосовується лише до звичайних діалогів, не до складних сіток бою. */
 @media (max-height: 360px) {
-  #modal:not([hidden]):not(.battleResultsScreen) .dialog:not(:has(.notificationInbox)) {
+  #modal:not([hidden]):not(.battleResultsScreen) .dialog {
     overflow-x: hidden !important;
     overflow-y: auto !important;
   }
-  #modal:not([hidden]):not(.battleResultsScreen) .dialog:not(:has(.notificationInbox)) > #modalBody {
+  #modal:not([hidden]):not(.battleResultsScreen) .dialog > #modalBody {
     flex: 0 0 auto !important;
     overflow: visible !important;
   }

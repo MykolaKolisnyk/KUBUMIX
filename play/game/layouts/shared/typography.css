@@ -449,7 +449,7 @@ body { overflow-wrap: normal; word-break: normal; }
       .shopCategoryTile, .inventoryCategoryTile, .teamSelectionChip, .languageSelectionTile,
       .reticleShapeOption, .reticleColorSwatch, .reticleTrigger, .giftCard,
       .clanEmblemGrid button, .shop-edit-button)),
-    #modal .dialog button:not(:where(.notificationRow, .notificationDelete, .shopPurchasePresets button,
+    #modal .dialog button:not(:where(.shopPurchasePresets button,
       .resultTabs button, .giftCard)),
     .gameQuestionButtons button,
     #weaponStudioLayer .weaponStudioView button:not(.studioOption),

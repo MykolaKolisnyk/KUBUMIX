@@ -2994,7 +2994,7 @@ body {
 }
 
 #modal:not(.battleResultsScreen)
-  button:not(.gameDropdownButton):not(.passwordVisibilityToggle):not(.notificationInbox button),
+  button:not(.gameDropdownButton):not(.passwordVisibilityToggle),
 #hud .slot {
   border-radius: var(--ui-radius) !important;
   box-shadow: none !important;
@@ -3009,9 +3009,9 @@ body {
 
 #modal
   input:where(
-    :not([type='checkbox'], [type='radio'], .passwordField *, .notificationInbox *)
+    :not([type='checkbox'], [type='radio'], .passwordField *)
   ),
-#modal select:not(.notificationInbox select) {
+#modal select {
   background: var(--ui-surface-deep) !important;
   color: var(--ui-text) !important;
   border: 1px solid var(--ui-line-strong) !important;

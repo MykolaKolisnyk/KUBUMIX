@@ -103,8 +103,6 @@
       // Навіть при збігу чисел дві окремі нагороди не можна вважати одним записом.
       if (localProgress.length) {
         progressConflict = true;
-        notificationSaveFailed = true;
-        window.notificationsCenter?.report('sync_conflict');
       } else updateProgress(next);
     }
     serverSave.clear();
@@ -272,7 +270,6 @@
       throw e;
     }
   }
-  let notificationSaveFailed = false;
   // Відкликання підтверджене сервером: завершити клієнтський сеанс, а не
   // дозволити продовжувати гру під старим токеном. Жодних нових localStorage-даних.
   function expireAccount(session) {
@@ -298,8 +295,6 @@
       expireAccount(session);
       return;
     }
-    notificationSaveFailed = true;
-    window.notificationsCenter?.report('sync');
     if ([400, 413].includes(e.code)) {
       savePaused = true;
       setStatus('error');
@@ -369,10 +364,6 @@
           break;
         }
         setStatus(writable() ? 'saving' : pending.size ? 'conflict' : 'saved');
-        if (!pending.size && notificationSaveFailed) {
-          notificationSaveFailed = false;
-          window.notificationsCenter?.report('sync_restored');
-        }
         return !pending.size;
       } catch (e) {
         saveError(e, saveToken);
@@ -385,7 +376,6 @@
     return inFlight;
   }
   function hydrate(v) {
-    notificationSaveFailed = false;
     if (!v || !/^[A-Za-z0-9_-]{43}$/.test(v.token || '') || !v.profile || !v.profile.playerId || !v.save || !Number.isInteger(v.revision))
       throw Error('Invalid account response');
     savePaused = false;
@@ -1483,14 +1473,6 @@
   }
   window.accountService = Object.freeze({
     registerOfficialRelay,
-    notifications: (payload) =>
-      !token || blocked || banScreen ? Promise.reject(Error('unauthorized')) : ['history','publish','retract','feedback_read','feedback_list'].includes(payload?.action) ? Promise.reject(Error('forbidden')) : api(
-        '',
-        payload,
-        token,
-        false,
-        root.replace(/account$/, 'notifications')
-      ),
     refreshTrustedProgress,
     collection: async (payload) => {
       if (!token || blocked || banScreen) throw Error('unauthorized');

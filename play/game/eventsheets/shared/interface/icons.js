@@ -16,7 +16,6 @@
     passwordEye: 'M2 12c2.5-4 6-6 10-6s7.5 2 10 6c-2.5 4-6 6-10 6s-7.5-2-10-6z M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6',
     passwordEyeOff: 'M2 12c2.5-4 6-6 10-6s7.5 2 10 6c-2.5 4-6 6-10 6s-7.5-2-10-6z M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6 M3 3L21 21',
     delete: 'M4 6H20M9 6V3H15V6M6 6L7 21H17L18 6M10 10V17M14 10V17',
-    bell: 'M18 8A6 6 0 0 0 6 8C6 15 3 16 3 18H21C21 16 18 15 18 8M10 21H14',
     storeCart:
       'M2 3H5L8 16H19L22 7H6M9 20A1.5 1.5 0 1 0 12 20A1.5 1.5 0 1 0 9 20M17 20A1.5 1.5 0 1 0 20 20A1.5 1.5 0 1 0 17 20',
     gift: 'M3 8H21V12H3ZM5 12V21H19V12M12 8V21M12 8C3 8 5 2 8 3C10 3 12 8 12 8ZM12 8C21 8 19 2 16 3C14 3 12 8 12 8Z',
@@ -214,7 +213,6 @@
       navRank: '1 1 30 30',
       navClan: '0 0.5 32 32',
       stamina: '0 0 20 20',
-      notificationSystem: '0 0 64 64',
       chevronRight: '4 2 16 20',
       classAssault: '-1 0.5 26 26',
       classSniper: '0 0 24 24',
@@ -248,27 +246,6 @@
       svg.setAttribute('width', '13');
       svg.setAttribute('height', '13');
       svg.innerHTML = '<path d="M2.5 7.1 7.2 11l4.8-7 4.8 7 4.7-3.9-2.7 12.4H5.2Z" fill="#d18a22" stroke="#70491d" stroke-width=".7" stroke-linejoin="round"/><path d="M2.5 7.1 7.2 11 12 4v15.5H5.2Z" fill="#ffe08a"/><path d="m12 4 4.8 7 4.7-3.9-2.7 12.4H12Z" fill="currentColor"/><path d="m12 10 3.1 3.8-3.1 3.8-3.1-3.8Z" fill="#fff3c7" stroke="#b27524" stroke-width=".6"/><path d="M5.3 20h13.4v2H5.3Z" fill="#ffcc60"/><path d="M6.1 20.5h11.8" stroke="#fff0b4" stroke-width=".7"/><circle cx="2.5" cy="6.4" r="1.5" fill="#ffdd84"/><circle cx="12" cy="3.1" r="1.8" fill="#ffe7a3"/><circle cx="21.5" cy="6.4" r="1.5" fill="#ffdd84"/>';
-      return svg;
-    }
-    if (key === 'notificationSystem') {
-      svg.setAttribute('fill', 'none');
-      svg.innerHTML = '<g stroke="#80bce5" stroke-width="2.6" stroke-linecap="round"><path d="M24 8v7m8-7v7m8-7v7M24 49v7m8-7v7m8-7v7M8 24h7m-7 8h7m-7 8h7M49 24h7m-7 8h7m-7 8h7"/><rect x="15" y="15" width="34" height="34" rx="7" fill="#234764"/><rect x="20" y="20" width="24" height="24" rx="4" fill="#142b3c" stroke="#517ea0"/></g><path d="M23 33h5l4-8 5 14 3-6h3" stroke="#e4f5ff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>';
-      return svg;
-    }
-    if (key === 'notificationVerified') {
-      p.setAttribute('d', 'M5 3H19Q21 3 21 5V19Q21 21 19 21H5Q3 21 3 19V5Q3 3 5 3Z');
-      p.setAttribute('fill', '#235d91');
-      p.setAttribute('stroke', '#78bfff');
-      p.setAttribute('stroke-width', '1.3');
-      svg.append(p);
-      const check = document.createElementNS(NS, 'path');
-      check.setAttribute('d', 'M6.5 12L10.5 16L17.5 8.5');
-      check.setAttribute('fill', 'none');
-      check.setAttribute('stroke', '#fff');
-      check.setAttribute('stroke-width', '2.5');
-      check.setAttribute('stroke-linecap', 'square');
-      check.setAttribute('stroke-linejoin', 'miter');
-      svg.append(check);
       return svg;
     }
     if (key === 'headshot') {

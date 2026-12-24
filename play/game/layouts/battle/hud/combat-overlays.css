@@ -643,7 +643,7 @@
   opacity: 1 !important;
 }
 
-#modal:not(.battleResultsScreen):not(:has(.notificationInbox)) .dialog {
+#modal:not(.battleResultsScreen) .dialog {
   background: var(--legacy-hud-panel) !important;
   border-color: var(--legacy-hud-line) !important;
   color: var(--legacy-hud-text) !important;

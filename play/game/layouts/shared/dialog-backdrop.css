@@ -95,7 +95,7 @@
 
 /* v2.0.573: спільна висота дій діалогів, без зміни ширини панелей. */
 :root { --dialog-action-height: 42px; --dialog-close-height: 32px; }
-#modal:not(.battleResultsScreen):not(.errorDialog):not(:has(.notificationInbox)) #modalButtons > button,
+#modal:not(.battleResultsScreen):not(.errorDialog) #modalButtons > button,
 .gameQuestionButtons > button,
 #modal .giftDialogActions > button {
   box-sizing: border-box;
@@ -157,7 +157,7 @@
 }
 
 /* Єдині межі прокручуваного вмісту та довгого тексту діалогів.
-   Власні сітки сповіщень і підсумків лишаються у своїх CSS. */
+   Власні сітки підсумків лишаються у своїх CSS. */
 #modal .dialog:focus { outline: none; }
 #modal .dialog,
 .gameQuestionPanel,

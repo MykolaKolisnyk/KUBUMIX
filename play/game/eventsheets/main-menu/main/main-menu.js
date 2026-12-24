@@ -260,7 +260,6 @@
   profileTabs.append(accountTab, inventoryTab);
   profilePage.prepend(profileLayout);
 
-  window.notificationsCenter.attach(q('.notificationButton'));
   q('.fullscreenButton').onclick = () => window.toggleGameFullscreen();
   q('.muteButton').onclick = () => {
     cfg.menuMusic = cfg.menuMusic === false;
@@ -415,7 +414,6 @@
       return;
     }
     if (state === 'menu') shopEconomy.refresh();
-    window.notificationsCenter?.paintBadge();
     paintTopWallet();
     if (navLang !== gameLanguage) {
       navLang = gameLanguage;
