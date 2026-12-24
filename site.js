@@ -157,17 +157,30 @@
       const entries=raw.filter(x=>x&&x.published!==false&&typeof x.id==='string'&&typeof x.title==='string'&&typeof x.summary==='string'&&typeof x.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&Number.isFinite(Date.parse(x.date))).sort((a,b)=>b.date.localeCompare(a.date));
       list.replaceChildren();
       for(const item of entries){
-        const article=document.createElement('article');article.className='news-card';
-        if(typeof item.image==='string'&&/^assets\/news\/[a-zA-Z0-9_./-]+\.(webp|png|jpe?g)$/i.test(item.image)&&!item.image.includes('..')){
-          const img=document.createElement('img');img.src=item.image;img.alt='';img.loading='lazy';img.addEventListener('error',()=>img.remove());article.append(img);
+        const hasBody=typeof item.body==='string'&&item.body.trim().length>0;
+        const hasImage=typeof item.image==='string'&&/^assets\/news\/[a-zA-Z0-9_./-]+\.(webp|png|jpe?g)$/i.test(item.image)&&!item.image.includes('..');
+        const expandable=hasBody||hasImage;
+        const article=document.createElement(expandable?'details':'article');article.className='news-card';
+        const row=document.createElement(expandable?'summary':'div');row.className='news-row';
+        const date=document.createElement('time');date.dateTime=item.date;date.textContent=new Intl.DateTimeFormat('uk-UA',{dateStyle:'long',timeZone:'UTC'}).format(new Date(item.date)).replace(' р.','р.');
+        const content=document.createElement('div');content.className='news-row-copy';
+        const title=document.createElement('h3');title.textContent=item.title;
+        const excerpt=document.createElement('p');excerpt.textContent=item.summary;
+        content.append(title,excerpt);row.append(date,content);
+        if(expandable){
+          const action=document.createElement('span');action.className='news-row-action';action.setAttribute('aria-hidden','true');
+          const label=document.createElement('span');label.textContent='Читати';label.className='news-row-label';
+          const icon=document.createElement('span');icon.className='news-row-chevron';action.append(label,icon);row.append(action);
+          article.addEventListener('toggle',()=>{label.textContent=article.open?'Згорнути':'Читати'});
         }
-        const content=document.createElement('div');content.className='news-copy';
-        const date=document.createElement('time');date.dateTime=item.date;date.textContent=new Intl.DateTimeFormat('uk-UA',{dateStyle:'long',timeZone:'UTC'}).format(new Date(item.date));
-        const title=document.createElement('h3');title.textContent=item.title;const summary=document.createElement('p');summary.textContent=item.summary;content.append(date,title,summary);
-        if(typeof item.body==='string'&&item.body.trim()){
-          const details=document.createElement('details'),button=document.createElement('summary');button.textContent='Читати далі';const body=document.createElement('p');body.textContent=item.body;details.append(button,body);content.append(details);
+        article.append(row);
+        if(expandable){
+          const body=document.createElement('div');body.className='news-article-body';
+          if(hasImage){const img=document.createElement('img');img.src=item.image;img.alt='';img.loading='lazy';img.addEventListener('error',()=>img.remove());body.append(img)}
+          if(hasBody){for(const paragraph of item.body.trim().split(/\n\s*\n/)){const p=document.createElement('p');p.textContent=paragraph;body.append(p)}}
+          article.append(body);
         }
-        article.append(content);list.append(article);
+        list.append(article);
       }
       if(!entries.length){const empty=document.createElement('p');empty.className='news-empty';empty.textContent='Поки що новин немає.';list.append(empty)}
     }catch{list.innerHTML='<p class="news-empty">Не вдалося завантажити новини. Спробуйте пізніше.</p>'}
