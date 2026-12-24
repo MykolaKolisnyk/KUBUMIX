@@ -63,6 +63,9 @@
   }
   function renderModeLabels(){
     const reg=mode==='register',reset=mode==='reset',recover=mode==='recover';
+    const artMode=reg?'Register':reset?'Reset':recover?'Recover':'Login';
+    text('authArtTitle','authArt'+artMode+'Title');
+    text('authArtDescription','authArt'+artMode+'Desc');
     text('authTitle',recover?'recoverTitle':reset?'resetTitle':reg?'registerTitle':'loginTitle');
     text('authSubtitle',recover?'recoveryEmail':reset?'resetSubtitle':reg?'registerSubtitle':'loginSubtitle');
     text('authSubmit',recover?'sendResetLink':reset?'savePassword':reg?'registerSubmit':'signIn');
