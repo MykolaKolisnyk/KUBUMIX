@@ -25,3 +25,15 @@
   document.fonts?.ready.then(schedule);
   schedule();
 })();
+
+// The same neutral-to-blue scroll feedback on all website scrollable surfaces.
+(() => {
+  const activeTimers=new WeakMap();
+  document.addEventListener('scroll',event=>{
+    const element=event.target===document?document.scrollingElement:event.target;
+    if(!(element instanceof Element))return;
+    element.classList.add('scrollbar-active');
+    clearTimeout(activeTimers.get(element));
+    activeTimers.set(element,setTimeout(()=>element.classList.remove('scrollbar-active'),180));
+  },{capture:true,passive:true});
+})();
