@@ -66,8 +66,8 @@
     result=result.replace(standalone('mykola kol[iı]snyk'),'Mykola Kolisnyk').replace(standalone('микола колісник'),'Микола Колісник');
     if(code==='en')result=result.replace(standalone('i'),'I').replace(standalone('ukrainian'),'Ukrainian').replace(standalone('ukraine'),'Ukraine');
     if(code==='de')result=result.replace(standalone('sie'),'Sie').replace(standalone('ihr(e[nmrs]?)?'),v=>v[0].toUpperCase()+v.slice(1));
-    const copyright=raw.match(/^©2026 KUBUMIX\. (?:MYKOLA KOLISNYK|МИКОЛА КОЛІСНИК)\./u);
-    if(copyright)result=result.replace(/^©2026 KUBUMIX\.\s*[^.]+\./u,copyright[0]);
+    const copyright=raw.match(/^© 2026 KUBUMIX\. (?:MYKOLA KOLISNYK|МИКОЛА КОЛІСНИК)\./u);
+    if(copyright)result=result.replace(/^© 2026 KUBUMIX\.\s*[^.]+\./u,copyright[0]);
     return result;
   }
   const documentIconPaths={
