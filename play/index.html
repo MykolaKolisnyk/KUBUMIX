@@ -59,8 +59,8 @@
 
     <script src="game/eventsheets/startup/startup-hooks.js?v=2.0.770-no-inbox" data-stage="session"></script>
     <script src="engine/core/startup/desktop-viewport.js?v=2.0.770-no-inbox"></script>
-    <script src="game/eventsheets/startup/browser-shell.js?v=20261224-48"></script>
-    <script src="game/eventsheets/shared/interface/icons.js?v=2.0.770-no-inbox"></script>
+    <script src="game/eventsheets/startup/browser-shell.js?v=20261224-50"></script>
+    <script src="game/eventsheets/shared/interface/icons.js?v=20261224-50"></script>
     <script src="game/eventsheets/loading/loading-progress.js?v=2.0.770-no-inbox"></script>
     <script src="engine/ui/ui-motion.js?v=2.0.770-no-inbox"></script>
     <link rel="preload" href="game/assets/fonts/sciencegothic-variable.woff2" as="font" type="font/woff2" crossorigin />
@@ -104,8 +104,8 @@
       data-game-style="game/layouts/weapon-studio/weapon-studio.css?v=2.0.770-no-inbox"
       data-load-group="weaponStudio"
     />
-    <link rel="stylesheet" href="game/layouts/main-menu/shared/navigation.css?v=2.0.770-no-inbox" />
-    <link rel="stylesheet" href="game/layouts/main-menu/play/server-details.css?v=2.0.770-no-inbox" />
+    <link rel="stylesheet" href="game/layouts/main-menu/shared/navigation.css?v=20261224-50" />
+    <link rel="stylesheet" href="game/layouts/main-menu/play/server-details.css?v=20261224-50" />
     <link rel="stylesheet" href="engine/ui/form-controls.css?v=2.0.770-no-inbox" />
     <link rel="stylesheet" href="game/layouts/shared/typography.css?v=2.0.770-no-inbox" />
     <link rel="stylesheet" href="game/layouts/loading/loading.css?v=2.0.770-no-inbox" />
@@ -475,7 +475,7 @@
       </div>
     </div>
     <div id="fatal" hidden class="ui-fatal"></div>
-<template id="main-menu-template"><div class="menuTop"><button type="button" id="playerRank" class="playerNameButton"><span class="topAvatar"></span><span class="topIdentity"><span class="topIdentityRow"><span class="topNickname" data-no-translate></span><span class="topLevel"></span></span><span class="topClanRow"><span class="topClanName"></span></span></span></button><div class="topMenuActions" role="group"><button type="button" class="muteButton"></button></div></div><div class="mainMenuFrame"><nav class="mainMenuNav"></nav><main class="mainMenuMain"><div class="mainMenuPlay"><div class="mainMenuSplit"><aside class="mainMenuFilters"></aside><section class="mainMenuBrowser"><div class="mainMenuList"></div></section><aside class="mainMenuDetails"></aside></div></div><section class="mainMenuSettings" hidden></section><section class="mainMenuOther" hidden><section id="page-leaderboard" class="page leaderboardPage" hidden></section><section id="page-clans" class="page clansPage" hidden></section><section id="page-store" class="page" hidden></section></section></main></div></template>
+<template id="main-menu-template"><div class="menuTop"><button type="button" id="playerRank" class="playerNameButton"><span class="topAvatar"></span><span class="topIdentity"><span class="topIdentityRow"><span class="topNickname" data-no-translate></span><span class="topLevel"></span></span><span class="topClanRow"><span class="topClanName"></span></span></span></button><div class="topMenuActions" role="group"><button type="button" class="muteButton"></button><button type="button" class="menuSettingsButton" aria-pressed="false" aria-label="Settings" title="Settings"></button></div></div><div class="mainMenuFrame"><nav class="mainMenuNav"></nav><main class="mainMenuMain"><div class="mainMenuPlay"><div class="mainMenuSplit"><aside class="mainMenuFilters"></aside><section class="mainMenuBrowser"><div class="mainMenuList"></div></section><aside class="mainMenuDetails"></aside></div></div><section class="mainMenuSettings" hidden></section><section class="mainMenuOther" hidden><section id="page-leaderboard" class="page leaderboardPage" hidden></section><section id="page-clans" class="page clansPage" hidden></section><section id="page-store" class="page" hidden></section></section></main></div></template>
 <template id="profile-content-template"><div class="profileTabs commonSubtabs mainMenuTabs sectionTopTabs"></div><div class="profileContent"><section class="profileAccount" id="profileAccount"></section><section class="profileInventory" hidden></section><section class="profileStatsPanel"><h3 class="profileStatisticsTitle"></h3></section></div></template>
 <template id="settings-content-template"><div class="mainMenuTabs"></div><div class="mainMenuSettingsrows"><div class="settingsCardGrid"></div></div><footer class="menuSettingsfooter"></footer></template>
 <template id="ranking-content-template"><div class="leaderboardContent"><div class="leaderboardFilterRow"><select class="leaderboardSortSelect"></select></div><header class="leaderboardHead"><button type="button" class="leaderboardOwn" hidden></button></header><div class="leaderboardStatus" role="status"><span></span><button type="button" class="mainMenuSecondary"></button></div><div class="leaderboardMeta" role="status" hidden></div><div class="leaderboardTableWrap"><table class="leaderboardTable"><thead></thead><tbody></tbody></table><div class="leaderboardState" role="status"></div></div><div class="leaderboardLoadMore" role="status"></div></div></template>
@@ -1157,10 +1157,10 @@
     <script type="application/json" data-game-module="game/eventsheets/main-menu/settings/settings-view.js?v=2.0.770-no-inbox" data-load-group="settings"></script>
     <script type="application/json" data-game-module="game/eventsheets/main-menu/profile/menu-wallet.js?v=2.0.770-no-inbox"></script>
     <script type="application/json" data-game-module="game/eventsheets/main-menu/profile/menu-profile.js?v=2.0.770-no-inbox"></script>
-    <script type="application/json" data-game-module="game/eventsheets/main-menu/play/server-details.js?v=2.0.770-no-inbox"></script>
+    <script type="application/json" data-game-module="game/eventsheets/main-menu/play/server-details.js?v=20261224-50"></script>
     <script type="application/json" data-game-module="game/eventsheets/main-menu/play/server-browser.js?v=2.0.770-no-inbox"></script>
     <script type="application/json" data-game-module="game/eventsheets/main-menu/main/menu-music.js?v=2.0.770-no-inbox"></script>
-    <script type="application/json" data-game-module="game/eventsheets/main-menu/main/main-menu.js?v=20261224-48"></script>
+    <script type="application/json" data-game-module="game/eventsheets/main-menu/main/main-menu.js?v=20261224-50"></script>
     <script
       type="application/json"
       data-game-module="game/eventsheets/battle/hud/scoreboard/player-actions.js?v=2.0.770-no-inbox"

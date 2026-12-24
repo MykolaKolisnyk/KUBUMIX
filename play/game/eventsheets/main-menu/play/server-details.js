@@ -32,8 +32,11 @@ function renderServerDetails(ctx, { selected, mi, mode }) {
     const line = el('div', 'serverDetailOccupancyLine');
     line.append(el('span', 'serverDetailLabel', tr("PLAYERS", "ГРАВЦІ")), el('strong', 'serverDetailPlayerCount', players + '/' + capacity));
     const slots = el('div', 'serverDetailSlots');
-    const segmentCount = Math.min(capacity, 64);
-    slots.style.setProperty('--server-capacity', String(segmentCount));
+    // Усі підтримувані сервером місця відображаються окремо; великий майбутній ліміт
+    // переноситься на рівні ряди, а не стискає сегменти до нерозбірливих пікселів.
+    const segmentCount = Math.min(capacity, 256);
+    const rowCount = Math.ceil(segmentCount / 32);
+    slots.style.setProperty('--server-columns', String(Math.ceil(segmentCount / rowCount)));
     slots.setAttribute('role', 'progressbar');
     slots.setAttribute('aria-label', tr("SERVER OCCUPANCY", "ЗАПОВНЕНІСТЬ СЕРВЕРА"));
     slots.setAttribute('aria-valuemin', '0');

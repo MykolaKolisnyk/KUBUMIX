@@ -173,7 +173,8 @@
 /* Навігаційні елементи і переходи між розділами меню. */
 /* Основна навігація: суцільна смуга з одним нижнім розділювачем. */
 #mainMenu .mainMenuFrame {
-  --menu-nav-columns: repeat(6, minmax(0, 1fr));
+  --menu-nav-columns: repeat(5, minmax(0, 1fr));
+  --menu-settings-columns: repeat(6, minmax(0, 1fr));
   grid-template-rows: max-content minmax(0, 1fr);
 }
 /* Єдиний зовнішній контур меню: не обрізаємо кути окремих вкладок вдруге. */
@@ -264,21 +265,15 @@
     gap: 1px;
   }
 }
-/* Перекомпоновуємо шість вкладок замість зменшення підписів до нечитабельності. */
+/* Головна смуга має п'ять іконок; підписи шести вкладок налаштувань на вузьких екранах переносяться окремо. */
 @media (max-width: 760px) {
   #mainMenu .mainMenuFrame {
-    --menu-nav-columns: repeat(3, minmax(0, 1fr));
-  }
-  #mainMenu .mainMenuFrame > .mainMenuNav {
-    grid-template-rows: repeat(2, minmax(var(--menu-nav-row, 42px), auto));
+    --menu-settings-columns: repeat(3, minmax(0, 1fr));
   }
 }
 @media (max-width: 1080px) {
   :root[data-large-text='on'] #mainMenu .mainMenuFrame {
-    --menu-nav-columns: repeat(3, minmax(0, 1fr));
-  }
-  :root[data-large-text='on'] #mainMenu .mainMenuFrame > .mainMenuNav {
-    grid-template-rows: repeat(2, minmax(var(--menu-nav-row, 42px), auto));
+    --menu-settings-columns: repeat(3, minmax(0, 1fr));
   }
 }
 @media (max-width: 450px) {
@@ -592,7 +587,7 @@
 
 /* Ідентичні ширина, треки, відступи та межі двох навігаційних рядів. */
 #mainMenu .mainMenuFrame .mainMenuSettings > .mainMenuTabs {
-  grid-template-columns: var(--menu-nav-columns) !important;
+  grid-template-columns: var(--menu-settings-columns) !important;
   grid-auto-flow: row !important;
   gap: 0 !important;
   padding: 0 !important;
@@ -893,14 +888,6 @@
   box-shadow: none !important;
   align-self: stretch;
   justify-self: stretch;
-}
-@media (max-width: 760px) {
-  #mainMenu .mainMenuFrame > .mainMenuNav > .mainMenuNavbtn:not(.active) + .mainMenuNavbtn:nth-child(4):not(.active) { border-inline-start-color: transparent !important; }
-  #mainMenu .mainMenuFrame > .mainMenuNav > .mainMenuNavbtn:nth-child(n + 4) { border-top: var(--section-divider-width) solid var(--section-divider) !important; }
-}
-@media (max-width: 1080px) {
-  :root[data-large-text='on'] #mainMenu .mainMenuFrame > .mainMenuNav > .mainMenuNavbtn:not(.active) + .mainMenuNavbtn:nth-child(4):not(.active) { border-inline-start-color: transparent !important; }
-  :root[data-large-text='on'] #mainMenu .mainMenuFrame > .mainMenuNav > .mainMenuNavbtn:nth-child(n + 4) { border-top: var(--section-divider-width) solid var(--section-divider) !important; }
 }
 
 /* Довгі локалізовані заголовки не виходять за межі колонок. */

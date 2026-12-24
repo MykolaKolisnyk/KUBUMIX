@@ -179,7 +179,8 @@
   root.classList.add('classicRoot');
   let filter = -1,
     lastPaint = '',
-    view = '';
+    view = '',
+    lastMainPage = 'servers';
   try {
     accountStore.removeItem('offline_battle_options');
   } catch {}
@@ -266,6 +267,12 @@
     syncMusic();
     paint();
   };
+  // Налаштування — праворуч у верхній панелі, без дублювання головної навігації.
+  const settingsButton = q('.menuSettingsButton');
+  options.id = 'mainMenuSettingsPanel';
+  settingsButton.setAttribute('aria-controls', options.id);
+  settingsButton.append(icon('navSettings'));
+  settingsButton.onclick = () => open(view === 'options' ? lastMainPage : 'options');
   document.addEventListener('fullscreenchange', () => paint());
   document.addEventListener('webkitfullscreenchange', () => paint());
   window.addEventListener('resize', () => paint());
@@ -299,8 +306,7 @@
       ['stats', "PROFILE", "ПРОФІЛЬ"],
       ['store', "SHOP", "МАГАЗИН"],
       ['leaderboard', "RANKINGS", "РЕЙТИНГ"],
-      ['clans', "CLANS", "КЛАНИ"],
-      ['options', "SETTINGS", "НАЛАШТУВАННЯ"]
+      ['clans', "CLANS", "КЛАНИ"]
     ]) {
       let b = btn(
         '',
@@ -319,8 +325,7 @@
             stats: 'navProfile',
             store: 'navStoreBag',
             leaderboard: 'navRank',
-            clans: 'navClan',
-            options: 'navSettings'
+            clans: 'navClan'
           }[id]
         )
       );
@@ -437,6 +442,10 @@
       ? page
       : 'servers';
     const entering = view !== p;
+    if (p !== 'options') lastMainPage = p;
+    settingsButton.title = settingsButton.ariaLabel = tr("SETTINGS", "НАЛАШТУВАННЯ");
+    settingsButton.classList.toggle('active', p === 'options');
+    settingsButton.setAttribute('aria-pressed', String(p === 'options'));
     if (entering) {
       openDropdown?.();
       if (window.gameModules.ready('shop')) shopView.reset(false);
@@ -462,8 +471,12 @@
         if (window.gameModules.ready('profile')) renderStats();
       }
     }
-    for (const b of nav.children)
-      b.classList.toggle('active', b.dataset.targetMainMenu === p);
+    for (const b of nav.children) {
+      const selected = b.dataset.targetMainMenu === p;
+      b.classList.toggle('active', selected);
+      if (selected) b.setAttribute('aria-current', 'page');
+      else b.removeAttribute('aria-current');
+    }
     q('.mainMenuPlay').hidden = p !== 'servers';
     options.hidden = p !== 'options';
     other.hidden = !['stats', 'store', 'leaderboard', 'clans'].includes(p);
