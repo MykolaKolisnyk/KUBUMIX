@@ -18,9 +18,9 @@
 <link rel="icon" href="assets/game-head.webp">
 <link rel="preload" as="image" href="assets/game-background.webp">
 <link rel="preload" as="font" type="font/woff2" href="assets/sciencegothic-variable.woff2" crossorigin>
-<link rel="stylesheet" href="css/styles.css?v=20261224-34">
-<script src="js/locales.js?v=20261224-34" defer></script><script src="js/main.js?v=20261224-34" defer></script>
-<script src="js/flags.js?v=20261224-31" defer></script><script src="js/select.js?v=20261224-34" defer></script><script src="js/navigation.js?v=20261224-31" defer></script></head>
+<link rel="stylesheet" href="css/styles.css?v=20261224-35">
+<script src="js/locales.js?v=20261224-35" defer></script><script src="js/session.js?v=20261224-35" defer></script><script src="js/main.js?v=20261224-35" defer></script>
+<script src="js/flags.js?v=20261224-31" defer></script><script src="js/select.js?v=20261224-35" defer></script><script src="js/navigation.js?v=20261224-31" defer></script></head>
 <body class="site-body">
 <header class="topbar site-header">
   <a href="#home" class="link-brand link-brand-logo link" aria-label="KUBUMIX home" data-i18n-aria-label="homeLabel"><img src="assets/game-logo.webp" alt="KUBUMIX" width="112" height="56" class="image-header-logo"></a>
@@ -136,6 +136,7 @@
 
       <div class="registration-accept terms-row" id="termsRow"><input type="checkbox" id="termsAccepted" class="field-input field-terms-accepted field-auth-check-input field-checkbox"><span class="text-registration-accept-copy"><label for="termsAccepted" data-i18n="acceptTerms" class="label-auth-field label-registration-accept">I have read and accept the</label> <a href="documents/" target="_blank" rel="noopener" data-i18n="acceptDocs" class="link link-document-inline link-document">KUBUMIX documents</a>.</span></div>
     </div>
+    <label id="rememberMeRow" class="label-check label-remember-me"><input type="checkbox" id="rememberMe" class="field-input field-auth-check-input field-checkbox"><span data-i18n="rememberMe" class="text-remember-me">Remember me</span></label>
     <button type="submit" class="button button-primary button-auth-submit" id="authSubmit">Sign in</button>
     
     <button type="button" class="button-text button-forgot button-control button-forgot-password" id="forgotPassword" data-i18n="forgotPassword">Forgot your password?</button>

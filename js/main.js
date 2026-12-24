@@ -32,14 +32,14 @@
 
   const API='https://vcfemeccohqyowkxrajv.supabase.co/functions/v1/account';
   const RANKING=API.replace(/account$/,'ranking');
-  const SESSION_KEY='kubumix.site.session';
+  const browserSession=window.KUBUMIXBrowserSession;
   const MIN_AGE=16, nowYear=new Date().getUTCFullYear();
   const TOKEN=/^[A-Za-z0-9_-]{43}$/;
   const validImage=(s)=>typeof s==='string' && s.length<=160000 && /^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(s);
   const emblems=new Set(['wolf','eagle','bear','fox','skull','lightning','mountain','fortress','dragon','eye','helmet','shovels']);
   let token='', profile=null, mode='login', playAfterAuth=false, loading=false, recoveryToken='';
-  try {const cached=sessionStorage.getItem(SESSION_KEY);if(TOKEN.test(cached||''))token=cached}catch{}
-  const storeSession=(value)=>{token=TOKEN.test(value||'')?value:'';try{if(token)sessionStorage.setItem(SESSION_KEY,token);else sessionStorage.removeItem(SESSION_KEY)}catch{}};
+  token=browserSession.read();
+  const storeSession=(value,remember=false)=>{token=TOKEN.test(value||'')?value:'';if(token)browserSession.save(token,remember);else browserSession.clear()};
   const yearSelect=$('birthYear'),monthSelect=$('birthMonth'),daySelect=$('birthDay');
   const birthSelects=[daySelect,monthSelect,yearSelect];
   function addBirthOption(select,value,caption){const opt=document.createElement('option');opt.className='select-option option-birth-date';opt.value=String(value);opt.textContent=caption;select.append(opt)}
@@ -153,7 +153,7 @@
   }
   function resetAuthFields(){
     const form=$('authForm');form.reset();
-    $('email').value='';$('password').value='';$('repeatPassword').value='';$('termsAccepted').checked=false;
+    $('email').value='';$('password').value='';$('repeatPassword').value='';$('termsAccepted').checked=false;$('rememberMe').checked=false;
     clearTimeout(nicknameTimer);++nicknameSequence;nicknameInput.value='';setNicknameState('default');
     birthSelects.forEach(select=>select.value='');updateBirthDays();daySelect.value='';lastUnderage=false;
     for(const select of birthSelects)select.dispatchEvent(new Event('change',{bubbles:true}));
@@ -170,6 +170,7 @@
     $('loginTab').classList.toggle('active',!reg&&!reset&&!recover);$('registerTab').classList.toggle('active',reg);
     $('loginTab').setAttribute('aria-pressed',String(!reg&&!reset));$('registerTab').setAttribute('aria-pressed',String(reg));
     $('registrationNicknameRow').hidden=!reg;
+    $('rememberMeRow').hidden=reg||reset||recover;
     $('emailRow').hidden=reset;$('email').required=!reset;$('registerFields').hidden=!(reg||reset);$('birthDateRow').hidden=!reg;$('termsRow').hidden=!reg;$('forgotPassword').hidden=reg||reset||recover;
     $('password').autocomplete=(reg||reset)?'new-password':'current-password';
     $('password').minLength=(reg||reset)?12:1;
@@ -230,6 +231,7 @@
     }catch{if(session===token&&profile?.id===id){profile.clanStatus='error';paintProfileLanguage()}}
   }
   function signedOut(){profile=null;storeSession('');$('accountActions').hidden=false;$('accountChip').hidden=true;$('profile').hidden=true}
+  window.addEventListener('storage',event=>{if(event.key===browserSession.key&&token&&event.oldValue===token&&event.newValue!==token&&browserSession.read()!==token){token='';profile=null;$('accountActions').hidden=false;$('accountChip').hidden=true;$('profile').hidden=true}});
   async function restoreSession(){
     if(!token)return false;
     try{const value=await request('/api/session',{},token);if(!paintSession(value)){signedOut();return false}return true}catch(e){if(e.status===401||e.status===403)signedOut();return false}
@@ -276,7 +278,7 @@
   }
   $('authForm').addEventListener('submit',async e=>{
     e.preventDefault();if(loading||authFeedbackDialog.open)return;
-    const email=$('email').value.trim(),pass=$('password').value,reg=mode==='register',reset=mode==='reset',recover=mode==='recover';
+    const email=$('email').value.trim(),pass=$('password').value,reg=mode==='register',reset=mode==='reset',recover=mode==='recover',remember=$('rememberMe').checked;
     const invalid=validateAuth(email,pass,reg,reset,recover);
     if(invalid){message(invalid[0],true,invalid[1]);return}
     loading=true;$('authSubmit').disabled=true;
@@ -294,7 +296,7 @@
       if(reg&&value?.pendingConfirmation!==true)throw new Error('unavailable');
       if(value.pendingConfirmation===true){setMode('login');message(value.nicknameDefaulted?'nicknameDefaulted':'pendingConfirmation',false,'email');return}
       if(!TOKEN.test(value.token||'')||!value.profile)throw new Error('unavailable');
-      storeSession(value.token);if(!paintSession(value)){signedOut();throw new Error('unavailable')}
+      storeSession(value.token,remember);if(!paintSession(value)){signedOut();throw new Error('unavailable')}
       closeAuthFeedback(false);$('authDialog').close();
       if(playAfterAuth)await play();else $('profile').scrollIntoView({behavior:'smooth'});
     }catch(e){

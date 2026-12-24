@@ -191,3 +191,5 @@
 .select-list-option{transition:none}
 @media(hover:hover){.select-list-option:not([aria-disabled=true]):hover{background:#283d51;color:#fff}.select-list-option[aria-selected=true]:not([aria-disabled=true]):hover{background:#226fce;color:#fff}}
 @supports selector(::-webkit-scrollbar){:where(.site-root,.site-root *)::-webkit-scrollbar-track:vertical{margin:4px 0}:where(.site-root,.site-root *)::-webkit-scrollbar-track:horizontal{margin:0 4px}.select-menu::-webkit-scrollbar-track:vertical,.field-support-textarea::-webkit-scrollbar-track:vertical{margin:7px 0}.dialog-base::-webkit-scrollbar-track:vertical,.auth-panel-content::-webkit-scrollbar-track:vertical{margin:14px 0}.dialog-base::-webkit-scrollbar-track:horizontal{margin:0 14px}}
+
+.dialog-base .label-remember-me{margin-top:12px;color:#aebdd0;font-size:12px}
