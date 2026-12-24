@@ -69,13 +69,13 @@
   <h2 id="authTitle">Вхід до KUBUMIX</h2>
   <p class="muted" id="authSubtitle">Увійди до свого акаунта, щоб грати.</p>
   <form id="authForm">
-    <label>Email<input id="email" type="email" name="email" autocomplete="email" required maxlength="254" placeholder="name@example.com"></label>
-    <label>Пароль<div class="password-field"><input id="password" type="password" name="password" autocomplete="current-password" required><button class="password-toggle" type="button" data-password="password" aria-label="Показати пароль">Показати</button></div></label>
+    <label id="emailRow">Email<input id="email" type="email" name="email" autocomplete="email" required maxlength="254" placeholder="name@example.com"></label>
+    <label>Пароль<div class="password-field"><input id="password" type="password" name="password" autocomplete="current-password" maxlength="128" required><button class="password-toggle" type="button" data-password="password" aria-label="Показати пароль">Показати</button></div></label>
     <div id="registerFields" hidden>
-      <label>Повторення пароля<div class="password-field"><input id="repeatPassword" type="password" autocomplete="new-password"><button class="password-toggle" type="button" data-password="repeatPassword" aria-label="Показати повторення пароля">Показати</button></div></label>
-      <label>Рік народження<select id="birthYear"><option value="">Обери рік</option></select></label>
+      <label id="repeatRow">Повторення пароля<div class="password-field"><input id="repeatPassword" type="password" autocomplete="new-password" maxlength="128"><button class="password-toggle" type="button" data-password="repeatPassword" aria-label="Показати повторення пароля">Показати</button></div></label>
+      <label id="birthYearRow">Рік народження<select id="birthYear"><option value="">Обери рік</option></select></label>
       <label id="ageConfirmRow" class="check" hidden><input type="checkbox" id="ageConfirm"><span>Мені вже виповнилося 16 років.</span></label>
-      <label class="check"><input type="checkbox" id="termsAccepted"><span>Приймаю умови користування та політику конфіденційності.</span></label>
+      <label class="check" id="termsRow"><input type="checkbox" id="termsAccepted"><span>Приймаю <button type="button" class="document-inline" data-document="terms">умови користування</button> та <button type="button" class="document-inline" data-document="privacy">політику конфіденційності</button>.</span></label>
     </div>
     <button type="submit" class="button primary auth-submit" id="authSubmit">Увійти</button>
     <button type="button" class="text-button forgot" id="forgotPassword">Забув пароль?</button>

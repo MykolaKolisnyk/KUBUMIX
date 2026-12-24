@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<!-- Оригінальне графіті KUBUMIX: heart. Фарбування, контури та фактура на прозорому фоні. -->
+<defs>
+<linearGradient id="paint" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#ff8a85"/><stop offset=".42" stop-color="#ff8a85"/><stop offset="1" stop-color="#db3158"/></linearGradient>
+<g id="art">
+<path d="M128 238 35 149C-5 113 10 51 52 36c32-12 56 5 76 32 20-27 44-44 76-32 42 15 57 77 17 113Z" fill="#c34463"/>
+<path d="M128 226 43 142C7 107 20 57 57 45c29-9 52 8 71 38 19-30 42-47 71-38 37 12 50 62 14 97Z" fill="url(#paint)"/>
+<path d="M45 96c5-25 29-39 53-26" stroke="#ffc5bd" stroke-width="10" fill="none" stroke-linecap="round"/>
+<path d="M29 129h45l17-28 26 56 20-38 16 17h71" stroke="#fff3e7" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M162 195q38-37 54-67" stroke="#ffabab" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M70 59q30 2 48 26M185 57q23 12 29 35M73 170l16 16" fill="none" stroke="#ffd3d8" opacity=".8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+</defs>
+<g><path d="M10 41l14 6 2 14-16-8zM232 39q22-10 15 5l-14 11zM28 204l19 5-8 12zM218 212l21-6-9 19z" fill="#f25877" opacity=".92"/><path d="M10 41l14 6 2 14-16-8zM232 39q22-10 15 5l-14 11zM28 204l19 5-8 12zM218 212l21-6-9 19z" fill="none" stroke="#ffd2be" stroke-width="1.5" stroke-linejoin="round"/><g fill="#ffd2be" opacity=".9"><circle cx="38" cy="30" r="3"/><circle cx="224" cy="75" r="2.5"/><circle cx="19" cy="166" r="3.5"/><circle cx="210" cy="236" r="3"/><circle cx="53" cy="232" r="2"/></g></g><g transform="translate(13 13) scale(.8984375)"><use href="#art" color="#ff8a85"/><path d="M49 83q14-17 32-16M180 73q13 5 21 19M113 209l15 13" stroke="#ffd2be" fill="none" stroke-width="2.4" stroke-linecap="round" opacity=".8"/></g>
+</svg>

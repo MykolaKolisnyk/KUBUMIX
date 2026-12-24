@@ -1,0 +1,796 @@
+/* Вигляд полів, перемикачів, списків та інших елементів форми. */
+input[type='number'] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+:root {
+  --field-bg: var(--ui-surface-input);
+
+  --field-border: var(--ui-line);
+
+  --field-focus: var(--ui-blue-edge);
+
+  --field-text: var(--ui-text);
+
+  --field-radius: var(--input-radius);
+
+  --field-height: 40px;
+
+  --ui-field-gap: var(--ui-space-6);
+
+  --ui-form-gap: var(--ui-space-10);
+
+  --ui-action-gap: var(--ui-space-sm);
+
+  --ui-section-gap: var(--ui-space-md);
+}
+
+@layer formControls {
+  :is(
+    input:not([type]),
+    input:is(
+        [type='text'],
+        [type='search'],
+        [type='password'],
+        [type='email'],
+        [type='number'],
+        [type='tel'],
+        [type='url'],
+        [type='date'],
+        [type='time'],
+        [type='datetime-local']
+      ),
+    textarea,
+    select,
+    .gameDropdownButton
+  ) {
+    box-sizing: border-box !important;
+
+    min-width: 0 !important;
+
+    max-width: 100% !important;
+
+    background: var(--field-bg) !important;
+
+    color: var(--field-text) !important;
+
+    border: 1px solid var(--field-border) !important;
+
+    border-radius: var(--field-radius) !important;
+
+    outline: none !important;
+
+    box-shadow: none !important;
+    font-weight: var(--weight-medium) !important;
+
+    text-shadow: none !important;
+    letter-spacing: normal !important;
+    text-transform: none !important;
+  }
+
+  :is(
+      input:not([type]),
+      input:is(
+          [type='text'],
+          [type='search'],
+          [type='password'],
+          [type='email'],
+          [type='number'],
+          [type='tel'],
+          [type='url'],
+          [type='date'],
+          [type='time'],
+          [type='datetime-local']
+        ),
+      textarea,
+      select,
+      .gameDropdownButton
+    ):hover:where(:not(:disabled, [aria-disabled='true'])) {
+    border-color: var(--ui-line-strong) !important;
+  }
+
+  :is(
+    input:not([type]),
+    input:is(
+        [type='text'],
+        [type='search'],
+        [type='password'],
+        [type='email'],
+        [type='number'],
+        [type='tel'],
+        [type='url'],
+        [type='date'],
+        [type='time'],
+        [type='datetime-local']
+      ),
+    textarea,
+    select,
+    .gameDropdownButton
+  ):focus,
+  .gameDropdownButton[aria-expanded='true'] {
+    border-color: var(--field-focus) !important;
+    outline: none !important;
+    box-shadow: none !important;
+  }
+
+  :is(input, textarea)::placeholder {
+    color: var(--ui-text-muted) !important;
+    opacity: 1 !important;
+  }
+
+  :is(input, textarea, select, .gameDropdownButton):disabled {
+    opacity: 0.5 !important;
+    cursor: not-allowed !important;
+  }
+
+  :is(
+    input:not([type]),
+    input:is(
+        [type='text'],
+        [type='search'],
+        [type='password'],
+        [type='email'],
+        [type='number'],
+        [type='tel'],
+        [type='url'],
+        [type='date'],
+        [type='time'],
+        [type='datetime-local']
+      )
+  ) {
+    padding: 9px 12px 9px var(--field-padding-start, 12px) !important;
+    min-height: var(--field-height) !important;
+    line-height: 1.35 !important;
+  }
+
+  textarea {
+    padding: var(--ui-space-10) var(--ui-space-md) !important;
+    resize: none !important;
+    line-height: 1.45 !important;
+  }
+
+  #hud input,
+  #chat input {
+    min-height: 30px !important;
+    padding: var(--ui-space-6) var(--ui-space-sm) !important;
+  }
+
+  .gameDropdownSource,
+  input[hidden],
+  textarea[hidden],
+  select[hidden] {
+    display: none !important;
+  }
+
+  .gameDropdownButton {
+    filter: none !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: var(--ui-space-10) !important;
+    width: 100% !important;
+    min-height: var(--field-height) !important;
+    height: auto !important;
+    padding: var(--ui-space-10) var(--ui-space-md) !important;
+    margin: 0 !important;
+    font-size: var(--type-label) !important;
+    line-height: 1.35 !important;
+    text-align: left !important;
+    white-space: normal !important;
+    cursor: pointer !important;
+    transform: none !important;
+  }
+
+  input:is([type='checkbox'], [type='radio']) {
+    appearance: none !important;
+    box-sizing: border-box !important;
+
+    width: 20px !important;
+    height: 20px !important;
+    min-width: 20px !important;
+    min-height: 20px !important;
+
+    max-width: 20px !important;
+    max-height: 20px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    flex: none !important;
+
+    border: 1px solid var(--ui-line-strong) !important;
+    border-radius: var(--ui-radius) !important;
+    background: var(--ui-surface-input) !important;
+
+    box-shadow: none !important;
+    outline: none !important;
+    cursor: pointer;
+    position: relative;
+    vertical-align: middle;
+  }
+
+  input:is([type='checkbox'], [type='radio']):not([hidden]) {
+    display: grid !important;
+    place-content: center !important;
+  }
+
+  input[type='radio'] {
+    border-radius: 50% !important;
+  }
+
+  input:is([type='checkbox'], [type='radio']):checked {
+    background: var(--ui-blue) !important;
+    border-color: var(--ui-blue-edge) !important;
+  }
+
+  input:is([type='checkbox'], [type='radio']):focus-visible {
+    outline: 2px solid var(--ui-blue-edge) !important;
+    outline-offset: 2px !important;
+  }
+
+  input[type='checkbox']:not(.menuSwitch, [role='switch']):checked::before {
+    content: '';
+    box-sizing: content-box;
+    width: 10px;
+    height: 5px;
+    border-left: 2px solid #fff;
+    border-bottom: 2px solid #fff;
+    transform: rotate(-45deg) translateY(-1px);
+  }
+
+  input[type='radio']:checked::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: white;
+  }
+
+  input[type='checkbox']:is(.menuSwitch, [role='switch']) {
+    width: 40px !important;
+    height: 22px !important;
+    min-width: 40px !important;
+    min-height: 22px !important;
+
+    max-width: 40px !important;
+    max-height: 22px !important;
+    border-radius: 999px !important;
+
+    background: var(--ui-surface-input) !important;
+    border-color: var(--ui-line-strong) !important;
+    transition:
+      background-color 0.15s,
+      border-color 0.15s;
+  }
+
+  input[type='checkbox']:is(.menuSwitch, [role='switch']):not([hidden]) {
+    display: block !important;
+  }
+
+  input[type='checkbox']:is(.menuSwitch, [role='switch'])::before {
+    content: '';
+    display: block;
+    position: absolute;
+    box-sizing: border-box;
+    top: 2px;
+    left: 2px;
+
+    width: 16px;
+    height: 16px;
+    border: 0;
+    background: #d3dee6;
+    border-radius: 50%;
+    transform: none;
+    transition:
+      transform 0.15s,
+      background-color 0.15s;
+  }
+
+  input[type='checkbox']:is(.menuSwitch, [role='switch']):checked {
+    background: var(--ui-blue) !important;
+    border-color: var(--ui-blue-edge) !important;
+  }
+
+  input[type='checkbox']:is(.menuSwitch, [role='switch']):checked::before {
+    transform: translateX(18px);
+    background: #fff;
+  }
+}
+
+.gameDropdown {
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+  align-self: stretch;
+  box-sizing: border-box;
+}
+
+.gameDropdown[hidden] {
+  display: none !important;
+}
+
+.gameDropdownValue {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+
+.gameDropdownArrow,
+.reticleArrow {
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: var(--ui-text-muted);
+  transform: rotate(90deg);
+}
+
+.gameDropdownButton[aria-expanded='true'] .gameDropdownArrow,
+.reticleTrigger[aria-expanded='true'] .reticleArrow {
+  transform: rotate(270deg);
+}
+
+.gameDropdownList,
+.reticlePopup {
+  inset: auto;
+  box-sizing: border-box;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  background: var(--ui-surface-input);
+  border: 1px solid var(--ui-line-strong);
+  border-radius: var(--ui-radius);
+}
+
+.gameDropdownList {
+  position: fixed;
+  margin: 0;
+  display: block;
+  padding: 0;
+  scroll-padding-block-end: var(--ui-space-xs);
+  box-shadow: 0 8px 24px #0008;
+  z-index: 2147483647;
+  color: var(--field-text);
+  font-size: var(--type-label);
+  font-weight: var(--weight-medium);
+  line-height: 1.4;
+  font-style: normal;
+  text-align: left;
+}
+
+.gameDropdownOption {
+  touch-action: pan-y;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--ui-space-sm) var(--ui-space-10);
+  min-height: max(36px, var(--ui-compact-height, 36px));
+  line-height: 1.35;
+  border: 0;
+  border-radius: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  user-select: none;
+}
+
+.gameDropdownOption[hidden] {
+  display: none;
+}
+
+.gameDropdownOption[aria-selected='true'] {
+  background: linear-gradient(var(--ui-blue-top), var(--ui-blue-bottom));
+  color: #fff;
+}
+
+.gameDropdownList[data-navigation-mode='pointer'] .gameDropdownOption:not([aria-selected='true']):hover:where(:not(:disabled, [aria-disabled='true'])),
+.gameDropdownList[data-navigation-mode='keyboard'] .gameDropdownOption:not([aria-selected='true']).isKeyboardActive:where(:not(:disabled, [aria-disabled='true'])) {
+  background: var(--ui-blue-dark);
+  color: #fff;
+}
+
+.gameDropdownOption[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: default;
+}
+
+
+
+#matchPanel .matchToggle .gameDropdown {
+  width: 115px;
+}
+
+
+.netlabel > :is(input:not([type='checkbox'], [type='radio']), select, textarea, .gameDropdown) {
+  margin-block: 0;
+}
+
+.passwordField {
+  display: block;
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+input[type='password'] {
+  color-scheme: dark;
+}
+
+input[type='password']::-ms-reveal {
+  display: none;
+}
+
+#modal .dialog .passwordField input,
+.passwordField input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 50px;
+  min-height: 50px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 var(--ui-space-48) 0 var(--ui-space-14);
+  background: var(--ui-surface-input);
+  border: 1px solid var(--ui-line-strong);
+  border-radius: var(--ui-radius);
+  color: #fff;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  font-style: inherit;
+}
+
+#modal .dialog .passwordField input:focus,
+.passwordField input:focus {
+  border-color: var(--ui-blue-edge);
+  outline: none;
+}
+
+#modal .dialog .passwordField .passwordVisibilityToggle,
+.passwordField .passwordVisibilityToggle {
+  appearance: none;
+  position: absolute;
+  right: 4px;
+  top: 0;
+  bottom: 0;
+  transform: none;
+
+  width: 42px;
+  height: 42px;
+  min-height: 0;
+  min-width: 0;
+  box-sizing: border-box;
+  margin: auto 0;
+  padding: 0;
+
+  display: grid;
+  place-items: center;
+  background: none;
+  border: none;
+  outline: none;
+  border-radius: 0;
+
+  color: #fff;
+  box-shadow: none;
+  text-shadow: none;
+  transition: none;
+  animation: none;
+  filter: none;
+  cursor: pointer;
+}
+
+#modal
+  .dialog
+  .passwordField
+  .passwordVisibilityToggle:is(
+    :hover:where(:not(:disabled, [aria-disabled='true'])),
+    :active:where(:not(:disabled, [aria-disabled='true'])),
+    :focus,
+    :focus-visible,
+    [aria-pressed='true']
+  ),
+.passwordField
+  .passwordVisibilityToggle:is(
+    :hover:where(:not(:disabled, [aria-disabled='true'])),
+    :active:where(:not(:disabled, [aria-disabled='true'])),
+    :focus,
+    :focus-visible,
+    [aria-pressed='true']
+  ) {
+  transform: none;
+  background: none;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  filter: none;
+  transition: none;
+}
+
+.passwordVisibilityToggle svg {
+  width: 24px;
+  height: 24px;
+  display: block;
+  stroke: currentColor;
+  pointer-events: none;
+}
+
+.passwordVisibilityToggle:focus-visible svg {
+  stroke: #9dd7ff;
+}
+
+.passwordVisibilityToggle:active:where(:not(:disabled, [aria-disabled='true'])) svg {
+  opacity: 0.72;
+}
+
+@layer formControls {
+  #modal .dialog .passwordField input,
+  .passwordField input:is([type='password'], [type='text']) {
+    padding: 0 var(--ui-space-48) 0 var(--ui-space-14) !important;
+    min-height: 50px !important;
+    margin: 0 !important;
+  }
+}
+
+input[type='search']::-webkit-search-cancel-button,
+input[type='search']::-webkit-search-decoration {
+  appearance: none;
+  -webkit-appearance: none;
+  display: none;
+}
+
+input[type='search']::-ms-clear {
+  display: none;
+}
+
+.gameSearchField {
+  display: block;
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.gameSearchField[hidden] {
+  display: none;
+}
+
+.gameSearchField > input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@layer formControls {
+  .gameSearchField > input {
+    padding-right: var(--ui-space-40) !important;
+    margin: 0 !important;
+  }
+
+  .gameSearchClear {
+    appearance: none !important;
+    display: grid !important;
+    place-items: center;
+
+    flex: 0 0 30px !important;
+    width: 30px !important;
+    height: 30px !important;
+
+    min-height: 0 !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+
+    border: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+
+    color: var(--ui-text) !important;
+    text-shadow: none !important;
+    filter: none !important;
+    transform: none !important;
+    cursor: pointer;
+  }
+
+  .gameSearchClear[hidden] {
+    display: none !important;
+  }
+
+  .gameSearchClear:is(:hover:where(:not(:disabled, [aria-disabled='true'])), :focus-visible) {
+    color: #fff !important;
+    background: transparent !important;
+  }
+
+  .gameSearchClear:focus-visible {
+    outline: 1px solid var(--ui-blue-edge) !important;
+    outline-offset: -3px;
+  }
+
+  .gameSearchClear:active:where(:not(:disabled, [aria-disabled='true'])) {
+    color: var(--ui-text-muted) !important;
+  }
+}
+
+.gameSearchField > .gameSearchClear {
+  position: absolute;
+  right: 5px;
+  top: 50%;
+  translate: 0 -50%;
+  z-index: 1;
+}
+
+.gameSearchClear > .gameVectorIcon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+}
+
+#mainMenu .gameSettingsCard .gameDropdownButton {
+  min-height: var(--ui-compact-height) !important;
+  padding: var(--ui-space-6) var(--ui-space-sm) !important;
+  font-size: var(--type-caption) !important;
+}
+
+/* У бойовому діалозі не переносимо компактний селектор із головного меню. */
+#mainMenu.battleSettingsView .gameSettingsCard .gameDropdownButton {
+  min-height: var(--battle-settings-control-height) !important;
+  font-size: var(--type-label) !important;
+}
+
+#mainMenu .gameSettingsCard .gameDropdown,
+#mainMenu .gameSettingsCard select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Поля мають фіксоване оформлення та внутрішнє прокручування. */
+textarea { resize: none !important; overflow-y: auto; }
+
+
+/* Нативний range: 25 сегментів, без растрового трафарету. */
+input[type='range'] {
+  --range-active: var(--ui-blue);
+  --range-idle: var(--ui-line-subtle);
+  --range-gap: var(--scrollbar-track);
+  --range-value: 0%;
+  --range-segments: linear-gradient(90deg, var(--range-gap) 0 7%, transparent 7% 93%, var(--range-gap) 93% 100%);
+  --settings-range-progress: linear-gradient(90deg,
+    var(--range-active) 0 var(--range-value),
+    var(--range-idle) var(--range-value) 100%);
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  height: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  padding: 0;
+  margin-block: 0;
+  background: transparent !important;
+  border: 0 !important;
+  cursor: pointer;
+}
+input[type='range']:hover:not(:disabled) { --range-active: var(--ui-blue-top); }
+input[type='range']:focus-visible {
+  outline: 2px solid var(--ui-blue-edge);
+  outline-offset: 2px;
+}
+input[type='range']:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+input[type='range']::-webkit-slider-runnable-track {
+  height: 13px;
+  background-image: var(--range-segments), var(--range-spectrum, var(--settings-range-progress));
+  background-size: 4% 100%, 100% 100%;
+  background-position: left top, left top;
+  background-repeat: repeat-x, no-repeat;
+  border-radius: 3px;
+}
+input[type='range']::-moz-range-track {
+  height: 13px;
+  background-image: var(--range-segments), var(--range-spectrum, var(--settings-range-progress));
+  background-size: 4% 100%, 100% 100%;
+  background-position: left top, left top;
+  background-repeat: repeat-x, no-repeat;
+  border-radius: 3px;
+}
+input[type='range']::-moz-range-progress {
+  background: transparent;
+}
+input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 8px;
+  height: 21px;
+  margin-top: -4px;
+  border: 0;
+  border-radius: 4px;
+  background: #e4eef6;
+}
+input[type='range']::-moz-range-thumb {
+  width: 8px;
+  height: 21px;
+  border: 0;
+  border-radius: 4px;
+  background: #e4eef6;
+}
+@media (forced-colors: active) {
+  input[type='range'] {
+    forced-color-adjust: none;
+    --range-active: Highlight;
+    --range-idle: GrayText;
+    --range-gap: Canvas;
+    /* У forced-colors використовуємо системні кольори замість фіксованого PNG. */
+    --range-segments: linear-gradient(90deg, transparent 0 83.75%, var(--range-gap) 83.75% 100%);
+    --range-spectrum: var(--settings-range-progress) !important;
+  }
+  input[type='range']:hover:not(:disabled) { --range-active: Highlight; }
+  input[type='range']::-webkit-slider-thumb { background: ButtonText; }
+  input[type='range']::-moz-range-thumb { background: ButtonText; }
+  input[type='range']:focus-visible { outline-color: Highlight; }
+}
+
+/* Налаштування: точні вирівняні сегменти однакової ширини. Без розтягування зображення чи обрізання бігунка; невидимий range доступний клавіатурі й дотику. 
+*/
+.gameSettingsRangeTrack {
+  position: relative;
+  flex: 1 1 0;
+  width: 100%;
+  min-width: 0;
+  height: 24px;
+  --segment-active: #2479d3;
+  --segment-idle: #344653;
+}
+.gameSettingsRangeTrack:hover { --segment-active: #398ce3; }
+.settingsRangeBars {
+  pointer-events: none;
+  position: absolute;
+  inset: 5px 5px;
+  display: grid;
+  grid-template-columns: repeat(25, minmax(0, 1fr));
+  gap: clamp(1px, .16vw, 3px);
+  align-items: stretch;
+}
+.settingsRangeBars > span {
+  min-width: 0;
+  border-radius: 3px;
+  background: linear-gradient(to right, var(--segment-active) 0 var(--segment-fill, 0%),
+    var(--segment-idle) var(--segment-fill, 0%) 100%);
+}
+.gameSettingsRangeTrack > input[type='range'] {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 24px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+.gameSettingsRangeTrack > input[type='range']::-webkit-slider-runnable-track {
+  height: 14px;
+  background: transparent;
+}
+.gameSettingsRangeTrack > input[type='range']::-moz-range-track {
+  height: 14px;
+  background: transparent;
+}
+.gameSettingsRangeTrack > input[type='range']::-webkit-slider-thumb {
+  width: 10px; height: 22px; margin-top: -4px; border-radius: 5px;
+}
+.gameSettingsRangeTrack > input[type='range']::-moz-range-thumb {
+  width: 10px; height: 22px; border-radius: 5px;
+}
+.gameSettingsRangeTrack:has(input:disabled) .settingsRangeBars { opacity: .45; }
+@media (forced-colors: active) {
+  .gameSettingsRangeTrack { --segment-active: Highlight; --segment-idle: GrayText; forced-color-adjust: none; }
+}

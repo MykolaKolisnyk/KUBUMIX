@@ -1,0 +1,383 @@
+/* Щоденна нагорода: власні стилі діалогу, сітки й таймера. */
+#modal:has(.coinRewardPanel) .dialog {
+  --dialog-limit: 960px;
+  width: min(960px, 100%);
+  padding: var(--ui-space-lg);
+  gap: var(--ui-space-10);
+  --reward-loot-size: 30px;
+}
+#modal .dialog:has(.coinRewardPanel) > #modalBody {
+  flex: 0 1 auto;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-gutter: auto;
+  overscroll-behavior: contain;
+}
+#modal:has(.coinRewardPanel) #modalButtons {
+  flex: none;
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--ui-space-sm);
+  margin: 0;
+  padding: 0;
+}
+#modal:has(.coinRewardPanel) #modalButtons > button {
+  flex: 0 1 200px;
+  width: auto;
+  min-height: 38px !important;
+}
+#modal:has(.coinRewardPanel) #modalButtons > button[hidden] {
+  display: none !important;
+}
+#modal .coinRewardPanel {
+  display: grid;
+  gap: var(--ui-space-md);
+  min-width: 0;
+}
+#modal .coinRewardIntro {
+  display: flex;
+  gap: var(--ui-space-md);
+  align-items: center;
+  padding: var(--ui-space-sm) var(--ui-space-md);
+  min-width: 0;
+  background: #182631;
+  border: 1px solid #45596b;
+  border-radius: var(--ui-radius);
+}
+#modal .coinRewardHero {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  flex: none;
+}
+#modal .coinRewardIntroCopy {
+  min-width: 0;
+}
+#modal .coinRewardIntro .coinRewardDescription {
+  font-size: var(--type-caption);
+  line-height: 1.3;
+  margin: 0 0 var(--ui-space-xs);
+  color: #bbccda;
+}
+#modal .coinRewardTimer {
+  color: #ffca70;
+  font-size: var(--type-subheading);
+  font-variant-numeric: tabular-nums;
+}
+#modal .coinRewardGrid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--ui-space-6);
+  align-items: stretch;
+}
+#modal .coinRewardCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-sm);
+  padding: var(--ui-space-sm) var(--ui-space-6);
+  text-align: center;
+  min-width: 0;
+  box-sizing: border-box;
+  background: #243440;
+  border: 1px solid #40566a;
+  border-radius: var(--card-radius);
+  color: #dce7ef;
+}
+#modal .coinRewardCardStep {
+  font-size: var(--type-caption);
+  font-weight: var(--weight-bold);
+  color: #c0d0de;
+}
+#modal .coinRewardCard.done {
+  background: #20332e;
+  border-color: #48745e;
+  color: #a8d9b7;
+}
+#modal .coinRewardCard.next {
+  background: #423528;
+  border-color: #eaad50;
+  color: #ffcf82;
+}
+#modal .coinRewardLoot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-6);
+  flex: 1;
+  min-width: 0;
+}
+#modal .coinRewardLootRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: var(--ui-space-6);
+  min-width: 0;
+  min-height: var(--reward-loot-size);
+}
+#modal .coinRewardLootRow .coinRewardCardCoin,
+#modal .coinRewardItem {
+  width: var(--reward-loot-size);
+  height: var(--reward-loot-size);
+  flex: 0 0 var(--reward-loot-size);
+  object-fit: contain;
+}
+#modal .coinRewardItemQty {
+  flex: none;
+  font-size: var(--type-caption);
+  white-space: nowrap;
+}
+#modal .coinRewardCardNumber {
+  font-size: var(--type-subheading);
+  white-space: nowrap;
+  flex: none;
+}
+#modal .coinRewardCardStatus {
+  font-size: var(--type-caption);
+  line-height: 1.3;
+  margin-top: auto;
+  padding-top: var(--ui-space-6);
+  border-top: var(--section-divider-width) solid var(--section-divider);
+  color: inherit;
+  overflow-wrap: normal;
+}
+#modal .coinRewardIntro .coinRewardMessage {
+  font-size: var(--type-caption);
+  margin: 0 0 var(--ui-space-xs);
+  overflow-wrap: normal;
+}
+#modal .coinRewardIntro .coinRewardMessage[data-kind='success'] {
+  color: #80d6a0;
+}
+#modal .coinRewardIntro .coinRewardMessage[data-kind='error'] {
+  color: #ff7777;
+}
+#modal:has(.coinRewardPanel) #modalButtons .coinRewardClaim:not(:disabled) {
+  background: linear-gradient(var(--ui-orange-top), var(--ui-orange-bottom)) !important;
+  border-color: var(--ui-orange-edge) !important;
+  color: #fff !important;
+  font-weight: var(--weight-semibold);
+}
+@media (max-width: 710px) {
+  #modal .coinRewardGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  #modal .coinRewardCard:last-child {
+    grid-column: span 2;
+  }
+}
+@media (max-width: 410px) {
+  #modal .coinRewardGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #modal .coinRewardCard:last-child {
+    grid-column: span 2;
+  }
+  #modal:has(.coinRewardPanel) .dialog {
+    padding: var(--ui-space-10);
+    gap: var(--ui-space-6);
+  }
+}
+@media (max-height: 500px) and (width > 710px) {
+  #modal:has(.coinRewardPanel) .dialog {
+    padding: var(--ui-space-10);
+    gap: var(--ui-space-6);
+    --reward-loot-size: 23px;
+  }
+  #modal .coinRewardPanel {
+    gap: var(--ui-space-6);
+  }
+  #modal .coinRewardCard {
+    gap: var(--ui-space-xs);
+    padding: var(--ui-space-6);
+  }
+  #modal .coinRewardLoot {
+    gap: var(--ui-space-2);
+  }
+}
+
+/* Баланс і щоденна нагорода у спільній верхній панелі. */
+#mainMenu .shopTopWallet {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: clamp(288px, 20vw, 348px);
+  display: grid;
+  grid-template-columns: minmax(128px, 2fr) minmax(0, 3fr);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 17px) 100%, 17px 100%);
+  background: linear-gradient(180deg, var(--ui-surface-card), var(--ui-surface-input));
+}
+
+#mainMenu .shopWalletBalance {
+  position: relative;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ui-space-sm);
+  padding: 0 var(--ui-space-lg) 0 var(--ui-space-20);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: linear-gradient(180deg, var(--ui-surface-card), var(--ui-surface-input));
+  color: #fff;
+  white-space: nowrap;
+  cursor: default;
+  filter: none;
+  line-height: 1.2;
+  box-sizing: border-box;
+}
+
+#mainMenu .shopWalletCoin {
+  width: clamp(32px, 2.96dvh, 52px);
+  height: clamp(32px, 2.96dvh, 52px);
+  object-fit: contain;
+  flex: none;
+}
+
+#mainMenu .shopWalletAmount {
+  flex: 0 1 auto;
+  min-width: 0;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: var(--type-subheading);
+  font-weight: var(--weight-heavy);
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+#mainMenu .shopWalletAmount[data-long='true'] {
+  font-size: var(--type-label);
+}
+#mainMenu .shopWalletAmount[data-long='wide'] {
+  font-size: var(--type-caption);
+}
+
+#mainMenu .shopWalletEarn {
+  min-width: 0;
+  height: 100%;
+  position: relative;
+  margin-left: -14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--ui-space-18) 0 var(--ui-space-28);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  clip-path: polygon(17px 0, 100% 0, 100% 100%, 0 100%);
+  background: linear-gradient(180deg, #435362, var(--ui-surface-card));
+  color: var(--ui-text);
+  font-size: var(--type-label);
+  font-weight: var(--weight-bold);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+#mainMenu .shopWalletEarn.rewardReady {
+  background: linear-gradient(180deg, #655034, #443320);
+  color: #ffe3a3;
+}
+
+#mainMenu .shopWalletEarnCopy {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: var(--ui-space-xs);
+  line-height: 1.05;
+}
+
+#mainMenu .shopWalletEarnTimer {
+  color: var(--ui-text-secondary);
+  font-size: var(--type-caption);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+#mainMenu .shopWalletEarn.rewardReady .shopWalletEarnTimer {
+  color: #dfbd81;
+}
+
+@media (max-width: 1100px) {
+  #mainMenu .shopTopWallet {
+    width: clamp(288px, 32vw, 348px);
+  }
+  #mainMenu .shopWalletCoin {
+    width: 28px;
+    height: 28px;
+  }
+  #mainMenu .shopWalletAmount {
+    font-size: var(--type-subheading);
+  }
+  #mainMenu .shopWalletEarn {
+    font-size: var(--type-label);
+  }
+  #mainMenu .shopWalletEarnTimer {
+    font-size: var(--type-caption);
+  }
+}
+
+@media (max-width: 720px) {
+  #mainMenu .shopTopWallet {
+    position: static;
+    transform: none;
+    clip-path: none;
+    width: auto;
+    flex: 0 1 auto;
+    height: 100%;
+    grid-template-columns: auto auto;
+  }
+  #mainMenu .shopWalletBalance {
+    width: 98px;
+    padding: 0 var(--ui-space-sm);
+    gap: var(--ui-space-6);
+  }
+  #mainMenu .shopWalletCoin {
+    width: 24px;
+    height: 24px;
+  }
+  #mainMenu .shopWalletAmount {
+    font-size: var(--type-card);
+  }
+  #mainMenu .shopWalletEarn {
+    padding: 0 var(--ui-space-sm);
+    margin-left: 0;
+    clip-path: none;
+    font-size: var(--type-caption);
+  }
+  #mainMenu .shopWalletEarnTimer {
+    font-size: var(--type-caption);
+  }
+}
+
+@media (max-width: 480px) {
+  #mainMenu .shopWalletEarnText {
+    display: none;
+  }
+  #mainMenu .shopWalletBalance {
+    width: 86px;
+    padding: 0 var(--ui-space-xs);
+    gap: var(--ui-space-xs);
+  }
+  #mainMenu .shopWalletCoin {
+    width: 19px;
+    height: 19px;
+  }
+  #mainMenu .shopWalletAmount {
+    font-size: var(--type-label);
+  }
+  #mainMenu .shopWalletEarn {
+    padding: 0 var(--ui-space-6);
+  }
+  #mainMenu .shopWalletEarnTimer {
+    font-size: var(--type-caption);
+  }
+}

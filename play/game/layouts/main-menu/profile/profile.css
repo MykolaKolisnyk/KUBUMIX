@@ -1,0 +1,228 @@
+/* Профіль: вкладки, ідентичність гравця, метадані та інструменти акаунта. */
+
+
+#mainMenu .profileHero .playerAvatar {
+  width: clamp(112px, 10.37dvh, 190px);
+  height: clamp(112px, 10.37dvh, 190px);
+  box-sizing: border-box;
+  font-size: var(--type-display);
+  align-self: start;
+}
+
+#mainMenu .profileTabs {
+  display: grid;
+  gap: var(--ui-space-sm);
+  margin: var(--ui-space-md) 0;
+}
+
+#mainMenu .profileTabs button {
+  padding: var(--ui-space-md);
+  border: 1px solid var(--ui-line-strong);
+  background: var(--ui-surface-raised);
+  font-weight: var(--weight-bold);
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+
+#mainMenu .profileTabs button.active {
+  background: linear-gradient(var(--ui-blue-top), var(--ui-blue-bottom));
+  border-color: var(--ui-blue-edge);
+}
+
+#mainMenu .profileAccount {
+  border-radius: var(--card-radius);
+  border: 1px solid var(--ui-line);
+  background: var(--ui-surface-input);
+  padding: var(--ui-space-lg);
+  display: grid;
+  gap: var(--ui-section-gap);
+}
+
+#mainMenu .profileHero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(148px, 168px);
+  align-items: start;
+  gap: var(--ui-section-gap);
+}
+
+#mainMenu .profileHeroIdentity {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ui-space-14);
+  min-width: 0;
+}
+#mainMenu .profileHeroIdentity .playerAvatar {
+  flex: none;
+  align-self: flex-start;
+}
+#mainMenu .profileIdentity {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: var(--ui-space-2);
+}
+#mainMenu .profileIdentity .profileAccountType {
+  font-size: var(--type-caption);
+  color: var(--ui-text-muted);
+  letter-spacing: 0.12em;
+  font-weight: var(--weight-bold);
+}
+
+#mainMenu .profileIdentity .profileNickname {
+  font-size: var(--type-heading);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+#mainMenu .profileIdentity span {
+  font-size: var(--type-caption);
+  color: var(--ui-text-muted);
+}
+#mainMenu .profileIdentity .profileClanRow {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-xs);
+  min-height: 24px;
+  min-width: 0;
+  margin-top: var(--ui-space-xs);
+  text-transform: uppercase;
+}
+#mainMenu .profileIdentity .profileClanRow .topClanName {
+  font-size: var(--type-caption);
+  font-weight: var(--weight-semibold);
+  overflow-wrap: anywhere;
+}
+#mainMenu .profileIdentity .profileClanRow.hasClan .topClanName { color: var(--ui-text); }
+#mainMenu .profileIdentity .profileClanRow .topClanEmblem {
+  flex: 0 0 23px;
+  width: 23px;
+  height: 23px;
+  object-fit: contain;
+}
+
+#mainMenu .profileMeta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ui-space-10);
+}
+
+#mainMenu .profileMeta > .profileMetaItem {
+  border-radius: var(--card-radius);
+  display: grid;
+  gap: var(--ui-space-6);
+  background: var(--ui-surface-card);
+  border: 1px solid var(--ui-line-subtle);
+  padding: var(--ui-space-14);
+  min-width: 0;
+}
+#mainMenu .profileMeta .profileMetaLabel {
+  color: var(--ui-text-muted);
+  font-size: var(--type-caption);
+}
+#mainMenu .profileMeta .profileMetaValue {
+  font-size: var(--type-card);
+  overflow-wrap: anywhere;
+}
+
+#mainMenu #page-stats [hidden] {
+  display: none !important;
+}
+
+@media (max-width: 600px) {
+  #mainMenu .profileAccount {
+    padding: var(--ui-space-md);
+  }
+  #mainMenu .profileMeta {
+    grid-template-columns: 1fr;
+  }
+}
+
+#mainMenu .profileAccountLabel {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+
+
+
+
+#mainMenu .profileHeroTools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: 1fr;
+  align-items: stretch;
+  gap: var(--ui-space-6);
+  width: 100%;
+  min-width: 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#mainMenu .profileHeroTools .profileAvatarActions {
+  display: contents;
+}
+
+#mainMenu .profileHeroTools .mainMenuSecondary {
+  width: 100%;
+  height: auto;
+  min-height: 30px !important;
+  padding: var(--ui-space-xs) var(--ui-space-sm) !important;
+  justify-content: center;
+  margin: 0;
+  box-sizing: border-box;
+  line-height: 1.25;
+  font-size: var(--type-label);
+  text-transform: uppercase;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+#mainMenu .profileAccountLabel {
+  align-items: baseline;
+  gap: var(--ui-space-10);
+}
+
+
+
+
+
+@media (max-width: 600px) {
+  #mainMenu .profileHero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ui-space-md);
+  }
+  #mainMenu .profileHero .playerAvatar {
+    width: 80px;
+    height: 80px;
+  }
+}
+
+#mainMenu .profileSaveWarning {
+  color: #ffba62;
+  font-size: var(--type-label);
+  font-weight: var(--weight-semibold);
+  padding: var(--ui-space-10) var(--ui-space-md);
+  background: #2b2724;
+  border: 1px solid #765837;
+}

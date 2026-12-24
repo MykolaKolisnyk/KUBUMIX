@@ -1,0 +1,21 @@
+#hud #feed .infectionCombatFeed .killName {
+  color: #eef4ee;
+}
+
+#hud #feed .infectionFeedLabel {
+  color: #8add75;
+  font-size: 0.9em;
+  font-weight: var(--weight-bold);
+  flex: none;
+}
+
+/* Колонки команд однакової ширини утримують годинник зараження точно по центру. */
+#hud #matchBattleHud.infectionMode {
+  display: grid;
+  grid-template-columns: minmax(76px, 1fr) minmax(76px, max-content) minmax(76px, 1fr);
+}
+@media(max-width:700px) {
+  #hud #matchBattleHud.infectionMode {
+    grid-template-columns: minmax(43px, 1fr) minmax(54px, max-content) minmax(43px, 1fr);
+  }
+}

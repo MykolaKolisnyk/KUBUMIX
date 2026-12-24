@@ -1,0 +1,89 @@
+/* Ідентифікація кланів у бойовому інтерфейсі. */
+/* Ідентифікація клану в бою та перегляді гравця. */
+.matchClanIdentity {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  flex: 0 1 auto;
+  color: #c4d9e8;
+  font-size: .82em;
+  white-space: nowrap;
+}
+.matchClanEmblem {
+  display: block;
+  height: 20px;
+  width: 20px;
+  min-width: 20px;
+  object-fit: contain;
+  flex: 0 0 auto;
+  opacity: 1;
+  visibility: visible;
+}
+.matchClanLabel {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Окрема центрована колонка клану в живій таблиці незалежно від довжини ніку. */
+#hud #board.compactMatchScoreboard th.scoreClanCell {
+  width: 24%;
+}
+#hud #board.compactMatchScoreboard :is(th, td).scoreClanCell {
+  text-align: center;
+  vertical-align: middle;
+}
+#hud #board.compactMatchScoreboard .scoreClanCell > .matchClanIdentity {
+  max-width: 100%;
+  justify-content: center;
+  vertical-align: middle;
+}
+#hud #board.compactMatchScoreboard .scoreClanCell .matchClanEmblem {
+  width: var(--score-identity-size);
+  height: var(--score-identity-size);
+  min-width: var(--score-identity-size);
+  flex-shrink: 0;
+}
+@media (max-width: 600px) {
+  #hud #board.compactMatchScoreboard th.scoreClanCell {
+    width: 23%;
+  }
+  #hud #board.compactMatchScoreboard th:nth-child(n + 4):not(:last-child) {
+    width: 8%;
+  }
+  #hud #board.compactMatchScoreboard th:last-child {
+    width: 14%;
+  }
+}
+#modal.battleResultsScreen .resultPodiumIdentity .matchClanIdentity {
+  display: flex;
+  justify-content: center;
+}
+.combatCardPlayerIdentity .watchClan {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+  color: #fff;
+  font-size: var(--type-caption);
+  line-height: 1.2;
+  font-weight: var(--weight-bold);
+  text-shadow: 0 1px 3px #000;
+}
+.combatCardPlayerIdentity .watchClan .matchClanIdentity {
+  max-width: 100%;
+  justify-content: center;
+  color: inherit;
+  font-size: inherit;
+}
+.combatCardPlayerIdentity .watchClan .matchClanEmblem {
+  width: 1.2em;
+  height: 1.2em;
+  min-width: 1.2em;
+}
+.combatCardPlayerIdentity .watchClan .matchClanLevel {
+  flex: 0 0 auto;
+}
+.combatCardPlayerIdentity .watchClan[hidden] {
+  display: none;
+}

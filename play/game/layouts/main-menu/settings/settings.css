@@ -1,0 +1,780 @@
+#mainMenu .settingsCardGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ui-space-14);
+  align-items: start;
+  padding: 0;
+}
+
+#mainMenu .gameSettingsCard {
+  min-width: 0;
+  background: rgba(var(--ui-surface-input-rgb), 0.851);
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+}
+
+#mainMenu .gameSettingsCard .mainMenuAudiohead {
+  flex: none;
+  margin: 0;
+  padding: var(--ui-space-10) var(--ui-space-md);
+  font-size: var(--type-card);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0;
+  color: var(--ui-text);
+  background: var(--ui-surface-card);
+  border: 0;
+  border-bottom: var(--section-divider-width) solid var(--section-divider);
+  border-radius: 0;
+}
+
+#mainMenu .gameSettingsCard .mainMenuSetting {
+  flex: 0 0 auto;
+  min-height: 48px;
+  padding: var(--ui-space-6) var(--ui-space-md);
+  gap: var(--ui-space-md);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+  border-bottom: var(--section-divider-width) solid var(--section-divider);
+  font-size: var(--type-label);
+}
+
+#mainMenu .gameSettingsCard .mainMenuSettingTitle {
+  font-size: var(--type-label);
+  font-weight: var(--weight-semibold);
+  line-height: 1.25;
+}
+
+#mainMenu .gameSettingsCard .mainMenuRange {
+  gap: var(--ui-space-sm);
+}
+
+#mainMenu .gameSettingsCard .mainMenuRange b {
+  min-width: 47px;
+  padding: var(--ui-space-xs) var(--ui-space-6);
+  font-size: var(--type-caption);
+  background: transparent;
+  border: 0;
+}
+
+#mainMenu .gameSettingsCard .settingsKey,
+#mainMenu .gameSettingsCard kbd {
+  min-width: 64px;
+  min-height: 28px;
+  padding: var(--ui-space-xs) var(--ui-space-sm);
+  font-size: var(--type-caption);
+  text-align: center;
+}
+
+#mainMenu .gameSettingsCard .mainMenuSetting:has(.reticleStyleGrid, .reticleStylePicker, .reticleColorPicker) {
+  grid-template-columns: 1fr;
+}
+
+#mainMenu .settingsKeyStatus:not(:empty) {
+  grid-column: 1/-1;
+  display: block !important;
+  color: var(--ui-text-secondary);
+  margin: 0;
+  padding: var(--ui-space-sm) var(--ui-space-md);
+  background: var(--ui-surface-card);
+}
+
+@media (max-width: 570px) {
+  #mainMenu .settingsCardGrid {
+    gap: var(--ui-space-sm);
+  }
+  #mainMenu .gameSettingsCard .mainMenuAudiohead {
+    padding-inline: var(--ui-space-sm);
+  }
+  #mainMenu .gameSettingsCard .mainMenuSetting {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    padding: var(--ui-space-6) var(--ui-space-sm);
+    gap: var(--ui-space-sm);
+  }
+  #mainMenu
+    .gameSettingsCard
+    .mainMenuSetting:has(.reticleStyleGrid, .reticleStylePicker, .reticleColorPicker) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+#mainMenu.battleSettingsView {
+  /* У бою використовуємо зручніші кнопки; компактний розмір головного меню не змінюємо. */
+  --battle-settings-control-height: clamp(40px, calc(38px + 1dvh), 48px);
+  --battle-settings-tab-height: clamp(42px, calc(40px + 1dvh), 50px);
+  --menu-secondary-height: var(--battle-settings-tab-height);
+  z-index: 95;
+  justify-content: center;
+  padding: var(--ui-space-lg);
+}
+
+/* Відкриття налаштувань у бою: рухається вся форма, не окремі поля.
+   Використовуємо ефект таблиці результатів, але швидше для бойового керування. */
+#mainMenu.battleSettingsView:not([hidden]) > .mainMenuFrame {
+  animation: roundResultsDialogEnter 0.42s cubic-bezier(0.2, 0.65, 0.3, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  #mainMenu.battleSettingsView:not([hidden]) > .mainMenuFrame {
+    animation: fadeIn 180ms ease-out both;
+  }
+}
+
+#mainMenu.battleSettingsView .mainMenuFrame {
+  flex: 0 0 auto;
+  width: min(1240px, 92vw) !important;
+  max-width: 100% !important;
+  height: min(700px, 84dvh) !important;
+  max-height: calc(100dvh - 32px) !important;
+  margin: 0 !important;
+  grid-template-rows: auto minmax(0, 1fr) !important;
+  border: 1px solid var(--ui-line);
+  box-shadow: 0 12px 42px #0006;
+  /* Бойові налаштування мають той самий радіус, що й інші панелі. */
+  border-radius: var(--panel-radius) !important;
+  overflow: hidden;
+}
+
+#mainMenu.battleSettingsView .battleSettingsTopBar {
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ui-space-md);
+  background: var(--ui-surface-panel);
+  border-bottom: var(--section-divider-width) solid var(--section-divider);
+  padding: var(--ui-space-sm) var(--ui-space-14);
+  min-width: 0;
+}
+
+#mainMenu .battleSettingsHeading {
+  margin: 0;
+  font-size: var(--type-section);
+  line-height: 1.25;
+  font-weight: var(--weight-bold);
+}
+
+#mainMenu.battleSettingsView .battleSettingsCloseButton {
+  /* Компактна службова кнопка: не використовує збільшений розмір бойових контролів. */
+  height: auto;
+  min-height: var(--dialog-close-height, 32px);
+  padding: 5px 12px;
+  flex: none;
+}
+
+/* Лише операційні кнопки в бойових налаштуваннях; рядки та палітра спільні. */
+#mainMenu.battleSettingsView .mainMenuSettings .menuSettingsfooter > button,
+#mainMenu.battleSettingsView .gameSettingsCard :is(.settingsKey, .mainMenuChoices > button) {
+  min-height: var(--battle-settings-control-height);
+  height: auto;
+  font-size: var(--type-label);
+}
+#mainMenu.battleSettingsView .gameSettingsCard .mainMenuChoices {
+  grid-auto-rows: minmax(var(--battle-settings-control-height), auto);
+}
+
+@media (max-width: 570px) {
+  #mainMenu.battleSettingsView {
+    padding: var(--ui-space-6);
+  }
+  #mainMenu.battleSettingsView .mainMenuFrame {
+    width: 100% !important;
+    height: calc(100dvh - 12px) !important;
+    max-height: calc(100dvh - 12px) !important;
+    grid-template-rows: auto minmax(0, 1fr) !important;
+  }
+  #mainMenu.battleSettingsView .battleSettingsTopBar {
+    min-height: 50px;
+    padding: var(--ui-space-6) var(--ui-space-sm);
+  }
+  #mainMenu .battleSettingsHeading {
+    font-size: var(--type-subheading);
+  }
+}
+
+#mainMenu .mainMenuSetting {
+  min-height: 48px;
+  gap: var(--ui-form-gap);
+}
+
+#mainMenu .menuSettinglabel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-xs);
+}
+
+#mainMenu .menuSettinglabel strong {
+  font-weight: var(--weight-semibold);
+  font-size: var(--type-card-name);
+}
+
+#mainMenu .menuSettinglabel small {
+  font-weight: var(--weight-regular);
+  font-size: var(--type-reading);
+  color: var(--ui-text-muted);
+  line-height: 1.45;
+}
+
+#mainMenu .mainMenuRange {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-action-gap);
+  width: 100%;
+}
+
+#mainMenu .mainMenuRange input[type='range'] {
+  width: 100%;
+  flex: 1;
+  min-width: 0;
+}
+
+#mainMenu .mainMenuRange b {
+  white-space: nowrap;
+  min-width: 72px;
+  text-align: center;
+  padding: var(--ui-space-6) var(--ui-space-sm);
+  background: var(--ui-surface-input);
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-radius);
+  font-size: var(--type-label);
+}
+
+#mainMenu .menuSettingsfooter {
+  display: flex;
+  gap: var(--ui-action-gap);
+  justify-content: center;
+  align-items: center;
+  padding: var(--ui-space-sm) var(--ui-space-md);
+  border-top: var(--section-divider-width) solid var(--section-divider);
+  background: var(--ui-surface-panel);
+  flex: none;
+}
+
+#mainMenu .menuSettingsfooter .menuSettingsAutosave {
+  color: var(--ui-text-secondary);
+  font-size: var(--type-caption);
+  font-weight: var(--weight-bold);
+  line-height: 1.3;
+  text-align: right;
+}
+
+#mainMenu .menuSettingsfooter button {
+  margin: 0 !important;
+  min-height: var(--ui-control-height);
+  font-size: var(--type-body);
+  text-transform: uppercase;
+  min-width: 155px;
+  max-width: 50%;
+  width: auto;
+  white-space: normal;
+}
+
+@media (max-width: 570px) {
+  #mainMenu .mainMenuSettings > .mainMenuTabs {
+    gap: var(--ui-space-xs);
+    padding: var(--ui-space-6);
+  }
+  #mainMenu .mainMenuSettings > .mainMenuTabs button {
+    font-size: var(--type-caption);
+    gap: var(--ui-space-xs);
+    padding: var(--ui-space-xs);
+  }
+  #mainMenu .mainMenuSettings > .mainMenuTabs .mainMenuIcon {
+    width: 15px;
+    height: 15px;
+  }
+  #mainMenu .mainMenuSetting {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--ui-space-sm);
+  }
+  #mainMenu .mainMenuSetting:has(.mainMenuChoices) {
+    grid-template-columns: 1fr;
+  }
+  #mainMenu .menuSettingsfooter button {
+    min-width: 0;
+    font-size: var(--type-caption);
+  }
+}
+#mainMenu .mainMenuSettingsfooter .mainMenuSave {
+  font-weight: var(--weight-semibold);
+}
+
+#mainMenu .mainMenuSettingsfooter .menuReset {
+  font-size: var(--type-label);
+}
+
+@media (max-width: 570px) {
+  #mainMenu .mainMenuSettingsfooter .menuReset {
+    font-size: var(--type-caption);
+  }
+}
+#mainMenu .menuSettingsfooter .menuGameVersion {
+  margin-right: auto;
+  color: var(--ui-text-muted);
+  font-size: var(--type-label);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 570px) {
+  #mainMenu .menuSettingsfooter {
+    flex-wrap: wrap;
+  }
+  #mainMenu .menuSettingsfooter .menuGameVersion {
+    width: 100%;
+    text-align: center;
+    margin: 0;
+  }
+}
+
+.reticlePicker {
+  width: min(100%, 340px);
+  min-width: 0;
+  justify-self: end;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.reticleTrigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 42px;
+  width: 100%;
+  margin: 0 !important;
+  padding: 5px 12px !important;
+  background: linear-gradient(var(--ui-surface-raised), var(--ui-surface-panel)) !important;
+  border: 1px solid var(--ui-line-strong) !important;
+  color: var(--ui-text) !important;
+  border-radius: var(--ui-radius) !important;
+  text-align: left;
+}
+
+.reticleTrigger[aria-expanded='true'] {
+  border-color: var(--ui-blue-edge) !important;
+  background: var(--ui-surface-raised) !important;
+}
+
+.reticleCurrent {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  font-weight: var(--weight-semibold);
+}
+
+.reticleCurrent > span:last-child {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.reticlePopup {
+  padding: 8px;
+  box-shadow: 0 5px 16px #0005;
+  min-width: 0;
+}
+
+.reticlePopup[hidden] {
+  display: none !important;
+}
+
+.reticleHeader {
+  font-size: var(--type-caption);
+  letter-spacing: 0.07em;
+  font-weight: var(--weight-bold);
+  color: var(--ui-text-muted);
+  padding: 3px 2px 8px;
+}
+
+.reticleShapeGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 108px), 1fr));
+  gap: 4px;
+  min-width: 0;
+}
+
+.reticleShapeOption {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  box-sizing: border-box;
+  width: 100%;
+  justify-items: center;
+  align-content: center;
+  gap: 2px;
+  min-width: 0;
+  min-height: 63px;
+  padding: 3px !important;
+  margin: 0 !important;
+  background: var(--ui-surface-card) !important;
+  border: 1px solid var(--ui-line) !important;
+  color: var(--ui-text) !important;
+  border-radius: var(--ui-radius) !important;
+}
+
+.reticleShapeOption[aria-pressed='true'] {
+  background: var(--ui-surface-raised) !important;
+  border-color: var(--ui-orange) !important;
+  box-shadow: none !important;
+}
+
+.reticleShapeOption:not([aria-pressed='true']):hover:where(:not(:disabled, [aria-disabled='true'])),
+.reticleTrigger:hover:where(:not(:disabled, [aria-disabled='true'])) {
+  background: var(--ui-surface-raised) !important;
+}
+
+.reticleShapeName {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  font-size: var(--type-caption);
+  line-height: 1.15;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.reticleMarkHolder {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 30px;
+  flex: none;
+}
+
+.reticlePreview {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  overflow: visible;
+  --gapAdaptiveReticle: var(--reticle-gap, 5px);
+  --reticle-size: var(--reticle-length, 6px);
+  pointer-events: none;
+}
+
+.reticlePreview :is(i, b) {
+  position: absolute;
+  display: block;
+  margin: 0;
+  box-sizing: content-box;
+}
+
+.reticleColorChip {
+  width: 28px;
+  height: 24px;
+  flex: none;
+  border: 1px solid #9cb2c6;
+  border-radius: var(--ui-radius);
+}
+
+.reticleColorCode,
+.reticleChannelValue {
+  font-variant-numeric: tabular-nums;
+}
+
+.reticleColorPreview {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #101923;
+  padding: 4px 8px;
+  border: 1px solid #3b5265;
+  margin-bottom: 8px;
+  color: #c5d2df;
+  font-size: var(--type-caption);
+}
+
+.reticleColorGrid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.reticleColorSwatch {
+  min-width: 0 !important;
+  min-height: 24px !important;
+  aspect-ratio: 1;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 1px solid #7b8e9f !important;
+  border-radius: var(--ui-radius) !important;
+}
+
+.reticleColorSwatch[aria-pressed='true'] {
+  border-color: var(--ui-orange) !important;
+  box-shadow: none !important;
+}
+
+.reticleColorChannels {
+  display: grid;
+  gap: 4px;
+  margin: 10px 0;
+}
+
+.reticleChannel {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) 29px;
+  align-items: center;
+  gap: 7px;
+  color: var(--ui-text-secondary);
+  font-size: var(--type-caption);
+}
+
+.reticleChannelRange {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+.reticleColorHex {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--type-caption);
+  color: var(--ui-text-secondary);
+}
+
+.reticleHexInput {
+  min-width: 0 !important;
+  width: 100% !important;
+  flex: 1;
+  padding: 6px !important;
+  background: var(--ui-surface-deep) !important;
+  border: 1px solid var(--ui-line-strong) !important;
+  color: #fff !important;
+}
+
+.reticleHexInput[aria-invalid='true'] {
+  border-color: #ff6960 !important;
+}
+
+.reticleColorDone {
+  font-size: var(--type-caption) !important;
+  background: linear-gradient(var(--ui-orange-top), var(--ui-orange-bottom)) !important;
+  border: 1px solid var(--ui-orange-edge) !important;
+  padding: 6px 9px !important;
+  margin: 0 !important;
+  white-space: nowrap;
+  color: #fff !important;
+}
+
+.reticlePopup {
+  position: fixed !important;
+  margin: 0 !important;
+  z-index: 50000;
+  color: var(--ui-text);
+}
+
+.reticlePopup::backdrop {
+  background: transparent;
+  pointer-events: none;
+}
+
+.reticlePopup .reticleColorSwatch {
+  background: var(--swatch, transparent);
+}
+
+.reticleColorPlane {
+  display: grid;
+  gap: 7px;
+  margin: 0 0 10px;
+}
+
+.reticleSaturation {
+  height: 114px;
+  background:
+    linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, var(--reticleHue, #f00));
+  position: relative;
+  cursor: crosshair;
+  touch-action: none;
+  border: 1px solid var(--ui-line-strong);
+  border-radius: var(--ui-radius);
+  overflow: hidden;
+}
+
+.reticleColorCursor {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #121212;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.reticlePopup input.reticleHue {
+  width: 100%;
+  margin: 0;
+  /* Відтінок залишається кольоровим спектром, але також має сегменти. */
+  --range-spectrum: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+}
+
+.reticlePopup .reticleShapeOption {
+  min-height: 52px;
+}
+
+.reticlePopup .reticleColorSwatch {
+  aspect-ratio: auto;
+  min-height: 24px !important;
+}
+
+@media (max-height: 550px) {
+  .reticleSaturation {
+    height: 78px;
+  }
+  .reticlePopup .reticleShapeOption {
+    min-height: 44px;
+  }
+  .reticlePopup .reticleMarkHolder {
+    height: 24px;
+  }
+}
+
+.reticleColorPopup .reticleHeader {
+  padding-bottom: 5px;
+}
+
+.reticleColorPopup .reticleColorPreview {
+  margin-bottom: 5px;
+}
+
+.reticleColorPopup .reticleSaturation {
+  height: clamp(70px, 16vh, 112px);
+}
+
+.reticleColorPopup .reticleColorPlane {
+  gap: 5px;
+  margin-bottom: 6px;
+}
+
+.reticleColorPopup .reticleColorChannels {
+  margin: 7px 0;
+  gap: 3px;
+}
+
+#mainMenu .accessibilityTeamPalette {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--ui-space-sm);
+}
+
+#mainMenu .accessibilityTeamSwatch {
+  width: 30px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  color: #101a22;
+  border: 1px solid #d5e2ec66;
+  border-radius: var(--ui-radius);
+  font-size: var(--type-subheading);
+  font-weight: var(--weight-heavy);
+  line-height: normal;
+  font-style: normal;
+}
+
+/* Налаштування мови: самоназви мов і єдина адаптивна сітка плиток. */
+#mainMenu .settingsLanguageGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 162px), 1fr));
+  gap: var(--ui-space-10);
+  padding: var(--ui-space-md);
+  min-width: 0;
+  box-sizing: border-box;
+}
+#mainMenu .settingsLanguageGrid > .languageSelectionTile {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) 12px;
+  align-items: center;
+  gap: var(--ui-space-sm);
+  min-height: 48px;
+  min-width: 0;
+  padding: var(--ui-space-sm) var(--ui-space-10);
+  border: 1px solid var(--ui-line);
+  border-radius: var(--button-radius);
+  background: linear-gradient(var(--ui-surface-card), var(--ui-surface-panel));
+  color: var(--ui-text);
+  font-size: var(--type-label);
+  font-weight: var(--weight-medium);
+  text-align: left;
+  line-height: 1.3;
+}
+#mainMenu .settingsLanguageGrid > .languageSelectionTile:not([aria-pressed='true']):hover {
+  background: linear-gradient(var(--ui-surface-raised), var(--ui-surface-card));
+}
+#mainMenu .settingsLanguageGrid > .languageSelectionTile[aria-pressed='true'] {
+  background: linear-gradient(var(--ui-surface-raised), var(--ui-surface-card));
+  border-color: var(--ui-orange);
+  color: var(--ui-text);
+  box-shadow: none;
+}
+#mainMenu .settingsLanguageGrid > .languageSelectionTile:focus-visible {
+  outline: 2px solid var(--ui-blue);
+  outline-offset: 2px;
+}
+#mainMenu .settingsLanguageFlag {
+  display: block;
+  width: 32px;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  border-radius: 2px;
+  outline: 1px solid #ffffff24;
+  overflow: hidden;
+}
+#mainMenu .settingsLanguageName {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#mainMenu .settingsLanguageCheck {
+  display: block;
+  width: 10px;
+  height: 6px;
+  border-left: 2px solid var(--ui-orange);
+  border-bottom: 2px solid var(--ui-orange);
+  transform: rotate(-45deg);
+  visibility: hidden;
+}
+#mainMenu .languageSelectionTile[aria-pressed='true'] .settingsLanguageCheck {
+  visibility: visible;
+}
+:root[data-large-text='on'] #mainMenu .settingsLanguageGrid > .languageSelectionTile {
+  font-size: var(--type-card);
+  min-height: 52px;
+}
+@media (max-width: 480px) {
+  #mainMenu .settingsLanguageGrid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+    padding: var(--ui-space-sm);
+  }
+  #mainMenu .settingsLanguageGrid > .languageSelectionTile {
+    grid-template-columns: 26px minmax(0, 1fr) 10px;
+    padding: var(--ui-space-6);
+    gap: var(--ui-space-6);
+  }
+  #mainMenu .settingsLanguageFlag { width: 26px; }
+}
+
+/* V149: компактна історія й дії налаштувань із безпечним перенесенням. */
+#mainMenu .menuSettingsfooter {
+  flex-wrap: wrap;
+  gap: var(--ui-space-sm);
+}
+#mainMenu .menuSettingsfooter button {
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow-wrap: normal;
+  line-height: 1.25;
+}
+#mainMenu .menuSettingsfooter .menuSettingsAutosave {
+  min-width: 0;
+  overflow-wrap: normal;
+}
+

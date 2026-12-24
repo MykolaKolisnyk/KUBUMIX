@@ -1,0 +1,1005 @@
+/* Базові спільні вкладки і розміри навігації. */
+#mainMenu .profileTabs {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+#mainMenu .commonSubtabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ui-space-6);
+  padding: var(--ui-space-6);
+  border: 1px solid var(--ui-line);
+  background: var(--ui-surface-card);
+  margin: 0 0 var(--ui-space-10);
+}
+
+#mainMenu .commonSubtabs > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ui-space-sm);
+  min-height: 42px;
+  padding: var(--ui-space-sm) var(--ui-space-6);
+  border-radius: var(--ui-radius);
+  background: linear-gradient(var(--ui-button-top), var(--ui-button-bottom));
+  border: 1px solid var(--ui-line);
+  color: var(--ui-text);
+  font-size: var(--type-body);
+  font-weight: var(--weight-bold);
+  line-height: 1.25;
+  white-space: normal;
+  text-align: center;
+  box-shadow: none;
+}
+
+#mainMenu .commonSubtabs > button.active {
+  background: linear-gradient(var(--ui-blue-top), var(--ui-blue-bottom));
+  border-color: var(--ui-blue-edge);
+  color: white;
+}
+
+#mainMenu .commonSubtabs > button:hover:where(:not(:disabled, [aria-disabled='true'])):not(.active) {
+  background: linear-gradient(#50606d, var(--ui-button-bottom));
+}
+
+#mainMenu .commonSubtabs > button > svg,
+#mainMenu .commonSubtabs > button > .mainMenuIcon {
+  width: 19px;
+  height: 19px;
+  flex: none;
+}
+
+@media (max-width: 720px) {
+  #mainMenu .commonSubtabs > button {
+    font-size: var(--type-caption);
+    min-height: 36px;
+    gap: var(--ui-space-xs);
+  }
+  #mainMenu .commonSubtabs > button > svg,
+  #mainMenu .commonSubtabs > button > .mainMenuIcon {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+#mainMenu .mainMenuOther{
+  padding: 0 !important;
+}
+
+#mainMenu .mainMenuOther > .page {
+  padding: 0 !important;
+  box-sizing: border-box;
+}
+
+#mainMenu .mainMenuTabs.sectionTopTabs {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+}
+
+#mainMenu .mainMenuTabs.sectionTopTabs > button{
+  font-size: var(--type-body);
+  font-weight: var(--weight-semibold);
+  line-height: 1.2;
+  text-align: center;
+  white-space: normal;
+}
+
+#mainMenu .mainMenuTabs.sectionTopTabs > button > svg,
+#mainMenu .mainMenuTabs.sectionTopTabs > button > .mainMenuIcon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+@media (max-width: 720px) {
+  #mainMenu .mainMenuTabs.sectionTopTabs > button{
+    font-size: var(--type-caption);
+    gap: var(--ui-space-xs);
+  }
+
+  #mainMenu .mainMenuTabs.sectionTopTabs > button > svg,
+  #mainMenu .mainMenuTabs.sectionTopTabs > button > .mainMenuIcon {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+#mainMenu {
+
+  --secondary-tab-height: var(--menu-secondary-height, 34px);
+}
+
+#mainMenu .mainMenuFrame {
+  width: min(var(--menu-frame-limit, 1060px), calc(100% - var(--menu-frame-gutter, 24px))) !important;
+  max-width: var(--menu-frame-limit, 1060px) !important;
+
+}
+
+
+#mainMenu
+  :is(
+    .commonSubtabs,
+    .mainMenuSettings > .mainMenuTabs)
+  > button {
+  font-size: var(--type-label) !important;
+  justify-content: center !important;
+  gap: var(--ui-space-6);
+}
+
+@media (max-width: 850px) {
+  #mainMenu .commonSubtabs > button {
+    font-size: var(--type-caption) !important;
+    padding: var(--ui-space-xs) !important;
+  }
+}
+
+@media (max-height: 550px) and (width > 850px) {
+  #mainMenu {
+
+    --secondary-tab-height: var(--menu-secondary-height, 28px);
+  }
+}
+
+@media (max-width: 450px) {
+  #mainMenu
+    :is(
+      .commonSubtabs,
+      .mainMenuSettings > .mainMenuTabs)
+    > button {
+    font-size: var(--type-caption) !important;
+    padding: var(--ui-space-xs) !important;
+  }
+}
+
+#mainMenu
+  :is(
+    .commonSubtabs,
+    .mainMenuSettings > .mainMenuTabs)
+  > button
+  :is(.mainMenuIcon, svg) {
+  width: 16px !important;
+  height: 16px !important;
+  flex: 0 0 16px !important;
+}
+
+@media (max-width: 850px) {
+  #mainMenu {
+
+    --secondary-tab-height: var(--menu-secondary-height, 30px);
+  }
+}
+
+/* Навігаційні елементи і переходи між розділами меню. */
+/* Основна навігація: суцільна смуга з одним нижнім розділювачем. */
+#mainMenu .mainMenuFrame {
+  --menu-nav-columns: repeat(6, minmax(0, 1fr));
+  grid-template-rows: max-content minmax(0, 1fr);
+}
+/* Єдиний зовнішній контур меню: не обрізаємо кути окремих вкладок вдруге. */
+#mainMenu:not(.battleSettingsView) > .mainMenuFrame {
+  border-radius: var(--panel-radius) var(--panel-radius) 0 0;
+}
+#mainMenu .mainMenuFrame > .mainMenuNav {
+  --menu-nav-row: clamp(49px, max(calc(43px + 1.3dvh), calc(13px + 3.9dvh)), clamp(55px, 5.1dvh, 90px));
+  --menu-nav-font: clamp(11px, calc(10px + .17dvh), 12px);
+  --menu-nav-icon: clamp(24px, max(calc(21px + .6dvh), calc(9px + 1.75dvh)), clamp(28px, 2.6dvh, 44px));
+  display: grid;
+  grid-column: 1;
+  box-sizing: border-box;
+  max-width: 100%;
+  grid-template-columns: var(--menu-nav-columns);
+  grid-template-rows: minmax(var(--menu-nav-row, 42px), auto);
+  gap: 0;
+  align-items: stretch;
+  align-content: stretch;
+  justify-items: stretch;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  max-height: none;
+  /* Підкладка такого самого кольору не залишає темних щілин при дробовому масштабі. */
+  background: linear-gradient(var(--ui-button-top), var(--ui-button-bottom));
+  border: 0;
+  border-bottom: var(--section-divider-width) solid var(--section-divider);
+  border-radius: 0;
+  box-shadow: none;
+  overflow: hidden;
+}
+#mainMenu .mainMenuFrame > .mainMenuNav > .mainMenuNavbtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  /* Іконка візуально домінує над підписом; розмір вкладки незмінний. */
+  gap: 2px;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  min-height: var(--menu-nav-row, 42px);
+  max-height: none;
+  margin: 0;
+  padding: 3px var(--ui-space-6);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: linear-gradient(var(--ui-button-top), var(--ui-button-bottom));
+  background-clip: border-box;
+  color: var(--ui-text);
+  font-size: var(--menu-nav-font, var(--type-body));
+  font-weight: var(--weight-semibold);
+  line-height: 1.2;
+  text-align: center;
+  overflow: hidden;
+  transition: filter .12s ease, color .12s ease;
+}
+#mainMenu .mainMenuFrame > .mainMenuNav > .mainMenuNavbtn:not(.active):hover:where(:not(:disabled, [aria-disabled='true'])) {
+  background: linear-gradient(var(--ui-button-top), var(--ui-surface-raised));
+}
+#mainMenu .mainMenuFrame > .mainMenuNav > .mainMenuNavbtn.active {
+  background: linear-gradient(var(--ui-orange-top), var(--ui-orange-bottom));
+  color: #fff;
+}
+#mainMenu .mainMenuFrame > .mainMenuNav > .mainMenuNavbtn .mainMenuIcon {
+  width: var(--menu-nav-icon, 18px);
+  height: var(--menu-nav-icon, 18px);
+  flex: none;
+}
+:root[data-large-text='on'] #mainMenu .mainMenuFrame > .mainMenuNav > .mainMenuNavbtn {
+  font-size: max(var(--menu-nav-font), var(--type-subheading));
+}
+/* Компактні головні вкладки на малих екранах без зміни налаштування великого тексту. */
+@media (max-width: 1280px), (max-height: 760px) {
+  #mainMenu .mainMenuFrame > .mainMenuNav {
+    --menu-nav-row: clamp(44px, calc(39px + 1.3dvh), 50px);
+    --menu-nav-font: clamp(10.5px, calc(10px + .13dvh), 11.5px);
+    --menu-nav-icon: clamp(22px, calc(19px + .65dvh), 26px);
+  }
+  #mainMenu .mainMenuFrame > .mainMenuNav > .mainMenuNavbtn {
+    font-weight: var(--weight-semibold);
+    gap: 1px;
+  }
+}
+/* Перекомпоновуємо шість вкладок замість зменшення підписів до нечитабельності. */
+@media (max-width: 760px) {
+  #mainMenu .mainMenuFrame {
+    --menu-nav-columns: repeat(3, minmax(0, 1fr));
+  }
+  #mainMenu .mainMenuFrame > .mainMenuNav {
+    grid-template-rows: repeat(2, minmax(var(--menu-nav-row, 42px), auto));
+  }
+}
+@media (max-width: 1080px) {
+  :root[data-large-text='on'] #mainMenu .mainMenuFrame {
+    --menu-nav-columns: repeat(3, minmax(0, 1fr));
+  }
+  :root[data-large-text='on'] #mainMenu .mainMenuFrame > .mainMenuNav {
+    grid-template-rows: repeat(2, minmax(var(--menu-nav-row, 42px), auto));
+  }
+}
+@media (max-width: 450px) {
+    #mainMenu .mainMenuFrame > .mainMenuNav > .mainMenuNavbtn {
+    flex-direction: column;
+    gap: 1px;
+    padding: var(--ui-space-xs);
+    font-size: var(--menu-nav-font);
+  }
+}
+
+#mainMenu .mainMenuSplit > .mainMenuFilters {
+  /* Не резервувати порожню смугу: лінія заголовка доходить до краю. */
+  scrollbar-gutter: auto !important;
+  overflow-y: auto !important;
+}
+
+#mainMenu .mainMenuSplit > .mainMenuFilters > .mainMenuFilterHeading {
+  align-self: stretch;
+  text-align: center;
+  flex-shrink: 0;
+  width: auto;
+  max-width: none;
+  margin-left: calc(-1 * var(--edge-l, 0px));
+  margin-right: calc(-1 * var(--edge-r, 0px));
+  padding-left: var(--edge-l, 0px);
+  padding-right: var(--edge-r, 0px);
+  box-sizing: border-box;
+}
+
+#mainMenu .mainMenuDetailScroll > .mainMenuInfo:last-child {
+  border-bottom: 0 !important;
+}
+
+#mainMenu {
+  --nav-content-inset: var(--ui-space-md);
+  --nav-content-top: var(--ui-space-sm);
+  --nav-section-gap: var(--ui-space-md);
+  --nav-scroll-end: max(var(--nav-content-inset), var(--ui-space-lg));
+}
+
+#mainMenu
+  .mainMenuFrame
+  :is(
+    .commonSubtabs,
+    .mainMenuSettings > .mainMenuTabs) {
+  display: grid !important;
+  grid-template-columns: none !important;
+  grid-template-rows: auto !important;
+
+  grid-auto-flow: column !important;
+  grid-auto-columns: minmax(0, 1fr) !important;
+
+  align-items: stretch !important;
+  align-content: center !important;
+  gap: var(--secondary-tabs-gap, 0px) !important;
+
+  padding: var(--secondary-tabs-padding, 0px) !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+
+  background: var(--secondary-tabs-surface, var(--ui-surface-card)) !important;
+  box-shadow: none !important;
+  box-sizing: border-box;
+}
+
+#mainMenu
+  .mainMenuFrame
+  :is(
+    .commonSubtabs,
+    .mainMenuSettings > .mainMenuTabs)
+  > button {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  flex: none !important;
+
+  height: var(--secondary-tabs-button-height, calc(var(--secondary-tab-height, 34px) + 6px)) !important;
+  min-height: var(--secondary-tabs-button-height, calc(var(--secondary-tab-height, 34px) + 6px)) !important;
+
+  max-height: none !important;
+  padding: var(--ui-space-xs) var(--ui-space-6) !important;
+  margin: 0 !important;
+  align-self: stretch !important;
+
+  border: var(--secondary-tabs-border, 0) !important;
+  border-right: var(--section-divider-width) solid var(--section-divider) !important;
+  border-bottom: var(--section-divider-width) solid var(--section-divider) !important;
+  border-radius: var(--secondary-tabs-radius, 0px) !important;
+  box-shadow: none !important;
+
+  box-sizing: border-box;
+  background: linear-gradient(var(--ui-button-top), var(--ui-button-bottom)) !important;
+  color: var(--ui-text);
+
+  transition:
+    filter 0.12s ease,
+    color 0.12s ease !important;
+  transform: none !important;
+}
+
+#mainMenu
+  .mainMenuFrame
+  :is(
+    .commonSubtabs,
+    .mainMenuSettings > .mainMenuTabs)
+  > button:not(.active):not(:disabled):hover:where(:not([aria-disabled='true'])) {
+  background: var(--ui-secondary-hover-background) !important;
+  color: #fff !important;
+}
+
+#mainMenu
+  .mainMenuFrame
+  :is(
+    .commonSubtabs,
+    .mainMenuSettings > .mainMenuTabs)
+  > button.active {
+  background: linear-gradient(var(--legacy-hud-blue-top, var(--ui-blue-top)), var(--legacy-hud-blue-bottom, var(--ui-blue-bottom))) !important;
+  color: #fff !important;
+  border-color: var(--secondary-tabs-active-edge, var(--legacy-hud-line, var(--ui-line))) !important;
+}
+
+#mainMenu
+  .mainMenuFrame
+  :is(
+    .commonSubtabs,
+    .mainMenuSettings > .mainMenuTabs)
+  > button:last-child {
+  border-right-width: var(--secondary-tabs-last-edge-width, 0px) !important;
+}
+
+#mainMenu .mainMenuSplit > .mainMenuBrowser {
+  padding-top: var(--nav-section-gap);
+}
+
+#mainMenu .mainMenuFrame .mainMenuBrowser > .commonSubtabs {
+  --secondary-tabs-padding: 0;
+  --secondary-tabs-surface: transparent;
+  --secondary-tabs-gap: 7px;
+  --secondary-tabs-border: 1px solid var(--legacy-hud-line, #555e66);
+  --secondary-tabs-radius: var(--button-radius);
+  --secondary-tabs-active-edge: var(--legacy-hud-blue-edge, #5796ed);
+  --secondary-tabs-last-edge-width: 1px;
+  --secondary-tabs-button-height: var(--secondary-tab-height, 34px);
+  align-self: stretch;
+  width: 100%;
+  min-width: 0;
+}
+
+@media (max-width: 850px) {
+  #mainMenu {
+    --nav-content-inset: 10px;
+    --nav-content-top: 6px;
+  }
+}
+
+@media (max-width: 570px) {
+  #mainMenu {
+    --nav-content-inset: 6px;
+    --nav-section-gap: 8px;
+  }
+
+  #mainMenu
+    .mainMenuFrame
+    .commonSubtabs:has(> button:nth-child(4)) {
+    grid-auto-flow: row !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  #mainMenu
+    .mainMenuFrame
+    :is(
+      .commonSubtabs,
+      .mainMenuSettings > .mainMenuTabs)
+    > button {
+    height: auto !important;
+    min-height: 34px !important;
+    white-space: normal;
+    overflow-wrap: normal;
+  }
+}
+
+#mainMenu .mainMenuOther > :is(#page-stats, #page-store, #page-leaderboard, #page-clans):not([hidden]) {
+  display: flex !important;
+  flex-direction: column !important;
+  position: static !important;
+  gap: 0 !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: 100% !important;
+  overflow: hidden !important;
+}
+
+#mainMenu
+  .mainMenuOther
+  > :is(#page-stats, #page-store, #page-leaderboard, #page-clans)
+  > :is(.sectionTopTabs, .profileTabs, .leaderboardFilters) {
+  flex: 0 0 auto !important;
+  position: relative;
+  top: auto;
+  width: 100%;
+  margin: 0 !important;
+}
+
+#mainMenu .mainMenuOther > #page-store > .shopCategoryHeader {
+  width: 100%;
+  margin: 0 !important;
+  align-self: stretch;
+}
+
+#mainMenu
+  .mainMenuOther
+  > :is(#page-stats, #page-store, #page-leaderboard, #page-clans)
+  > :is(.profileContent, .shop-content, .leaderboardContent) {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  scrollbar-gutter: stable !important;
+  align-content: start;
+  padding: var(--nav-content-top) var(--nav-content-inset) var(--nav-scroll-end) !important;
+  scroll-padding-block-end: var(--nav-scroll-end);
+}
+
+#mainMenu .mainMenuSettings > .mainMenuSettingsrows {
+  padding: 0 0 var(--nav-scroll-end) !important;
+  scroll-padding-block-end: var(--nav-scroll-end);
+}
+
+#mainMenu
+  .mainMenuFrame
+  > .mainMenuMain:has(> .mainMenuOther:not([hidden]), > .mainMenuSettings:not([hidden])) {
+  border-left: 0 !important;
+  border-right: 0 !important;
+  border-top: 0 !important;
+  box-sizing: border-box !important;
+}
+
+#mainMenu .mainMenuMain > .mainMenuOther:not([hidden]) {
+  padding: 0 !important;
+  overflow: hidden !important;
+  scrollbar-gutter: auto !important;
+  scrollbar-width: none !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+#mainMenu .mainMenuMain > .mainMenuOther:not([hidden])::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+#mainMenu .mainMenuOther > :is(#page-stats, #page-store, #page-leaderboard, #page-clans):not([hidden]) {
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  scrollbar-width: none !important;
+}
+
+#mainMenu
+  .mainMenuOther
+  > :is(#page-stats, #page-store, #page-leaderboard, #page-clans)
+  > :is(.sectionTopTabs, .profileTabs, .leaderboardFilters),
+#mainMenu .mainMenuSettings > .mainMenuTabs {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  align-self: stretch !important;
+  margin: 0 !important;
+  flex-shrink: 0 !important;
+}
+
+#mainMenu :is(.mainMenuButtonLabel, .mainMenuSettingsTabLabel, .leaderboardTabLabel) {
+  min-width: 0;
+  text-align: center;
+  line-height: 1.25;
+  overflow-wrap: normal;
+}
+
+#mainMenu .mainMenuFilters > .serverDirectoryRefreshNote:empty { display: none; }
+#mainMenu .mainMenuFilters > .serverDirectoryRefreshNote {
+  margin: auto 0 0;
+
+  padding: var(--ui-space-md) 0 var(--ui-space-2);
+
+  flex: none;
+
+  grid-column: 1/-1;
+
+  color: var(--ui-text-muted);
+  font-size: var(--type-caption);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+
+  overflow-wrap: normal;
+}
+
+@media (max-width: 570px) {
+  #mainMenu .mainMenuFilters > .serverDirectoryRefreshNote {
+    margin: 0;
+    padding: var(--ui-space-6) 0;
+    font-size: var(--type-caption);
+  }
+}
+
+/* Ідентичні ширина, треки, відступи та межі двох навігаційних рядів. */
+#mainMenu .mainMenuFrame .mainMenuSettings > .mainMenuTabs {
+  grid-template-columns: var(--menu-nav-columns) !important;
+  grid-auto-flow: row !important;
+  gap: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-inline: 0 !important;
+}
+#mainMenu .mainMenuFrame > .mainMenuMain > .mainMenuSettings {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  overflow: hidden !important;
+  scrollbar-gutter: auto !important;
+}
+
+
+#mainMenu .mainMenuSectionState {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  background: none;
+  box-sizing: border-box;
+  padding: var(--ui-space-lg);
+}
+#mainMenu .mainMenuSectionState[hidden] {
+  display: none;
+}
+#mainMenu .mainMenuSectionState > .uiState {
+  max-width: 420px;
+  margin: auto;
+}
+
+#mainMenu
+  .mainMenuMain:has(> .mainMenuSectionState:not([hidden]))
+  > :is(.mainMenuPlay, .mainMenuSettings, .mainMenuOther) {
+  visibility: hidden;
+}
+
+/* V149: підписи переносяться без виходу зі спільної комірки навігації. */
+#mainMenu .mainMenuFrame :is(.commonSubtabs, .mainMenuSettings > .mainMenuTabs) > button {
+  font-size: var(--type-label);
+  font-stretch: 80%;
+  line-height: 1.25;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  height: auto !important;
+  min-height: var(--secondary-tabs-button-height, 40px) !important;
+}
+#mainMenu .mainMenuFrame :is(.commonSubtabs, .mainMenuSettings > .mainMenuTabs) > button > :not(svg, img) {
+  min-width: 0;
+  max-width: 100%;
+}
+
+
+/* V187: два верхні рядки розділу гри мають однакові вертикальні розміри в трьох колонках ПК; складені мобільні панелі зберігають потік. 
+*/
+#mainMenu .mainMenuSplit > .mainMenuDetails .mainMenuDetailHeading {
+  text-align: center;
+}
+@media (width > 760px) {
+  #mainMenu .mainMenuPlay > .mainMenuSplit {
+    --play-header-row: var(--menu-secondary-height);
+    --play-detail-title-row: max(var(--ui-control-height), 36px);
+    --play-row-gap: var(--ui-space-6);
+  }
+  #mainMenu .mainMenuSplit > :is(.mainMenuFilters, .mainMenuBrowser),
+  #mainMenu .mainMenuSplit > .mainMenuDetails > .mainMenuDetailScroll {
+    padding-top: var(--nav-section-gap);
+    row-gap: var(--play-row-gap);
+  }
+  #mainMenu .mainMenuSplit > .mainMenuFilters > .mainMenuFilterHeading,
+  #mainMenu .mainMenuSplit > .mainMenuDetails > .mainMenuDetailScroll > .mainMenuDetailHeading:first-child {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: var(--play-header-row);
+    flex: none;
+    margin-block: 0;
+    padding-block: 0;
+  }
+  #mainMenu .mainMenuSplit > .mainMenuDetails .serverBrowserMapHeading {
+    min-height: var(--play-detail-title-row);
+    align-items: center;
+  }
+  #mainMenu .mainMenuSplit > .mainMenuDetails .serverBrowserMapHeading > h2 {
+    margin-block: 0;
+  }
+}
+
+/* Суцільні вкладки профілю, кланів та налаштувань: один власник кожної межі.
+   Відокремлені кнопки каталогу серверів (.mainMenuBrowser) не змінюємо. */
+#mainMenu .mainMenuFrame :is(.mainMenuSettings > .mainMenuTabs, .mainMenuOther > .page > .profileTabs, .mainMenuOther > .page > .sectionTopTabs) {
+  --secondary-tabs-button-height: var(--menu-secondary-height);
+  background: linear-gradient(var(--ui-button-top), var(--ui-button-bottom)) !important;
+  border: 0 !important;
+  border-bottom: var(--section-divider-width) solid var(--section-divider) !important;
+  padding: 0 !important;
+  gap: 0 !important;
+}
+#mainMenu .mainMenuFrame :is(.mainMenuSettings > .mainMenuTabs, .mainMenuOther > .page > .profileTabs, .mainMenuOther > .page > .sectionTopTabs) > button {
+  min-height: var(--secondary-tabs-button-height) !important;
+  height: auto !important;
+  text-transform: uppercase;
+  border: 0 !important;
+  /* Незмінна симетрична ширина меж — центр кнопки не залежить від активності. */
+  border-inline: var(--section-divider-width) solid transparent !important;
+  border-radius: 0 !important;
+}
+#mainMenu .mainMenuFrame :is(.mainMenuSettings > .mainMenuTabs, .mainMenuOther > .page > .profileTabs, .mainMenuOther > .page > .sectionTopTabs) > button:not(.active):hover:where(:not(:disabled, [aria-disabled='true'])) {
+  background: var(--ui-secondary-hover-background) !important;
+}
+#mainMenu .mainMenuFrame :is(.mainMenuSettings > .mainMenuTabs, .mainMenuOther > .page > .profileTabs, .mainMenuOther > .page > .sectionTopTabs) > button + button {
+  border-inline-start-color: var(--section-divider) !important;
+}
+#mainMenu .mainMenuFrame :is(.mainMenuSettings > .mainMenuTabs, .mainMenuOther > .page > .profileTabs, .mainMenuOther > .page > .sectionTopTabs) > :is(button.active, button.active + button) {
+  border-inline-start-color: transparent !important;
+}
+@media (max-width: 760px) {
+  #mainMenu .mainMenuFrame .mainMenuSettings > .mainMenuTabs > button:nth-child(3n + 1) { border-inline-start-color: transparent !important; }
+  #mainMenu .mainMenuFrame .mainMenuSettings > .mainMenuTabs > button:nth-child(n + 4) { border-top: var(--section-divider-width) solid var(--section-divider) !important; }
+}
+@media (max-width: 1080px) {
+  :root[data-large-text='on'] #mainMenu .mainMenuFrame .mainMenuSettings > .mainMenuTabs > button:nth-child(3n + 1) { border-inline-start-color: transparent !important; }
+  :root[data-large-text='on'] #mainMenu .mainMenuFrame .mainMenuSettings > .mainMenuTabs > button:nth-child(n + 4) { border-top: var(--section-divider-width) solid var(--section-divider) !important; }
+}
+@media (max-width: 570px) {
+  #mainMenu .mainMenuFrame .mainMenuOther > .page > .sectionTopTabs:has(> button:nth-child(4)) > button:nth-child(2n + 1) { border-inline-start-color: transparent !important; }
+  #mainMenu .mainMenuFrame .mainMenuOther > .page > .sectionTopTabs:has(> button:nth-child(4)) > button:nth-child(n + 3) { border-top: var(--section-divider-width) solid var(--section-divider) !important; }
+}
+
+/* V335: активне забарвлення вкладки змінюється одразу, а не разом із вмістом. */
+#mainMenu :is(.menuTop, .mainMenuNav, .mainMenuTabs, .commonSubtabs, .sectionTopTabs, .profileTabs, .menuSectionToolbar),
+#mainMenu :is(.mainMenuNav, .mainMenuTabs, .commonSubtabs, .sectionTopTabs, .profileTabs, .menuSectionToolbar) button,
+#weaponStudioLayer :is(.studioHead, .studioShelfHead, .studioTabs),
+#weaponStudioLayer :is(.studioHead, .studioShelfHead, .studioTabs) button {
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+  translate: none !important;
+}
+
+/* Режими: нерухомі комірки з одним спільним рухомим активним фоном.
+   Підкладка не бере участь у розкладці й не перехоплює кліки. */
+#mainMenu .mainMenuPlay .mainMenuSplit > .mainMenuFilters {
+  position: relative;
+  isolation: isolate;
+  padding: 0 !important;
+  gap: 0 !important;
+  margin: 0;
+  align-items: stretch;
+  --edge-l: 0px;
+  --edge-r: 0px;
+}
+#mainMenu .mainMenuPlay .mainMenuSplit > .mainMenuFilters[data-mode-highlight] {
+  --mode-active-background: transparent;
+}
+#mainMenu .mainMenuPlay .mainMenuSplit > .mainMenuFilters[data-mode-highlight]::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: var(--mode-highlight-width);
+  height: var(--mode-highlight-height);
+  transform: translate(var(--mode-highlight-x), var(--mode-highlight-y));
+  background: linear-gradient(var(--ui-orange-top), var(--ui-orange-bottom));
+  pointer-events: none;
+  /* Поверх нейтральних розділювачів, але під текстом та іконками. */
+  z-index: 1;
+}
+#mainMenu .mainMenuPlay .mainMenuSplit > .mainMenuFilters[data-mode-highlight='slide']::before {
+  transition: transform .24s cubic-bezier(.25,.75,.25,1), width .24s ease, height .24s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  #mainMenu .mainMenuPlay .mainMenuSplit > .mainMenuFilters[data-mode-highlight]::before,
+  #mainMenu .mainMenuPlay .mainMenuSplit .mainMenuFilters > .mainMenuFilter::before {
+    transition: none !important;
+  }
+}
+#mainMenu .mainMenuPlay .mainMenuSplit .mainMenuFilters > .mainMenuFilterHeading {
+  margin: 0 !important;
+  border: 0 !important;
+  border-bottom: var(--section-divider-width) solid var(--section-divider) !important;
+  padding-inline: var(--ui-space-md);
+}
+#mainMenu .mainMenuPlay .mainMenuSplit .mainMenuFilters > .mainMenuFilter {
+  align-self: stretch;
+  justify-self: stretch;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  margin: 0 !important;
+  padding-inline: var(--ui-space-lg);
+  position: relative;
+  z-index: auto;
+  border: 0 !important;
+  border-bottom: var(--section-divider-width) solid var(--section-divider) !important;
+  border-radius: 0 !important;
+  background-clip: border-box !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  outline-offset: -3px;
+}
+#mainMenu .mainMenuPlay .mainMenuSplit .mainMenuFilters > .mainMenuFilter.active {
+  background: var(--mode-active-background, linear-gradient(var(--ui-orange-top), var(--ui-orange-bottom))) !important;
+  color: #fff !important;
+}
+#mainMenu .mainMenuPlay .mainMenuSplit .mainMenuFilters > .mainMenuFilter:not(.active):hover {
+  filter: none;
+  color: var(--ui-text) !important;
+}
+#mainMenu .mainMenuPlay .mainMenuSplit .mainMenuFilters > .mainMenuFilter > :is(.mainMenuIcon, .mainMenuFilterLabel) {
+  position: relative;
+  z-index: 2;
+}
+#mainMenu .mainMenuPlay .mainMenuSplit .mainMenuFilters > .mainMenuFilter > .mainMenuFilterLabel {
+  font-weight: var(--weight-bold);
+}
+/* Нейтральне світіння при наведенні під рухомим оранжевим акцентом. */
+#mainMenu .mainMenuPlay .mainMenuSplit .mainMenuFilters > .mainMenuFilter::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--ui-neutral-hover-glow);
+  opacity: 0;
+  transition: opacity var(--ui-neutral-hover-duration) ease;
+}
+@media (hover: hover) {
+  #mainMenu .mainMenuPlay .mainMenuSplit .mainMenuFilters > .mainMenuFilter:not(.active):hover:where(:not(:disabled, [aria-disabled='true']))::before {
+    opacity: 1;
+  }
+}
+#mainMenu .mainMenuPlay .mainMenuSplit .mainMenuFilters > .mainMenuFilter::after {
+  content: none;
+}
+#mainMenu .mainMenuPlay .mainMenuSplit .mainMenuFilters > .mainMenuFilter:focus-visible::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  outline: 2px solid var(--ui-blue-edge);
+  outline-offset: -2px;
+  pointer-events: none;
+  z-index: 3;
+}
+@media (max-width: 760px) {
+  #mainMenu .mainMenuPlay .mainMenuSplit .mainMenuFilters > .mainMenuFilter {
+    padding-inline: var(--ui-space-xs);
+    border-right: var(--section-divider-width) solid var(--section-divider) !important;
+  }
+}
+/* Заголовок типу бою відокремлений від останнього режиму. */
+#mainMenu .mainMenuSplit > .mainMenuFilters > .playConnectionHeading {
+  grid-column: 1 / -1;
+  margin-top: var(--ui-space-md);
+  border-top: 0;
+}
+
+/* Онлайн/офлайн: ті самі рядки, окремий рухомий акцент, без сірих плиток. */
+/* Середній розмір режимів і боїв: трохи просторіші за попередній компактний варіант. */
+@media (width > 760px) {
+  #mainMenu .mainMenuPlay .mainMenuSplit .mainMenuFilters > .mainMenuFilter {
+    min-height: calc(var(--ui-compact-height) + 4px);
+    height: auto;
+    padding-block: var(--ui-space-6);
+    gap: var(--ui-space-sm);
+    font-size: var(--type-card);
+  }
+  #mainMenu .mainMenuPlay .mainMenuSplit .mainMenuFilters > .mainMenuFilter > .mainMenuIcon {
+    width: 22px;
+    height: 22px;
+  }
+  #mainMenu .mainMenuPlay .mainMenuSplit > .mainMenuFilters > .mainMenuFilterHeading {
+    min-height: calc(var(--ui-compact-height) + 4px);
+  }
+}
+/* Нативна межа одного власника: без дробового псевдоелемента й зсуву іконок.
+   Прозорі симетричні межі резервуються для кожної кнопки незалежно від стану. */
+#mainMenu .mainMenuFrame > .mainMenuNav > .mainMenuNavbtn {
+  margin: 0 !important;
+  border: 0 !important;
+  border-inline: var(--section-divider-width) solid transparent !important;
+  background-clip: border-box !important;
+  box-shadow: none !important;
+  align-self: stretch;
+  justify-self: stretch;
+}
+#mainMenu .mainMenuFrame > .mainMenuNav > .mainMenuNavbtn:not(.active) + .mainMenuNavbtn:not(.active) {
+  border-inline-start-color: var(--section-divider) !important;
+}
+#mainMenu .mainMenuFrame :is(.mainMenuSettings > .mainMenuTabs, .mainMenuOther > .page > .profileTabs, .mainMenuOther > .page > .sectionTopTabs) > button {
+  margin: 0 !important;
+  background-clip: border-box !important;
+  box-shadow: none !important;
+  align-self: stretch;
+  justify-self: stretch;
+}
+@media (max-width: 760px) {
+  #mainMenu .mainMenuFrame > .mainMenuNav > .mainMenuNavbtn:not(.active) + .mainMenuNavbtn:nth-child(4):not(.active) { border-inline-start-color: transparent !important; }
+  #mainMenu .mainMenuFrame > .mainMenuNav > .mainMenuNavbtn:nth-child(n + 4) { border-top: var(--section-divider-width) solid var(--section-divider) !important; }
+}
+@media (max-width: 1080px) {
+  :root[data-large-text='on'] #mainMenu .mainMenuFrame > .mainMenuNav > .mainMenuNavbtn:not(.active) + .mainMenuNavbtn:nth-child(4):not(.active) { border-inline-start-color: transparent !important; }
+  :root[data-large-text='on'] #mainMenu .mainMenuFrame > .mainMenuNav > .mainMenuNavbtn:nth-child(n + 4) { border-top: var(--section-divider-width) solid var(--section-divider) !important; }
+}
+
+/* Довгі локалізовані заголовки не виходять за межі колонок. */
+#mainMenu .mainMenuSplit :is(.mainMenuFilterHeading, .mainMenuDetailHeading) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+/* Іконка налаштувань зберігає пропорцію до підпису, зокрема при великому тексті. */
+#mainMenu .mainMenuFrame .mainMenuSettings > .mainMenuTabs > button .mainMenuIcon {
+  width: 1.35em;
+  height: 1.35em;
+  flex: none;
+}
+
+
+/* Спільна шапка розділу: рейтинг є еталоном для магазину, інвентарю й кланів. */
+#mainMenu .menuSectionToolbar {
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: var(--ui-action-gap);
+  padding: var(--nav-content-top) var(--nav-content-inset);
+  border-bottom: var(--section-divider-width) solid var(--section-divider);
+  background: var(--ui-surface-panel);
+  flex-shrink: 0;
+
+
+  --menu-toolbar-filter-width: 210px;
+  --menu-toolbar-field-height: max(var(--field-height), calc(var(--type-label) * 1.35 + 2 * var(--ui-space-10) + 2px));
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: calc(var(--menu-toolbar-field-height) + 2 * var(--nav-content-top) + var(--section-divider-width));
+}
+#mainMenu .menuSectionToolbar > .menuToolbarTitle {
+  align-self: center;
+  flex: 1 1 auto;
+  margin: 0;
+  min-width: 0;
+  font-size: var(--type-card);
+  font-weight: var(--weight-semibold);
+  color: var(--ui-text);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+#mainMenu .menuToolbarFilters {
+  display: flex;
+  align-items: stretch;
+  gap: var(--ui-action-gap);
+  margin-left: auto;
+  max-width: 100%;
+  min-width: 0;
+}
+#mainMenu .menuToolbarFilter,
+#mainMenu .menuToolbarFilters > :is(.gameDropdown, select) {
+  flex: 0 1 var(--menu-toolbar-filter-width);
+  width: var(--menu-toolbar-filter-width);
+  min-width: 0;
+}
+#mainMenu .menuToolbarFilter .gameDropdown {
+  width: 100%;
+}
+#mainMenu .menuToolbarSearch {
+  min-width: 0;
+  width: 100%;
+  flex: 1 1 100%;
+}
+#mainMenu .menuToolbarSearch input {
+  width: 100%;
+  min-height: var(--field-height);
+}
+#mainMenu .menuToolbarBack {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  align-self: center;
+  box-sizing: border-box;
+  min-height: var(--ui-compact-height);
+  padding: var(--ui-space-xs) var(--ui-space-md);
+  margin: 0;
+  border: 1px solid var(--ui-line-strong);
+  border-radius: var(--ui-radius);
+  background: linear-gradient(var(--ui-button-top), var(--ui-button-bottom));
+  color: var(--ui-text);
+  cursor: pointer;
+  font-size: var(--type-label);
+  font-weight: var(--weight-semibold);
+  line-height: 1.25;
+}
+@media (max-width: 620px) {
+  #mainMenu .menuToolbarFilter,
+  #mainMenu .menuToolbarFilters > :is(.gameDropdown, select) {
+    width: auto;
+    flex: 1 1 115px;
+  }
+  #mainMenu .menuToolbarFilters {
+    flex: 1 1 100%;
+    margin-left: 0;
+  }
+}

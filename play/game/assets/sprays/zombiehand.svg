@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<!-- Оригінальне графіті KUBUMIX: zombiehand. Фарбування, контури та фактура на прозорому фоні. -->
+<defs>
+<linearGradient id="paint" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#b8ef6b"/><stop offset=".42" stop-color="#b8ef6b"/><stop offset="1" stop-color="#448d4a"/></linearGradient>
+<g id="art">
+<path d="M78 247 83 199 48 174 24 119Q15 100 31 95t22 13l27 26-11-86Q67 29 82 26t19 16l14 73 5-95q1-18 17-17t15 19l-1 88 21-70q6-18 21-12t9 23l-19 77 24-40q8-15 21-6t1 25l-37 77-29 32 3 31Z" fill="url(#paint)" stroke="#60944d" stroke-width="1.5"/>
+<path d="m74 38 17 1 6 24-17 3zm54-20 16-1v28l-16-1zm52 25 14 5-7 25-14-4zm34 51 13 7-11 22-13-7z" fill="#d9eaa1" stroke="#37583b" stroke-width="3"/>
+<path d="m81 81 16 3m4 20-16 4m45-38 18 1m-20 21 18 1m24-2 16 6m-21 18 15 5" stroke="#386740" stroke-width="5" stroke-linecap="round"/>
+<path d="m92 203 14 14 14-9 19 16 19-14" fill="none" stroke="#2b603d" stroke-width="5"/>
+<path d="M82 227 92 214l18 17 17-10 18 9 18-15 2 32H78z" fill="#465e43"/>
+<path d="m90 236 11-8 12 11 15-8 14 5 14-9" stroke="#b4d16e" fill="none" stroke-width="3"/><path d="M102 151q21-24 44-8l-17 17 9 15-22 13-4-17-14 6z" fill="#773748" stroke="#d8ec9c" stroke-width="3"/><path d="M105 151l12 9m-3-17 12 9m-6 18 10 8" fill="none" stroke="#f1d3a3" stroke-width="3" stroke-linecap="round"/><path d="M91 141q-15-12-23-30M101 186q13 13 21 12m24-73 9-27M162 204l7-16" fill="none" stroke="#d7efa1" opacity=".8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+</defs>
+<g><path d="M24 62q-16-19-9-24t16 11zM231 68q4-17 14-9t-4 18zM23 197l12-14 8 17-9 9zM194 229q25-6 20 9t-20-9z" fill="#6da444" opacity=".92"/><path d="M24 62q-16-19-9-24t16 11zM231 68q4-17 14-9t-4 18zM23 197l12-14 8 17-9 9zM194 229q25-6 20 9t-20-9z" fill="none" stroke="#dcfca2" stroke-width="1.5" stroke-linejoin="round"/><g fill="#dcfca2" opacity=".9"><circle cx="38" cy="30" r="3"/><circle cx="224" cy="75" r="2.5"/><circle cx="19" cy="166" r="3.5"/><circle cx="210" cy="236" r="3"/><circle cx="53" cy="232" r="2"/></g></g><g transform="translate(13 13) scale(.8984375)"><use href="#art" color="#b8ef6b"/><path d="M91 125l24 10m34 2 18-8M60 151l20 24M136 119l-1-15m-30 94 22 12" stroke="#dcfca2" fill="none" stroke-width="2.4" stroke-linecap="round" opacity=".8"/></g>
+</svg>

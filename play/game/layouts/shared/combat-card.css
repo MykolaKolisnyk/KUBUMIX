@@ -1,0 +1,21 @@
+.combatCardPlayerIdentity {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 2;
+  display: grid;
+  gap: var(--ui-space-xs);
+  padding: clamp(14px, 5vh, 42px) var(--ui-space-sm) var(--ui-space-sm);
+  background: linear-gradient(transparent, #07101bd9 76%, #07101bf2);
+  text-align: center;
+  pointer-events: none;
+  color: #fff;
+  min-width: 0;
+}
+.combatCardPlayerName {
+  font-size: clamp(var(--type-subheading), 2.1vh, var(--type-title));
+  font-weight: var(--weight-bold);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  text-shadow: 0 2px 3px #000;
+}
+

@@ -1,0 +1,225 @@
+.uiState {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ui-space-md);
+  min-height: 112px;
+  width: 100%;
+  padding: var(--ui-space-md) var(--ui-space-10);
+  text-align: center;
+  color: var(--ui-text-muted);
+  line-height: 1.5;
+  font-size: var(--type-label);
+}
+
+.uiState > .uiStateIcon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  color: var(--ui-blue-text);
+  flex: none;
+}
+
+.uiState > .uiStateIcon > svg {
+  width: 40px;
+  height: 40px;
+  display: block;
+}
+
+.uiState > strong {
+  color: var(--ui-text);
+  font-size: var(--type-heading);
+  font-weight: var(--weight-bold);
+  line-height: 1.35;
+  overflow-wrap: normal;
+}
+
+.uiState > .uiStateDescription {
+  max-width: 315px;
+  color: var(--ui-text-muted);
+  font-size: var(--type-label);
+  line-height: 1.35;
+  overflow-wrap: normal;
+}
+
+.uiState[data-kind='loading'] .uiStateIcon {
+  color: var(--ui-blue-text);
+}
+
+.uiState[data-kind='loading'] .uiStateIcon svg {
+  animation: uiStateSpin 1.1s linear infinite;
+}
+
+.uiState[data-kind='error'] .uiStateIcon,
+.uiState[data-kind='offline'] .uiStateIcon {
+  color: #ff7777;
+}
+.uiState[data-kind='warning'] .uiStateIcon {
+  color: #f0ad62;
+}
+
+.uiState[data-kind='success'] .uiStateIcon {
+  color: #72d49f;
+}
+
+.uiState .uiStateAction {
+  margin-top: var(--ui-space-2);
+  max-width: 100%;
+  width: auto !important;
+  box-sizing: border-box;
+  font-size: var(--type-label);
+  padding: var(--ui-space-sm) var(--ui-space-14);
+  white-space: normal;
+}
+
+.uiState.uiStateCompact {
+  min-height: 92px;
+  padding: var(--ui-space-md) var(--ui-space-sm);
+  gap: var(--ui-space-6);
+}
+
+.uiStateCompact > .uiStateIcon {
+  width: 34px;
+  height: 34px;
+}
+
+.uiStateCompact > .uiStateIcon > svg {
+  width: 26px;
+  height: 26px;
+}
+
+.uiStateCompact > strong {
+  font-size: var(--type-label);
+}
+
+.uiStateCompact > .uiStateDescription {
+  font-size: var(--type-caption);
+}
+
+.inlineState > svg {
+  width: 16px;
+  height: 16px;
+  vertical-align: -3px;
+  margin-right: var(--ui-space-6);
+  color: var(--ui-text-muted);
+}
+
+.inlineState[data-kind='loading'] > svg {
+  animation: uiStateSpin 1.1s linear infinite;
+  color: var(--ui-blue-text);
+}
+
+.inlineState[data-kind='warning'],
+.inlineState[data-kind='warning'] > svg {
+  color: var(--ui-orange-text);
+}
+
+.inlineState[data-kind='error'] > svg {
+  color: #ff7777;
+}
+
+.inlineState[data-kind='success'] > svg {
+  color: #72d49f;
+}
+
+.inlineState:empty {
+  display: none;
+}
+
+@keyframes uiStateSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uiState[data-kind='loading'] .uiStateIcon svg,
+  .inlineState[data-kind='loading'] > svg {
+    animation: none;
+  }
+}
+
+
+.uiState > strong,
+.uiState > .uiStateDescription {
+  margin: 0;
+  letter-spacing: 0;
+  word-spacing: normal;
+}
+
+.uiState.uiStateBrandLoading {
+  --section-loading-size: clamp(80px, 20vh, 120px);
+  gap: 0;
+  min-height: calc(var(--section-loading-size) + 16px);
+  padding: 8px;
+}
+.uiLoadingIcon {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 120px;
+  height: 120px;
+  color: #fff;
+  vertical-align: middle;
+}
+.uiState.uiStateBrandLoading > .uiLoadingIcon {
+  width: var(--section-loading-size);
+  height: var(--section-loading-size);
+  color: #fff;
+}
+.uiLoadingIcon.uiLoadingInlineIcon {
+  width: 24px;
+  height: 24px;
+}
+.uiLoadingInlineIcon .uiStateBrandLogo {
+  width: 18px;
+  max-height: 18px;
+}
+.uiLoadingInlineIcon .uiStateBrandRing {
+  border-width: 1px;
+}
+.uiLoadingAccessibleLabel {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.uiStateBrandLogo {
+  display: block;
+  width: 78%;
+  height: auto;
+  max-height: 78%;
+  object-fit: contain;
+  /* Знак героя зберігає синє та помаранчеве підсвічення; обертається лише кільце. */
+  filter: none;
+}
+.uiStateBrandRing {
+  position: absolute;
+  inset: 0;
+  border: 2px solid rgba(255, 255, 255, 0.17);
+  border-top-color: #fff;
+  border-right-color: #fff;
+  border-radius: 50%;
+  box-sizing: border-box;
+  animation: uiStateSpin 1.15s linear infinite;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .uiStateBrandRing {
+    animation: none;
+  }
+}
+
+
+/* Порожні/ще не декодовані мініатюри займають місце без піктограми помилки браузера. */
+img[data-equipment-icon-state='pending'],
+img[data-equipment-icon-state='failed'] {
+  visibility: hidden !important;
+}

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<!-- Оригінальне графіті KUBUMIX: grenade. Фарбування, контури та фактура на прозорому фоні. -->
+<defs>
+<linearGradient id="paint" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#b4d872"/><stop offset=".42" stop-color="#b4d872"/><stop offset="1" stop-color="#4b8748"/></linearGradient>
+<g id="art">
+<path d="m103 47 5-30 63-3 17 13-8 22-38-3-10 27h-33z" fill="#384e43" stroke="#a9c1a0" stroke-width="3"/>
+<path d="m174 29 28-18 26 18-7 21-28 6-14-12z" fill="none" stroke="#d2dcca" stroke-width="9"/>
+<path d="M81 58h88l34 31 19 64-17 51-47 36h-51l-47-36-17-51 19-64Z" fill="#52683b"/>
+<path d="M85 67h78l32 29 17 57-16 45-42 33h-43l-42-33-16-45 17-57Z" fill="url(#paint)"/>
+<path d="m72 97 23-20 19 6-1 36-45-3zm53-15 32-7 30 25-6 19-55 2zm-65 48 48 2-2 39-46-7zm63 2 65-2 14 28-17 15-62-1zm-52 53 35-1 4 38-34-25zm54 0h51l14 14-35 24-30 1z" fill="#395c35" stroke="#b0d66d" stroke-width="3"/>
+<path d="m83 101 14-11v17H78zM134 91l18-7 18 15h-36zm-63 47 19 2-1 16-16-2zm59 4h44l8 11h-52z" fill="#c6e78b"/>
+<path d="M99 69h54M70 120l42 3m11 49h59M97 212l18 11m62-15-17 15" fill="none" stroke="#d1e9a4" opacity=".8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+</defs>
+<g><path d="M20 78l15-14 6 15-11 13zM232 112l15-8-4 21-13 5zM19 204l18-8-3 19zM232 228l12-21 4 16z" fill="#668b54" opacity=".92"/><path d="M20 78l15-14 6 15-11 13zM232 112l15-8-4 21-13 5zM19 204l18-8-3 19zM232 228l12-21 4 16z" fill="none" stroke="#d4e89d" stroke-width="1.5" stroke-linejoin="round"/><g fill="#d4e89d" opacity=".9"><circle cx="38" cy="30" r="3"/><circle cx="224" cy="75" r="2.5"/><circle cx="19" cy="166" r="3.5"/><circle cx="210" cy="236" r="3"/><circle cx="53" cy="232" r="2"/></g></g><g transform="translate(13 13) scale(.8984375)"><use href="#art" color="#b4d872"/><path d="M79 108l30 1m22-9 34-2M70 154l32 4m28 4h46M114 200l5 17" stroke="#d4e89d" fill="none" stroke-width="2.4" stroke-linecap="round" opacity=".8"/></g>
+</svg>

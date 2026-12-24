@@ -1,0 +1,619 @@
+/* Заставки завантаження: єдині правила для всіх елементів екрана. */
+#bootScreen {
+  /* Один шар затемнення; стартовий екран залишає світлішим верх і сцену бою. */
+  --wallpaper-shade: linear-gradient(to bottom, rgba(8,18,29,.10) 0%, rgba(8,18,29,.10) 70%, rgba(9,18,28,.46) 84%, rgba(9,18,28,.94) 100%);
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  background: #000; /* Єдине зображення — у loadingWallpaperScene. */
+  color: #fff;
+  font-size: var(--type-body);
+  font-weight: var(--weight-medium);
+  line-height: normal;
+  font-style: normal;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  transition: opacity 0.26s ease;
+  opacity: 1;
+  letter-spacing: 0;
+}
+
+#bootScreen[hidden],
+#bootScreen [hidden] {
+  display: none !important;
+}
+
+#loadingScreenContent {
+  --loading-edge: clamp(14px, 3.33vw, 96px);
+  --loading-bottom: clamp(16px, 4.17dvh, 66px);
+  /* Відступ вимірюється від верхнього краю смуги, а не від низу. */
+  --loading-rail-height: clamp(7px, .95dvh, 15px);
+  --loading-footer-gap: clamp(8px, 1.05dvh, 12px);
+  position: absolute;
+  inset: 0;
+  text-align: center;
+  color: #fff;
+  box-sizing: border-box;
+  background: none;
+  border: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+#loadingScreenContent .loadingLogo {
+  display: block;
+  /* Повна HD-емблема: зберігаємо співвідношення сторін та місце для прогресу. */
+  width: clamp(256px, 72vh, 740px);
+  height: auto;
+  max-width: min(78vw, 960px);
+  object-fit: contain;
+  margin: 0;
+  filter: drop-shadow(0 5px 12px #000a);
+}
+
+#bootScreen:not([hidden]) {
+  animation: fadeIn 0.23s ease both;
+}
+
+#bootScreen.bootFading {
+  animation: none;
+  opacity: 0;
+  pointer-events: auto;
+}
+
+#bootScreen:not([data-phase='loading']) #loadingScreenContent {
+  display: none !important;
+}
+
+#bootScreen .loadingBrand {
+  display: grid;
+  justify-items: center;
+  gap: clamp(4px, 1vh, 12px);
+  max-width: 94vw;
+  text-align: center;
+}
+
+#bootScreen[data-phase='loading'] #loadingScreenContent {
+  animation: fadeIn 0.34s ease both;
+}
+#loadingScreenContent :is(#bootOffline, #bootReady) {
+  background: var(--ui-orange);
+  color: #fff;
+  border: 1px solid var(--ui-orange-edge);
+  padding: var(--ui-space-10) var(--ui-space-18);
+  margin-top: var(--ui-space-14);
+  font-weight: var(--weight-bold);
+}
+
+/* Картки поверх фонового зображення; розкладка незмінна. */
+#accountGate > .accCard,
+#legalPanel > .legalShell {
+  position: relative;
+  z-index: 1;
+}
+
+#bootScreen > #loadingScreenContent {
+  z-index: 1; /* Початкова абсолютна розкладка залишилася незмінною. */
+}
+
+/* Безперервна заставка: фон і прогрес з’являються лише після завершення інтро. */
+html[data-session-start] #accountGate {
+  visibility: hidden;
+  pointer-events: none;
+}
+#bootScreen[data-initial-load]:not(.bootFading) {
+  animation: none;
+  opacity: 1;
+}
+#bootScreen[data-initial-load] > .loadingWallpaperScene {
+  transition-duration: .85s;
+}
+#bootScreen[data-initial-load]:not([data-intro-complete]):not([data-failed]) > .loadingWallpaperScene {
+  opacity: 0;
+  transition: none;
+}
+#bootScreen[data-initial-load] #loadingScreenContent {
+  animation: none;
+}
+#bootScreen[data-initial-load][data-phase='intro'] #loadingScreenContent {
+  display: grid !important;
+  visibility: visible;
+}
+
+/* На чорному інтро емблема залишається по центру.
+   Після проявлення фону переносимо її в небо, не закриваючи бійців.
+   Позиціонування батьківського блока не конфліктує з анімацією самого зображення. */
+#bootScreen[data-initial-load] #loadingScreenContent:not(.matchEquipmentPreviews) .loadingBrand {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  transition: top .85s ease-in-out, transform .85s ease-in-out;
+}
+#bootScreen[data-initial-load] #loadingScreenContent:not(.matchEquipmentPreviews) .loadingLogo {
+  transition: width .85s ease-in-out;
+}
+#bootScreen[data-initial-load][data-phase='loading'] #loadingScreenContent:not(.matchEquipmentPreviews) .loadingBrand {
+  top: clamp(20px, 5dvh, 96px);
+  transform: translate(-50%, 0);
+}
+#bootScreen[data-initial-load][data-phase='loading'] #loadingScreenContent:not(.matchEquipmentPreviews) .loadingLogo {
+  width: min(32vw, 44dvh, clamp(470px, 44dvh, 740px));
+  max-width: none;
+}
+/* У вузькому вертикальному вікні емблема розташована над полем бою. */
+@media (max-width: 720px) and (orientation: portrait) {
+  #bootScreen[data-initial-load][data-phase='loading'] #loadingScreenContent:not(.matchEquipmentPreviews) .loadingBrand {
+    top: clamp(24px, 6vh, 58px);
+  }
+  #bootScreen[data-initial-load][data-phase='loading'] #loadingScreenContent:not(.matchEquipmentPreviews) .loadingLogo {
+    width: min(66vw, 38dvh, 350px);
+  }
+}
+#bootScreen[data-initial-load][data-phase='intro'] .loadingLogo {
+  opacity: 0;
+  transform: scale(.38);
+}
+#bootScreen[data-initial-load][data-phase='intro'].bootIntroPlaying .loadingLogo {
+  animation: bootLogoGrowAnimation 1.8s cubic-bezier(.42,0,.25,1) both;
+}
+@keyframes bootLogoGrowAnimation {
+  from { opacity: 0; transform: scale(.38); }
+  to { opacity: 1; transform: scale(1); }
+}
+#bootScreen[data-initial-load] :is(.loadingFooter, .loadRail) {
+  opacity: 1;
+  transition: opacity .85s ease-in-out;
+}
+#bootScreen[data-initial-load]:not([data-intro-complete]):not([data-failed]) :is(.loadingFooter, .loadRail) {
+  opacity: 0;
+  pointer-events: none;
+  transition: none;
+}
+#bootScreen[data-initial-load][data-failed='true'] > .loadingWallpaperScene {
+  transition: none;
+}
+/* Усі заставки мають одну сцену й один псевдоелемент затемнення.
+   Заставки завантаження та входу мають затемнення; меню і документи — без нього.
+   Бойові налаштування залишаються поверх реального бою. */
+#accountGate,
+#legalPanel,
+#mainMenu:not(.battleSettingsView) {
+  background: #101820;
+}
+.loadingWallpaperScene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity .30s ease-in-out;
+}
+.loadingWallpaperScene[data-wallpaper-ready] {
+  opacity: 1;
+}
+.loadingWallpaperScene > .loadingWallpaperImage {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+}
+/* Плавний паралакс: 8px запасу для максимального зміщення 6px/4.5px.
+   Лише зображення рухається; затемнення, логотип і меню не змінюють координати. */
+@media (any-hover: hover) and (prefers-reduced-motion: no-preference) {
+  html:not([data-wallpaper-effects-off]) .loadingWallpaperScene:not([data-wallpaper-static]) > .loadingWallpaperImage {
+    inset: -8px;
+    width: calc(100% + 16px);
+    height: calc(100% + 16px);
+    transform: translate3d(var(--wallpaper-pan-x, 0px), var(--wallpaper-pan-y, 0px), 0);
+    transition: transform .48s cubic-bezier(.2,.75,.25,1);
+  }
+}
+/* Вузькі екрани: зберігаємо персонажа на окремому фоні блокування. */
+@media (max-aspect-ratio: 4/3) {
+  .loadingWallpaperScene[data-wallpaper-kind='ban'] > .loadingWallpaperImage {
+    object-position: 12% center;
+  }
+}
+:is(#bootScreen, #accountGate, #welcomePanel .welcomeArtwork) > .loadingWallpaperScene::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--wallpaper-shade, rgba(0, 0, 0, .32));
+}
+/* Притемнений центр зберігає контраст підказок серверного завантаження. */
+#bootScreen.mapLoad {
+  --wallpaper-shade: linear-gradient(to bottom, rgba(8,18,29,.20) 0%, rgba(8,18,29,.40) 40%, rgba(8,18,29,.48) 79%, rgba(9,18,28,.88) 100%);
+}
+#mainMenu.battleSettingsView > .loadingWallpaperScene {
+  display: none;
+}
+#loadingScreenContent.matchEquipmentPreviews {
+  --match-side-pad: clamp(14px, 4vw, 64px);
+  --key-height: clamp(36px, 6.2vh, 66px);
+  --key-gap: clamp(6px, 1.15vh, 12px);
+  --key-text: clamp(12px, 1.03vw, 16px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: clamp(10px, 1.6vh, 18px);
+  padding: clamp(12px, 2.2vh, 28px) 0 calc(var(--loading-bottom) + var(--loading-rail-height) + var(--loading-footer-gap));
+  overflow: hidden;
+  text-align: left;
+}
+
+#loadingScreenContent.matchEquipmentPreviews .loadGuide {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: min(calc(100% - 2 * var(--match-side-pad)), 1480px);
+  max-width: none;
+  max-height: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr) minmax(0, 1fr) minmax(0, .72fr);
+  align-items: start;
+  align-content: safe center;
+  gap: clamp(10px, 1.6vw, 26px);
+  padding: 2px 5px 8px;
+  margin: 0;
+  /* Підказки не повинні створювати горизонтальну смугу над прогресом.
+     Вертикальне прокручування доступне у вузьких/низьких вікнах. */
+  overflow-x: hidden;
+  overflow-y: auto;
+  min-width: 0;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.loadingGuideGroup {
+  min-width: 0;
+  display: grid;
+  gap: var(--key-gap);
+  align-content: start;
+}
+
+.loadingGuideKeyGrid {
+  display: grid;
+  gap: var(--key-gap);
+  align-items: start;
+}
+
+.loadingGuideMovementKeys,
+.loadingGuideUtilityKeys {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.loadingGuideMovementExtra,
+.loadingGuideMatchKeys,
+.loadingGuideMouseButtons {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.loadingGuideMovementSpace,
+.loadingGuideMouseLook {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.loadingGuideSlots {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 8px 0;
+}
+
+.loadingGuideKeyTile {
+  /* Розмір напису залежить від власної плитки, а не лише від екрана. */
+  container-type: inline-size;
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  text-align: center;
+}
+
+#loadingScreenContent.matchEquipmentPreviews .loadGuide .loadingGuideKeycap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 100px);
+  max-width: none;
+  min-height: var(--key-height);
+  height: var(--key-height);
+  border: 1px solid #e5edf3;
+  border-bottom: 4px solid #8c9faa;
+  border-radius: 0;
+  padding: 3px 6px;
+  background: linear-gradient(180deg, #f8fbfd, #d9e4eb);
+  box-shadow: 0 3px 0 #06101888;
+  font-size: clamp(17px, 2.05vh, 24px);
+  font-weight: var(--weight-semibold);
+  color: #142331;
+  font-family: inherit;
+  line-height: 1;
+  text-align: center;
+  overflow-wrap: normal;
+  box-sizing: border-box;
+  font-style: normal;
+  text-shadow: none;
+  min-width: 0;
+}
+
+#loadingScreenContent.matchEquipmentPreviews .loadGuide .loadingGuideWideKey {
+  font-size: clamp(12px, 1.5vh, 17px);
+}
+
+.loadingGuideLabel {
+  color: var(--ui-text);
+  font-size: var(--key-text);
+  font-size: min(var(--key-text), max(11px, 13.5cqi));
+  font-weight: var(--weight-semibold);
+  font-stretch: 80%;
+  line-height: 1.25;
+  /* Зберігаємо цілі слова; вузькі вікна використовують менше колонок. */
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+  min-height: 1.25em;
+  display: block;
+}
+
+/* Довгі слова та вузькі п'ять слотів мають власний масштаб.
+   Цілі слова зберігаються без примусового розриву літер. */
+.loadingGuideSlots .loadingGuideLabel {
+  font-size: min(var(--key-text), max(11px, 18.5cqi));
+  color: var(--ui-orange-text);
+}
+.loadingGuideKeyTile[data-action='KeyR'] .loadingGuideLabel { font-size: min(var(--key-text), max(10px, 9.6cqi)); }
+.loadingGuideKeyTile[data-action='KeyE'] .loadingGuideLabel { font-size: min(var(--key-text), max(11px, 11.9cqi)); }
+
+#loadingScreenContent.matchEquipmentPreviews .loadGuide .loadingGuideMouseCap {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}
+
+.loadingGuideMouse {
+  position: relative;
+  display: block;
+  width: calc(var(--key-height) * .72);
+  height: var(--key-height);
+  border: 2px solid #e9f0f6;
+  background: #ccd9e2;
+  box-sizing: border-box;
+  border-radius: 12px 12px 9px 9px;
+  overflow: hidden;
+  box-shadow: 0 3px 0 #06101888;
+}
+
+.loadingGuideMouse > i {
+  position: absolute;
+  display: block;
+  top: 0;
+  background: #f6f9fb;
+}
+
+.loadingGuideMouseLeft,
+.loadingGuideMouseRight {
+  height: 44%;
+  width: 50%;
+  border-bottom: 2px solid var(--ui-line-strong);
+}
+
+.loadingGuideMouseLeft { left: 0; border-right: 1px solid var(--ui-line-strong); }
+.loadingGuideMouseRight { right: 0; border-left: 1px solid var(--ui-line-strong); }
+.loadingGuideMouse .loadingGuideMouseWheel {
+  width: 22%;
+  height: 28%;
+  top: 8%;
+  left: 39%;
+  background: #405768;
+  border: 1px solid var(--ui-line-subtle);
+  border-radius: 5px;
+}
+
+.loadingGuideMouse[data-button='0'] .loadingGuideMouseLeft,
+.loadingGuideMouse[data-button='2'] .loadingGuideMouseRight,
+.loadingGuideMouse[data-button='1'] .loadingGuideMouseWheel {
+  background: var(--ui-orange);
+}
+
+/* Нижня панель бере участь у розмітці, посібник центрований над нею й не перекриває підказку. */
+#loadingScreenContent.matchEquipmentPreviews .loadingFooter {
+  position: static;
+  align-self: stretch;
+  flex: none;
+  margin-inline: var(--loading-edge);
+}
+
+@media (max-height: 680px) {
+  #loadingScreenContent.matchEquipmentPreviews {
+    --key-height: clamp(28px, 6.6vh, 44px);
+    --key-gap: 5px;
+    --key-text: clamp(11px, 1vw, 14px);
+    gap: 8px;
+    padding-block-start: 10px;
+  }
+  .loadingGuideKeyTile { gap: 3px; }
+  .loadingGuideSlots { padding: 5px 0; }
+}
+
+@media (max-width: 1200px) {
+  #loadingScreenContent.matchEquipmentPreviews .loadGuide {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
+    align-content: start;
+  }
+}
+
+@media (max-width: 640px) {
+  #loadingScreenContent.matchEquipmentPreviews .loadGuide {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .loadingGuideSlots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #loadingScreenContent.matchEquipmentPreviews .loadGuide .loadingGuideKeycap { width: min(100%, 74px); }
+}
+
+/* Найвужчий екран: довгі назви дій потребують ширших плиток. */
+@media (max-width: 420px) {
+  .loadingGuideUtilityKeys, .loadingGuideSlots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .loadingGuideUtilityKeys .loadingGuideBlank { display: none; }
+}
+
+/* Спільні розміри та окремі стилі елементів обох завантажень. */
+#loadingScreenContent .loadingBrandMark {
+  display: contents;
+}
+#loadingScreenContent.matchEquipmentPreviews .loadingBrandMark {
+  display: none;
+}
+#loadingScreenContent .loadingFooter {
+  position: absolute;
+  inset: auto var(--loading-edge) calc(var(--loading-bottom) + var(--loading-rail-height) + var(--loading-footer-gap));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--ui-space-20);
+  row-gap: 2px;
+  align-items: end;
+  text-align: left;
+  min-width: 0;
+}
+#loadingScreenContent .loadHeading {
+  position: static;
+  margin: 0;
+  color: #fff;
+  grid-column: 1;
+  grid-row: 1;
+  width: auto;
+  padding: 0;
+  font-size: clamp(18px, min(1.5vw, 2.7dvh), 43px);
+  font-weight: var(--weight-bold);
+  line-height: 1.14;
+  font-style: normal;
+  letter-spacing: -0.015em;
+  text-shadow: 0 2px 8px #000b;
+}
+#loadingScreenContent #bootText {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+  font-size: clamp(18px, min(1.5vw, 2.7dvh), 43px);
+  font-weight: var(--weight-bold);
+  line-height: 1.3;
+  color: #fff;
+  overflow: hidden;
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  text-shadow: 0 1px 5px #000b;
+}
+#loadingScreenContent #bootText > .loadingStageEntering {
+  display: block;
+  animation: loadingStageEnter .37s cubic-bezier(.2,.65,.3,1) both;
+}
+@keyframes loadingStageEnter {
+  from { opacity: .12; transform: translateX(-24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+#loadingScreenContent .loadingPercent {
+  grid-column: 2;
+  grid-row: 1;
+  color: var(--ui-orange-text);
+  align-self: end;
+  justify-self: end;
+  font-size: clamp(26px, min(2.05vw, 3.7dvh), 60px);
+  font-weight: var(--weight-heavy);
+  line-height: 1;
+  font-style: normal;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 2px 8px #0009;
+}
+/* Одна поточна фаза; загальний заголовок лишається запасним, якщо статус приховано. */
+#loadingScreenContent .loadingFooter:has(#bootText:not([hidden])) .loadHeading {
+  display: none;
+}
+#loadingScreenContent .loadRail {
+  position: absolute;
+  left: var(--loading-edge);
+  right: var(--loading-edge);
+  bottom: var(--loading-bottom);
+  width: auto;
+  height: var(--loading-rail-height);
+  flex: none;
+  border: 0;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(172, 193, 210, .30);
+  box-shadow: none;
+}
+#loadingScreenContent .loadRail i {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(to right, var(--ui-orange-bottom), var(--ui-orange-top));
+  transition: width .18s ease-out;
+  box-shadow: none;
+}
+#bootScreen[data-failed='true'] #loadingScreenContent:not(.matchEquipmentPreviews) #bootOffline {
+  position: static;
+  grid-column: 1/-1;
+  grid-row: 3;
+  justify-self: start;
+  margin: var(--ui-space-sm) 0 0;
+  min-height: 42px;
+  z-index: 2;
+}
+@media (max-width: 680px) {
+  #loadingScreenContent .loadingFooter { column-gap: var(--ui-space-md); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #bootScreen[data-initial-load] #loadingScreenContent:not(.matchEquipmentPreviews) :is(.loadingBrand, .loadingLogo) {
+    transition: none;
+  }
+  #bootScreen[data-initial-load][data-phase='intro'].bootIntroPlaying .loadingLogo {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  .loadingWallpaperScene,
+  #bootScreen[data-initial-load] > .loadingWallpaperScene,
+  #bootScreen[data-initial-load] :is(.loadingFooter, .loadRail) {
+    transition: none !important;
+  }
+  #loadingScreenContent #bootText > .loadingStageEntering { animation: none; }
+  #loadingScreenContent .loadRail i { transition: none; }
+}
+/* Підключення до бою: не замінюємо список серверів двома індикаторами. */
+.matchConnectOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  display: grid;
+  place-items: center;
+  animation: matchConnectAppear .18s ease-out both;
+  touch-action: none;
+}
+.matchConnectOverlay[hidden] { display: none !important; }
+.matchConnectOverlay > .uiLoadingIcon {
+  width: clamp(100px, 16vh, 150px);
+  height: clamp(100px, 16vh, 150px);
+}
+@keyframes matchConnectAppear { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .matchConnectOverlay { animation: none; }
+}

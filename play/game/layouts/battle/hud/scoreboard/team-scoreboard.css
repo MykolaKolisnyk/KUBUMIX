@@ -1,0 +1,453 @@
+/* Таблиця гравців і командні показники в матчі. */
+/* Таблиця рахунку команд. */
+#board {
+  position: absolute;
+  inset: 15% 20%;
+  background: rgba(var(--ui-surface-input-rgb), 0.9216);
+  border: 1px solid #a0b1b4;
+  padding: var(--ui-space-20);
+  overflow: auto;
+}
+
+#board table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--type-caption);
+}
+
+#board td,
+#board th {
+  text-align: left;
+  padding: var(--ui-space-6);
+  border-bottom: var(--section-divider-width) solid var(--section-divider);
+}
+
+@media (max-width: 760px) {
+
+  #board {
+    inset: 10%;
+  }}
+
+#hud #board {
+  border-radius: var(--panel-radius) !important;
+}
+
+#hud #board:not(.compactMatchScoreboard) {
+  background: rgba(var(--ui-surface-deep-rgb), 0.9098) !important;
+  border: 1px solid var(--ui-line-strong) !important;
+  box-shadow: 0 5px 35px #0007 !important;
+}
+
+#hud #board:not(.compactMatchScoreboard) th {
+  background: var(--ui-surface-card) !important;
+  font-size: var(--type-caption) !important;
+}
+
+@media (max-width: 700px) {
+  #hud #board {
+    max-height: 86vh !important;
+  }}
+
+#hud #board.compactMatchScoreboard {
+  width: min(1000px, 84vw);
+  max-height: 82vh;
+  zoom: calc(1 / var(--hud-scale, 1));
+  inset: 50% auto auto 50% !important;
+  transform: translate(-50%, -50%) !important;
+  /* Масштабуємо від центру екрана, зберігаючи його під час появи таблиці. */
+  transform-origin: 0 0;
+  overflow: auto !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: var(--ui-text) !important;
+  font-size: var(--type-caption) !important;
+  font-weight: var(--weight-regular) !important;
+  line-height: normal !important;
+  font-style: normal !important;
+  letter-spacing: 0 !important;
+  pointer-events: auto;
+  cursor: default;
+
+  border-radius: var(--ui-radius);
+}
+
+#board.compactMatchScoreboard .score-headTeamScoreboard {
+  border-radius: var(--card-radius);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--ui-space-md);
+  padding: var(--ui-space-10) var(--ui-space-14);
+  background: #192630e8;
+  border-bottom: 0;
+}
+
+#board.compactMatchScoreboard .score-headTeamScoreboard h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-sm);
+  font-size: var(--type-subheading);
+  font-weight: var(--weight-bold);
+  margin: 0 0 var(--ui-space-xs);
+  line-height: 1.15;
+  text-align: left;
+}
+
+#board.compactMatchScoreboard .scoreModeTitle .mainMenuIcon {
+  width: 19px;
+  height: 19px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+#board.compactMatchScoreboard .scoreModeTitle svg {
+  width: 100%;
+  height: 100%;
+}
+#board.compactMatchScoreboard .scoreLocation {
+  display: block;
+  max-width: 100%;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+#board.compactMatchScoreboard .scoreMatchTotals .scoreMatchGoal {
+  min-width: 34px;
+  text-align: center;
+  padding: var(--ui-space-xs) var(--ui-space-6);
+  background: transparent;
+  color: var(--ui-score-target);
+  border: 1px solid var(--ui-line-subtle);
+  border-radius: var(--ui-radius);
+  font-variant-numeric: tabular-nums;
+}
+
+#board.compactMatchScoreboard .score-headTeamScoreboard small,
+#board.compactMatchScoreboard .scoreboardPlayerCount {
+  font-size: var(--type-micro);
+  font-weight: var(--weight-medium);
+  color: #b6c7d5;
+}
+
+#board.compactMatchScoreboard .scoreMatchTotals {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ui-space-xs);
+  flex-wrap: wrap;
+  font-variant-numeric: tabular-nums;
+}
+
+#board.compactMatchScoreboard .scoreMatchValue {
+  font-size: var(--type-title);
+  font-weight: var(--weight-bold);
+  color: var(--teamTeamScoreboard);
+  line-height: 1.1;
+  padding: var(--ui-space-2) var(--ui-space-sm);
+  background: transparent;
+  min-width: 31px;
+  text-align: center;
+}
+
+#board.compactMatchScoreboard .scoreMatchMeta {
+  display: grid;
+  justify-items: end;
+  gap: var(--ui-space-xs);
+  min-width: 0;
+}
+
+#board.compactMatchScoreboard .scoreMatchClock {
+  font-size: var(--type-caption);
+  font-weight: var(--weight-semibold);
+  color: var(--ui-text);
+  font-variant-numeric: tabular-nums;
+}
+
+#board.compactMatchScoreboard .scoreMatchGoal:empty {
+  display: none;
+}
+
+#board.compactMatchScoreboard .score-gridTeamScoreboard {
+  --score-team-gap: 3px;
+  position: relative;
+  display: grid;
+  padding: 0;
+  margin: var(--score-team-gap) 0 0;
+  align-items: start;
+  gap: var(--score-team-gap);
+}
+
+#board.compactMatchScoreboard .score-teamTeamScoreboard {
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  min-width: 0;
+  background: transparent;
+  align-self: start;
+  border: 0;
+}
+
+#board.compactMatchScoreboard .score-teamhead {
+  display: flex;
+  align-items: center;
+  min-height: 23px;
+  padding: var(--ui-space-xs) var(--ui-space-sm);
+  gap: var(--ui-space-sm);
+  background: var(--teamTeamScoreboard);
+  text-shadow: 0 1px 2px #0008;
+  border: 0;
+  margin: 0;
+  color: #fff;
+}
+
+#board.compactMatchScoreboard .score-teamhead strong {
+  font-size: var(--type-caption);
+  font-weight: var(--weight-semibold);
+  color: #fff;
+}
+
+#board.compactMatchScoreboard .score-teamhead small {
+  color: var(--ui-text);
+  font-weight: var(--weight-medium);
+  background: rgba(var(--ui-surface-deep-rgb), 0.2902);
+  padding: var(--ui-space-2) var(--ui-space-6);
+  border-radius: var(--ui-radius);
+}
+
+#board.compactMatchScoreboard .score-teamhead b {
+  font-size: var(--type-subheading);
+  margin-left: auto;
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+}
+
+#hud #board.compactMatchScoreboard table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  background: rgba(var(--ui-surface-deep-rgb), 0.82);
+}
+
+#hud #board.compactMatchScoreboard th,
+#hud #board.compactMatchScoreboard td {
+  height: var(--scoreboard-row-height);
+  padding: 0 var(--ui-space-sm);
+  box-sizing: border-box;
+  font-size: var(--scoreboard-font-size);
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+
+#hud #board.compactMatchScoreboard th {
+  background: transparent !important;
+  color: var(--ui-text-secondary);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.025em;
+  font-size: var(--type-micro) !important;
+  white-space: normal;
+  overflow-wrap: normal;
+}
+#hud #board.compactMatchScoreboard :is(th, td):first-child {
+  text-align: center;
+}
+#hud #board.compactMatchScoreboard :is(th, td):nth-child(n + 3) {
+  text-align: right;
+}
+#hud #board.compactMatchScoreboard td:nth-child(n + 3) {
+  font-weight: var(--weight-medium);
+  color: var(--ui-text);
+}
+#hud #board.compactMatchScoreboard td:last-child {
+  font-weight: var(--weight-bold);
+  color: var(--ui-text);
+}
+#hud #board.compactMatchScoreboard td.scoreZero {
+  color: var(--ui-text-muted);
+  font-weight: var(--weight-regular);
+}
+
+#board.compactMatchScoreboard tbody tr.youTeamScoreboard {
+  background: color-mix(in srgb, var(--teamTeamScoreboard) 22%, transparent);
+  color: #fff;
+  font-weight: var(--weight-semibold);
+}
+#board.compactMatchScoreboard tr.youTeamScoreboard td:first-child {
+  box-shadow: inset 3px 0 var(--teamTeamScoreboard);
+}
+
+#board.compactMatchScoreboard tr.scoreboardDeadPlayer:not(.youTeamScoreboard) {
+  color: #becbd7;
+}
+
+@media (max-width: 480px) {
+  #board.compactMatchScoreboard .score-headTeamScoreboard {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--ui-space-6);
+    padding: var(--ui-space-sm);
+  }
+  #board.compactMatchScoreboard .scoreMatchTotals {
+    grid-column: 1/-1;
+    grid-row: 2;
+    justify-content: flex-start;
+  }
+  #hud #board.compactMatchScoreboard th,
+  #hud #board.compactMatchScoreboard td {
+    padding: 0 var(--ui-space-xs);
+  }
+  #hud #board.compactMatchScoreboard th {
+    font-size: var(--type-micro) !important;
+  }}
+
+#hud #board:not([hidden]) {
+  visibility: visible !important;
+  /* Поява всієї таблиці, включно з шапкою. translate/scale не змінюють центрування transform.
+     Відкриття через Tab запускає ефект, оновлення K/D/A/XP його не перезапускає. */
+  animation: roundResultsDialogEnter 0.42s cubic-bezier(0.2, 0.65, 0.3, 1) both;
+  z-index: 401 !important;
+  isolation: isolate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #hud #board:not([hidden]) { animation: fadeIn 180ms ease-out both; }
+}
+
+#hud #board.compactMatchScoreboard td.scoreEmpty {
+  height: var(--scoreboard-row-height);
+  color: var(--ui-text-muted);
+  line-height: 1.15;
+  vertical-align: middle;
+  text-align: center !important;
+  padding: 0 !important;
+  white-space: nowrap;
+  font-weight: var(--weight-medium);
+}
+
+#hud #board.compactMatchScoreboard .scorePlayerIdentity {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-xs);
+  min-width: 0;
+  max-width: 100%;
+  vertical-align: middle;
+  font-weight: var(--weight-medium);
+}
+
+#hud #board.compactMatchScoreboard .scorePlayerIdentity > .ui-teamScoreboard-identity-span {
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+#hud #board.compactMatchScoreboard {
+  --score-identity-size: clamp(17px, calc(var(--scoreboard-row-height, 24px) - 4px), 24px);
+}
+#hud #board.compactMatchScoreboard .scorePlayerIdentity .playerAvatar {
+  width: var(--score-identity-size);
+  height: var(--score-identity-size);
+  min-width: var(--score-identity-size);
+  box-sizing: border-box;
+  font-size: var(--type-micro);
+  flex: none;
+}
+
+#hud #board.compactMatchScoreboard .score-teamhead small {
+  font-size: var(--type-micro);
+}
+@media (max-width: 700px) {
+  #hud #board.compactMatchScoreboard {
+    width: 93vw;
+    max-height: 83vh;
+  }}
+#hud #board.compactMatchScoreboard {
+  width: var(--match-table-width);
+  max-height: 84vh;
+}
+#board.compactMatchScoreboard .score-headTeamScoreboard {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 7px 10px;
+}
+#board.compactMatchScoreboard .score-headTeamScoreboard h2 { font-size: clamp(var(--type-card), 1.2vw, var(--type-heading)); }
+#board.compactMatchScoreboard .score-headTeamScoreboard small,
+#board.compactMatchScoreboard .scoreboardPlayerCount,
+#board.compactMatchScoreboard .scoreMatchClock { font-size: var(--match-table-caption); }
+#board.compactMatchScoreboard .scoreMatchValue { font-size: clamp(var(--type-heading-lg), 1.7vw, var(--type-display)); }
+#board.compactMatchScoreboard .score-teamhead { min-height: 29px; }
+#board.compactMatchScoreboard .score-teamhead strong { font-size: var(--match-table-font); }
+#board.compactMatchScoreboard .score-teamhead small { font-size: var(--type-micro); }
+#hud #board.compactMatchScoreboard :is(th, td) {
+  padding: 1px 4px;
+  text-overflow: ellipsis;
+  font-weight: var(--weight-medium);
+}
+#hud #board.compactMatchScoreboard th { font-size: var(--match-table-caption) !important; }
+#hud #board.compactMatchScoreboard th:first-child { width: 30px; }
+#hud #board.compactMatchScoreboard th:nth-child(n + 3) { width: 8%; }
+#hud #board.compactMatchScoreboard th:last-child { width: 14%; }
+#hud #board.compactMatchScoreboard :is(th, td):nth-child(n + 3) { text-align: center; }
+#hud #board.compactMatchScoreboard td.scoreZero { color: var(--ui-text-secondary); }
+#hud #board.compactMatchScoreboard .scorePlayerIdentity {
+  flex-wrap: nowrap;
+  gap: 4px;
+  overflow: hidden;
+}
+#hud #board.compactMatchScoreboard .scorePlayerIdentity > .ui-teamScoreboard-identity-span {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+#hud #board.compactMatchScoreboard .scoreBotIdentity .playerAvatar {
+  width: auto;
+  min-width: 25px;
+  padding: 0 2px;
+  font-size: var(--type-micro);
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  #hud #board.compactMatchScoreboard th:first-child { width: 30px; }
+  #hud #board.compactMatchScoreboard th:nth-child(n + 3) { width: 10%; }
+  #hud #board.compactMatchScoreboard th:last-child { width: 17%; }
+  #hud #board.compactMatchScoreboard :is(th, td) { padding: 1px 3px; }
+  #hud #board.compactMatchScoreboard th { font-size: var(--type-micro) !important; }}
+
+#board.compactMatchScoreboard .score-teamhead {
+  padding: 5px 9px;
+  gap: 8px;
+}
+
+
+/* Нижній край командної картки не має зайвої смуги останнього рядка. */
+#hud #board:not(.compactMatchScoreboard) tbody > tr:last-child > td,
+#hud #board.compactMatchScoreboard .score-teamTeamScoreboard tbody > tr:last-child > td {
+  border-bottom: 0;
+}
+
+/* Рівень поруч із ніком, без окремої рамки. */
+#hud #board.compactMatchScoreboard .scorePlayerLevel {
+  flex: none;
+  font-size: inherit;
+  font-weight: var(--weight-medium);
+  color: var(--ui-text-secondary);
+  white-space: nowrap;
+}
+
+/* Дії таблиці оформлені у спільній палітрі KUBUMIX, без модального вікна. */
+#board tr[data-player-action] { cursor:pointer; }
+#board tr[data-player-action]:hover { background:var(--ui-surface-card); }
+.scorePlayerActions {position:fixed;z-index:12000;display:grid;min-width:210px;max-width:min(320px,calc(100vw - 16px));max-height:calc(100vh - 16px);overflow:auto;background:var(--ui-surface-panel);border:1px solid var(--ui-line-strong);border-radius:var(--card-radius);box-shadow:0 5px 18px #0008;pointer-events:auto;cursor:default;color:var(--ui-text);font-size:var(--type-caption);}
+.scorePlayerActions strong {padding:10px 14px;border-bottom:var(--section-divider-width) solid var(--section-divider);overflow-wrap:anywhere;}
+.scorePlayerActions button {text-align:left;min-height:34px;padding:8px 14px;border:0;border-radius:0;background:transparent;color:var(--ui-text);font:inherit;cursor:pointer;}
+.scorePlayerActions button:hover:not(:disabled) {background:var(--ui-surface-card);}
+.scorePlayerActions button.danger {color:#ffb36b;}
+.scorePlayerActions button:disabled {opacity:.45;cursor:default;}
+.scoreVotePanel {position:absolute;left:16px;top:calc(28vh + 12px);max-width:min(460px,88vw);z-index:402;background:var(--ui-surface-panel);color:var(--ui-text);border:1px solid var(--ui-line);border-radius:var(--card-radius);padding:10px 14px;line-height:1.5;white-space:pre-line;pointer-events:none;font-size:var(--type-caption);}
+.scoreVotePanel[hidden] {display:none;}

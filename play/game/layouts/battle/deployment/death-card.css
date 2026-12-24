@@ -1,0 +1,427 @@
+.deadpanel {
+  position: absolute;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(var(--hud-bottom, 12px), env(safe-area-inset-bottom));
+  /* Картки залишаються компактними навіть зі збільшеним HUD. */
+  zoom: min(1, calc(1 / var(--hud-scale, 1)));
+  width: min(304px, calc(100vw - 32px));
+  max-height: calc(100dvh - 28px);
+  box-sizing: border-box;
+  background: rgba(var(--ui-surface-deep-rgb), 0.9608);
+  border: 1px solid var(--ui-line-strong);
+  color: #fff;
+  padding: var(--ui-space-sm);
+  font-size: var(--type-caption);
+  font-weight: var(--weight-medium);
+  line-height: 1.3;
+  font-style: normal;
+  z-index: 12;
+  pointer-events: none;
+  text-align: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  gap: var(--ui-space-6);
+  text-shadow: none;
+  border-radius: var(--card-radius);
+}
+.deadpanel[hidden],
+.deadpanel [hidden] {
+  display: none !important;
+}
+
+.deadpanel .watchHeader {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  min-width: 0;
+  justify-items: stretch;
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-radius);
+  overflow: hidden;
+  --team-gradient-accent: var(--watch-team, #7894a6);
+}
+.deadpanel .watchBanner {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  color: #e6eef5;
+  padding: var(--ui-space-6) var(--ui-space-sm);
+  text-align: center;
+  border-bottom: 1px solid #435566;
+}
+.deadpanel .watchTitle {
+  font-size: var(--type-subheading);
+  line-height: 1.25;
+  color: var(--watch-team, #d0e0ee);
+  font-weight: var(--weight-bold);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.deadpanel .watchPortrait {
+  /* Однакові розміри портретів для всіх персонажів і режимів карток. */
+  height: clamp(96px, 24dvh, 218px);
+  overflow: hidden;
+  background: transparent;
+  position: relative;
+}
+.deadpanel .watchPortraitCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+  transform-origin: 50% 100%;
+}
+.deadpanel .watchPortraitCanvas[data-rendered='1'] {
+  visibility: visible;
+}
+/* Не збільшуємо підпис спостереження з висотою екрана. Інші бойові картки зберігають типографіку. */
+.deadpanel .watchIdentity {
+  gap: var(--ui-space-2);
+  padding: 18px var(--ui-space-xs) var(--ui-space-xs);
+}
+.deadpanel .watchName {
+  font-size: var(--type-subheading);
+  line-height: 1.15;
+}
+.deadpanel .watchMeta {
+  font-size: var(--type-compact);
+  color: var(--ui-text-secondary);
+  overflow-wrap: anywhere;
+}
+.deadpanel .watchName:empty,
+.deadpanel .watchMeta:empty {
+  display: none;
+}
+
+.deadpanel .watchRivalry {
+  width: 100%;
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: var(--ui-space-6);
+  align-items: center;
+  padding: var(--ui-space-xs);
+  background: var(--ui-surface-card);
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-radius);
+  box-sizing: border-box;
+}
+.deadpanel .watchRivalry > div {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--ui-space-6);
+  min-width: 0;
+}
+.deadpanel .watchRivalry > div:last-child {
+  justify-content: flex-start;
+}
+.deadpanel .watchRivalry small {
+  font-size: var(--type-compact);
+  color: var(--ui-text-secondary);
+  min-width: 0;
+  overflow-wrap: normal;
+}
+.deadpanel .watchRivalry strong {
+  font-size: var(--type-section);
+  color: var(--ui-blue-text);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--weight-bold);
+}
+.deadpanel .watchRivalry > div:last-child strong {
+  color: #ff9b8b;
+}
+.deadpanel .watchVersus {
+  font-size: var(--type-micro);
+  color: var(--ui-text-muted);
+  font-weight: var(--weight-semibold);
+}
+.deadpanel .watchBody {
+  display: grid;
+  gap: var(--ui-space-xs);
+  overflow: auto;
+  min-height: 0;
+  pointer-events: auto;
+
+  align-content: start;
+}
+.deadpanel .watchStats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-radius);
+  overflow: hidden;
+  background: var(--ui-surface-panel);
+}
+.deadpanel .watchProtection {
+  grid-column: 1/-1;
+  border-top: var(--section-divider-width) solid var(--section-divider);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--ui-space-10);
+  padding: var(--ui-space-2);
+  background: var(--ui-surface-panel);
+  color: var(--ui-text-secondary);
+}
+.deadpanel .watchProtection .gameVectorIcon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.deadpanel .watchStat {
+  display: grid;
+  gap: var(--ui-space-2);
+  min-width: 0;
+  min-height: 36px;
+  padding: var(--ui-space-xs) var(--ui-space-2);
+  background: var(--ui-surface-panel);
+  overflow-wrap: normal;
+  box-sizing: border-box;
+  align-content: center;
+}
+.deadpanel .watchStat:not(:nth-child(4)) {
+  border-right: var(--section-divider-width) solid var(--section-divider);
+}
+.deadpanel .watchStat small {
+  font-size: var(--type-compact);
+  color: var(--ui-text-secondary);
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.deadpanel .watchStat strong {
+  font-size: var(--type-card);
+  font-weight: var(--weight-semibold);
+  line-height: 1.2;
+  color: var(--ui-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.deadpanel .watchGun {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ui-space-xs);
+  text-align: left;
+  min-width: 0;
+}
+.deadpanel .watchItem {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: var(--ui-space-xs);
+  padding: var(--ui-space-xs);
+  min-height: 38px;
+  background: var(--ui-surface-panel);
+  border: 1px solid transparent;
+  box-sizing: border-box;
+  border-radius: var(--ui-radius);
+}
+.deadpanel .watchItem.hasArt {
+  grid-template-columns: 26px minmax(0, 1fr);
+}
+.deadpanel[data-watch-mode='killer'] .watchGun {
+  grid-template-columns: minmax(0, 1fr);
+}
+.deadpanel[data-watch-mode='killer'] .watchItem.hasArt {
+  grid-template-columns: 76px minmax(0, 1fr);
+}
+.deadpanel[data-watch-mode='killer'] .watchItemArt {
+  height: 32px;
+}
+.deadpanel .watchDamage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  border: 1px solid #435566;
+  border-radius: var(--ui-radius);
+  overflow: hidden;
+  background: #1d2a35;
+}
+.deadpanel .watchDamageCell {
+  display: grid;
+  gap: var(--ui-space-2);
+  padding: var(--ui-space-xs);
+  background: #1d2a35;
+}
+.deadpanel .watchDamageCell + .watchDamageCell {
+  border-left: 1px solid #435566;
+}
+.deadpanel .watchDamageCell small {
+  color: #b6c8d6;
+  font-size: var(--type-compact);
+}
+.deadpanel .watchDamageCell strong {
+  color: #7ade8e;
+  font-size: var(--type-section);
+}
+.deadpanel .watchDamageCell:last-child strong {
+  color: #ff9b8b;
+  font-size: var(--type-section);
+}
+.deadpanel .watchItem:last-child:nth-child(2n + 1) {
+  grid-column: 1/-1;
+}
+.deadpanel .watchItem.activeBattleInterface {
+  border-color: var(--item-selection);
+  background: var(--ui-surface-raised);
+}
+.deadpanel .watchItemArt {
+  width: 100%;
+  height: 22px;
+  object-fit: contain;
+  display: block;
+  min-width: 0;
+}
+.deadpanel .watchItemText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: normal;
+}
+.deadpanel .watchItemLabel {
+  font-size: var(--type-compact);
+  line-height: 1.2;
+  color: var(--ui-text-muted);
+}
+.deadpanel .watchItemName {
+  font-size: var(--type-label);
+  line-height: 1.2;
+  font-weight: var(--weight-semibold);
+  color: var(--ui-text);
+}
+.deadpanel .watchItemDetail {
+  font-size: var(--type-compact);
+  line-height: 1.2;
+  color: var(--ui-orange-text);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+.deadpanel .watchHint {
+  font-size: var(--type-compact);
+  padding: 0 var(--ui-space-xs);
+  color: var(--ui-text-secondary);
+  line-height: 1.25;
+  min-width: 0;
+  overflow-wrap: normal;
+}
+.deadpanel .watchRespawn {
+  pointer-events: auto;
+  justify-self: center;
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 28px;
+  padding: var(--ui-space-xs) var(--ui-space-md);
+  box-sizing: border-box;
+  line-height: 1.25;
+  font-weight: var(--weight-semibold);
+  font-size: var(--type-label);
+  color: white;
+  background: linear-gradient(var(--ui-orange-top), var(--ui-orange-bottom));
+  border: 1px solid var(--ui-orange-edge);
+  cursor: pointer;
+  border-radius: var(--ui-radius);
+}
+.deadpanel .watchRespawn:disabled {
+  cursor: default;
+  background: var(--ui-surface-card);
+  color: var(--ui-text-secondary);
+  border-color: var(--ui-line-strong);
+}
+@media (max-height: 620px) {
+  .deadpanel {
+    padding: var(--ui-space-6) var(--ui-space-6);
+    gap: var(--ui-space-xs);
+  }
+  .deadpanel .watchPortrait {
+    height: clamp(72px, 22dvh, 136px);
+  }
+  .deadpanel .watchIdentity {
+    padding-top: var(--ui-space-sm);
+  }
+  .deadpanel .watchItem {
+    min-height: 30px;
+    padding: var(--ui-space-2);
+  }
+  .deadpanel .watchItemArt {
+    height: 20px;
+  }
+}
+@media (max-width: 620px) {
+  .deadpanel {
+    right: 8px;
+    width: min(280px, calc(100vw - 16px));
+  }
+}
+
+.deadpanel .watchHint[data-team-switch='true'] {
+  font-size: var(--type-caption);
+  font-weight: var(--weight-bold);
+  color: #fff;
+  padding: var(--ui-space-sm) var(--ui-space-xs);
+}
+
+.deadpanel .watchBanner {
+  background: var(--watch-team, #657b8b);
+  color: #fff;
+}
+.deadpanel .watchTitle {
+  color: #fff;
+  text-shadow: 0 1px 2px #0006;
+}
+
+.deadpanel .watchPortrait {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.deadpanel .watchPortraitCanvas {
+  image-rendering: auto;
+  filter: drop-shadow(0 4px 5px #07111a80);
+}
+
+.deadpanel[data-watch-mode='killer'] .watchPortrait::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 35%, transparent 25%, #07101b32 100%);
+  pointer-events: none;
+}
+.deadpanel .watchPortraitCanvas {
+  position: relative;
+  z-index: 1;
+}
+
+/* Картка загибелі заповнює доступну праву колонку під стрічкою вбивств. */
+.deadpanel[data-watch-mode='killer'] {
+  width: min(344px, calc(100vw - 32px));
+  height: var(--killer-panel-height, auto);
+  max-height: var(--killer-panel-height, calc(100dvh - 210px));
+  grid-template-rows: minmax(0, 1fr) minmax(0, max-content) auto auto;
+  overflow: hidden;
+}
+.deadpanel[data-watch-mode='killer'] .watchHeader {
+  min-height: 0;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.deadpanel[data-watch-mode='killer'] .watchPortrait {
+  min-height: 0;
+  height: 100%;
+}
+@media (max-width: 620px) {
+  .deadpanel[data-watch-mode='killer'] {
+    width: min(300px, calc(100vw - 16px));
+  }
+}
+@media (max-height: 620px) {
+  .deadpanel[data-watch-mode='killer'] {
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) auto auto;
+  }
+}

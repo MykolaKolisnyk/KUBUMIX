@@ -1,0 +1,88 @@
+#hud,
+#modal,
+#mainMenu,
+#sideTacticalHud {
+  letter-spacing: 0;
+}
+
+#modal .dialog h2 {
+  line-height: 1.2;
+}
+
+#modal .dialog :is(button, input, select, label, p):not(.notificationInbox *) {
+  letter-spacing: 0;
+  font-size: var(--type-label);
+}
+
+#modal .portraitDeploymentMenu :is(h2, h3, strong) {
+  font-size: var(--type-card);
+  letter-spacing: 0;
+}
+
+.netBotNavigation {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-sm);
+}
+.netBotNavigation:before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ui-orange);
+  flex: none;
+}
+.netBotNavigation.readyBotNavigation:before {
+  background: #65c981;
+}
+
+/* Таблиця Tab є окремим оверлеєм над активним HUD.
+   Налаштування видимості HUD та режим прицілювання залишаються незалежними. */
+#hud:has(#board:not([hidden])) {
+  z-index: 400 !important;
+}
+
+#hud :is(#weapon, #mag, #reserve, #action, #hp, #armor, #scores, #feed, #board),
+#modal,
+.deployDeploymentMenu {
+  text-shadow: none !important;
+  -webkit-text-stroke: 0 !important;
+  letter-spacing: 0 !important;
+}
+
+#hud .ammo {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+#hud .ammo #weapon {
+  display: block;
+}
+#hud .ammo #action {
+  line-height: 16px;
+  font-size: var(--type-compact) !important;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+#modal .dialog {
+  font-size: var(--type-body);
+  font-weight: var(--weight-regular);
+  line-height: 1.45;
+  font-style: normal;
+  border: 1px solid var(--ui-line);
+  box-shadow: 0 10px 40px #0007;
+  border-radius: var(--panel-radius);
+}
+
+#modal:not(.battleResultsScreen) .dialog h2 {
+  font-size: var(--type-heading) !important;
+  letter-spacing: 0 !important;
+}
+#modal:not(.battleResultsScreen)
+  .dialog
+  button:not(.passwordVisibilityToggle):not(.notificationInbox button) {
+  font-size: var(--type-label) !important;
+  letter-spacing: 0 !important;
+}
+

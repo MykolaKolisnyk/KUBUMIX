@@ -1,0 +1,86 @@
+#survivalSupplyLabelLayer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+#survivalSupplyLabelLayer[hidden],
+#survivalSupplyLabelLayer span[hidden],
+body:has(#hud[hidden]) #survivalSupplyLabelLayer {
+  display: none;
+}
+
+#survivalSupplyLabelLayer span {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  font-weight: var(--weight-heavy);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+  white-space: nowrap;
+  text-shadow:
+    0 2px 2px #07131a,
+    1px 0 #07131a,
+    -1px 0 #07131a,
+    0 -1px #07131a;
+  filter: drop-shadow(0 0 3px #07131a99);
+}
+
+#survivalSupplyLabelLayer i {
+  position: absolute;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  mix-blend-mode: screen;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, currentColor 0%, currentColor 16%, transparent 100%);
+  filter: blur(7px);
+}
+
+#survivalSupplyLabelLayer span::before {
+  content: attr(data-resource);
+  display: block;
+  text-align: center;
+  color: currentColor;
+  font-size: clamp(var(--type-micro), 0.63em, var(--type-subheading));
+  line-height: 1.15;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.025em;
+  text-shadow:
+    0 0 4px #08151e,
+    0 2px 3px #07131a;
+  margin-bottom: var(--ui-space-xs);
+}
+
+#survivalSupplyLabelLayer span {
+  text-align: center;
+  text-shadow:
+    0 0 8px currentColor,
+    0 2px 3px #07131a,
+    1px 0 #07131a,
+    -1px 0 #07131a;
+  filter: none;
+}
+
+#survivalSupplyLabelLayer .survivalSupplyMarker[data-kind='ammo'] {
+  color: #d6e3f2;
+}
+#survivalSupplyLabelLayer .survivalSupplyMarker[data-kind='health'] {
+  color: #54ff91;
+}
+#survivalSupplyLabelLayer .survivalSupplyMarker[data-kind='armor'] {
+  color: #57baff;
+}
+#survivalSupplyLabelLayer .survivalSupplyMarker[data-kind='sideammo'] {
+  color: #ffb967;
+}
+#survivalSupplyLabelLayer .survivalSupplyMarker[data-kind='blocks'] {
+  color: #d7a5ff;
+}
+#survivalSupplyLabelLayer i.survivalSupplyMarker {
+  opacity: 0.32;
+}
+#survivalSupplyLabelLayer i.survivalSupplyMarker.depleted {
+  opacity: 0.1;
+}
+

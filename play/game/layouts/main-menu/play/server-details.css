@@ -1,0 +1,190 @@
+/* Деталі сервера: один компактний блок, без декоративних заголовків та крапочок у текстах. */
+#mainMenu .mainMenuDetailScroll > .serverDetailContent {
+  margin-inline: calc(-1 * var(--edge-l)) calc(-1 * var(--edge-r));
+  align-self: stretch;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+#mainMenu .serverDetailContent > * {
+  min-width: 0;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+#mainMenu .serverDetailHeader,
+#mainMenu .serverDetailOccupancy,
+#mainMenu .serverDetailFacts,
+#mainMenu .serverDetailRotation,
+#mainMenu .serverDetailStatus {
+  padding-inline: var(--edge-l) var(--edge-r);
+}
+#mainMenu .serverDetailHeader {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-sm);
+  padding-bottom: var(--ui-space-sm);
+}
+#mainMenu .serverDetailMeta,
+#mainMenu .serverDetailOccupancyLine,
+#mainMenu .serverDetailStatus {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ui-space-sm);
+  min-width: 0;
+}
+#mainMenu .serverDetailMeta {
+  font-size: var(--type-list-meta);
+  font-weight: var(--weight-medium);
+  color: var(--ui-text-secondary);
+  line-height: 1.25;
+  flex-wrap: wrap;
+}
+#mainMenu .serverDetailMeta > span {
+  min-width: 0;
+  overflow-wrap: normal;
+}
+#mainMenu .serverDetailServerType { text-align: right; margin-inline-start: auto; }
+#mainMenu .mainMenuDetails .serverDetailTitle {
+  margin: 0;
+  font-size: var(--type-panel-title);
+  color: var(--ui-text);
+  font-weight: var(--weight-bold);
+  line-height: 1.2;
+}
+#mainMenu .mainMenuDetails .serverDetailHeader > .serverDetailPreview {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  box-shadow: none;
+  border: 1px solid var(--ui-line);
+  box-sizing: border-box;
+}
+#mainMenu .serverDetailOccupancy {
+  padding-block: var(--ui-space-xs) var(--ui-space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-sm);
+}
+#mainMenu .serverDetailLabel {
+  font-size: var(--type-label);
+  font-weight: var(--weight-regular);
+  color: var(--ui-text-secondary);
+  line-height: 1.25;
+  overflow-wrap: normal;
+}
+#mainMenu .serverDetailPlayerCount {
+  font-size: var(--type-panel-title);
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+#mainMenu .serverDetailSlots {
+  display: grid;
+  grid-template-columns: repeat(var(--server-capacity), minmax(0, 1fr));
+  gap: clamp(2px, .35vw, 4px);
+  min-width: 0;
+}
+#mainMenu .serverDetailSlot {
+  display: block;
+  height: 7px;
+  background: var(--ui-surface-input);
+  border: 1px solid var(--ui-line);
+  border-radius: 1px;
+  box-sizing: border-box;
+  min-width: 0;
+}
+#mainMenu .serverDetailSlot.filled {
+  background: var(--ui-blue);
+  border-color: var(--ui-blue-edge, var(--ui-blue));
+}
+/* Лінії секцій від краю до краю, відстані всередині рівні. */
+#mainMenu .serverDetailFacts,
+#mainMenu .serverDetailRotation,
+#mainMenu .serverDetailStatus {
+  border-top: var(--section-divider-width) solid var(--section-divider);
+  padding-block: var(--ui-space-md);
+}
+#mainMenu .serverDetailFacts {
+  display: grid;
+  grid-template-columns: repeat(var(--server-fact-count), minmax(0, 1fr));
+  padding-inline: 0;
+}
+#mainMenu .serverDetailFact {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  gap: var(--ui-space-xs);
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+  padding-inline: var(--ui-space-6);
+}
+#mainMenu .serverDetailFact + .serverDetailFact {
+  border-inline-start: var(--section-divider-width) solid var(--section-divider);
+}
+#mainMenu .serverDetailValue,
+#mainMenu .serverDetailNextName {
+  font-size: var(--type-card-name);
+  font-weight: var(--weight-semibold);
+  line-height: 1.25;
+  overflow-wrap: normal;
+  font-variant-numeric: tabular-nums;
+  color: var(--ui-text);
+}
+#mainMenu .serverDetailValue.serverDetailScoreTarget {
+  color: var(--ui-score-target);
+}
+#mainMenu .serverDetailStatusValue {
+  min-width: 0;
+  max-width: 75%;
+  text-align: end;
+  font-size: var(--type-label);
+  font-weight: var(--weight-semibold);
+  overflow-wrap: normal;
+}
+#mainMenu .serverDetailRotation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 48%);
+  align-items: center;
+  gap: var(--ui-space-sm);
+}
+#mainMenu .serverDetailNext {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-xs);
+}
+#mainMenu .serverDetailRotationButton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  min-height: var(--ui-control-height);
+  height: auto;
+  gap: var(--ui-space-sm);
+  margin: 0;
+  padding: var(--ui-space-sm) var(--ui-space-10);
+  font-size: var(--type-label);
+  font-weight: var(--weight-semibold);
+  white-space: normal;
+  line-height: 1.25;
+  text-align: left;
+}
+#mainMenu .serverDetailRotationText { min-width: 0; overflow-wrap: normal; }
+/* Панель прокручується окремо; дві дії вже закріплені внизу. */
+#mainMenu .mainMenuDetails > .mainMenuDetailScroll:has(> .serverDetailContent) {
+  overflow-x: hidden;
+}
+@media (max-width: 760px) {
+  #mainMenu .serverDetailHeader > .serverDetailPreview { align-self: center; }
+}

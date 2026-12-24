@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<defs><linearGradient id="fur" x2=".15" y2="1"><stop stop-color="#ffce76"/><stop offset=".55" stop-color="#ed943b"/><stop offset="1" stop-color="#b45928"/></linearGradient></defs>
+<g><path d="M10 80l24 27-20-9zM244 80l-24 27 20-9zM22 185l24 26-19-9zM235 186l-24 26 21-9z" fill="#d47b39" opacity=".92"/><path d="M10 80l24 27-20-9zM244 80l-24 27 20-9zM22 185l24 26-19-9zM235 186l-24 26 21-9z" fill="none" stroke="#ffe3a5" stroke-width="1.5" stroke-linejoin="round"/><g fill="#ffe3a5" opacity=".9"><circle cx="38" cy="30" r="3"/><circle cx="224" cy="75" r="2.5"/><circle cx="19" cy="166" r="3.5"/><circle cx="210" cy="236" r="3"/><circle cx="53" cy="232" r="2"/></g></g><g transform="translate(14 14) scale(.89)" stroke-linejoin="round" stroke-linecap="round">
+<path d="M42 77 34 32l47 27q48-20 94 0l47-27-8 45 12 50-11 48-32 34-55 29-55-29-32-34-11-48z" fill="url(#fur)" stroke="#bf803f" stroke-width="1.5"/>
+<path d="m44 45 25 20-20 12zm168 0-25 20 20 12z" fill="#674139"/>
+<path d="m75 62 23 2 30 29 30-29 23-2-32 51-21-12-21 12z" fill="#302e32"/>
+<path d="m44 93 50 19-28-8-17 11zm168 0-50 19 28-8 17 11zM34 131l48 13-21 7-24-6zm188 0-48 13 21 7 24-6zM50 172l40-1-13 13-19-2zm156 0-40-1 13 13 19-2z" fill="#352d32"/>
+<path d="M52 113q30-12 58 12l-12 28-36-9zm152 0q-30-12-58 12l12 28 36-9z" fill="#302c31" stroke="#522f28" stroke-width="4"/>
+<path d="m64 122 34 9-8 12-21-5zm128 0-34 9 8 12 21-5z" fill="#dcf3c3"/>
+<path d="M86 129v12m84-12v12" stroke="#23342c" stroke-width="5"/>
+<path d="M51 161q28-20 57 2l20 13 20-13q29-22 57-2l-8 34-25 21-44 20-44-20-25-21z" fill="#ffdfac"/>
+<path d="M87 170q19-11 41 6 22-17 41-6l-8 16-33 17-33-17z" fill="#f6c68c"/>
+<path d="m105 163 23-10 23 10-23 18z" fill="#61363c" stroke="#302a2e" stroke-width="3"/>
+<path d="M128 181v15m-27 2q13 10 27-2 14 12 27 2M75 186l17-3m-14 12 15-4m88-5-17-3m14 12-15-4" fill="none" stroke="#684438" stroke-width="3"/>
+<path d="M63 84q18-8 31-9m68 0q13 1 31 9M84 211l18 10m70-10-18 10" fill="none" stroke="#fff0c7" stroke-width="4" opacity=".85"/>
+<path d="M95 61l16 20m50-20-16 20M61 155l22 7m112-7-22 7M92 210l23 12" stroke="#ffe3a5" fill="none" stroke-width="2.4" stroke-linecap="round" opacity=".8"/></g></svg>

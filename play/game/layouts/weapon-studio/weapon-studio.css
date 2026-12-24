@@ -1,0 +1,830 @@
+/* Вибір, перегляд та налаштування зброї. */
+#weaponStudioLayer {
+  /* Ті самі адаптивні розміри, що в решті меню; окремий шар не успадковує mainMenu. */
+  --studio-header-height: clamp(48px, 5.37dvh, 90px);
+  --studio-option-art: clamp(54px, 5dvh, 94px);
+  --studio-option-width: clamp(145px, 13.43dvh, 235px);
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  z-index: 29;
+  overflow: hidden !important;
+  background: var(--ui-surface-deep);
+  box-sizing: border-box;
+  font-size: var(--type-body);
+  font-weight: var(--weight-regular);
+  line-height: 1.4;
+  font-style: normal;
+  color: var(--ui-text);
+  isolation: isolate;
+}
+#weaponStudioLayer[hidden] {
+  display: none !important;
+}
+#weaponStudioLayer .weaponStudioView {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-rows: minmax(var(--studio-header-height), auto) minmax(0, 1fr);
+  background: var(--ui-surface-deep);
+  color: var(--ui-text);
+  overflow: hidden;
+  isolation: isolate;
+  user-select: none;
+  box-sizing: border-box;
+}
+#weaponStudioLayer .weaponStudioView:focus {
+  outline: none;
+}
+#weaponStudioLayer .weaponStudioView button {
+  box-sizing: border-box;
+  min-width: 0;
+  border: 1px solid var(--ui-line-subtle);
+  background: var(--ui-surface-panel);
+  color: var(--ui-text-secondary);
+  border-radius: var(--button-radius);
+  font-size: var(--type-caption);
+  line-height: 1.2;
+  font-weight: var(--weight-semibold);
+  min-height: var(--ui-compact-height);
+  padding: var(--ui-space-sm) var(--ui-space-10);
+  cursor: pointer;
+  box-shadow: none;
+}
+#weaponStudioLayer .weaponStudioView button.active:hover:where(:not([aria-disabled='true'])):not(:disabled):not(:where(.studioOption)) {
+  background: var(--ui-surface-card);
+  border-color: var(--ui-line-strong);
+  color: #fff;
+}
+#weaponStudioLayer .weaponStudioView .studioBack {
+  background: linear-gradient(var(--ui-button-top), var(--ui-button-bottom));
+  color: var(--ui-text);
+  border-color: var(--ui-line);
+}
+#weaponStudioLayer .weaponStudioView button:focus-visible {
+  outline: 2px solid var(--ui-blue-edge);
+  outline-offset: 2px;
+}
+#weaponStudioLayer .weaponStudioView button.active {
+  background: var(--ui-surface-raised);
+  border-color: var(--item-selection);
+  color: var(--ui-text);
+}
+#weaponStudioLayer .weaponStudioView button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+#weaponStudioLayer .weaponStudioView .shop-buy-button {
+  height: auto;
+  min-height: max(34px, var(--ui-control-height));
+  background: var(--ui-orange);
+  border-color: var(--ui-orange-edge);
+  color: #fff;
+  font-weight: var(--weight-bold);
+}
+#weaponStudioLayer .weaponStudioView .shop-buy-button:hover:where(:not([aria-disabled='true'])):not(:disabled) {
+  background: var(--ui-orange);
+  border-color: var(--ui-orange-edge);
+  color: #fff;
+}
+#weaponStudioLayer .weaponStudioView .shop-buy-button:disabled {
+  background: var(--ui-surface-card);
+  color: var(--ui-text-muted);
+  border-color: var(--ui-line-subtle);
+}
+.studioHead {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-md);
+  padding: var(--ui-space-sm) var(--ui-space-14);
+  background: var(--ui-surface-deep);
+  border-bottom: var(--section-divider-width) solid var(--section-divider);
+  min-width: 0;
+}
+.studioTitle {
+  min-width: 0;
+  margin-right: auto;
+  display: grid;
+  gap: var(--ui-space-2);
+}
+
+.studioTitle h2 {
+  font-size: var(--type-heading);
+  margin: 0;
+  line-height: 1.15;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  color: var(--ui-text);
+}
+
+#weaponStudioLayer .weaponStudioView .studioRange {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ui-space-sm);
+  background: var(--ui-blue-dark);
+  border-color: var(--ui-blue-edge);
+  color: #fff;
+  white-space: nowrap;
+}
+#weaponStudioLayer .studioRange .gameVectorIcon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.studioBody {
+  min-height: 0;
+  min-width: 0;
+  padding: var(--ui-space-sm);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(220px, 19vw, clamp(286px, 26.48dvh, 460px));
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: var(--ui-space-sm);
+}
+.studioCenter {
+  grid-column: 1;
+  grid-row: 1;
+  min-height: 0;
+  min-width: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  border: 1px solid var(--ui-line-subtle);
+  background: var(--ui-surface-panel);
+  border-radius: var(--ui-radius);
+  overflow: hidden;
+}
+.studioToolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--ui-space-6);
+  padding: var(--ui-space-6);
+  background: var(--ui-surface-deep);
+  flex-wrap: wrap;
+  border-bottom: var(--section-divider-width) solid var(--section-divider);
+  min-width: 0;
+}
+/* Камера, режими, вкладки та стрічка предметів мають єдину горизонтальну поведінку. */
+.studioCamera,
+.studioModes,
+.studioTabs,
+.studioOptionsPanel {
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+.studioCamera,
+.studioModes {
+  display: flex;
+  gap: var(--ui-space-xs);
+  align-items: center;
+  max-width: 100%;
+
+}
+#weaponStudioLayer .studioToolbar button {
+  padding: var(--ui-space-6) var(--ui-space-sm);
+  min-height: max(27px, calc(var(--ui-compact-height) - 5px));
+  font-size: var(--type-caption);
+  flex: none;
+  white-space: nowrap;
+}
+.studioZoom {
+  color: var(--ui-text-secondary);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--weight-bold);
+  min-width: 39px;
+  text-align: center;
+  font-size: var(--type-caption);
+}
+.studioPreviewStage {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 48% 43%, #505860 0%, var(--ui-surface-raised) 48%, var(--ui-surface-panel) 100%);
+  touch-action: none;
+  isolation: isolate;
+}
+.studioPreviewStage:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(#bacbd10a 1px, transparent 1px), linear-gradient(90deg, #bacbd10a 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse, #000 0%, transparent 84%);
+  z-index: -1;
+}
+.studioCanvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+  z-index: 0;
+}
+.studioCanvas.dragging {
+  cursor: grabbing;
+}
+.studioStageTag,
+.studioAimTag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  color: var(--ui-text-secondary);
+  background: rgba(var(--ui-surface-deep-rgb), 0.8);
+  padding: var(--ui-space-6) var(--ui-space-10);
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-radius);
+  font-size: var(--type-caption);
+  font-weight: var(--weight-bold);
+  pointer-events: none;
+}
+.studioAimTag,
+.studioAim .studioStageTag {
+  display: none;
+}
+.studioAim .studioAimTag {
+  display: block;
+}
+.studioAimMark {
+  position: absolute;
+  display: none;
+  left: 50%;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  border: 1px solid #bcd6e190;
+  border-radius: 50%;
+}
+.studioAimMark::after {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  background: #f4cf7d;
+  border-radius: 50%;
+  opacity: 0.8;
+}
+.studioAim .studioAimMark {
+  display: block;
+}
+.studioAim {
+  background: linear-gradient(var(--ui-surface-raised) 0%, #586c75 51%, #3f505c 51%, var(--ui-surface-card) 100%);
+}
+.studioHint {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  justify-content: center;
+  gap: var(--ui-space-6) var(--ui-space-14);
+  flex-wrap: wrap;
+  color: var(--ui-text-secondary);
+  font-size: var(--type-caption);
+  pointer-events: none;
+  text-shadow: 0 1px 3px #11191f;
+}
+.studioInspector {
+  grid-column: 2;
+  grid-row: 1/3;
+  min-height: 0;
+  min-width: 0;
+  border: 1px solid var(--ui-line-subtle);
+  background: var(--ui-surface-deep);
+  border-radius: var(--ui-radius);
+  padding: var(--ui-space-md) var(--ui-space-md) var(--ui-space-lg);
+  scroll-padding-block-end: var(--ui-space-lg);
+  overflow: auto;
+  scrollbar-gutter: stable;
+
+}
+.studioInspector h3 {
+  margin: 0 0 var(--ui-space-md);
+  font-size: var(--type-subheading);
+  color: var(--ui-text);
+}
+.studioSummary {
+  display: grid;
+  gap: var(--ui-space-sm);
+  padding: var(--ui-space-10) var(--ui-space-10);
+  margin-bottom: var(--ui-space-md);
+  background: var(--ui-surface-deep);
+  border: 1px solid var(--ui-line-subtle);
+  border-radius: var(--ui-radius);
+  overflow: hidden;
+}
+.studioSummary > span {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-2);
+  min-width: 0;
+}
+.studioSummary small {
+  color: var(--ui-text-muted);
+  font-size: var(--type-caption);
+}
+.studioSummary strong {
+  font-size: var(--type-caption);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.studioSelection {
+  display: grid;
+  gap: var(--ui-space-sm);
+  background: var(--ui-surface-panel);
+  border: 1px solid var(--ui-line-subtle);
+  padding: var(--ui-space-10);
+  border-radius: var(--ui-radius);
+  min-width: 0;
+}
+.studioSelectedArt {
+  height: clamp(94px, 8.7dvh, 160px);
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse, var(--ui-surface-raised), var(--ui-surface-panel));
+  overflow: hidden;
+  border-radius: var(--ui-radius);
+}
+.studioSelectedArt img {
+  width: 93%;
+  height: 93%;
+  object-fit: contain;
+  min-width: 0;
+  min-height: 0;
+}
+.studioSelection > .deploymentItemStats {
+  width: 100%;
+  min-width: 0;
+}
+.studioSelection > strong {
+  font-size: var(--type-card);
+  overflow-wrap: normal;
+}
+.studioSelection > small {
+  color: var(--ui-text-muted);
+  line-height: 1.35;
+}
+.studioPrice {
+  margin-inline: calc(-1 * var(--ui-space-10));
+  width: auto;
+  padding-inline: var(--ui-space-10);
+  display: flex;
+  justify-content: space-between;
+  gap: var(--ui-space-6);
+  align-items: center;
+  border-top: var(--section-divider-width) solid var(--section-divider);
+  padding-top: var(--ui-space-sm);
+  color: #b7c8d4;
+}
+.studioOwned {
+  color: #9edcb4;
+  font-size: var(--type-caption);
+  font-weight: var(--weight-bold);
+}
+.studioNote,
+.studioWarning {
+  font-size: var(--type-caption);
+  line-height: 1.5;
+  margin: var(--ui-space-md) 0 0;
+  color: #a6b4c0;
+}
+.studioWarning {
+  color: #eac082;
+  padding: var(--ui-space-sm);
+  background: #32271b;
+  border: 1px solid #665036;
+  border-radius: var(--ui-radius);
+}
+.studioShelf {
+  grid-column: 1;
+  grid-row: 2;
+  border: 1px solid var(--ui-line-subtle);
+  background: var(--ui-surface-deep);
+  border-radius: var(--ui-radius);
+  min-width: 0;
+  padding: var(--ui-space-sm) var(--ui-space-sm);
+  display: grid;
+  gap: var(--ui-space-6);
+}
+.studioShelfHead {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: var(--ui-space-sm);
+}
+.studioTabs {
+  display: flex;
+  gap: var(--ui-space-6);
+  align-items: center;
+
+  flex: 1;
+}
+#weaponStudioLayer .studioTabs button {
+  min-height: max(28px, calc(var(--ui-compact-height) - 4px));
+  padding: var(--ui-space-6) var(--ui-space-14);
+  flex: none;
+  white-space: nowrap;
+}
+
+.studioShelfNav {
+  display: flex;
+  gap: var(--ui-space-xs);
+  flex: none;
+}
+#weaponStudioLayer .studioShelfNav button {
+  display: grid;
+  place-items: center;
+  min-height: max(27px, calc(var(--ui-compact-height) - 5px));
+  min-width: var(--ui-compact-height);
+  padding: var(--ui-space-2) var(--ui-space-6);
+}
+#weaponStudioLayer .studioShelfNav button:first-child > .gameChevronIcon {
+  transform: rotate(180deg);
+}
+.studioOptionsPanel {
+  display: flex;
+  gap: var(--ui-space-sm);
+  overflow-y: hidden;
+
+  padding: var(--ui-space-2) var(--ui-space-2) var(--ui-space-6);
+}
+#weaponStudioLayer .studioOption {
+  flex: 0 0 var(--studio-option-width);
+  display: grid;
+  grid-template-rows: var(--studio-option-art) auto auto;
+  gap: var(--ui-space-6);
+  align-content: start;
+  text-align: left;
+  border-color: var(--ui-line-subtle);
+  background: var(--ui-surface-panel);
+  padding: var(--ui-space-6);
+  min-height: calc(var(--studio-option-art) + var(--ui-control-height) + var(--ui-space-sm));
+}
+#weaponStudioLayer .weaponStudioView .studioOption:not(.active):hover:where(:not(:disabled, [aria-disabled='true'])) {
+  background: var(--ui-surface-raised);
+  border-color: var(--ui-line-subtle);
+}
+#weaponStudioLayer .weaponStudioView .studioOption.active {
+  background: var(--ui-surface-card);
+  border-color: var(--ui-orange);
+}
+.studioOptionArt {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  background: var(--ui-surface-card);
+  overflow: hidden;
+  border-radius: var(--ui-radius);
+}
+.studioOptionArt img {
+  width: 90%;
+  height: 90%;
+  object-fit: contain;
+  min-width: 0;
+  min-height: 0;
+}
+.studioSwatch {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  width: 11px;
+  height: 11px;
+  border: 1px solid #d8e6f2a0;
+  border-radius: var(--ui-radius);
+}
+.studioOption strong {
+  font-size: var(--type-caption);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.studioOption .shopCoinPrice {
+  justify-content: flex-start;
+  font-size: var(--type-body);
+}
+.studioOption .shopCoinPrice img {
+  width: 19px;
+  height: 19px;
+}
+@media (max-width: 1000px) {
+  .studioBody {
+    grid-template-columns: minmax(0, 1fr) 210px;
+    gap: var(--ui-space-6);
+    padding: var(--ui-space-6);
+  }
+  .studioHead {
+    gap: var(--ui-space-sm);
+    padding: var(--ui-space-sm) var(--ui-space-10);
+  }
+  .studioInspector {
+    padding: var(--ui-space-10) var(--ui-space-10) var(--ui-space-lg);
+  }
+
+  .studioSelectedArt {
+    height: 78px;
+  }
+}
+@media (max-width: 680px) {
+  #weaponStudioLayer {
+    --studio-header-height: 49px;
+    --studio-option-art: 39px;
+    --studio-option-width: 118px;
+  }
+  .studioHead {
+    flex-wrap: wrap;
+  }
+  .studioTitle h2 {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .studioBody {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(120px, 1fr) auto auto;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: var(--ui-space-6);
+    gap: var(--ui-space-6);
+  }
+  .studioInspector {
+    grid-column: 1;
+    grid-row: 3;
+    max-height: 105px;
+    overflow: auto;
+    padding: var(--ui-space-6) var(--ui-space-6) var(--ui-space-lg);
+  }
+  .studioInspector h3,
+  .studioSummary,
+  .studioSelectedArt {
+    display: none;
+  }
+  .studioNote,
+  .studioWarning {
+    margin: var(--ui-space-6) 0 0;
+    font-size: var(--type-caption);
+  }
+  .studioSelection {
+    display: flex;
+    gap: var(--ui-space-6);
+    flex-wrap: wrap;
+    align-items: center;
+    padding: var(--ui-space-6);
+  }
+  .studioSelection > strong {
+    font-size: var(--type-caption);
+  }
+  .studioPrice {
+    margin-inline: 0;
+    padding: 0;
+    border: 0;
+  }
+  .studioTitle h2 {
+    font-size: var(--type-subheading);
+  }
+
+  .studioHead .studioQuiet {
+    font-size: var(--type-caption);
+    padding: var(--ui-space-6);
+    max-width: 85px;
+    white-space: normal;
+  }
+  .studioHead .studioRange {
+    white-space: normal;
+    text-align: center;
+    max-width: 118px;
+  }
+  #weaponStudioLayer .studioHead button {
+    font-size: var(--type-caption);
+    padding: var(--ui-space-6);
+  }
+  .studioToolbar {
+    padding: var(--ui-space-xs);
+    gap: var(--ui-space-xs);
+  }
+  #weaponStudioLayer .studioToolbar button {
+    font-size: var(--type-caption);
+    min-height: 24px;
+    padding: var(--ui-space-xs) var(--ui-space-6);
+  }
+  .studioHint {
+    display: none;
+  }
+  .studioShelf {
+    padding: var(--ui-space-xs) var(--ui-space-6);
+  }
+  .studioOptionsPanel {
+    gap: var(--ui-space-6);
+  }
+  #weaponStudioLayer .studioOption {
+    min-height: 81px;
+    padding: var(--ui-space-xs);
+  }
+  .studioOption strong,
+  .studioOwned {
+    font-size: var(--type-caption);
+  }
+}
+
+@media (width > 680px) and (max-height: 760px) {
+  #weaponStudioLayer {
+    --studio-header-height: 48px;
+    --studio-option-art: 42px;
+  }
+  .studioHead {
+    padding-block: var(--ui-space-6);
+  }
+  .studioSelectedArt {
+    height: 72px;
+  }
+  .studioShelf {
+    padding-block: var(--ui-space-xs);
+    gap: var(--ui-space-xs);
+    min-height: 0;
+    max-height: min(42dvh, 260px);
+    overflow-y: auto;
+  }
+  #weaponStudioLayer .studioOption {
+    min-height: 85px;
+  }
+}
+@media (max-height: 530px) {
+  #weaponStudioLayer {
+    --studio-header-height: 43px;
+    --studio-option-art: 35px;
+  }
+  .studioBody {
+    padding: var(--ui-space-xs);
+    gap: var(--ui-space-xs);
+  }
+  .studioHead {
+    padding: var(--ui-space-xs) var(--ui-space-sm);
+  }
+  .studioTitle h2 {
+    font-size: var(--type-subheading);
+  }
+  #weaponStudioLayer .studioOption {
+    min-height: 76px;
+  }
+  .studioShelf {
+    padding: var(--ui-space-xs) var(--ui-space-6);
+    gap: var(--ui-space-xs);
+  }
+  .studioHint {
+    display: none;
+  }
+  .studioInspector {
+    padding: var(--ui-space-6) var(--ui-space-6) var(--ui-space-lg);
+  }
+  .studioSelectedArt {
+    height: 59px;
+  }
+}
+
+body.studioRangeActive
+  #hud
+  :is(
+    #scores,
+    #timer,
+    .minimap,
+    #map2d,
+    .radarCaption,
+    #feed,
+    #matchChat,
+    #board,
+    #netHud,
+    .vitals,
+    #slots,
+    #abilityHud,
+    #classAbilityOverlay,
+    #classMarks
+  ),
+body.studioRangeActive #hud #matchBattleHud .goalBattleHud {
+  display: none !important;
+}
+
+body.studioRangeActive #hud #matchBattleHud .clockBattleHud {
+  padding: var(--ui-space-10) var(--ui-space-28) !important;
+  text-align: center;
+}
+
+body.studioRangeActive #hud .bottom {
+  pointer-events: none;
+}
+
+.studioUpgradeOptions {
+  display: grid !important;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(clamp(175px, 16.2dvh, 280px), 1fr);
+  gap: var(--ui-space-sm);
+}
+
+.studioUpgrade {
+  background: var(--ui-surface-panel);
+  border: 1px solid var(--ui-line-subtle);
+  border-radius: var(--ui-radius);
+  padding: var(--ui-space-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-6);
+  min-width: 0;
+}
+
+.studioUpgradeHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--ui-space-6);
+}
+.studioUpgradeHead small {
+  color: var(--ui-text-muted);
+}
+
+.studioUpgradeLevels {
+  display: flex;
+  gap: var(--ui-space-xs);
+}
+.studioUpgradeLevels i {
+  height: var(--equipment-stat-rail-height);
+  flex: 1;
+  background: var(--equipment-stat-rail-bg);
+  border-radius: var(--ui-radius);
+}
+.studioUpgradeLevels i.active {
+  background: var(--stat-color, var(--ui-orange));
+}
+
+.studioUpgradeValue {
+  color: var(--stat-color, #f9c674);
+  font-size: var(--type-card);
+  font-weight: var(--weight-bold);
+}
+.studioUpgrade button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ui-space-6);
+  margin-top: auto;
+}
+
+.studioUpgrade button .shopCoinPrice {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ui-space-6);
+  background: #29333a;
+  color: var(--ui-price);
+  border: 1px solid #795722;
+  border-radius: var(--ui-radius);
+  padding: var(--ui-space-xs) var(--ui-space-sm);
+  font-size: var(--type-body);
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+  line-height: 1.2;
+  text-shadow: 0 1px 1px #111;
+  flex-shrink: 0;
+}
+
+.studioUpgrade button .shopCoinPrice img {
+  width: 19px;
+  height: 19px;
+  object-fit: contain;
+}
+
+.studioUpgrade button .shopCoinPrice span {
+  color: var(--ui-price) !important;
+}
+
+body.studioRangeActive #hud #slots#slots {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  transition: none !important;
+}
+
+#weaponStudioLayer .studioOption:has(>.shopCoinPrice) {
+  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-rows:auto auto;
+  align-items:center;
+}
+#weaponStudioLayer .studioOption:has(>.shopCoinPrice) > .studioOptionArt { grid-column:1/-1; height:var(--studio-option-art); }
+#weaponStudioLayer .studioOption:has(>.shopCoinPrice) > strong { white-space:normal; overflow-wrap: normal; }
+#weaponStudioLayer .studioOption:has(>.shopCoinPrice) > .shopCoinPrice {
+  justify-self:end; white-space:nowrap; font-size:var(--type-caption);
+}

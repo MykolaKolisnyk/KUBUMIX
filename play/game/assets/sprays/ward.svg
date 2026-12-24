@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<!-- Оригінальне графіті KUBUMIX: ward. Фарбування, контури та фактура на прозорому фоні. -->
+<defs>
+<linearGradient id="paint" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#7acbff"/><stop offset=".42" stop-color="#7acbff"/><stop offset="1" stop-color="#295aab"/></linearGradient>
+<g id="art">
+<path d="m128 15 100 37-8 95c-5 50-47 81-92 98-45-17-87-48-92-98l-8-95z" fill="#356e9e" stroke="#73b3f6" stroke-width="5"/>
+<path d="m128 32 80 30-5 78c-3 41-35 67-75 86-40-19-72-45-75-86l-5-78z" fill="url(#paint)"/>
+<path d="m128 38 72 29-5 71c-2 34-26 57-67 80z" fill="#8bd4ff"/>
+<path d="m128 56 60 21-4 61c-2 30-26 50-56 66" stroke="#c9edff" stroke-width="4" fill="none"/>
+<path d="m66 112 20-18 32 32 57-61 23 23-80 90Z" fill="#153554" stroke="#ecfbff" stroke-width="4" stroke-linejoin="round"/>
+<path d="m65 73 16-6m-23 14 2 34m140 38-5 15" stroke="#d0edff" stroke-width="5" stroke-linecap="round"/><path d="M51 71l20-8m-19 42 3 31M191 71l12 4m-3 62q-5 24-20 37" fill="none" stroke="#d3ebff" opacity=".8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+</defs>
+<g><path d="M17 54l-6 17 17-5zM229 65l20 17-16 3zM24 199l-13 15 17-2zM221 205l23-8-5 20z" fill="#5097c9" opacity=".92"/><path d="M17 54l-6 17 17-5zM229 65l20 17-16 3zM24 199l-13 15 17-2zM221 205l23-8-5 20z" fill="none" stroke="#b9eeff" stroke-width="1.5" stroke-linejoin="round"/><g fill="#b9eeff" opacity=".9"><circle cx="38" cy="30" r="3"/><circle cx="224" cy="75" r="2.5"/><circle cx="19" cy="166" r="3.5"/><circle cx="210" cy="236" r="3"/><circle cx="53" cy="232" r="2"/></g></g><g transform="translate(13 13) scale(.8984375)"><use href="#art" color="#7acbff"/><path d="M63 80l6 45M188 113l-3 19M90 189l12 10m52 0 12-10" stroke="#b9eeff" fill="none" stroke-width="2.4" stroke-linecap="round" opacity=".8"/></g>
+</svg>

@@ -1,0 +1,188 @@
+#hud #matchChat {
+  position: absolute;
+  left: var(--hud-edge, 14px);
+  bottom: var(--hud-bottom, 12px);
+  width: min(390px, 36vw);
+  font-size: var(--type-label);
+  font-weight: var(--weight-medium);
+  line-height: 1.4;
+  font-style: normal;
+  pointer-events: none;
+  color: var(--ui-text);
+}
+
+#chatLog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-xs);
+  min-height: 0;
+
+}
+
+.chatline {
+  flex: 0 0 auto;
+  padding: var(--ui-space-6) var(--ui-space-10);
+  max-width: 100%;
+  width: fit-content;
+  overflow-wrap: anywhere;
+  background: linear-gradient(90deg, rgba(var(--ui-surface-deep-rgb), 0.9098), rgba(var(--ui-surface-deep-rgb), 0.4392));
+  border: 0;
+  border-radius: var(--ui-radius);
+  color: var(--ui-text);
+  text-shadow: 0 1px 2px #000;
+}
+
+.chatline b {
+  font-weight: var(--weight-bold);
+}
+.chatline.team {
+  background: linear-gradient(90deg, rgba(var(--ui-surface-panel-rgb), 0.9294), rgba(var(--ui-surface-panel-rgb), 0.4392));
+}
+.chatline.system {
+  color: var(--ui-text-secondary);
+  font-size: var(--type-caption);
+}
+.chatline.old {
+  display: none;
+}
+
+.chatline.system.matchChatWarning {
+  color: var(--ui-orange-text);
+  background: linear-gradient(90deg, #392b21ed, #1b2029e0);
+}
+
+#chatHint {
+  display: none;
+}
+
+#hud #matchChat.editing {
+  pointer-events: auto;
+  width: min(520px, calc(100vw - 28px));
+  z-index: 20;
+  background: rgba(var(--ui-surface-deep-rgb), 0.9608);
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-radius);
+  padding: var(--ui-space-10);
+  box-shadow: 0 6px 22px #0005;
+}
+
+#matchChat.editing #chatLog {
+  scrollbar-gutter: stable;
+}
+
+#matchChat.editing .chatline {
+  display: block;
+}
+
+#chatForm {
+  display: flex;
+  align-items: stretch;
+  gap: var(--ui-space-6);
+  margin-top: var(--ui-space-10);
+  border-top: var(--section-divider-width) solid var(--section-divider);
+  padding-top: var(--ui-space-10);
+}
+
+#chatForm[hidden],
+#hud #matchChat.matchChatDisabled {
+  display: none !important;
+}
+#chatForm #chatChannelLabel {
+  border-radius: var(--ui-radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--ui-space-sm);
+  background: var(--ui-surface-raised);
+  color: var(--ui-text);
+  font-weight: var(--weight-bold);
+  white-space: nowrap;
+  font-size: var(--type-compact);
+  cursor: pointer;
+  border: 1px solid var(--ui-line-strong);
+}
+#chatForm #chatChannelLabel:hover:where(:not(:disabled, [aria-disabled='true'])) {
+  filter: brightness(1.25);
+}
+
+#matchChat[data-channel='team'] #chatForm #chatChannelLabel {
+  background: #244965;
+  color: #a9dfff;
+}
+
+#chatInput {
+  border-radius: var(--ui-radius);
+  min-width: 0;
+  flex: 1;
+  background: var(--ui-surface-deep);
+  color: #fff;
+  border: 1px solid var(--ui-line-strong);
+  padding: var(--ui-space-sm) var(--ui-space-10);
+  outline: none;
+}
+
+#chatInput:focus {
+  border-color: var(--ui-orange-edge);
+}
+#chatForm button[type='submit'] {
+  border-radius: var(--ui-radius);
+  background: var(--ui-orange);
+  color: #fff;
+  border: 0;
+  padding: 0 var(--ui-space-md);
+  font-weight: var(--weight-semibold);
+}
+
+#barrelSmoke {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+}
+
+#menu .wordmark,
+#menu .legacyLobbyBrand {
+  display: none !important;
+}
+
+#hud #matchChat:not(.editing) #chatLog {
+  max-height: none;
+  overflow: visible;
+  scrollbar-gutter: auto;
+}
+
+#matchChat:not(.editing) .chatline.matchChatOverflow,
+#matchChat:not(.editing) .chatline.old {
+  display: none;
+}
+
+#chatLog .chatline {
+  box-sizing: border-box;
+  max-width: 100%;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+#matchChat.editing #chatLog {
+  min-height: 0;
+  max-height: min(390px, 46vh);
+  overflow-y: auto;
+}
+
+@keyframes chatEnter {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#matchChat:not(.editing) .chatline:not(.old):not(.matchChatOverflow) {
+  animation: chatEnter 0.16s ease-out both;
+}
+

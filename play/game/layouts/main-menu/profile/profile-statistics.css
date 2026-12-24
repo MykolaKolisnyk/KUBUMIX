@@ -1,0 +1,472 @@
+#mainMenu #statCards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ui-space-10);
+  margin: var(--ui-space-md) 0 var(--ui-space-20);
+  width: 100%;
+}
+#mainMenu #statCards > div {
+  display: grid;
+  text-shadow: none !important;
+  background: var(--ui-surface-card) !important;
+  border: 1px solid var(--ui-line) !important;
+  gap: var(--ui-space-sm);
+  min-height: 96px;
+  padding: var(--ui-space-14) !important;
+}
+#mainMenu #statCards small {
+  margin: 0;
+  font-size: var(--type-label);
+  font-weight: var(--weight-medium);
+  color: var(--ui-text-secondary);
+}
+#mainMenu #statCards strong {
+  color: var(--ui-text);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--type-stat-value);
+  font-weight: var(--weight-semibold);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+#mainMenu #statCards span {
+  color: var(--ui-text-muted);
+  font-size: var(--type-caption);
+  font-weight: var(--weight-regular);
+}
+#mainMenu .emptyStats {
+  padding: var(--ui-space-lg) 0;
+  color: var(--ui-text-muted);
+  font-weight: var(--weight-regular);
+  font-size: var(--type-label);
+}
+#mainMenu #history .historyrow {
+  display: grid;
+  border-bottom: var(--section-divider-width) solid var(--section-divider);
+  font-size: var(--type-label);
+  padding: var(--ui-space-10) var(--ui-space-sm);
+  font-variant-numeric: tabular-nums;
+}
+#mainMenu #history .historyHead {
+  color: var(--ui-text-secondary);
+  background: var(--ui-surface-card);
+  font-size: var(--type-caption);
+  letter-spacing: 0.025em;
+  font-weight: var(--weight-semibold);
+}
+#mainMenu .historyWin {
+  color: #75cd90;
+}
+#mainMenu .historyLoss {
+  color: #f18a7a;
+}
+
+#mainMenu #statCards .menuStatlabel {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-sm);
+  color: var(--ui-text-secondary);
+}
+
+#mainMenu #statCards .menuStatlabel .mainMenuIcon {
+  color: #8ec5ff;
+  width: 19px;
+  height: 19px;
+}
+
+#mainMenu #statCards .menuStat {
+  background: linear-gradient(140deg, var(--ui-surface-card), var(--ui-surface-card)) !important;
+}
+
+#mainMenu .menuHistoryhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--ui-space-sm);
+  margin-bottom: var(--ui-space-10);
+}
+
+#mainMenu .menuHistoryhead .profileHistoryTitle {
+  margin: 0 !important;
+  font-size: var(--type-section);
+  font-weight: var(--weight-bold);
+  color: var(--ui-text);
+  line-height: 1.3;
+}
+
+#mainMenu .menuHistorycontrols {
+  color: var(--ui-text-secondary);
+}
+
+#mainMenu .menuHistoryfilter {
+  min-width: 135px;
+  max-width: 100%;
+  font-size: var(--type-label);
+  padding: var(--ui-space-6) var(--ui-space-10);
+}
+
+#mainMenu #history .historyrow:not(.historyHead):nth-child(even) {
+  background: #ffffff06;
+}
+
+
+#mainMenu #history .historyrow > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 570px) {
+  #mainMenu #statCards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #mainMenu #statCards .menuStat {
+    padding: var(--ui-space-sm) !important;
+  }
+  #mainMenu #history .historyrow {
+    font-size: var(--type-caption);
+    gap: var(--ui-space-xs);
+    padding: var(--ui-space-sm) var(--ui-space-xs);
+  }
+}
+#mainMenu .menuHistorycontrols {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+#mainMenu .mainMenuResultfilter {
+  max-width: 100%;
+  min-width: 120px;
+  font-size: var(--type-label);
+  padding: var(--ui-space-6) var(--ui-space-10);
+}
+
+#mainMenu .menuHistorycontrols[hidden] {
+  display: none !important;
+}
+
+#mainMenu .historyIsEmpty .menuHistoryhead {
+  display: flex;
+  justify-content: flex-start;
+  min-height: 0;
+  padding-bottom: 0;
+}
+
+#mainMenu #history .historyEmptyState {
+  min-height: 145px;
+}
+#mainMenu .menuHistorycontrols {
+  display: grid;
+  grid-template-columns: auto minmax(130px, 1fr) minmax(130px, 1fr);
+  align-items: center;
+  gap: var(--ui-space-sm);
+  max-width: 100%;
+  width: min(100%, 480px);
+}
+
+#mainMenu .menuHistorycontrols .gameDropdown {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  max-width: none;
+}
+
+#mainMenu .menuHistorycontrols small {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+#mainMenu #history .historyrow {
+  grid-template-columns: minmax(86px, 1fr) minmax(140px, 2fr) minmax(96px, 1fr) minmax(65px, 0.85fr) minmax(
+      52px,
+      0.7fr
+    );
+  align-items: center;
+  gap: var(--ui-space-10);
+}
+
+#mainMenu #history .historyDetailed {
+  min-height: 64px;
+  background: var(--ui-surface-card);
+  transition: background 0.12s;
+}
+
+
+#mainMenu .historyGame {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-10);
+  min-width: 0;
+}
+
+#mainMenu .historyNames,
+#mainMenu .historyKD {
+  display: grid;
+  min-width: 0;
+  gap: var(--ui-space-2);
+}
+
+#mainMenu .historyModeName {
+  color: var(--ui-text);
+  white-space: normal;
+  overflow-wrap: normal;
+}
+
+#mainMenu .historyMapName,
+#mainMenu .historyKD small {
+  font-size: var(--type-caption);
+  color: var(--ui-text-muted);
+}
+
+/* Результат історії: сам текст з кольором результату, без окремого бейджа. */
+#mainMenu .historyResult {
+  display: flex;
+  align-items: center;
+  justify-self: start;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: normal;
+}
+
+#mainMenu .historyResult.win {
+  color: #8ce2ae;
+}
+
+#mainMenu .historyResult.loss {
+  color: #ffaaa0;
+}
+
+#mainMenu .historyResult.draw {
+  color: #ebce8c;
+}
+
+#mainMenu .historyKills {
+  color: #9ad2ff;
+}
+#mainMenu .historyDeaths {
+  color: #f0a39c;
+}
+#mainMenu .historySlash {
+  color: var(--ui-text-muted);
+}
+#mainMenu .historyXP {
+  color: #f1ce82;
+  font-weight: var(--weight-bold);
+}
+
+@media (max-width: 840px) {
+  #mainMenu .menuHistorycontrols {
+    width: 100%;
+  }
+  #mainMenu #history .historyrow {
+    grid-template-columns: minmax(65px, 0.8fr) minmax(110px, 1.5fr) minmax(70px, 1fr) minmax(
+        55px,
+        0.7fr
+      ) minmax(40px, 0.55fr);
+    gap: var(--ui-space-6);
+    padding: var(--ui-space-sm) var(--ui-space-6);
+  }
+}
+
+#mainMenu .profileStatsPanel {
+  display: grid;
+  gap: var(--ui-space-14);
+  margin-top: var(--ui-space-md);
+  padding: var(--ui-space-lg);
+  border: 1px solid var(--ui-line);
+  background: var(--ui-surface-input);
+  min-width: 0;
+  box-sizing: border-box;
+  border-radius: var(--card-radius);
+}
+
+#mainMenu .profileStatsPanel[hidden] {
+  display: none !important;
+}
+
+#mainMenu .profileStatisticsTitle {
+  margin: 0;
+  color: var(--ui-text);
+  font-size: var(--type-section);
+  font-weight: var(--weight-bold);
+  line-height: 1.3;
+}
+
+#mainMenu .profileStatsPanel #statCards {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  margin: 0;
+  gap: var(--ui-space-10);
+}
+
+#mainMenu .profileStatsPanel #statCards > .menuStat {
+  border-radius: var(--card-radius);
+  grid-column: span 3;
+  min-width: 0;
+  min-height: 86px;
+  gap: var(--ui-space-6);
+  padding: var(--ui-space-md) !important;
+  border-color: var(--ui-line-subtle) !important;
+  background: var(--ui-surface-card) !important;
+  box-sizing: border-box;
+}
+
+#mainMenu .profileStatsPanel #statCards > .menuStat:nth-child(-n + 3) {
+  grid-column: span 4;
+}
+
+#mainMenu .profileStatsPanel #statCards strong {
+  overflow-wrap: normal;
+}
+
+#mainMenu .profileStatsPanel .profileHistory {
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  min-width: 0;
+}
+
+#mainMenu .profileStatsPanel .menuHistoryhead {
+  padding: var(--ui-space-xs) 0 0;
+  margin: 0 0 var(--ui-space-10);
+}
+
+#mainMenu .profileStatsPanel .menuHistorycontrols {
+  width: min(100%, 480px);
+}
+
+#mainMenu .profileStatsPanel #history {
+  border-radius: var(--card-radius);
+  overflow-x: auto;
+  overflow-y: hidden;
+  border: 0;
+  background: var(--ui-surface-card);
+  margin: 0;
+  min-width: 0;
+}
+
+#mainMenu .profileStatsPanel #history .historyrow {
+  grid-template-columns: minmax(80px, 1fr) minmax(115px, 2fr) minmax(85px, 1fr) minmax(61px, 0.85fr) minmax(
+      45px,
+      0.65fr
+    );
+  padding: var(--ui-space-md);
+  gap: var(--ui-space-10);
+  border: 0;
+  min-width: 0;
+}
+
+#mainMenu .profileStatsPanel #history .historyHead {
+  background: var(--ui-surface-raised);
+  color: var(--ui-text-secondary);
+  font-weight: var(--weight-semibold);
+}
+
+#mainMenu .profileStatsPanel #history .historyDetailed {
+  background: var(--ui-surface-card);
+  min-height: 58px;
+}
+
+#mainMenu .profileStatsPanel #history .historyDetailed:nth-child(even) {
+  background: var(--ui-surface-card);
+}
+
+
+#mainMenu .profileStatsPanel .historyModeName,
+#mainMenu .profileStatsPanel .historyMapName {
+  display: block;
+}
+
+#mainMenu .profileStatsPanel .historyResultLabel {
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  font-style: inherit;
+}
+
+#mainMenu .profileStatsPanel .historyXP,
+#mainMenu .profileStatsPanel .historyHead > span:last-child {
+  text-align: right;
+}
+
+@media (max-width: 1100px) {
+  #mainMenu .profileStatsPanel #statCards > .menuStat {
+    padding: var(--ui-space-10) !important;
+  }
+
+  #mainMenu .profileStatsPanel #history .historyrow {
+    gap: var(--ui-space-sm);
+    padding: var(--ui-space-10) var(--ui-space-sm);
+  }
+}
+
+@media (max-width: 760px) {
+  #mainMenu .profileStatsPanel {
+    padding: var(--ui-space-md);
+    gap: var(--ui-space-md);
+  }
+
+  #mainMenu .profileStatsPanel #statCards > .menuStat,
+  #mainMenu .profileStatsPanel #statCards > .menuStat:nth-child(-n + 3) {
+    grid-column: span 6;
+  }
+
+  #mainMenu .profileStatsPanel #statCards > .menuStat:last-child {
+    grid-column: 1/-1;
+  }
+
+  #mainMenu .profileStatsPanel #history .historyHead {
+    display: none;
+  }
+
+  #mainMenu .profileStatsPanel #history .historyDetailed {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.72fr);
+    grid-template-areas: 'game game date' 'result kd xp';
+    gap: var(--ui-space-sm);
+  }
+
+  #mainMenu .profileStatsPanel .historyGame {
+    grid-area: game;
+  }
+
+  #mainMenu .profileStatsPanel .historyDate {
+    grid-area: date;
+    text-align: right;
+  }
+
+  #mainMenu .profileStatsPanel .historyResult {
+    grid-area: result;
+  }
+
+  #mainMenu .profileStatsPanel .historyKD {
+    grid-area: kd;
+  }
+
+  #mainMenu .profileStatsPanel .historyXP {
+    grid-area: xp;
+  }
+
+  #mainMenu .profileStatsPanel .historyXP::after {
+    content: ' XP';
+    font-size: var(--type-caption);
+    color: var(--ui-text-muted);
+  }
+}
+
+@media (max-width: 480px) {
+  #mainMenu .profileStatsPanel {
+    padding: var(--ui-space-10);
+  }
+
+  #mainMenu .profileStatsPanel .menuHistorycontrols {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  #mainMenu .profileStatsPanel .historyFilterCount {
+    grid-column: 1/-1;
+  }
+}
+
+#mainMenu #history .historyEmptyState {
+  min-height: clamp(96px, 16vh, 145px);
+}

@@ -1,0 +1,85 @@
+/* Головне меню, загальні панелі й вкладки. */
+#mainMenu {
+  --legacy-menu-line: var(--ui-line);
+  --legacy-menu-blue: var(--ui-blue);
+  --legacy-menu-muted: var(--ui-text-muted);
+}
+
+#mainMenu
+  :is(
+    .mainMenuFilter,
+    .mainMenuSecondary,
+    .mainMenuChoices button,
+    .mainMenuTabs button,
+    .mainMenuRow,
+    .mainMenuPrimary
+  ) {
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    filter 0.15s,
+    box-shadow 0.15s;
+}
+
+#mainMenu :is(.mainMenuFilter.active, .mainMenuPrimary) {
+  background: linear-gradient(var(--ui-orange-top), var(--ui-orange-bottom)) !important;
+  border-color: var(--ui-orange-edge) !important;
+}
+
+#mainMenu .menuClickable {
+  cursor: pointer;
+}
+
+#mainMenu .menuDraw {
+  color: #e7b868;
+}
+
+/* Поява готових вкладок: рух тільки вмісту, без затемнення шпалер.
+   Одна CSS-анімація також є резервом для ui-motion.js. */
+.uiSectionEnter:not([hidden]),
+.uiPanelEnter:not([hidden]) {
+  --ui-enter-offset: 11px;
+  animation: uiContentReveal 380ms cubic-bezier(.25,.46,.45,.94) both;
+}
+.uiPanelEnter:not([hidden]) {
+  --ui-enter-offset: 7px;
+  animation-duration: 300ms;
+}
+@keyframes uiContentReveal {
+  from { opacity: .16; translate: 0 var(--ui-enter-offset); }
+  to { opacity: 1; translate: 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .uiSectionEnter:not([hidden]),
+  .uiPanelEnter:not([hidden]) {
+    --ui-enter-offset: 0px;
+    animation-duration: 180ms;
+  }
+  #mainMenu * {
+    transition: none !important;
+  }
+}
+
+#mainMenu .mainMenuMain {
+  background:
+    repeating-linear-gradient(0deg, #ffffff02 0 1px, transparent 1px 5px),
+    linear-gradient(145deg, rgba(var(--ui-surface-panel-rgb), 0.97), rgba(var(--ui-surface-input-rgb), 0.97)) !important;
+}
+
+
+/* Центруємо стани повної панелі без зсуву заповнених рядків чи вбудованої перевірки. */
+#mainMenu :is(.shop-content, .profileGifts, .mainMenuList, #history):has(> .uiState:only-child) {
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+  align-items: center;
+}
+#mainMenu :is(.shop-content, .profileGifts, #history) > .uiState:only-child {
+  margin: auto;
+  max-width: 560px;
+}
+#mainMenu .shop-content:has(> .uiState:only-child) {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+

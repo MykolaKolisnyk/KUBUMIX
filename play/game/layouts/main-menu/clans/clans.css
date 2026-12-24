@@ -1,0 +1,647 @@
+/* Вікна кланів, їх учасників та керування кланом. */
+#mainMenu .clansPage {
+  padding: 0;
+  min-width: 0;
+}
+#mainMenu .clanBody {
+  padding: var(--nav-content-top) var(--nav-content-inset) var(--nav-scroll-end);
+  scroll-padding-block-end: var(--nav-scroll-end);
+  display: grid;
+  gap: var(--ui-section-gap);
+  min-width: 0;
+  color: var(--ui-text);
+  font-family: var(--game-font);
+  font-size: var(--type-body);
+  line-height: 1.4;
+}
+#mainMenu .clanBody[hidden], #mainMenu .clanPlayersRanking[hidden] {
+  display: none!important;
+}
+
+#mainMenu .clanBody :is(h3, h4, p) {
+  margin: 0;
+}
+
+#mainMenu .clanPanel,
+#mainMenu .clanTablePanel {
+  min-width: 0;
+  background: var(--ui-surface-card);
+  border: 1px solid var(--ui-line);
+  border-radius: var(--card-radius);
+}
+
+#mainMenu .clanPanel {
+  display: grid;
+  padding: var(--ui-space-lg);
+  gap: var(--ui-space-md);
+}
+
+#mainMenu .clanSectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ui-space-sm);
+}
+
+#mainMenu .clanSectionHeader h3,
+#mainMenu .clanPanel > h3 {
+  font-size: var(--type-section);
+  font-weight: var(--weight-bold);
+  line-height: 1.3;
+}
+
+#mainMenu .clanCount {
+  font-size: var(--type-label);
+  font-weight: var(--weight-bold);
+  color: var(--ui-blue-text);
+  font-variant-numeric: tabular-nums;
+}
+
+#mainMenu .clanEmptyState {
+  width: min(100%, 560px);
+  margin: auto;
+  text-align: center;
+}
+#mainMenu .clanActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ui-space-sm);
+}
+
+#mainMenu .clanFeedback {
+  display: flex;
+  align-items: center;
+  font-size: var(--type-label);
+  font-weight: var(--weight-medium);
+}
+#mainMenu .clanFeedback > svg {
+  flex: 0 0 16px;
+}
+#mainMenu .clanActions:empty {
+  display: none;
+}
+
+#mainMenu .clanEmptyState .clanActions {
+  justify-content: center;
+  margin-top: var(--ui-space-xs);
+}
+
+#mainMenu .clanBody :is(.clanActions button, .clanBack, .clanInviteRow > button, .clanRequest button, .clanTable button) {
+  width: auto;
+  min-height: var(--ui-control-height);
+  padding: var(--ui-space-xs) var(--ui-space-md);
+  font-family: inherit;
+  font-size: var(--type-body);
+  font-weight: var(--weight-semibold);
+  text-transform: uppercase;
+  line-height: 1.2;
+  text-shadow: none;
+  border-radius: var(--button-radius);
+  white-space: normal;
+}
+
+/* Однакові парні дії незалежно від довжини тексту та кольору кнопки. */
+#mainMenu .clanEmptyState .clanActions:has(> button + button) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  width: min(100%, 360px);
+}
+
+#mainMenu .clanEmptyState .clanActions:has(> button + button) > button {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--ui-control-height);
+  padding: var(--ui-space-xs) var(--ui-space-md);
+  font-size: var(--type-body);
+  text-transform: uppercase;
+  overflow-wrap: normal;
+}
+
+#mainMenu .clanBody button:focus-visible {
+  outline: 2px solid var(--ui-blue-edge);
+  outline-offset: 2px;
+}
+
+#mainMenu .clanTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-md);
+  min-width: 0;
+}
+
+#mainMenu .clanTitleText {
+  min-width: 0;
+  display: grid;
+  gap: var(--ui-space-xs);
+}
+
+#mainMenu .clanTitleText h3 {
+  font-size: var(--type-panel-title);
+  font-weight: var(--weight-bold);
+  overflow-wrap: anywhere;
+}
+
+#mainMenu .clanTitleText small,
+#mainMenu .clanHint {
+  color: var(--ui-text-muted);
+  font-size: var(--type-label);
+  line-height: 1.4;
+}
+
+#mainMenu .clanEmblem {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  flex: none;
+}
+
+#mainMenu .clanForm {
+  width: 100%;
+  box-sizing: border-box;
+  justify-self: stretch;
+  padding: var(--ui-space-lg);
+}
+
+#mainMenu .clanForm > .clanSectionHeader {
+  margin-inline: calc(-1 * var(--ui-space-lg));
+  padding-inline: var(--ui-space-lg);
+  padding-bottom: var(--ui-space-md);
+  border-bottom: var(--section-divider-width) solid var(--section-divider);
+}
+
+#mainMenu .clanFormColumns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--ui-space-24);
+  align-items: start;
+}
+
+#mainMenu .clanFormFields,
+#mainMenu .clanFormBrand {
+  display: grid;
+  align-content: start;
+  gap: var(--ui-space-md);
+  min-width: 0;
+}
+
+#mainMenu .clanField {
+  display: grid;
+  align-content: start;
+  gap: var(--ui-space-6);
+  min-width: 0;
+  color: var(--ui-text-secondary);
+}
+
+#mainMenu .clanFieldLabel {
+  color: var(--ui-text);
+  font-size: var(--type-label);
+  font-weight: var(--weight-semibold);
+  line-height: 1.3;
+}
+
+#mainMenu .clanField input,
+#mainMenu .clanField textarea {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  min-height: 40px;
+  padding: var(--ui-space-10);
+  font-family: inherit;
+  font-size: var(--type-body);
+  line-height: 1.4;
+  border: 1px solid var(--ui-line);
+  background: var(--ui-surface-input);
+  color: var(--ui-text);
+  border-radius: var(--input-radius);
+  text-align: left;
+}
+
+#mainMenu .clanAvailability {
+  color: var(--ui-text-muted);
+  font-size: var(--type-label);
+  line-height: 1.4;
+}
+#mainMenu .clanAvailability[hidden] { display: none !important; }
+#mainMenu .clanAvailability[data-state='invalid'] { color: #ff7777; }
+#mainMenu .clanAvailability[data-state='available'] { color: #80d6a0; }
+#mainMenu .clanAvailability[data-state='checking'] { color: #f9c56e; }
+#mainMenu .clanField textarea {
+  min-height: 104px;
+  resize: none;
+}
+
+#mainMenu .clanPreview {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-lg);
+  min-width: 0;
+  min-height: 92px;
+  padding: var(--ui-space-md);
+  background: var(--ui-surface-input);
+  border: 1px solid var(--ui-line-subtle);
+  border-radius: var(--card-radius);
+}
+
+#mainMenu .clanEmblemPreview {
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
+  flex: none;
+}
+
+#mainMenu .clanPreviewCopy {
+  display: grid;
+  gap: var(--ui-space-xs);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+#mainMenu .clanPreviewCopy strong {
+  color: var(--ui-text);
+  font-size: var(--type-section);
+}
+
+#mainMenu .clanPreviewCopy small {
+  color: var(--ui-blue-text);
+  font-size: var(--type-label);
+  font-weight: var(--weight-bold);
+}
+
+#mainMenu .clanEmblemGrid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--ui-space-6);
+}
+
+#mainMenu .clanEmblemGrid button {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: var(--ui-space-xs);
+  box-sizing: border-box;
+  background: var(--ui-surface-panel);
+  border: 1px solid var(--ui-line);
+  border-radius: var(--button-radius);
+}
+
+#mainMenu .clanEmblemGrid .clanEmblem {
+  width: 100%;
+  height: 100%;
+  max-width: 48px;
+  max-height: 48px;
+}
+
+#mainMenu .clanEmblemGrid button:not(.active):hover:where(:not(:disabled, [aria-disabled='true'])) {
+  background: var(--ui-surface-raised);
+}
+#mainMenu .clanEmblemGrid button.active {
+  border-color: var(--ui-orange);
+  background: var(--ui-surface-raised);
+  box-shadow: none;
+}
+
+#mainMenu .clanUpload[hidden] {
+  display: none !important;
+}
+
+#mainMenu .clanFormFooter {
+  margin-inline: calc(-1 * var(--ui-space-lg));
+  padding-inline: var(--ui-space-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--ui-space-md);
+  padding-top: var(--ui-space-md);
+  border-top: var(--section-divider-width) solid var(--section-divider);
+}
+
+#mainMenu .clanFormFooter > .clanDelete {
+  border: 1px solid #a65959;
+  color: #ff9b9b;
+  padding: var(--ui-space-10) var(--ui-space-lg);
+  font-size: var(--type-label);
+  font-weight: var(--weight-bold);
+}
+#mainMenu .clanFormFooter .clanActions {
+  margin-left: auto;
+}
+
+#mainMenu .clanFormFooter button,
+#mainMenu .clanActions button:has(> .clanPrice) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ui-action-gap);
+  min-height: var(--ui-control-height);
+}
+
+#mainMenu .clanPrice {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ui-space-xs);
+  border-left: var(--section-divider-width) solid var(--section-divider);
+  padding-left: var(--ui-space-md);
+  font-variant-numeric: tabular-nums;
+}
+
+#mainMenu .clanPrice img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+#mainMenu .clanSummary .clanTitle .clanEmblem {
+  width: 72px;
+  height: 72px;
+}
+
+#mainMenu .clanDescription {
+  color: var(--ui-text-secondary);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+#mainMenu .clanProgress {
+  display: grid;
+  gap: var(--ui-space-6);
+  max-width: 580px;
+}
+
+#mainMenu .clanProgressLabel {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--ui-space-md);
+  color: var(--ui-text-secondary);
+  font-size: var(--type-label);
+  font-variant-numeric: tabular-nums;
+}
+
+#mainMenu .clanProgressTrack {
+  background: var(--ui-surface-input);
+  border-radius: var(--ui-radius);
+  height: 8px;
+  overflow: hidden;
+}
+
+#mainMenu .clanProgressFill {
+  height: 100%;
+  background: var(--ui-blue-edge);
+}
+
+#mainMenu .clanTablePanel > .clanSectionHeader {
+  padding: var(--ui-space-md) var(--ui-space-lg);
+}
+
+#mainMenu .clanTableScroll {
+  overflow-x: auto;
+}
+
+#mainMenu .clanTable {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto;
+  font-size: var(--type-body);
+  font-variant-numeric: tabular-nums;
+}
+
+#mainMenu .clanTable th,
+#mainMenu .clanTable td {
+  padding: var(--ui-space-10) var(--ui-space-md);
+  text-align: center;
+  border-bottom: var(--section-divider-width) solid var(--section-divider);
+  vertical-align: middle;
+}
+
+#mainMenu .clanTable th {
+  font-size: var(--type-label);
+  font-weight: var(--weight-bold);
+  background: var(--ui-surface-panel);
+  color: var(--ui-text-secondary);
+}
+
+#mainMenu .clanCatalogTable :is(td, th):nth-child(2),
+#mainMenu .clanMemberTable :is(td, th):first-child {
+  text-align: left;
+}
+
+#mainMenu .clanTable button {
+  min-height: var(--ui-compact-height);
+  padding: var(--ui-space-6) var(--ui-space-10);
+  margin: 0;
+}
+
+#mainMenu .clanLink {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-sm);
+  text-align: left;
+  background: transparent;
+  border: 0;
+  min-width: 0;
+}
+
+#mainMenu .clanLink .clanEmblem {
+  width: 38px;
+  height: 38px;
+}
+
+#mainMenu .clanRequest,
+#mainMenu .clanInviteRow {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--ui-space-sm);
+  flex-wrap: wrap;
+}
+
+#mainMenu .clanInviteRow .clanField {
+  flex: 1;
+  max-width: 260px;
+}
+
+#mainMenu .clanDetail {
+  display: grid;
+  gap: var(--ui-space-md);
+}
+
+#mainMenu .clanBack {
+  justify-self: start;
+}
+
+#mainMenu .clanInvitation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 780px) {
+  #mainMenu .clanFormColumns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ui-space-lg);
+  }
+  #mainMenu .clanTable {
+    min-width: 480px;
+  }
+}
+
+@media (max-width: 440px) {
+  #mainMenu .clanEmblemGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+#mainMenu #page-clans > .clanBody,#mainMenu #page-leaderboard > .clanBody {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: auto;
+  align-content: start;
+}
+/* Порожній стан займає весь залишок після вкладок, пошуку і реальних запрошень. */
+#mainMenu :is(#page-clans, #page-leaderboard) > .clanBody:has(> .uiState:only-child),
+#mainMenu #page-clans > .clanBody:has(> .clanCatalogResults > .uiState:only-child),
+#mainMenu #page-clans > .clanBody:has(> .clanCreation > .uiState:only-child) {
+  align-content: stretch;
+  grid-template-rows: minmax(min-content, 1fr);
+}
+#mainMenu #page-clans > .clanBody:has(> .clanRequestsRegion):has(> .clanCreation > .uiState:only-child) {
+  grid-template-rows: auto minmax(min-content, 1fr);
+}
+#mainMenu .clanLoading {
+  margin: auto;
+}
+
+/* Рядки рейтингу інформаційні, не кнопки. Звичайний каталог кланів інтерактивний. */
+#mainMenu .clanRankIdentity {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-sm);
+  min-width: 0;
+  cursor: default;
+}
+#mainMenu .clanRankIdentity .clanEmblem {
+  width: 38px;
+  height: 38px;
+}
+#mainMenu .clanRankIdentity .clanTitleText {
+  overflow-wrap: anywhere;
+}
+#mainMenu .clanRankingTable {
+  table-layout: fixed;
+}
+#mainMenu .clanRankingTable th {
+  background: var(--ui-surface-card);
+}
+#mainMenu .clanRankingTable .sorted {
+  color: var(--ui-orange-text);
+  font-weight: var(--weight-bold);
+}
+
+/* Пошук і заявки в каталозі: той самий стиль поля, панелі та кнопок гри. */
+#mainMenu .clanCreation, #mainMenu .clanRequestsRegion { display: grid; gap: var(--ui-space-md); min-width: 0; }
+#mainMenu .clanCreation > .clanBack { justify-self: start; }
+#mainMenu .clanPersonalRequests > .clanInvitation + .clanInvitation { border-top: var(--section-divider-width) solid var(--section-divider); padding-top: var(--ui-space-md); }
+#mainMenu .clanCatalogResults,
+#mainMenu .clanRequestList {
+  min-width: 0;
+  display: grid;
+  gap: var(--ui-space-sm);
+}
+#mainMenu .clanJoinCatalog td:last-child,
+#mainMenu .clanJoinCatalog th:last-child { width: 19%; }
+#mainMenu .clanJoinCatalog .clanJoinButton {
+  width: 100%;
+  max-width: 190px;
+  min-height: 38px;
+}
+#mainMenu .clanJoinState {
+  color: var(--ui-text-secondary);
+  font-size: var(--type-label);
+  font-weight: var(--weight-medium);
+  overflow-wrap: normal;
+}
+#mainMenu .clanRequest {
+  align-items: center;
+  padding: var(--ui-space-sm) 0;
+  border-bottom: var(--section-divider-width) solid var(--section-divider);
+}
+#mainMenu .clanRequestKind { color: var(--ui-text-muted); }
+#mainMenu .clanRequest > .clanActions { margin-left: auto; }
+/* Ціна всередині кнопки не має збільшувати висоту відносно сусідньої. */
+#mainMenu .clanSummary > .clanActions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 230px));
+  align-items: stretch;
+  justify-content: start;
+}
+#mainMenu .clanSummary > .clanActions > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ui-space-sm);
+  width: 100%;
+  height: auto;
+  min-height: var(--ui-control-height);
+  box-sizing: border-box;
+  padding: var(--ui-space-6) var(--ui-space-sm);
+  white-space: normal;
+}
+#mainMenu .clanSummary > .clanActions .clanPrice { flex: none; }
+@media (max-width: 780px) {
+  #mainMenu .clanJoinCatalog { min-width: 620px; }
+}
+@media (max-width: 440px) {
+  #mainMenu .clanSummary > .clanActions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Не додаємо другу смугу внизу списку заявок. */
+#mainMenu .clanRequest:last-child {
+  border-bottom: 0;
+}
+
+
+/* Спільні краї таблиці та її заголовка всередині єдиної рамки. */
+#mainMenu .clanTablePanel {
+  overflow: hidden;
+}
+
+
+/* Компактні непорожні списки над основним вмістом власного клану. */
+#mainMenu .clanPersonalRequests .clanInvitation {
+  gap: var(--ui-space-md);
+}
+#mainMenu .clanPersonalRequests .clanTitle { flex: 1 1 220px; }
+#mainMenu .clanRequestIdentity { overflow-wrap: anywhere; }
+#mainMenu .clanPersonalRequests .clanEmblem { width: 42px; height: 42px; }
+#mainMenu .clanPersonalRequests .clanActions,
+#mainMenu .clanRequest .clanActions { justify-content: flex-end; }
+#mainMenu .clanPersonalRequests .clanActions > button,
+#mainMenu .clanRequest .clanActions > button { min-width: 110px; }
+#mainMenu #page-clans > .sectionTopTabs > [data-clan-mine-tab] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ui-space-xs);
+}
+#mainMenu .clanInvitationBadge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.6em;
+  min-height: 1.6em;
+  padding: 0 .35em;
+  border-radius: 4px;
+  background: var(--ui-orange);
+  color: var(--ui-surface-deep);
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
+  flex: none;
+}
+@media (max-width: 440px) {
+  #mainMenu .clanPersonalRequests .clanActions { width: 100%; }
+  #mainMenu .clanPersonalRequests .clanActions > button { flex: 1 1 110px; }
+}

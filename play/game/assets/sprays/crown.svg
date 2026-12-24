@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<!-- Оригінальне графіті KUBUMIX: crown. Фарбування, контури та фактура на прозорому фоні. -->
+<defs>
+<linearGradient id="paint" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#ffe18b"/><stop offset=".42" stop-color="#ffe18b"/><stop offset="1" stop-color="#d28122"/></linearGradient>
+<g id="art">
+<path d="M20 63 72 95 128 24 184 95 236 63 215 175H41Z" fill="url(#paint)" stroke="#7e4724" stroke-width="3"/>
+<path d="M31 83 72 112l56-72 56 72 41-29-21 80H52z" fill="none" stroke="#fff3a8" stroke-width="5" stroke-linejoin="round"/>
+<path d="M46 170h164v16H46zM50 190h156v24H50z" fill="#fbc457" stroke="#824a26" stroke-width="3"/>
+<path d="M53 194h150v8H53z" fill="#ffe6a2"/>
+<g fill="#ffed9a" stroke="#885020" stroke-width="3"><circle cx="21" cy="63" r="9"/><circle cx="128" cy="24" r="11"/><circle cx="235" cy="63" r="9"/></g>
+<circle cx="128" cy="113" r="27" fill="#b76d25" stroke="#fff0a7" stroke-width="3"/><circle cx="128" cy="113" r="17" fill="#ffe6a0" stroke="#dc963d" stroke-width="3"/><circle cx="68" cy="140" r="7" fill="#ffefaa" stroke="#a7682f" stroke-width="3"/><circle cx="188" cy="140" r="7" fill="#ffefaa" stroke="#a7682f" stroke-width="3"/><path d="M55 181h146M65 162l-10-46m145 46 10-46M90 157h76" fill="none" stroke="#fff0ad" opacity=".8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+</defs>
+<g><path d="M19 20l15 8-3 14-15-9zM228 22l17-11-4 19-13 5zM24 179l17 8-9 12zM231 189l15-9-3 15z" fill="#da9635" opacity=".92"/><path d="M19 20l15 8-3 14-15-9zM228 22l17-11-4 19-13 5zM24 179l17 8-9 12zM231 189l15-9-3 15z" fill="none" stroke="#fff0b7" stroke-width="1.5" stroke-linejoin="round"/><g fill="#fff0b7" opacity=".9"><circle cx="38" cy="30" r="3"/><circle cx="224" cy="75" r="2.5"/><circle cx="19" cy="166" r="3.5"/><circle cx="210" cy="236" r="3"/><circle cx="53" cy="232" r="2"/></g></g><g transform="translate(13 13) scale(.8984375)"><use href="#art" color="#ffe18b"/><path d="M64 154h128M89 119l10-13m58 0 10 13M57 200h142" stroke="#fff0b7" fill="none" stroke-width="2.4" stroke-linecap="round" opacity=".8"/></g>
+</svg>

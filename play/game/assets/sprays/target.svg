@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<!-- Оригінальне графіті KUBUMIX: target. Фарбування, контури та фактура на прозорому фоні. -->
+<defs>
+<linearGradient id="paint" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#ff7359"/><stop offset=".42" stop-color="#ff7359"/><stop offset="1" stop-color="#be2b36"/></linearGradient>
+<g id="art">
+<path d="M128 26A102 102 0 1 0 230 128 102 102 0 0 0 128 26Zm0 19A83 83 0 1 1 45 128 83 83 0 0 1 128 45Z" fill="url(#paint)" fill-rule="evenodd"/>
+<path d="M116 8h24v52h-24zM116 196h24v52h-24zM8 116h52v24H8zM196 116h52v24h-52z" fill="#ff7455"/>
+<circle cx="128" cy="128" r="67" fill="#63333d" stroke="#ff735b" stroke-width="4" stroke-dasharray="12 8"/>
+<path d="M128 76c-34 0-56 21-56 51 0 21 14 33 27 40l5 24h48l5-24c13-7 27-19 27-40 0-30-22-51-56-51Z" fill="#ffe4be"/>
+<path d="M88 116l30 12-8 18-22-6Zm80 0-30 12 8 18 22-6ZM128 145l-8 13h16Z" fill="#63333d"/>
+<path d="M110 177v14m12-14v14m12-14v14m12-14v14" stroke="#654443" stroke-width="5"/>
+<path d="M51 96a83 83 0 0 1 46-46M159 205a83 83 0 0 0 45-47" stroke="#ffd1a0" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M128 89c-17 0-31 8-38 18M92 151q14 8 22 8m28 0q15-5 22-15M121 199h14" fill="none" stroke="#fff2d6" opacity=".8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+</defs>
+<g><path d="M15 42l19 3-8 12zM227 33l16 7-16 11zM26 206l-12 16 19-3zM229 212l14 13-19-1z" fill="#ed775a" opacity=".92"/><path d="M15 42l19 3-8 12zM227 33l16 7-16 11zM26 206l-12 16 19-3zM229 212l14 13-19-1z" fill="none" stroke="#ffd5a1" stroke-width="1.5" stroke-linejoin="round"/><g fill="#ffd5a1" opacity=".9"><circle cx="38" cy="30" r="3"/><circle cx="224" cy="75" r="2.5"/><circle cx="19" cy="166" r="3.5"/><circle cx="210" cy="236" r="3"/><circle cx="53" cy="232" r="2"/></g></g><g transform="translate(13 13) scale(.8984375)"><use href="#art" color="#ff7359"/><path d="M126 13v27m0 178v23M17 125h27m168 0h25M117 94l16-2" stroke="#ffd5a1" fill="none" stroke-width="2.4" stroke-linecap="round" opacity=".8"/></g>
+</svg>

@@ -1,0 +1,2463 @@
+/* Адаптивні правила для різних розмірів і пропорцій вікна ПК. */
+#mainMenu .mainMenuFrame {
+  flex: 1 1 0;
+  height: auto !important;
+  min-height: 0 !important;
+
+  margin: var(--ui-space-md) auto 0 !important;
+  overflow: hidden !important;
+}
+
+#mainMenu .mainMenuDetails {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden !important;
+
+  padding: 0 !important;
+  gap: 0;
+}
+
+#mainMenu .mainMenuDetailScroll {
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+  scrollbar-gutter: stable;
+
+  overscroll-behavior: contain;
+  padding: var(--ui-space-md) var(--ui-space-md) var(--nav-scroll-end);
+  scroll-padding-block-end: var(--nav-scroll-end);
+
+  --edge-l: var(--ui-space-md);
+  --edge-r: var(--ui-space-md);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-6);
+
+}
+
+#mainMenu .mainMenuDetailScroll > * {
+  flex-shrink: 0;
+}
+
+#mainMenu .mainMenuDetailScroll > .uiState {
+  flex: 1 0 auto;
+  margin: auto;
+}
+
+#mainMenu .mainMenuDetails > .mainMenuActions {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+
+  flex: none;
+  margin: 0;
+  padding: var(--ui-space-sm);
+  gap: var(--ui-space-6);
+
+  border-top: var(--section-divider-width) solid var(--section-divider);
+  background: var(--ui-surface-panel);
+}
+
+#mainMenu .mainMenuDetails > .mainMenuActions > .mainMenuPrimary {
+  grid-column: 1/-1;
+}
+
+#mainMenu .mainMenuDetails > .mainMenuActions > button {
+  height: auto;
+  min-height: 37px;
+  padding: var(--ui-space-sm) var(--ui-space-6);
+}
+
+#mainMenu .mainMenuDetails > .mainMenuActions > .mainMenuPrimary {
+  min-height: 44px;
+}
+
+
+
+@media (max-width: 1400px), (max-height: 820px) {
+  #mainMenu .mainMenuFrame {
+    margin: var(--ui-space-sm) auto 0 !important;
+
+  }
+
+  #mainMenu .menuTop {
+    height: 44px;
+    flex-basis: 44px;
+  }
+
+  #mainMenu .mainMenuSplit {
+    grid-template-columns: minmax(140px, 0.76fr) minmax(0, 2fr) minmax(220px, 1.1fr);
+  }
+
+  #mainMenu .mainMenuBrowser {
+    padding: var(--ui-space-sm);
+    gap: var(--ui-space-6);
+  }
+
+  #mainMenu .mainMenuFilters {
+    padding: var(--ui-space-sm);
+    --edge-l: var(--ui-space-sm);
+    --edge-r: var(--ui-space-sm);
+  }
+
+  #mainMenu .mainMenuFilters h3,
+  #mainMenu .mainMenuDetails h3 {
+    margin-bottom: var(--ui-space-xs);
+    padding-top: var(--ui-space-xs);
+    padding-bottom: var(--ui-space-6);
+  }
+
+  #mainMenu .mainMenuFilters .mainMenuFilter {
+    height: 34px;
+    min-height: 34px;
+    padding: var(--ui-space-6) var(--ui-space-sm);
+    font-size: var(--type-label);
+  }
+
+  #mainMenu .mainMenuFilter .mainMenuIcon {
+    width: 20px;
+    height: 20px;
+  }
+
+  #mainMenu .mainMenuBrowser .mainMenuTabs button {
+    height: 34px;
+    min-height: 34px;
+    padding: var(--ui-space-6) var(--ui-space-sm);
+    font-size: var(--type-label);
+  }
+
+  #mainMenu .mainMenuDetailScroll {
+    padding: var(--ui-space-sm) var(--ui-space-sm) var(--nav-scroll-end);
+    --edge-l: var(--ui-space-sm);
+    --edge-r: var(--ui-space-sm);
+    gap: var(--ui-space-xs);
+  }
+
+  #mainMenu .mainMenuDetails h2 {
+    font-size: var(--type-section);
+    margin: var(--ui-space-xs) 0;
+  }
+
+  #mainMenu .mainMenuInfo {
+    padding-block: var(--ui-space-6);
+    font-size: var(--type-caption);
+  }
+
+  #mainMenu .mainMenuDetails .serverBrowserMapPreview {
+    max-height: clamp(76px, 17vh, 145px);
+    width: 100%;
+    object-fit: cover;
+    min-height: 0;
+  }
+
+  #mainMenu .mainMenuDetails > .mainMenuActions {
+    padding: var(--ui-space-6);
+    gap: var(--ui-space-xs);
+  }
+
+  #mainMenu .mainMenuDetails > .mainMenuActions > button {
+    font-size: var(--type-compact);
+    min-height: 34px;
+    gap: var(--ui-space-xs);
+  }
+
+  #mainMenu .mainMenuDetails > .mainMenuActions > .mainMenuPrimary {
+    font-size: var(--type-body);
+    min-height: 39px;
+  }
+}
+
+@media (max-height: 620px) {
+  #mainMenu .menuTop {
+    height: 38px;
+    flex-basis: 38px;
+    padding-inline: var(--ui-space-sm);
+  }
+
+  #mainMenu .mainMenuFilters .mainMenuFilter {
+    height: 29px;
+    min-height: 29px;
+    padding: var(--ui-space-xs) var(--ui-space-6);
+  }
+
+  #mainMenu .mainMenuFilters h3:not(:first-child) {
+    margin-top: var(--ui-space-xs);
+  }
+
+
+  #mainMenu .mainMenuFilters .mainMenuChoices {
+    grid-auto-rows: 30px;
+    gap: var(--ui-space-xs);
+  }
+
+  #mainMenu .mainMenuFilters .mainMenuChoices button {
+    height: 30px;
+    min-height: 30px;
+    font-size: var(--type-compact);
+  }
+
+  #mainMenu .mainMenuBrowser .mainMenuTabs {
+    padding-bottom: var(--ui-space-2);
+  }
+
+  #mainMenu .mainMenuBrowser .mainMenuTabs button {
+    height: 32px;
+    min-height: 32px;
+  }
+
+  #mainMenu .mainMenuDetails > .mainMenuActions > button {
+    min-height: 29px;
+    padding: var(--ui-space-xs) var(--ui-space-xs);
+  }
+
+  #mainMenu .mainMenuDetails > .mainMenuActions > .mainMenuPrimary {
+    min-height: 34px;
+  }
+
+  #mainMenu .mainMenuDetails > .mainMenuActions .mainMenuIcon {
+    width: 15px;
+    height: 15px;
+  }
+
+  #teamUI .deployDeploymentMenu {
+    height: calc(100dvh - 16px);
+  }
+
+  #teamUI .portraitDeploymentMenu {
+    height: clamp(52px, 14vh, 86px);
+  }
+
+  #teamUI .roleDeploymentMenu {
+    min-height: 32px;
+    padding: var(--ui-space-xs) var(--ui-space-2);
+  }
+
+  #teamUI .loadoutGrid {
+    gap: var(--ui-space-6);
+  }
+
+  #teamUI :is(.slotsDeploymentMenu, .itemsDeploymentMenu, .detailDeploymentMenu) {
+    padding: var(--ui-space-6);
+    scrollbar-gutter: auto;
+  }
+
+  #teamUI .slotDeploymentMenu {
+    min-height: 43px;
+    padding: var(--ui-space-xs);
+  }
+
+  #teamUI .slotDeploymentMenu img,
+  #teamUI .slotDeploymentMenu .emptyEquipmentPreview {
+    height: 25px;
+  }
+
+  #teamUI .weaponDeploymentMenu {
+    min-height: 60px;
+    padding: var(--ui-space-xs);
+  }
+
+  #teamUI .weaponDeploymentMenu img {
+    height: clamp(30px, 7vh, 50px);
+  }
+
+  #teamUI .weaponCaption {
+    font-size: var(--type-caption);
+  }
+}
+
+@media (max-width: 930px) {
+  #mainMenu .mainMenuSplit {
+    grid-template-columns: minmax(118px, 0.75fr) minmax(0, 1.8fr) minmax(190px, 1.05fr);
+  }
+
+  #mainMenu .mainMenuBrowser {
+    padding: var(--ui-space-6);
+  }
+
+  #mainMenu .mainMenuFilters .mainMenuFilter {
+    font-size: var(--type-caption);
+  }
+
+}
+
+@media (max-width: 700px) {
+  #mainMenu .mainMenuFilters {
+    padding: var(--ui-space-6);
+    --edge-l: var(--ui-space-6);
+    --edge-r: var(--ui-space-6);
+  }
+
+  #mainMenu .mainMenuFilters .mainMenuFilter {
+    font-size: var(--type-compact);
+    gap: var(--ui-space-xs);
+  }
+
+  #mainMenu .mainMenuFilters .mainMenuIcon {
+    width: 16px;
+    height: 16px;
+  }
+
+  #mainMenu .mainMenuDetails > .mainMenuActions > .mainMenuSecondary {
+    font-size: var(--type-micro);
+  }
+}
+
+@media (max-width: 570px) {
+  #mainMenu .mainMenuSplit {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(160px, 1fr) minmax(210px, 45%);
+  }
+
+  #mainMenu .mainMenuFilters,
+  #mainMenu .mainMenuBrowser,
+  #mainMenu .mainMenuDetails {
+    grid-column: 1;
+  }
+
+  #mainMenu .mainMenuDetails {
+    border-top: var(--section-divider-width) solid var(--section-divider);
+  }
+
+  #mainMenu .mainMenuDetailScroll {
+    --edge-l: var(--ui-space-sm);
+    --edge-r: var(--ui-space-sm);
+  }
+}
+
+#mainMenu .menuTop,
+#mainMenu .mainMenuTabs {
+  min-width: 0;
+}
+
+#mainMenu .mainMenuTabs button {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: normal;
+  line-height: 1.2;
+}
+
+#mainMenu .mainMenuMain,
+#mainMenu .mainMenuOther,
+#mainMenu .mainMenuSettingsrows {
+  min-height: 0;
+  min-width: 0;
+}
+
+#mainMenu .mainMenuSettingsrows,
+#mainMenu .mainMenuOther,
+#mainMenu .mainMenuFilters,
+#mainMenu .mainMenuList,
+#mainMenu .mainMenuDetailScroll {
+  overscroll-behavior: contain;
+}
+
+#mainMenu .mainMenuSettingsrows input,
+#mainMenu .mainMenuSettingsrows select {
+  max-width: 100%;
+  min-width: 0;
+}
+
+#mainMenu .mainMenuSettingsfooter {
+  flex: none;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+#mainMenu .mainMenuSettingsfooter button {
+  min-width: 0;
+  white-space: normal;
+}
+
+#mainMenu .mainMenuOther .page > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+#mainMenu .profileAccount,
+#mainMenu .profileHero,
+#mainMenu .profileMeta {
+  min-width: 0;
+}
+
+#mainMenu .profileHeroTools button {
+  white-space: normal;
+}
+
+#mainMenu #history {
+  min-width: 0;
+  overflow-x: auto;
+}
+
+#mainMenu #history .historyrow > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+#accountGate {
+  box-sizing: border-box;
+}
+
+#accountGate .accCard {
+  max-width: 100%;
+  overscroll-behavior: contain;
+}
+
+#legalPanel .legalShell,
+#legalPanel .legalGrid {
+  min-width: 0;
+  min-height: 0;
+}
+
+#legalPanel .legalScroll {
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+}
+
+#legalPanel .legalHeader,
+#legalPanel .legalFooter {
+  flex: none;
+  min-width: 0;
+}
+
+#modal {
+  box-sizing: border-box;
+  padding: var(--ui-space-sm);
+  overflow: hidden;
+}
+
+#modal:not([hidden]) .dialog {
+  display: flex !important;
+  flex-direction: column;
+  gap: var(--ui-form-gap);
+  max-width: min(var(--dialog-limit, var(--dialog-default-width, 520px)), 100%) !important;
+  max-height: calc(100dvh - 16px) !important;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden !important;
+  box-sizing: border-box;
+}
+
+#modal .dialog > #modalBody {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  scroll-padding-block-end: var(--ui-space-sm);
+}
+
+#modal .dialog > :is(#modalTitle, #modalLabel, #modalButtons) {
+  flex: none;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+#modal .dialog #modalButtons {
+  display: grid;
+  max-width: 100%;
+  gap: var(--ui-action-gap);
+  margin: 0;
+  flex-wrap: wrap;
+}
+
+#modal .dialog #modalButtons:empty {
+  display: none;
+}
+
+#modal .dialog #modalButtons > button {
+  margin: 0;
+}
+
+#modal .dialog #modalBody > p {
+  margin: 0 0 var(--ui-action-gap);
+}
+
+#modal .dialog #modalBody > p:last-child {
+  margin-bottom: 0;
+}
+
+#modal .dialog #modalButtons button {
+  min-width: 0 !important;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+#modal .dialog #modalBody :is(input, select, textarea) {
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+#modal .dialog #modalBody table {
+  max-width: 100%;
+}
+
+#matchPanel {
+  max-width: calc(100% - 8px);
+  overscroll-behavior: contain;
+
+}
+
+#matchPanel > * {
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+#matchPanel :is(button, select, input) {
+  max-width: 100%;
+}
+
+#teamUI .deployDeploymentMenu {
+  max-width: calc(100vw - 12px);
+  max-height: calc(100dvh - 12px);
+}
+
+#teamUI .loadoutGrid > * {
+  min-width: 0;
+  min-height: 0;
+  overscroll-behavior: contain;
+}
+
+#teamUI .actionsDeploymentMenu {
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+#teamUI .actionsDeploymentMenu button {
+  min-width: 0;
+  white-space: normal;
+}
+
+#hud {
+  --desktop-mini: min(27vw, calc(clamp(100px, min(17vw, 26dvh), 280px) * var(--minimap-size, 1)));
+}
+
+#hud .minimap {
+  width: var(--desktop-mini) !important;
+  max-width: 27vw !important;
+}
+
+#hud #abilityHud {
+  max-width: 27vw !important;
+}
+
+#hud #matchBattleHud {
+  max-width: calc(100vw - 2 * var(--desktop-mini) - 24px);
+}
+
+#hud #board.compactMatchScoreboard {
+  max-height: min(84vh, calc(100dvh - 24px)) !important;
+  width: var(--match-table-width) !important;
+}
+
+#hud #matchChat.editing {
+  max-width: calc(100vw - 16px);
+}
+
+#hud #slots#slots {
+  max-width: calc(100vw - 16px) !important;
+}
+
+@media (max-width: 1400px), (max-height: 820px) {
+  #mainMenu .mainMenuSettingsrows {
+    --settings-inset: clamp(8px, 2vw, 22px);
+  }
+
+  #mainMenu .mainMenuSetting {
+    min-height: 42px;
+    padding-block: var(--ui-space-6);
+    gap: var(--ui-space-sm);
+    font-size: var(--type-label);
+  }
+
+  #mainMenu .mainMenuSettings > .mainMenuTabs button {
+    min-height: 36px;
+    height: auto;
+    padding: var(--ui-space-6) var(--ui-space-6);
+    font-size: var(--type-label);
+  }
+
+  #mainMenu .mainMenuChoices button {
+    min-height: 32px;
+    height: auto;
+    padding: var(--ui-space-6) var(--ui-space-sm);
+  }
+
+  #mainMenu .profileAccount {
+    padding: var(--ui-space-md);
+    gap: var(--ui-space-10);
+  }
+
+  #mainMenu .profileTabs {
+    margin: var(--ui-space-6) 0;
+    gap: var(--ui-space-6);
+  }
+
+  #mainMenu .profileTabs button {
+    padding: var(--ui-space-sm);
+  }
+
+  #mainMenu .profileHero {
+    grid-template-columns: minmax(0, 1fr) minmax(135px, 156px);
+    gap: var(--ui-space-10);
+  }
+
+  #mainMenu .profileHero .playerAvatar {
+    width: 80px;
+    height: 80px;
+    font-size: var(--type-title-lg);
+  }
+
+  #mainMenu .profileIdentity .profileNickname {
+    font-size: var(--type-subheading);
+  }
+
+  #mainMenu .profileMeta > .profileMetaItem {
+    padding: var(--ui-space-sm);
+  }
+
+  #mainMenu #statCards > div {
+    min-height: 70px;
+    padding: var(--ui-space-sm);
+  }
+
+  #legalPanel {
+    padding: var(--ui-space-sm);
+  }
+
+  #legalPanel .legalHeader,
+  #legalPanel .legalFooter {
+    padding: var(--ui-space-sm) var(--ui-space-14);
+  }
+
+  #legalPanel .legalNav {
+    padding: var(--ui-space-10);
+    gap: var(--ui-space-sm);
+  }
+
+  #legalPanel .legalTab {
+    min-height: 36px;
+    padding: var(--ui-space-sm);
+  }
+
+  #legalPanel .legalScroll {
+    padding: var(--ui-space-md) var(--ui-space-lg);
+  }
+
+  #legalPanel #legalContinue {
+    min-width: 140px;
+    padding: var(--ui-space-10) var(--ui-space-14);
+  }
+
+  #matchPanel {
+    width: min(330px, 58vw);
+    padding: var(--ui-space-md);
+    gap: var(--ui-space-10);
+  }
+
+  #matchPanel .matchControls {
+    padding: var(--ui-space-sm);
+    gap: var(--ui-space-sm);
+  }
+
+  #matchPanel :is(.matchAudio, .matchGraphics) {
+    gap: var(--ui-space-6);
+  }
+
+  #modal:not([hidden]) .dialog {
+    padding: var(--ui-space-10) var(--ui-space-md);
+  }
+
+  #modal:not(.battleResultsScreen) .dialog #modalTitle {
+    font-size: var(--type-section) !important;
+    margin-block: 0;
+  }
+
+  #hud #feed {
+    font-size: var(--type-caption);
+    --kill-row: 22px;
+    --kill-icon: 56px;
+  }
+
+  #hud .vitals strong {
+    font-size: clamp(var(--type-title), 3vw, var(--type-display)) !important;
+  }
+
+  #hud #matchChat {
+    font-size: var(--type-caption);
+  }
+
+  #hud #board.compactMatchScoreboard {
+    font-size: var(--type-caption) !important;
+  }
+}
+
+@media (max-height: 620px) {
+  #mainMenu .mainMenuFrame {
+    margin: var(--ui-space-xs) auto 0 !important;
+
+  }
+
+  #mainMenu .mainMenuSettings > .mainMenuTabs {
+    gap: var(--ui-space-xs);
+    padding: var(--ui-space-xs);
+  }
+
+  #mainMenu .mainMenuSettings > .mainMenuTabs button {
+    min-height: 29px;
+    font-size: var(--type-caption);
+  }
+
+  #mainMenu .mainMenuSetting {
+    min-height: 36px;
+    padding-block: var(--ui-space-xs);
+    font-size: var(--type-caption);
+  }
+
+  #mainMenu .mainMenuSetting .mainMenuChoices button {
+    min-height: 27px;
+    font-size: var(--type-compact);
+  }
+
+  #mainMenu .mainMenuSettingsfooter {
+    padding: var(--ui-space-xs) var(--ui-space-sm);
+    gap: var(--ui-space-6);
+  }
+
+  #mainMenu .mainMenuSettingsfooter button {
+    min-height: 30px;
+    padding: var(--ui-space-xs) var(--ui-space-sm);
+    font-size: var(--type-caption);
+  }
+
+  #mainMenu .mainMenuOther {
+    padding: var(--ui-space-6) !important;
+  }
+
+  #mainMenu .profileAccount {
+    gap: var(--ui-space-sm);
+    padding: var(--ui-space-sm);
+  }
+
+  #mainMenu .profileMeta > .profileMetaItem {
+    padding: var(--ui-space-6);
+    gap: var(--ui-space-xs);
+  }
+
+  #accountGate {
+    padding: var(--ui-space-6);
+  }
+
+  #accountGate .accBrand {
+    padding: var(--ui-space-sm) var(--ui-space-md);
+  }
+
+  #accountGate .accBody {
+    padding: var(--ui-space-10) var(--ui-space-md);
+  }
+
+  #accountGate .accCard h1 {
+    font-size: var(--type-title);
+    margin-bottom: var(--ui-space-6);
+  }
+
+  #accountGate .accBody p {
+    font-size: var(--type-caption);
+    margin-bottom: var(--ui-space-sm);
+  }
+
+  #accountGate .accCard :is(button, a) {
+    min-height: 32px;
+    padding: var(--ui-space-sm);
+    font-size: var(--type-label);
+  }
+
+  #legalPanel .legalLogo {
+    width: 36px;
+    height: 36px;
+  }
+
+  #legalPanel .legalHeader,
+  #legalPanel .legalFooter {
+    padding: var(--ui-space-6) var(--ui-space-10);
+    gap: var(--ui-space-6);
+  }
+
+  #legalPanel .legalNav {
+    padding: var(--ui-space-6);
+    gap: var(--ui-space-6);
+  }
+
+  #legalPanel .legalTab {
+    min-height: 30px;
+    padding: var(--ui-space-6);
+    font-size: var(--type-caption);
+  }
+
+  #legalPanel .legalFooter p {
+    font-size: var(--type-compact);
+    margin-bottom: 0;
+  }
+
+  #legalPanel #legalContinue {
+    font-size: var(--type-caption);
+    padding: var(--ui-space-sm) var(--ui-space-10);
+  }
+
+  #matchPanel {
+    width: min(280px, 62vw);
+    padding: var(--ui-space-sm);
+    gap: var(--ui-space-6);
+  }
+
+  #matchPanel h2 {
+    font-size: var(--type-title);
+    margin: var(--ui-space-xs) 0;
+  }
+
+  #matchPanel .matchControls {
+    padding: var(--ui-space-sm);
+    gap: var(--ui-space-6);
+    font-size: var(--type-caption);
+  }
+
+  #matchPanel .matchControls label {
+    gap: var(--ui-space-xs);
+  }
+
+  #teamUI .deployDeploymentMenu {
+    gap: var(--ui-space-xs);
+    padding: var(--ui-space-6);
+  }
+
+  #teamUI .headDeploymentMenu {
+    padding-bottom: var(--ui-space-xs);
+  }
+
+  #teamUI .actionsDeploymentMenu {
+    padding-top: var(--ui-space-xs);
+    gap: var(--ui-space-xs);
+  }
+
+  #teamUI .actionsDeploymentMenu button {
+    min-height: 29px;
+    font-size: var(--type-compact);
+    padding: var(--ui-space-xs) var(--ui-space-sm);
+  }
+
+  #teamUI .actionsDeploymentMenu .primaryDeploymentMenu {
+    min-width: 90px;
+    font-size: var(--type-compact);
+  }
+
+  #hud {
+    --hud-edge: 6px;
+    --hud-bottom: 6px;
+    --hud-wing: clamp(90px, 20vw, 150px);
+    --desktop-mini: calc(clamp(74px, 21dvh, 125px) * var(--minimap-size, 1));
+  }
+
+  #hud .minimap {
+    left: 6px !important;
+    top: 6px !important;
+  }
+
+  #hud #abilityHud {
+    padding: var(--ui-space-xs) !important;
+    font-size: var(--type-micro) !important;
+    gap: var(--ui-space-xs) !important;
+  }
+
+  #hud #matchBattleHud {
+    font-size: var(--type-compact);
+    max-width: calc(100vw - 2 * var(--desktop-mini) - 14px);
+  }
+
+  #hud #matchBattleHud .teamBattleHud {
+    min-width: 25px;
+    min-height: 27px;
+    padding: var(--ui-space-xs);
+  }
+
+  #hud #matchBattleHud :is(.clockBattleHud, .goalBattleHud) {
+    font-size: var(--type-compact);
+    padding: var(--ui-space-xs);
+  }
+
+  #hud #feed {
+    top: 38px;
+    --kill-gap: 3px;
+    --kill-row: 19px;
+    --kill-icon: 46px;
+    font-size: var(--type-compact);
+  }
+
+  #hud .ammo {
+    grid-template-rows: 29px 13px 23px !important;
+    gap: var(--ui-space-2) !important;
+  }
+
+  #hud .ammo > div {
+    height: 23px !important;
+    gap: 2px !important;
+  }
+
+  #hud .ammo #mag {
+    font-size: var(--type-heading-lg) !important;
+    line-height: 23px !important;
+  }
+
+  #hud .ammo #reserve,
+  #hud .ammo #weapon {
+    font-size: var(--type-micro) !important;
+  }
+
+  #hud .vitals {
+    bottom: var(--hud-bottom) !important;
+    max-width: calc(100vw - 2 * var(--hud-wing) - 14px) !important;
+    gap: var(--ui-space-xs) !important;
+  }
+
+  #hud .vitals strong {
+    font-size: clamp(var(--type-section), 3vw, var(--type-title-lg)) !important;
+  }
+
+  #hud .vitals small.vitalIcon {
+    width: 18px !important;
+    height: 18px !important;
+  }
+
+  #hud #slots#slots {
+    bottom: calc(var(--hud-bottom) + 36px) !important;
+    gap: var(--ui-space-xs) !important;
+  }
+
+  #hud #slots#slots .slot {
+    width: clamp(34px, 6vw, 62px) !important;
+    height: 44px !important;
+    grid-template-rows: minmax(15px, 1fr) 11px 11px;
+    gap: 0 !important;
+  }
+
+  #hud #slots#slots .slot span,
+  #hud #slots#slots .slot small {
+    font-size: var(--type-micro) !important;
+    line-height: 11px !important;
+    min-height: 0;
+  }
+
+  #hud #matchChat {
+    font-size: var(--type-micro);
+    width: min(310px, 33vw);
+  }
+
+  #hud #matchChat.editing {
+    width: min(480px, calc(100vw - 12px));
+  }
+
+  #hud #matchChat.editing #chatLog {
+    max-height: 36dvh;
+  }
+
+  #hud #fpsCombatFeedback {
+    bottom: calc(var(--hud-bottom) + 72px) !important;
+    font-size: var(--type-micro) !important;
+  }
+
+  #hud #networkQualityIndicator {
+    bottom: calc(var(--hud-bottom) + 90px) !important;
+  }
+
+  #hud #networkQualityIndicator.networkQualityStandalone {
+    bottom: calc(var(--hud-bottom) + 72px) !important;
+  }
+
+  #hud #board.compactMatchScoreboard {
+    font-size: var(--type-compact) !important;
+  }
+}
+
+@media (max-width: 930px) {
+  #mainMenu .mainMenuSplit {
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  #mainMenu .mainMenuFilters,
+  #mainMenu .mainMenuBrowser,
+  #mainMenu .mainMenuDetails {
+    grid-column: auto;
+    max-height: none;
+  }
+
+  #mainMenu .mainMenuFilters {
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+  }
+
+  #mainMenu .mainMenuBrowser {
+    min-height: 0;
+  }
+
+  #mainMenu .mainMenuDetails {
+    grid-template-columns: none;
+  }
+
+  #mainMenu .mainMenuActions button {
+    overflow-wrap: normal;
+  }
+
+  #mainMenu .profileHero {
+    grid-template-columns: minmax(0, 1fr) minmax(120px, 150px);
+  }
+
+  #mainMenu .profileHero .playerAvatar {
+    width: 72px;
+    height: 72px;
+  }
+
+  #teamUI .loadoutGrid {
+    grid-template-columns: minmax(100px, 0.7fr) minmax(0, 1.5fr) minmax(135px, 1fr);
+  }
+
+  #hud #matchBattleHud .teamBattleHud i {
+    width: 6px;
+    height: 6px;
+  }
+}
+
+@media (max-width: 700px) {
+  #mainMenu .mainMenuSplit {
+    grid-template-columns: minmax(85px, 0.65fr) minmax(0, 1.6fr) minmax(145px, 1fr);
+  }
+
+  #mainMenu .profileHero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #mainMenu .profileHero .playerAvatar {
+    width: 64px;
+    height: 64px;
+  }
+
+  #mainMenu .profileHeroTools {
+    grid-column: 1/-1;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 168px));
+    justify-content: start;
+  }
+
+  #mainMenu .mainMenuSetting {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  }
+
+  #mainMenu .mainMenuSettings > .mainMenuTabs button {
+    font-size: var(--type-micro);
+  }
+
+  #modal .dialog #modalButtons button {
+    flex: 1 1 95px;
+  }
+
+  #hud #matchBattleHud {
+    max-width: calc(100vw - 12px);
+  }
+
+  #hud #matchBattleHud .teamBattleHud {
+    min-width: 20px;
+    padding: var(--ui-space-2);
+  }
+
+  #hud #matchBattleHud .teamBattleHud:first-child,
+  #hud #matchBattleHud .teamBattleHud:last-child {
+    min-width: 24px;
+  }
+
+  #hud #matchChat {
+    width: min(230px, 34vw);
+  }
+
+  #hud .vitals {
+    max-width: 95vw !important;
+    bottom: calc(var(--hud-bottom) + 66px) !important;
+  }
+
+  #hud #slots#slots {
+    bottom: calc(var(--hud-bottom) + 97px) !important;
+  }
+
+}
+
+@media (max-width: 570px) {
+  #mainMenu .mainMenuSplit {
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+  }
+
+  #mainMenu .mainMenuFilters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-height: 110px;
+    flex: none;
+  }
+
+  #mainMenu .mainMenuBrowser {
+    flex: 1 0 180px;
+  }
+
+  #mainMenu .mainMenuDetails {
+    flex: 1 0 210px;
+  }
+
+  #mainMenu .mainMenuSettings > .mainMenuTabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #mainMenu .mainMenuSetting {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ui-space-xs);
+  }
+
+  #teamUI .deployBody {
+    flex: 1 0 220px;
+    overflow: visible;
+  }
+
+  #teamUI .loadoutGrid {
+    grid-template-columns: minmax(90px, 0.65fr) minmax(0, 1fr) minmax(120px, 1fr);
+  }
+}
+
+@media (max-height: 390px) {
+  #mainMenu .menuTop {
+    height: 31px;
+    flex-basis: 31px;
+    gap: var(--ui-space-xs);
+    padding-inline: var(--ui-space-xs);
+  }
+
+  #mainMenu .mainMenuFrame {
+    margin: var(--ui-space-2) auto 0 !important;
+
+  }
+
+  #mainMenu .mainMenuBrowser {
+    padding: var(--ui-space-xs);
+    gap: var(--ui-space-xs);
+  }
+
+  #mainMenu .mainMenuBrowser .mainMenuTabs button {
+    height: 25px;
+    min-height: 25px;
+  }
+
+  #teamUI .deployBody {
+    flex: 1 0 160px;
+    overflow: visible;
+  }
+
+  #hud {
+    --desktop-mini: calc(72px * var(--minimap-size, 1));
+  }
+}
+
+@media (max-width: 570px), (max-height: 480px) {
+  #teamUI .deployDeploymentMenu {
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+  }
+  #teamUI .deployDeploymentMenu > .deployBody {
+    flex: 1 0 220px;
+    min-height: 220px;
+  }
+
+  #teamUI .actionsDeploymentMenu {
+    position: sticky;
+    bottom: 0;
+    background: var(--ui-surface-input);
+    flex-shrink: 0;
+  }
+}
+
+#mainMenu .mainMenuFrame {
+  min-width: 0 !important;
+
+  grid-template-columns: minmax(0, 1fr) !important;
+
+  justify-items: stretch !important;
+  align-items: stretch !important;
+  box-sizing: border-box;
+}
+
+#mainMenu .mainMenuFrame > .mainMenuMain {
+  grid-column: 1 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  margin-inline: 0 !important;
+}
+
+#mainMenu .mainMenuMain > :not([hidden]) {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+#mainMenu .mainMenuSetting > *,
+#mainMenu .mainMenuChoices > *,
+#mainMenu .mainMenuTabs > *,
+#teamUI .deployBody > *,
+#teamUI .loadoutGrid > *,
+#teamUI .actionsDeploymentMenu > * {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+#mainMenu .mainMenuChoices {
+  min-width: 0;
+  max-width: 100%;
+}
+
+#mainMenu .mainMenuChoices button {
+  white-space: normal;
+  overflow-wrap: normal;
+}
+
+#mainMenu .mainMenuSettingsfooter {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (width > 930px) and (max-height: 820px) {
+  #mainMenu .mainMenuFrame {
+    min-height: 0;
+  }
+
+  #teamUI .deployDeploymentMenu {
+    max-height: calc(100dvh - 20px);
+  }
+
+  #teamUI .deployBody {
+    min-height: 0;
+  }
+}
+
+html,
+body,
+body * {
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+input,
+textarea,
+[contenteditable='true'],
+[contenteditable='true'] *,
+#fatal pre {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+img,
+canvas {
+  -webkit-user-drag: none;
+}
+
+#bootScreen.matchTransition:not(.bootFading) {
+  animation: none !important;
+  opacity: 1 !important;
+  transition: none !important;
+  background-color: var(--ui-surface-deep);
+}
+
+#bootScreen.matchTransition #loadingScreenContent {
+  animation: none !important;
+}
+
+body.matchTransition #menu,
+body.matchTransition #modal,
+body.matchTransition #board {
+  visibility: hidden !important;
+}
+
+#modal:not([hidden]).battleResultsScreen .dialog,
+#modal:not([hidden]):has(#helpGrid) .dialog,
+#modal:not([hidden]):has(.classic-stepsCombatLoadout) .dialog {
+  max-width: calc(100vw - 16px) !important;
+}
+
+
+#modal .netlabel input#nameInput,
+#modal #nameInput {
+  box-sizing: border-box;
+  width: 100%;
+  height: 42px;
+  min-height: 42px;
+  padding: var(--ui-space-10) var(--ui-space-md);
+  background: var(--ui-surface-input) !important;
+  color: var(--ui-text) !important;
+  border: 1px solid var(--ui-line-strong) !important;
+  border-radius: var(--ui-radius) !important;
+  outline: none !important;
+  box-shadow: none !important;
+  font-size: var(--type-card);
+  font-weight: var(--weight-medium);
+  line-height: 1.4;
+  font-style: normal;
+}
+
+#modal .netlabel input#nameInput:focus,
+#modal #nameInput:focus {
+  border-color: var(--ui-blue-edge) !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+#modal #nameError {
+  min-height: 20px;
+  margin: var(--ui-space-sm) 0 0;
+  font-size: var(--type-label);
+  line-height: 1.4;
+}
+
+#hud #matchChat .chatline {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+#hud #matchChat .chatline .matchChatUnbrokenText {
+  word-break: break-all;
+  overflow-wrap: anywhere;
+}
+
+
+#teamUI .deploymentTeamBar {
+  display: grid;
+  grid-template-columns: repeat(var(--team-cols, 5), minmax(0, 1fr));
+  gap: var(--ui-space-sm);
+}
+
+:is(#teamUI, #mainMenu) .teamSelectionChip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+  align-items: center;
+  column-gap: var(--ui-space-sm);
+  text-align: left;
+  padding: var(--ui-space-sm) var(--ui-space-10);
+  min-height: 70px;
+  min-width: 0;
+  border: 1px solid var(--ui-line);
+  --team-gradient-accent: var(--sideDeploymentMenu);
+  color: var(--ui-text);
+}
+
+:is(#teamUI, #mainMenu) .teamSelectionChip,
+.deadpanel .watchHeader {
+  background: linear-gradient(
+    140deg,
+    color-mix(in srgb, var(--team-gradient-accent, #7894a6) 13%, var(--ui-surface-input)),
+    var(--ui-surface-panel)
+  );
+}
+
+:is(#teamUI, #mainMenu) .teamSelectionChip svg {
+  grid-row: 1/4;
+  width: 28px;
+  height: 28px;
+  color: var(--sideDeploymentMenu);
+  shape-rendering: geometricPrecision;
+}
+
+:is(#teamUI, #mainMenu) .teamChipTitle {
+  color: var(--sideDeploymentMenu);
+  font-size: var(--type-body);
+  line-height: 1.1;
+  font-weight: var(--weight-semibold);
+}
+
+#teamUI .teamChipPlayerCount {
+  font-size: var(--type-caption);
+  font-weight: var(--weight-bold);
+  line-height: 1.15;
+}
+
+#teamUI .teamChipScore {
+  color: var(--ui-text-muted);
+  font-size: var(--type-micro);
+  line-height: 1.2;
+}
+
+:is(#teamUI, #mainMenu) .teamSelectionChip.selected {
+  border-color: var(--ui-orange);
+  background: color-mix(in srgb, var(--sideDeploymentMenu) 22%, var(--ui-surface-panel));
+  box-shadow: none;
+}
+
+:is(#teamUI, #mainMenu) .teamSelectionChip:not(.selected):hover:where(:not([aria-disabled='true'])):not(:disabled) {
+  background: color-mix(in srgb, var(--sideDeploymentMenu) 22%, var(--ui-surface-panel));
+}
+
+:is(#teamUI, #mainMenu) .teamSelectionChip:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+#teamUI .roleDeploymentMenu svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  align-self: center;
+}
+
+#teamUI .deploymentOperatorPreview {
+  position: relative;
+  flex: none;
+  min-width: 0;
+  height: clamp(118px, 17vh, 195px);
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) 19px;
+  border: 1px solid var(--ui-line);
+  background: radial-gradient(ellipse at 50% 60%, var(--ui-surface-raised), var(--ui-surface-panel) 75%);
+  overflow: hidden;
+}
+
+#teamUI .deploymentOperatorPreview canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  cursor: grab;
+  touch-action: none;
+}
+
+#teamUI .deploymentOrbitPreview {
+  cursor: grab;
+  touch-action: none;
+  display: block;
+  min-width: 0;
+}
+
+#teamUI .deploymentOrbitPreview.dragging {
+  cursor: grabbing;
+}
+
+#teamUI .deploymentOrbitPreview:focus-visible {
+  outline: 1px solid #86a9c7;
+  outline-offset: -1px;
+}
+
+#teamUI .detailDeploymentMenu > .deploymentPreviewEmpty {
+  display: grid;
+  place-items: center;
+  color: var(--ui-text-muted);
+}
+
+#teamUI .legacyDeploymentOperatorLabel {
+  text-align: center;
+  align-self: center;
+  font-size: var(--type-compact);
+  font-weight: var(--weight-bold);
+  color: var(--ui-text);
+  pointer-events: none;
+  text-shadow: 0 1px 2px #0d151d;
+}
+
+#teamUI
+  .loadoutDeploymentMenu
+  :is(
+    .roleDeploymentMenu.selected,
+    .slotDeploymentMenu.active,
+    .weaponDeploymentMenu.selected,
+    .deploymentAttachmentCard.selected,
+    .protectOption.selected,
+    .protectionCard.selected,
+    .weaponTabs button.selected
+  ) {
+  background: var(--ui-surface-raised);
+  border-color: var(--ui-orange) !important;
+}
+
+@media (max-width: 660px) {
+  #teamUI .deploymentTeamBar {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--ui-space-xs);
+  }
+  #teamUI .deploymentTeamBar:has(.teamSelectionChip:only-child) {
+    grid-template-columns: 1fr;
+  }
+  #teamUI .teamSelectionChip {
+    padding: var(--ui-space-xs);
+    min-height: 45px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ui-space-2) var(--ui-space-xs);
+  }
+  #teamUI .teamSelectionChip svg {
+    width: 20px;
+    height: 20px;
+  }
+  #teamUI .teamChipTitle {
+    font-size: var(--type-caption);
+  }
+  #teamUI .teamChipPlayerCount,
+  #teamUI .teamChipScore {
+    font-size: var(--type-micro);
+  }
+  #teamUI .deploymentOperatorPreview {
+    flex: 0 0 118px;
+    height: 100px;
+  }
+}
+
+@media (max-height: 470px) {
+  #teamUI .teamSelectionChip {
+    min-height: 44px;
+    padding: var(--ui-space-xs);
+  }
+  #teamUI .deploymentOperatorPreview {
+    height: 100px;
+  }
+}
+
+#modal.errorDialog:not([hidden]) .dialog {
+  width: min(var(--dialog-default-width, 520px), calc(100vw - 24px));
+  max-width: 100%;
+  padding: clamp(15px, 2.4vw, 27px);
+  box-sizing: border-box;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-10);
+}
+
+#modal.errorDialog #modalLabel {
+  display: none !important;
+}
+
+#modal.errorDialog #modalTitle {
+  margin: 0 !important;
+  text-align: left;
+  font-size: var(--type-heading-lg) !important;
+  line-height: 1.25;
+}
+
+#modal.errorDialog #modalBody {
+  margin: 0 !important;
+  padding: 0 !important;
+  min-height: 0;
+  line-height: 1.45;
+  overflow-wrap: normal;
+}
+
+#modal.errorDialog #modalButtons {
+  margin: var(--ui-space-2) 0 0 !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: var(--ui-space-sm) !important;
+}
+
+#modal.errorDialog #modalButtons > button {
+  width: 100%;
+  margin: 0 !important;
+  min-width: 0;
+  min-height: var(--dialog-action-height, 42px) !important;
+}
+
+#modal.errorDialog #modalButtons > button.primary {
+  min-height: max(48px, var(--dialog-action-height, 42px)) !important;
+}
+
+#modal.errorDialog #modalButtons > button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#teamUI .deploymentOperatorPreview {
+  grid-template-rows: minmax(0, 1fr);
+}
+
+#teamUI .deploymentMatchIdentity {
+  display: grid;
+  justify-items: end;
+  gap: var(--ui-space-xs);
+  min-width: 0;
+  max-width: 44%;
+  flex: 0 1 auto;
+  text-align: right;
+}
+
+#teamUI .deploymentMatchMode {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-sm);
+  color: var(--ui-text-secondary);
+  font-size: clamp(var(--type-compact), 1.1vw, var(--type-subheading));
+  font-weight: var(--weight-bold);
+  line-height: 1.15;
+}
+
+#teamUI .deploymentPreparation {
+  color: var(--ui-orange);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+#teamUI .deploymentMatchMode .mainMenuIcon,
+#teamUI .deploymentMatchMode svg {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+}
+
+#teamUI .deploymentMatchMap {
+  color: var(--ui-text);
+  font-size: clamp(var(--type-card), 1.55vw, var(--type-title));
+  line-height: 1.1;
+  overflow-wrap: normal;
+  min-width: 0;
+  max-width: 100%;
+  text-align: right;
+}
+
+#teamUI .teamSelectionChip svg,
+#teamUI .roleDeploymentMenu svg {
+  overflow: visible;
+  shape-rendering: geometricPrecision;
+}
+
+@media (max-width: 660px) {
+  #teamUI .deploymentMatchIdentity {
+    max-width: 43%;
+    gap: var(--ui-space-2);
+  }
+  #teamUI .deploymentMatchMode .mainMenuIcon,
+  #teamUI .deploymentMatchMode svg {
+    width: 15px;
+    height: 15px;
+    flex-basis: 15px;
+  }
+}
+
+#classMarks .allyHealthBar {
+  width: 54px;
+  border: 1px solid #17232c;
+  background: #10171ccf;
+  border-radius: var(--ui-radius);
+  box-shadow: 0 1px 2px #000a;
+}
+
+#classMarks .allyHealthBar em {
+  background: var(--vital-segment-fill, #fff);
+  transition: width 0.12s linear;
+}
+
+#classMarks .allyHealthBar[data-empty='true'] {
+  background: #a52d29;
+  border-color: #ff6a60;
+}
+
+#hud .vitals > div:has(.vitalMeterSegments) {
+  display: grid !important;
+  grid-template-columns: auto auto !important;
+  grid-template-rows: auto 6px !important;
+  column-gap: var(--ui-space-6) !important;
+  row-gap: var(--ui-space-6) !important;
+  align-items: center !important;
+}
+
+#hud .vitals > div:has(.vitalMeterSegments)[hidden] {
+  display: none !important;
+}
+#hud .vitals > div[data-depleted='true'] small.armorIcon {
+  color: var(--vital-segment-fill, #f04e48) !important;
+}
+
+#hud .vitals .vitalMeterSegments {
+  display: flex !important;
+  grid-column: 1/-1;
+  width: 100%;
+  height: 6px;
+  gap: var(--ui-space-xs);
+  align-self: center;
+  filter: drop-shadow(0 1px 1px #000b);
+}
+
+#hud .vitals .vitalMeterSegments > span {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  background: rgba(var(--ui-surface-deep-rgb), 0.851);
+  border: 1px solid rgba(var(--ui-line-subtle-rgb), 0.8);
+  border-radius: var(--ui-radius);
+  box-sizing: border-box;
+}
+
+#hud .vitals .vitalMeterSegments > span > i {
+  display: block;
+  height: 100%;
+  background: var(--vital-segment-fill, #fff);
+  transition: width 0.12s linear;
+}
+
+#hud .vitals .vitalMeterSegments[data-empty='true'] > span {
+  background: #8f2926b9;
+  border-color: #d94b45;
+}
+
+#hud#hud .vitals #hp,
+#hud#hud .vitals #armor {
+  color: var(--vital-segment-fill, #fff) !important;
+}
+
+#hud #helmetHudIndicator:has(.vitalMeterSegments) {
+  display: grid;
+  grid-template-rows: auto 6px;
+  gap: var(--ui-space-6);
+  align-items: center;
+  justify-items: center;
+  width: clamp(43px, 3.8vw, 64px);
+  height: auto;
+  color: var(--vital-segment-fill, #fff) !important;
+  opacity: 1;
+}
+
+#hud #helmetHudIndicator:has(.vitalMeterSegments) svg {
+  width: clamp(17px, 1.8vw, 27px);
+  height: clamp(17px, 1.8vw, 27px);
+}
+
+#hud #helmetHudIndicator:has(.vitalMeterSegments).broken::after {
+  display: none;
+}
+
+#hud #helmetHudIndicator:has(.vitalMeterSegments)[hidden] {
+  display: none !important;
+}
+
+#teamUI .slotDeploymentMenu:not(.armorSlotMatchmakingMenu) {
+  grid-template-columns: minmax(0, 45%) minmax(0, 1fr);
+  grid-template-rows: auto minmax(44px, 1fr);
+  gap: var(--ui-space-xs) var(--ui-space-sm);
+  min-height: 68px;
+  padding: var(--ui-space-6) var(--ui-space-sm);
+  align-items: center;
+}
+
+#teamUI .slotDeploymentMenu:not(.armorSlotMatchmakingMenu) :is(img, .emptyEquipmentPreview) {
+  display: block;
+  width: 100%;
+  height: 44px;
+  object-fit: contain;
+  object-position: center;
+  align-self: center;
+  justify-self: center;
+  filter: brightness(1.2) drop-shadow(0 1px 1px #0008);
+}
+
+#teamUI .slotDeploymentMenu:not(.armorSlotMatchmakingMenu) strong {
+  align-self: center;
+  text-align: left;
+  line-height: 1.15;
+}
+
+@media (max-width: 660px), (max-height: 650px) {
+  #teamUI .slotDeploymentMenu:not(.armorSlotMatchmakingMenu) {
+    grid-template-rows: auto minmax(30px, 1fr);
+    min-height: 49px;
+    gap: var(--ui-space-2) var(--ui-space-xs);
+    padding: var(--ui-space-xs);
+  }
+  #teamUI .slotDeploymentMenu:not(.armorSlotMatchmakingMenu) :is(img, .emptyEquipmentPreview) {
+    height: 30px;
+  }
+}
+
+#teamUI .protectionCard {
+  grid-template-rows: 56px auto 7px auto auto;
+}
+
+#teamUI .protectionTierBadge {
+  display: flex;
+  gap: var(--ui-space-xs);
+  width: 70px;
+  height: 7px;
+  margin: var(--ui-space-xs) auto;
+  align-items: stretch;
+}
+
+#teamUI .protectionTierBadge i {
+  flex: 1;
+  display: block;
+  background: var(--ui-surface-input);
+  border: 1px solid var(--ui-line-strong);
+  border-radius: var(--ui-radius);
+}
+
+#teamUI .protectionTierBadge i.filled {
+  background: #fff;
+  border-color: #c4d0da;
+}
+
+#teamUI .deploymentItemStats > .protectionTierBadge {
+  margin: var(--ui-space-sm) 0 var(--ui-space-sm);
+}
+
+#hud .vitals:has(.vitalMeterSegments) {
+  align-items: stretch !important;
+  --vital-wing-gap: clamp(8px, 1.2vw, 18px);
+}
+/* Здоров’я — єдиний елемент основного потоку: центр не залежить від захисту. */
+#hud .vitals > div:has(> #armor) {
+  position: absolute !important;
+  right: calc(100% + var(--vital-wing-gap)) !important;
+  left: auto !important;
+  bottom: 0;
+  height: 100%;
+  width: max-content;
+}
+#hud #helmetHudIndicator:has(.vitalMeterSegments) {
+  position: absolute !important;
+  left: calc(100% + var(--vital-wing-gap)) !important;
+  right: auto !important;
+  bottom: 0;
+  height: 100%;
+}
+@media (max-width: 760px) {
+  #hud .vitals:has(.vitalMeterSegments) { --vital-wing-gap: var(--ui-space-xs); }
+}
+
+#hud .vitals > div:has(.vitalMeterSegments),
+#hud #helmetHudIndicator:has(.vitalMeterSegments) {
+  grid-template-rows: 1fr 6px !important;
+  align-self: stretch !important;
+  row-gap: var(--ui-space-6) !important;
+}
+
+#classMarks .allyHealthBar {
+  display: flex;
+  gap: var(--ui-space-2);
+  width: 64px;
+  height: 6px;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+#classMarks .allyHealthBar > span {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  background: #10171ccf;
+  border: 1px solid #17232c;
+  border-radius: var(--ui-radius);
+  overflow: hidden;
+  box-sizing: border-box;
+  box-shadow: 0 1px 2px #000a;
+}
+
+#classMarks .allyHealthBar[data-empty='true'] {
+  background: transparent;
+  border: 0;
+}
+
+#classMarks .allyHealthBar[data-empty='true'] > span {
+  background: #a52d29;
+  border-color: #ff6a60;
+}
+
+#teamUI .loadoutDeploymentMenu :is(.slotsDeploymentMenu, .itemsDeploymentMenu, .detailDeploymentMenu) {
+  --deploy-pane-pad: var(--ui-space-10);
+  --deploy-slot-art: 32px;
+  --deploy-slot-width: 58px;
+  --deploy-slot-height: 56px;
+  padding: var(--deploy-pane-pad);
+  scrollbar-gutter: auto;
+}
+#teamUI .loadoutDeploymentMenu .slotsDeploymentMenu {
+  gap: var(--ui-space-xs);
+}
+#teamUI .loadoutDeploymentMenu .slotsDeploymentMenu > * {
+  flex-shrink: 0;
+}
+#teamUI .loadoutDeploymentMenu .slotsDeploymentMenu > .slotDeploymentMenu {
+  box-sizing: border-box;
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--deploy-slot-height);
+  grid-template-columns: minmax(0, min(36%, var(--deploy-slot-width))) minmax(0, 1fr);
+  grid-template-rows: max-content minmax(var(--deploy-slot-art), 1fr);
+  gap: 2px 4px;
+  align-items: center;
+  align-content: center;
+  padding: 5px 7px;
+  border-radius: var(--ui-radius);
+}
+#teamUI .loadoutDeploymentMenu .slotDeploymentMenu > small {
+  grid-column: 1/-1;
+  grid-row: 1;
+  line-height: 1.2;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+}
+#teamUI .loadoutDeploymentMenu .slotDeploymentMenu > :is(img, .emptyEquipmentPreview) {
+  grid-column: 1;
+  grid-row: 2;
+  width: 100%;
+  height: var(--deploy-slot-art);
+  min-height: 0;
+  margin: 0;
+  align-self: center;
+  justify-self: center;
+  object-fit: contain;
+  object-position: right center;
+}
+#teamUI .loadoutDeploymentMenu .slotDeploymentMenu > .emptyEquipmentPreview {
+  display: grid;
+  place-items: center end;
+  padding: 0;
+  filter: none;
+}
+#teamUI .loadoutDeploymentMenu .slotDeploymentMenu > strong {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: center;
+  min-width: 0;
+  line-height: 1.2;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: normal;
+  margin: 0;
+  padding: 0;
+}
+#teamUI .loadoutDeploymentMenu .armorSlotMatchmakingMenu > strong {
+  grid-column: 2;
+  text-align: left;
+}
+
+#teamUI .loadoutDeploymentMenu :is(.deploySection, .attachmentCaption) {
+  box-sizing: border-box;
+  border-top: var(--section-divider-width) solid var(--section-divider);
+  margin-inline: calc(-1 * var(--deploy-pane-pad));
+  padding: var(--ui-space-sm) var(--deploy-pane-pad) var(--ui-space-2);
+  letter-spacing: normal;
+}
+#teamUI .loadoutDeploymentMenu .catalogHeadDeployment {
+  padding: var(--ui-space-xs) 0 var(--ui-space-2);
+  letter-spacing: normal;
+}
+#teamUI .loadoutDeploymentMenu .weaponTitle {
+  padding-inline: 0;
+}
+@media (max-width: 660px), (max-height: 760px) {
+  #teamUI .loadoutDeploymentMenu :is(.slotsDeploymentMenu, .itemsDeploymentMenu, .detailDeploymentMenu) {
+    --deploy-pane-pad: var(--ui-space-6);
+    --deploy-slot-art: 26px;
+    --deploy-slot-width: 48px;
+    --deploy-slot-height: 48px;
+  }
+  #teamUI .loadoutDeploymentMenu .slotsDeploymentMenu > .slotDeploymentMenu {
+    padding: var(--ui-space-xs);
+    gap: var(--ui-space-2) var(--ui-space-xs);
+  }
+}
+@media (max-width: 660px) {
+  #teamUI .loadoutDeploymentMenu .slotsDeploymentMenu:has(> .slotDeploymentMenu) {
+    align-items: stretch;
+  }
+  #teamUI .loadoutDeploymentMenu .slotsDeploymentMenu > .slotDeploymentMenu {
+    width: auto;
+    min-width: 0;
+  }
+}
+
+#teamUI .deployDeploymentMenu {
+  --deploy-header-inset: var(--ui-space-lg);
+  padding-inline: var(--deploy-header-inset);
+}
+#teamUI .deployDeploymentMenu > .headDeploymentMenu {
+  margin-inline: calc(-1 * var(--deploy-header-inset));
+  padding-inline: var(--deploy-header-inset);
+  border-bottom: var(--section-divider-width) solid var(--section-divider);
+}
+#teamUI .deployDeploymentMenu > .actionsDeploymentMenu {
+  margin-inline: calc(-1 * var(--deploy-header-inset));
+  padding-inline: var(--deploy-header-inset);
+  border-top: var(--section-divider-width) solid var(--section-divider);
+}
+@media (max-width: 760px) {
+  #teamUI .deployDeploymentMenu {
+    --deploy-header-inset: var(--ui-space-sm);
+  }
+}
+@media (max-height: 620px) {
+  #teamUI .deployDeploymentMenu {
+    --deploy-header-inset: var(--ui-space-6);
+  }
+}
+
+/* Центруємо підписи плиток вибору команд, зокрема у висадці. */
+#teamUI .teamSelectionChip { text-align:center; justify-items:center; }
+#teamUI .teamSelectionChip > :is(.teamChipTitle,.teamChipPlayerCount,.teamChipScore) { text-align:center; }
+#teamUI .teamChipTitle { font-size: calc(var(--type-body) + 1px); }
+@media (max-width: 720px) {
+  #teamUI .teamChipTitle { font-size: var(--type-label); }
+}
+
+/* Адаптивність за логічними розмірами ігрового вікна.
+   Компенсація browser zoom у desktop-viewport.js також нормалізує пороги
+   медіазапитів; звичайні розміри вікна використовують початкові правила. */
+:is(#mainMenu, #accountGate, #legalPanel, #teamUI, #modal, #matchPanel, #weaponStudioLayer, .gameQuestion, #fatal, .gameDropdownList) {
+  --type-body: clamp(12px, max(calc(11px + .16dvh), calc(4.1px + .8dvh)), 22px);
+  --type-label: clamp(11px, max(calc(10px + .16dvh), calc(4.2px + .7dvh)), 20px);
+  --type-caption: clamp(11px, max(calc(10px + .12dvh), calc(3.8px + .7dvh)), 19px);
+  --type-card: clamp(13px, max(calc(12px + .16dvh), calc(4.5px + .85dvh)), 24px);
+  --type-subheading: clamp(14px, max(calc(13px + .16dvh), calc(5px + .9dvh)), 25px);
+  --type-section: clamp(15px, max(calc(14px + .16dvh), calc(5px + 1dvh)), 27px);
+  --type-heading: clamp(17px, max(calc(15px + .20dvh), calc(6.4px + 1dvh)), 30px);
+  --type-title: clamp(20px, 1.85dvh, 34px);
+  --type-title-lg: clamp(23px, 2.13dvh, 38px);
+  --type-display: clamp(26px, 2.41dvh, 42px);
+  --type-reading: clamp(13px, max(calc(12px + .22dvh), calc(3.6px + 1dvh)), 24px);
+  --type-card-name: clamp(13px, max(calc(12px + .20dvh), calc(3.6px + 1dvh)), 24px);
+  --type-list-name: clamp(12px, max(calc(11px + .18dvh), calc(3.3px + .9dvh)), 21px);
+  --type-list-meta: clamp(10px, max(calc(10px + .10dvh), calc(3.5px + .7dvh)), 18px);
+  --type-panel-title: clamp(18px, max(calc(16px + .35dvh), calc(7.5px + 1.1dvh)), 33px);
+  --type-action: clamp(12px, max(calc(11px + .20dvh), calc(3px + 1dvh)), 23px);
+  --ui-space-sm: clamp(6px, max(calc(4px + .25dvh), calc(2px + .55dvh)), 14px);
+  --ui-space-md: clamp(8px, max(calc(5px + .60dvh), calc(2px + .85dvh)), 22px);
+  --ui-space-lg: clamp(12px, max(calc(8px + .75dvh), calc(3px + 1.2dvh)), 29px);
+  --ui-control-height: clamp(32px, max(calc(27px + 1.05dvh), calc(3.8px + 3.2dvh)), 68px);
+  --ui-compact-height: clamp(30px, max(calc(26px + .60dvh), calc(4px + 2.6dvh)), 56px);
+  --field-height: var(--ui-control-height);
+  --dialog-default-width: clamp(520px, 48.15dvh, 850px);
+  --dialog-action-height: max(42px, var(--ui-control-height));
+  --dialog-close-height: max(32px, var(--ui-compact-height));
+}
+#mainMenu {
+  --menu-frame-limit: clamp(940px, 72vw, max(1340px, min(124dvh, 2480px)));
+  --menu-frame-gutter: clamp(16px, 4vw, max(64px, min(6dvh, 108px)));
+  --menu-top-height: clamp(42px, max(calc(35px + 1.65dvh), calc(11px + 3.9dvh)), 90px);
+  --menu-toolbar-height: var(--menu-top-height);
+  --menu-nav-row: clamp(42px, calc(34px + 1.65dvh), 54px);
+  --menu-nav-font: clamp(11px, calc(10px + .17dvh), 12px);
+  --menu-nav-icon: clamp(25px, calc(21px + .8dvh), 30px);
+  --menu-frame-gap: clamp(4px, 1dvh, 12px);
+  --menu-secondary-height: var(--ui-control-height);
+}
+/* V164: резервуємо верхню панель незалежно від вмісту. */
+#mainMenu:not(.battleSettingsView):not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, var(--menu-toolbar-height)) minmax(0, 1fr);
+  row-gap: var(--menu-frame-gap);
+  align-items: stretch;
+  align-content: start;
+}
+#mainMenu:not(.battleSettingsView) > .mainMenuFrame {
+  grid-row: 2;
+  width: min(var(--menu-frame-limit), calc(100% - var(--menu-frame-gutter))) !important;
+  max-width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: 100%;
+  margin: 0 auto !important;
+}
+#mainMenu:not(.battleSettingsView) > .menuTop {
+  grid-row: 1;
+  height: var(--menu-toolbar-height);
+  min-height: 0;
+  max-height: var(--menu-toolbar-height);
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+/* Резервуємо справжні стовпці сітки для акаунта, гаманця й дій на ПК; абсолютно позиціонований гаманець не резервує місце сусідам. 
+*/
+@media (width > 760px) {
+  #mainMenu:not(.battleSettingsView) > .menuTop {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, max-content) minmax(0, 1fr);
+    grid-template-rows: minmax(0, var(--menu-top-height));
+    align-items: center;
+    align-content: start;
+    gap: var(--ui-space-sm);
+    padding-inline: 0 var(--ui-space-sm);
+  }
+  #mainMenu:not(.battleSettingsView) > .menuTop > .headerAccountGroup {
+    width: min(100%, clamp(310px, 28dvh, 520px));
+    height: var(--menu-top-height);
+    min-height: 0;
+    max-height: var(--menu-top-height);
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    justify-self: start;
+  }
+  #mainMenu:not(.battleSettingsView) > .menuTop > .shopTopWallet {
+    position: static;
+    transform: none;
+    width: clamp(252px, 25vw, clamp(348px, 32dvh, 600px));
+    height: var(--menu-top-height);
+    max-height: var(--menu-top-height);
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr);
+    margin: 0;
+  }
+  #mainMenu:not(.battleSettingsView) > .menuTop > .topMenuActions {
+    justify-self: end;
+    margin: 0;
+  }
+}
+#mainMenu > .menuTop > .topMenuActions {
+  --top-action-size: clamp(28px, calc(var(--menu-top-height) - 8px), clamp(42px, 3dvh, 64px));
+  --top-action-icon: clamp(17px, calc(var(--menu-top-height) * .42), clamp(23px, 2.13dvh, 38px));
+}
+@media (width > 760px) and (max-width: 980px) {
+  #mainMenu:not(.battleSettingsView) > .menuTop > .topMenuActions {
+    --top-action-size: clamp(28px, 3.5vw, 34px);
+    --top-action-icon: 19px;
+    gap: 4px;
+  }
+}
+#mainMenu .mainMenuFrame .mainMenuBrowser > .commonSubtabs,
+#mainMenu .mainMenuFrame .mainMenuSettings > .mainMenuTabs {
+  --secondary-tabs-button-height: var(--menu-secondary-height);
+}
+#mainMenu .mainMenuFilters > .mainMenuFilter {
+  min-height: var(--ui-control-height);
+  height: auto;
+  flex-shrink: 0;
+}
+#mainMenu .mainMenuFilters > .mainMenuFilter > .mainMenuFilterLabel {
+  white-space: normal;
+  overflow-wrap: normal;
+  line-height: 1.25;
+}
+#mainMenu .mainMenuInfo > :is(.mainMenuInfoLabel, .mainMenuInfoValue) {
+  min-width: 0;
+  overflow-wrap: normal;
+}
+#mainMenu .mainMenuInfo:not(.mainMenuPlayerOccupancy) > .mainMenuInfoValue {
+  flex: 0 1 auto;
+  max-width: 60%;
+}
+#mainMenu .mainMenuList > .uiState.uiStateCompact > .uiStateAction {
+  min-height: var(--ui-compact-height);
+}
+#mainMenu .mainMenuSplit > .mainMenuDetails > .mainMenuActions > button {
+  min-height: var(--ui-control-height);
+  flex-shrink: 0;
+}
+#mainMenu .mainMenuSplit > .mainMenuDetails > .mainMenuActions > .mainMenuPrimary {
+  min-height: calc(var(--ui-control-height) + 5px);
+}
+#mainMenu .mainMenuSettingsrows .mainMenuSetting {
+  min-height: calc(var(--ui-control-height) + 7px);
+  height: auto;
+}
+#mainMenu .mainMenuSettingsrows .mainMenuSetting > * {
+  min-width: 0;
+  overflow-wrap: normal;
+}
+#mainMenu .mainMenuSettings .menuSettingsfooter {
+  flex-wrap: wrap;
+}
+#mainMenu .mainMenuSettings .menuSettingsfooter > button {
+  min-height: var(--ui-control-height);
+}
+#mainMenu .mainMenuSettings .menuSettingsfooter > :not(button) {
+  min-width: 0;
+  overflow-wrap: normal;
+}
+#mainMenu .mainMenuOther .shopCategoryGrid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, clamp(230px, 21.3dvh, 380px)), 1fr));
+  grid-auto-rows: auto;
+}
+#mainMenu .mainMenuOther .shopCategoryTile {
+  min-width: 0;
+  min-height: clamp(140px, 20dvh, clamp(210px, 19.44dvh, 320px));
+  max-width: 100%;
+}
+#mainMenu .mainMenuOther :is(.page, .profileContent, .clanBody, .storeCatalogList, .storeItemPanel) {
+  min-height: 0;
+  min-width: 0;
+}
+@media (width > 900px) {
+  #mainMenu .mainMenuPlay > .mainMenuSplit {
+    grid-template-columns: minmax(170px, .78fr) minmax(0, 2fr) minmax(228px, 1.08fr);
+    grid-template-rows: minmax(0, 1fr);
+  }
+}
+@media (width > 760px) and (max-width: 900px) {
+  #mainMenu .mainMenuPlay > .mainMenuSplit {
+    grid-template-columns: minmax(140px, .77fr) minmax(0, 1.7fr) minmax(190px, 1.05fr);
+  }
+}
+@media (max-width: 760px) {
+  #mainMenu {
+    --menu-frame-gutter: 12px;
+  }
+  #mainMenu .mainMenuPlay > .mainMenuSplit {
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+    min-height: 0;
+  }
+  #mainMenu .mainMenuSplit > .mainMenuFilters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-height: clamp(100px, 27dvh, 200px);
+    flex: 0 0 auto;
+    border-right: 0;
+    border-bottom: var(--section-divider-width) solid var(--section-divider);
+  }
+  #mainMenu .mainMenuSplit > .mainMenuFilters > .mainMenuFilterHeading {
+    grid-column: 1/-1;
+    margin-inline: calc(-1 * var(--edge-l)) calc(-1 * var(--edge-r));
+    padding-inline: var(--edge-l) var(--edge-r);
+  }
+  #mainMenu .mainMenuFilters .mainMenuFilter > .mainMenuFilterLabel {
+    white-space: normal;
+    overflow-wrap: normal;
+  }
+  #mainMenu .mainMenuSplit > .mainMenuBrowser {
+    flex: 1 0 clamp(180px, 47dvh, 390px);
+  }
+  #mainMenu .mainMenuSplit > .mainMenuDetails {
+    flex: 1 0 clamp(250px, 55dvh, 480px);
+    border-left: 0;
+    border-top: var(--section-divider-width) solid var(--section-divider);
+  }
+  #mainMenu .mainMenuSplit > .mainMenuDetails > .mainMenuDetailScroll {
+    min-height: 130px;
+  }
+}
+@media (max-width: 480px) {
+  #mainMenu .menuTop > .topMenuActions {
+    --top-action-size: 25px;
+    --top-action-icon: 16px;
+    gap: 2px;
+  }
+  #mainMenu .mainMenuSplit > .mainMenuFilters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #mainMenu .mainMenuOther :is(.shopCategoryGrid, .inventoryCategoryGrid) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+#teamUI {
+  --deploy-max-width: clamp(940px, 82vw, 1440px);
+  --deploy-max-height: clamp(490px, 88dvh, 960px);
+}
+#teamUI .actionsDeploymentMenu button {
+  min-height: var(--ui-control-height);
+}
+/* Зберігаємо наявні пороги адаптації та налаштування розміру мінімапи й HUD. */
+#hud #matchBattleHud {
+  max-width: max(120px, calc(100vw - 2 * min(var(--desktop-mini), 27vw) - 24px));
+}
+
+/* V165: усі верхні дії доступні, навіть коли панель ПК не вміщується. */
+@media (max-width: 760px) {
+  #mainMenu {
+    --menu-wallet-row-height: 38px;
+    --menu-toolbar-height: calc(var(--menu-top-height) + var(--menu-wallet-row-height));
+  }
+  #mainMenu:not(.battleSettingsView) > .menuTop {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: var(--menu-top-height) var(--menu-wallet-row-height);
+    gap: 0 var(--ui-space-xs);
+    padding-inline: 0 var(--ui-space-xs);
+  }
+  #mainMenu > .menuTop > .headerAccountGroup {
+    grid-area: 1 / 1;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+  }
+  #mainMenu > .menuTop > .shopTopWallet {
+    grid-area: 2 / 1 / 3 / -1;
+    position: static;
+    transform: none;
+    width: min(100%, 348px);
+    height: 100%;
+    justify-self: center;
+    grid-template-columns: minmax(90px, 2fr) minmax(0, 3fr);
+    clip-path: none;
+  }
+  #mainMenu > .menuTop .shopWalletBalance {
+    width: auto;
+    min-width: 0;
+    padding-inline: var(--ui-space-xs);
+  }
+  #mainMenu > .menuTop .shopWalletEarn {
+    margin: 0;
+    clip-path: none;
+    padding-inline: var(--ui-space-xs);
+  }
+  #mainMenu > .menuTop .shopWalletEarnText {
+    display: block;
+    white-space: normal;
+    overflow-wrap: normal;
+  }
+  #mainMenu > .menuTop .shopWalletEarnCopy {
+    gap: 2px;
+    min-width: 0;
+  }
+  #mainMenu > .menuTop > .topMenuActions {
+    grid-area: 1 / 2;
+    --top-action-size: clamp(30px, 5vw, 38px);
+    --top-action-icon: clamp(18px, 2.8vw, 21px);
+    gap: 3px;
+    margin: 0;
+  }
+  /* На компактних екранах відокремлюємо рахунок від мінімапи та стрічки бою. */
+  #hud {
+    --compact-battle-header: 46px;
+  }
+  #hud #matchBattleHud {
+    max-width: calc(100vw - 12px);
+    font-size: var(--type-caption);
+  }
+  #hud #matchBattleHud.limitMode {
+    grid-template-columns: repeat(var(--teamCount), minmax(0, 1fr)) minmax(42px, max-content) repeat(var(--teamCount), minmax(0, 1fr));
+  }
+  #hud #matchBattleHud .teamBattleHud {
+    min-width: 0;
+    min-height: 32px;
+    padding-inline: var(--ui-space-xs);
+  }
+  #hud #matchBattleHud .teamBattleHud:is(:first-child, :last-child) {
+    min-width: 0;
+    padding-inline: var(--ui-space-6);
+  }
+  #hud .minimap {
+    top: var(--compact-battle-header) !important;
+  }
+  #hud #feed {
+    top: var(--compact-battle-header);
+    max-width: calc(100vw - min(var(--desktop-mini), 27vw) - 24px);
+  }
+  #hud[data-minimap='off'] #battleNoticeStack {
+    top: max(var(--compact-battle-header), var(--notice-top, 0px));
+  }
+}
+@media (max-width: 700px) {
+  /* Єдина прокручувана панель спорядження замість трьох надто вузьких колонок. */
+  #teamUI .loadoutDeploymentMenu .deployBody {
+    overflow: auto;
+    min-height: 0;
+    overscroll-behavior: contain;
+  }
+  #teamUI .loadoutDeploymentMenu .loadoutGrid {
+    height: auto;
+    grid-template-columns: minmax(105px, .85fr) minmax(0, 1.6fr);
+    grid-template-rows: auto auto;
+    align-items: stretch;
+  }
+  #teamUI .loadoutDeploymentMenu .loadoutGrid > :is(.slotsDeploymentMenu, .itemsDeploymentMenu) {
+    max-height: clamp(180px, 52dvh, 370px);
+    min-height: 150px;
+  }
+  #teamUI .loadoutDeploymentMenu .loadoutGrid > .detailDeploymentMenu {
+    grid-column: 1 / -1;
+    min-height: 160px;
+    max-height: none;
+    overflow: visible;
+  }
+}
+/* У невисоких вікнах ПК елементи керування та частина рядків серверів доступні прокручуванням браузера. 
+*/
+@media (width > 760px) and (max-height: 480px) {
+  #mainMenu .mainMenuSplit > .mainMenuBrowser {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  #mainMenu .mainMenuBrowser > .mainMenuList {
+    min-height: 112px;
+    flex: 1 0 112px;
+  }
+  #mainMenu .mainMenuDetails > .mainMenuDetailScroll {
+    flex: 1 1 0;
+    min-height: 0;
+  }
+}
+/* Невисокі вікна зберігають доступні дії модальних форм і прокручувану панель. */
+@media (max-height: 480px) {
+  #modal:not([hidden]):not(.battleResultsScreen) .dialog:not(:has(.notificationInbox, .giftDialogContent, .shopPurchasePanel, .coinRewardPanel)) {
+    overflow-y: auto !important;
+  }
+  #modal:not([hidden]):not(.battleResultsScreen) .dialog:not(:has(.notificationInbox, .giftDialogContent, .shopPurchasePanel, .coinRewardPanel)) > #modalBody {
+    flex: 0 0 auto;
+    overflow: visible;
+  }
+  #teamUI .loadoutDeploymentMenu {
+    overflow-y: auto;
+    grid-template-rows: auto auto auto minmax(160px, 1fr) auto;
+  }
+  #matchPanel {
+    padding: var(--ui-space-sm);
+    gap: var(--ui-space-sm);
+  }
+}
+/* Вміст списку гравців прокручується, а не стискає заголовки колонок. */
+@media (max-width: 620px) {
+  #mainMenu .leaderboardTableWrap:not(.leaderboardEmpty) {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+  #mainMenu .leaderboardTable {
+    min-width: 500px;
+  }
+}
+
+/* Дії офіційного сервера заповнюють доступну ширину без порожнього місця створення. */
+#mainMenu .mainMenuActions > .quickBattleButton { grid-column: 1 / -1; }
+
+/* Лінії секцій доходять до внутрішнього краю за будь-якого масштабу UI. Місце під смугу прокручування резервуємо лише за потреби. 
+*/
+#mainMenu .mainMenuSplit > .mainMenuFilters,
+#mainMenu .mainMenuSplit > .mainMenuDetails > .mainMenuDetailScroll {
+  padding-inline: var(--edge-l) var(--edge-r);
+  scrollbar-gutter: auto !important;
+  overflow-y: auto !important;
+}
+#mainMenu .mainMenuDetailScroll > .mainMenuInfo,
+#mainMenu .mainMenuDetailScroll > .mainMenuDetailHeading,
+#mainMenu .mainMenuSplit > .mainMenuFilters > .mainMenuFilterHeading {
+  margin-inline: calc(-1 * var(--edge-l)) calc(-1 * var(--edge-r));
+  padding-inline: var(--edge-l) var(--edge-r);
+  width: auto;
+  max-width: none;
+  box-sizing: border-box;
+  align-self: stretch;
+}
+
+/* Дуже низьке вікно: одна прокручувана форма, включно з нижніми діями.
+   Застосовується лише до звичайних діалогів, не до складних сіток сповіщень і бою. */
+@media (max-height: 360px) {
+  #modal:not([hidden]):not(.battleResultsScreen) .dialog:not(:has(.notificationInbox)) {
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+  }
+  #modal:not([hidden]):not(.battleResultsScreen) .dialog:not(:has(.notificationInbox)) > #modalBody {
+    flex: 0 0 auto !important;
+    overflow: visible !important;
+  }
+}

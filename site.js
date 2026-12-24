@@ -8,7 +8,7 @@
   const TOKEN=/^[A-Za-z0-9_-]{43}$/;
   const validImage=(s)=>typeof s==='string' && s.length<=160000 && /^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(s);
   const emblems=new Set(['wolf','eagle','bear','fox','skull','lightning','mountain','fortress','dragon','eye','helmet','shovels']);
-  let token='', profile=null, mode='login', playAfterAuth=false, loading=false, docCache=null;
+  let token='', profile=null, mode='login', playAfterAuth=false, loading=false, docCache=null, recoveryToken='';
   try {const cached=sessionStorage.getItem(SESSION_KEY);if(TOKEN.test(cached||''))token=cached}catch{}
   const storeSession=(value)=>{token=TOKEN.test(value||'')?value:'';try{if(token)sessionStorage.setItem(SESSION_KEY,token);else sessionStorage.removeItem(SESSION_KEY)}catch{}};
   const yearSelect=$('birthYear');
@@ -26,23 +26,23 @@
   }
   function setMode(next){
     mode=next;
-    const reg=next==='register';
-    $('loginTab').classList.toggle('active',!reg);$('registerTab').classList.toggle('active',reg);
+    const reg=next==='register',reset=next==='reset';
+    $('loginTab').classList.toggle('active',!reg&&!reset);$('registerTab').classList.toggle('active',reg);
     $('loginTab').setAttribute('aria-pressed',String(!reg));$('registerTab').setAttribute('aria-pressed',String(reg));
-    $('authTitle').textContent=reg?'Реєстрація KUBUMIX':'Вхід до KUBUMIX';
-    $('authSubtitle').textContent=reg?'Створи власний KUBUMIX ID. Доступ із 16 років.':'Увійди до свого акаунта, щоб грати.';
-    $('registerFields').hidden=!reg;$('forgotPassword').hidden=reg;
-    $('password').autocomplete=reg?'new-password':'current-password';
-    $('password').minLength=reg?12:1;
-    $('repeatPassword').required=reg;yearSelect.required=reg;$('termsAccepted').required=reg;
-    $('authSubmit').textContent=reg?'Зареєструватися':'Увійти';$('authSubmit').disabled=loading||(reg&&!!yearSelect.value&&nowYear-Number(yearSelect.value)<MIN_AGE);
+    $('authTitle').textContent=reset?'Відновлення пароля':reg?'Реєстрація KUBUMIX':'Вхід до KUBUMIX';
+    $('authSubtitle').textContent=reset?'Створи новий пароль для свого KUBUMIX ID.':reg?'Створи власний KUBUMIX ID. Доступ із 16 років.':'Увійди до свого акаунта, щоб грати.';
+    $('emailRow').hidden=reset;$('email').required=!reset;$('registerFields').hidden=!(reg||reset);$('birthYearRow').hidden=reset;$('termsRow').hidden=reset;$('ageConfirmRow').hidden=reset||Number(yearSelect.value)!==nowYear-MIN_AGE;$('forgotPassword').hidden=reg||reset;
+    $('password').autocomplete=(reg||reset)?'new-password':'current-password';
+    $('password').minLength=(reg||reset)?12:1;
+    $('repeatPassword').required=reg||reset;yearSelect.required=reg;$('termsAccepted').required=reg;
+    $('authSubmit').textContent=reset?'Зберегти пароль':reg?'Зареєструватися':'Увійти';$('authSubmit').disabled=loading||(reg&&!!yearSelect.value&&nowYear-Number(yearSelect.value)<MIN_AGE);
     $('repeatPassword').value='';$('password').value='';$('ageConfirm').checked=false;
     message('');
   }
   function openAuth(next='login',forPlay=false){
     playAfterAuth=forPlay;setMode(next);
     if(!$('authDialog').open)$('authDialog').showModal();
-    $('email').focus();
+    (next==='reset'?$('password'):$('email')).focus();
   }
   document.querySelectorAll('[data-auth]').forEach(b=>b.addEventListener('click',()=>openAuth(b.dataset.auth)));
   $('loginTab').addEventListener('click',()=>setMode('login'));$('registerTab').addEventListener('click',()=>setMode('register'));
@@ -94,15 +94,19 @@
   });
   $('authForm').addEventListener('submit',async e=>{
     e.preventDefault();if(loading)return;
-    const email=$('email').value.trim(),pass=$('password').value,reg=mode==='register';
-    if(reg){
+    const email=$('email').value.trim(),pass=$('password').value,reg=mode==='register',reset=mode==='reset';
+    if(reg||reset){
       if(pass.length<12){message('Пароль має містити щонайменше 12 символів.',true);return}
       if(pass!==$('repeatPassword').value){message('Паролі не збігаються.',true);return}
-      if(!checkedAge()){message('KUBUMIX доступний з 16 років.',true);return}
-      if(!$('termsAccepted').checked){message('Потрібно прийняти умови користування.',true);return}
+      if(reg&&!checkedAge()){message('KUBUMIX доступний з 16 років.',true);return}
+      if(reg&&!$('termsAccepted').checked){message('Потрібно прийняти умови користування.',true);return}
     }
-    loading=true;$('authSubmit').disabled=true;message(reg?'Створюємо акаунт…':'Перевіряємо акаунт…');
+    loading=true;$('authSubmit').disabled=true;message(reset?'Змінюємо пароль…':reg?'Створюємо акаунт…':'Перевіряємо акаунт…');
     try{
+      if(reset){
+        if(!recoveryToken){message('Посилання відновлення недійсне. Запитай новий лист.',true);return}
+        await request('/api/site/reset-password',{accessToken:recoveryToken,password:pass});recoveryToken='';signedOut();setMode('login');message('Пароль змінено. Увійди з новим паролем.');return;
+      }
       const value=await request(reg?'/api/site/register':'/api/site/login',reg?{email,password:pass,birthYear:Number(yearSelect.value),ageConfirmed:checkedAge(),termsAccepted:true}:{email,password:pass});
       if(value.pendingConfirmation){setMode('login');message('Перевір email і підтвердь реєстрацію. Після цього увійди.');return}
       if(!TOKEN.test(value.token||'')||!value.profile)throw new Error('unavailable');
@@ -122,6 +126,25 @@
     }catch{$('documentTitle').textContent='Документи';$('documentBody').textContent='Не вдалося завантажити документ.'}
     $('documentDialog').showModal();
   }
+  document.querySelectorAll('[data-document]').forEach(b=>b.addEventListener('click',()=>showDocument(b.dataset.document)));
   $('termsLink').addEventListener('click',()=>showDocument('terms'));$('privacyLink').addEventListener('click',()=>showDocument('privacy'));$('closeDocument').addEventListener('click',()=>$('documentDialog').close());
-  restoreSession();
+  // Supabase email links return a short-lived native session in the fragment.
+  // Strip the token from the URL before any interaction; keep it solely in memory for reset.
+  const fragment=new URLSearchParams(location.hash.replace(/^#/,'')), authType=fragment.get('type');
+  if(fragment.has('access_token')||fragment.has('error_description')){
+    const u=new URL(location.href);u.hash='';history.replaceState(null,'',u.href);
+    if(authType==='recovery'&&fragment.get('access_token')){
+      recoveryToken=fragment.get('access_token');openAuth('reset');return;
+    }
+    if(authType==='signup'||authType==='email'){
+      openAuth('login');message('Email підтверджено. Увійди до KUBUMIX.');return;
+    }
+    if(fragment.has('error_description')){openAuth('login');message('Посилання недійсне або його строк минув.',true);return;}
+  }
+  const signInRequested=new URL(location.href).searchParams.get('signin')==='1';
+  if(signInRequested){
+    const url=new URL(location.href);url.searchParams.delete('signin');history.replaceState(null,'',url.href);
+    restoreSession().then(ok=>{if(ok)location.replace(new URL('play/',location.href).href);else openAuth('login',true)});
+  } else restoreSession();
 })();
+

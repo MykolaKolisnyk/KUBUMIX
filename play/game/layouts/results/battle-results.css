@@ -1,0 +1,852 @@
+/* Базові правила, перенесені з великих HUD-таблиць. */
+
+
+.legacyResultMetrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ui-space-6);
+  margin: var(--ui-space-10) 0;
+}
+
+.legacyResultMetrics > div {
+  background: var(--ui-surface-deep);
+  border: 1px solid var(--ui-line-subtle);
+  padding: var(--ui-space-10);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-6);
+}
+
+.legacyResultMetrics small {
+  font-size: var(--type-compact);
+  color: var(--ui-text-muted);
+}
+
+.legacyResultMetrics strong {
+  font-size: var(--type-heading-lg);
+  color: #ffcf82;
+}
+
+.legacyResultTeamScores {
+  display: flex;
+  gap: var(--ui-space-sm);
+  margin: var(--ui-space-md) 0;
+}
+
+.legacyResultTeamScores > div {
+  flex: 1;
+  border-top: 2px solid;
+  text-align: center;
+  padding: var(--ui-space-sm);
+  background: var(--ui-surface-deep);
+  font-weight: var(--weight-bold);
+}
+
+.legacyResultScoreTable {
+  max-height: 200px;
+  overflow: auto;
+}
+
+.legacyResultScoreTable table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--type-caption);
+}
+
+.legacyResultScoreTable th,
+.legacyResultScoreTable td {
+  padding: var(--ui-space-sm) var(--ui-space-xs);
+  border-bottom: var(--section-divider-width) solid var(--section-divider);
+  text-align: left;
+}
+
+.legacyResultScoreTable th {
+  position: sticky;
+  top: 0;
+  background: var(--ui-surface-input);
+}
+
+
+
+/* Екран підсумкової статистики бою та елементи результатів. */
+/* Результати бою. */
+#modal.battleResultsScreen {
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--ui-space-md);
+  overflow: hidden;
+}
+#modal.battleResultsScreen .dialog {
+  width: var(--match-table-width);
+  max-height: 88dvh;
+  min-height: 0;
+  padding: var(--ui-space-20);
+  gap: var(--ui-space-10);
+  background: var(--ui-surface-input);
+  border: 1px solid var(--ui-line);
+  box-shadow: 0 12px 48px #0009;
+  box-sizing: border-box;
+  color: var(--ui-text);
+  font-size: var(--type-body);
+  font-weight: var(--weight-regular);
+  line-height: 1.35;
+  font-style: normal;
+}
+#modal.battleResultsScreen .dialog #modalLabel {
+  display: block;
+  margin: 0;
+  color: var(--ui-text-muted);
+  font-size: var(--type-caption);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.04em;
+  text-align: left;
+  text-transform: none;
+}
+#modal.battleResultsScreen #modalLabel .deploymentMatchMode {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-sm);
+  color: var(--ui-text);
+  font-size: clamp(var(--type-card), 1.5vw, var(--type-title));
+  line-height: 1.2;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0;
+}
+#modal.battleResultsScreen #modalLabel .deploymentMatchMode :is(svg, .mainMenuIcon) {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+}
+#modal.battleResultsScreen #modalLabel .deploymentMatchMap {
+  display: block;
+  margin-top: var(--ui-space-2);
+  font-size: var(--type-caption);
+  font-weight: var(--weight-semibold);
+  color: var(--ui-text-secondary);
+  overflow-wrap: normal;
+  letter-spacing: 0;
+}
+#modal.battleResultsScreen .dialog #modalTitle {
+  font-size: clamp(var(--type-title), 2.4vw, var(--type-display));
+  font-weight: var(--weight-heavy);
+  line-height: 1.15;
+  margin: 0 0 var(--ui-space-6);
+  text-align: left;
+  color: var(--result-winner-color, var(--ui-orange-text));
+  letter-spacing: -0.025em;
+}
+#modal.battleResultsScreen[data-outcome='loss'] #modalTitle {
+  color: var(--result-winner-color, #ff8276);
+}
+#modal.battleResultsScreen[data-outcome='win'] #modalTitle {
+  color: var(--result-winner-color, var(--ui-blue-text));
+}
+#modal.battleResultsScreen .dialog #modalBody {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: var(--ui-space-md);
+  min-height: 0;
+  overflow: hidden;
+}
+#modal.battleResultsScreen .dialog #modalBody:has(> .resultContent > .resultTeamGrid) {
+  row-gap: 0;
+}
+#modal.battleResultsScreen .dialog #modalBody:has(> .resultContent > .resultTeamGrid) > .battleLayout-countdown {
+  margin-top: var(--ui-space-md);
+}
+#modal.battleResultsScreen .resultTabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  background: var(--ui-surface-panel);
+  border: 1px solid var(--ui-line);
+}
+#modal.battleResultsScreen .resultTabs button {
+  border-radius: 0;
+  font-size: var(--type-body);
+  font-weight: var(--weight-bold);
+  line-height: 1.2;
+  font-style: normal;
+  min-width: 0;
+  min-height: 43px;
+  padding: var(--ui-space-sm) var(--ui-space-6);
+  border: 0;
+  border-right: var(--section-divider-width) solid var(--section-divider);
+  border-bottom: 3px solid transparent;
+  background: var(--ui-surface-card);
+  color: var(--ui-text);
+  letter-spacing: 0;
+  box-shadow: none;
+}
+#modal.battleResultsScreen .resultTabs button:last-child {
+  border-right: 0;
+}
+#modal.battleResultsScreen .resultTabs button[aria-selected='true'] {
+  color: #fff;
+  background: linear-gradient(var(--ui-orange-top), var(--ui-orange-bottom));
+  border-bottom-color: transparent;
+}
+#modal.battleResultsScreen
+  .resultTabs
+  button:hover:where(:not(:disabled, [aria-disabled='true'])):not([aria-selected='true']) {
+  background: var(--ui-surface-raised);
+  color: #fff;
+  outline: none;
+}
+#modal.battleResultsScreen .dialog button:focus-visible {
+  outline: 2px solid var(--ui-blue-edge) !important;
+  outline-offset: -3px !important;
+}
+#modal.battleResultsScreen .resultContent {
+  min-width: 0;
+  min-height: 0;
+  max-height: 58dvh;
+  display: grid;
+  align-content: start;
+  overflow: auto;
+
+}
+#modal.battleResultsScreen .resultSummary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(134px, 1fr));
+  gap: var(--ui-space-10);
+}
+#modal.battleResultsScreen .resultSummaryCard {
+  background: var(--ui-surface-panel);
+  border: 1px solid var(--ui-line);
+  border-top: 2px solid var(--result-team-color);
+  padding: var(--ui-space-lg);
+  display: grid;
+  gap: var(--ui-space-6);
+  text-align: left;
+  min-width: 0;
+  border-radius: var(--card-radius);
+}
+#modal.battleResultsScreen .resultSummaryCard h3 {
+  font-size: var(--type-card);
+  line-height: 1.2;
+  color: var(--result-team-color);
+  font-weight: var(--weight-bold);
+  margin: 0;
+  overflow-wrap: normal;
+}
+#modal.battleResultsScreen .resultSummaryCard strong {
+  font-size: clamp(26px, 2.7vw, 38px);
+  line-height: 1.05;
+  font-weight: var(--weight-bold);
+  color: var(--ui-text);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.045em;
+}
+#modal.battleResultsScreen .resultSummaryCard small {
+  font-size: var(--type-caption);
+  color: var(--ui-text-muted);
+}
+#modal.battleResultsScreen .resultWinnerBadge {
+  color: var(--ui-orange-text);
+  font-size: var(--type-caption);
+  font-weight: var(--weight-bold);
+}
+#modal.battleResultsScreen .resultPodium {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) repeat(2, minmax(0, 1fr));
+  gap: var(--ui-space-10);
+  align-items: stretch;
+}
+#modal.battleResultsScreen .resultPodiumCard {
+  border: 1px solid var(--ui-line);
+  background: var(--ui-surface-panel);
+  min-width: 0;
+  padding: var(--ui-space-14);
+  display: grid;
+  gap: var(--ui-space-14);
+  align-content: start;
+  text-align: left;
+  border-radius: var(--card-radius);
+}
+#modal.battleResultsScreen .resultPodiumCard[data-place='1'] {
+  position: relative;
+  background: var(--ui-surface-card);
+}
+#modal.battleResultsScreen .resultPodiumCard[data-place='1']::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: -1px;
+  bottom: -1px;
+  width: 3px;
+  background: #ffa510;
+  pointer-events: none;
+}
+#modal.battleResultsScreen .resultPodiumHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ui-space-sm);
+  min-width: 0;
+}
+#modal.battleResultsScreen .resultPodiumPlace {
+  font-size: var(--type-title-lg);
+  line-height: 1;
+  font-weight: var(--weight-heavy);
+  color: var(--ui-text-secondary);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+}
+#modal.battleResultsScreen .resultPodiumCard[data-place='1'] .resultPodiumPlace {
+  color: var(--ui-orange-text);
+}
+#modal.battleResultsScreen .resultPodiumTeamLabel {
+  font-size: var(--type-compact);
+  color: var(--result-team-color);
+  font-weight: var(--weight-bold);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#modal.battleResultsScreen .resultPlayerIdentity {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-6);
+  font-weight: var(--weight-bold);
+  min-width: 0;
+}
+#modal.battleResultsScreen .resultPlayerIdentity .playerAvatar {
+  flex: none;
+}
+#modal.battleResultsScreen .resultPlayerIdentity .resultPlayerName {
+  min-width: 0;
+  flex: 0 1 auto;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#modal.battleResultsScreen .resultPodiumCard .resultPlayerIdentity {
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-size: clamp(var(--type-body), 1.6vw, var(--type-section));
+  color: var(--result-team-color);
+  gap: var(--ui-space-sm);
+  text-align: center;
+}
+#modal.battleResultsScreen .resultIdentityInfo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  row-gap: var(--ui-space-2);
+  max-width: 100%;
+  min-width: 0;
+}
+#modal.battleResultsScreen .resultIdentityNameRow {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-6);
+  min-width: 0;
+  line-height: 1.2;
+}
+#modal.battleResultsScreen .resultIdentityNameRow > .matchLevelBadge {
+  align-self: center;
+  height: 18px;
+  padding-block: 0;
+  line-height: 1;
+}
+#modal.battleResultsScreen .resultIdentityInfo > .matchClanIdentity {
+  grid-column: 1;
+  justify-self: start;
+  max-width: 100%;
+  min-width: 0;
+}
+#modal.battleResultsScreen .resultPodiumIdentity {
+  align-self: center;
+  justify-content: center;
+}
+#modal.battleResultsScreen .resultPodiumIdentity > .matchClanIdentity {
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+#modal.battleResultsScreen .resultPodiumIdentity .matchLevelBadge {
+  height: clamp(18px, 2.2vh, 22px);
+  min-width: 26px;
+}
+#modal.battleResultsScreen .resultPodiumCard .playerAvatar {
+  width: clamp(76px, 13vh, 112px);
+  height: clamp(76px, 13vh, 112px);
+  font-size: var(--type-title-lg);
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 1px solid var(--ui-line-strong);
+  border-radius: var(--card-radius);
+}
+#modal.battleResultsScreen .resultPodiumCard .playerAvatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#modal.battleResultsScreen .resultPodiumCard[data-bot='true'] .playerAvatar {
+  font-size: clamp(var(--type-heading), 3.5vh, var(--type-display));
+}
+#modal.battleResultsScreen .resultPodiumMetrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--ui-space-sm);
+  padding-top: var(--ui-space-10);
+  border-top: var(--section-divider-width) solid var(--section-divider);
+}
+#modal.battleResultsScreen .resultPodiumMetric {
+  display: grid;
+  gap: var(--ui-space-xs);
+  min-width: 0;
+}
+#modal.battleResultsScreen .resultPodiumMetric small {
+  font-size: var(--type-caption);
+  color: var(--ui-text-muted);
+  overflow-wrap: normal;
+}
+#modal.battleResultsScreen .resultPodiumMetric strong {
+  font-size: clamp(var(--type-subheading), 2vw, var(--type-title));
+  line-height: 1;
+  font-weight: var(--weight-bold);
+  color: var(--ui-text);
+  font-variant-numeric: tabular-nums;
+}
+#modal.battleResultsScreen .resultTeamGrid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--teamcols, 2), minmax(0, 1fr));
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  align-items: start;
+}
+#modal.battleResultsScreen .resultTeam {
+  background: transparent;
+  min-width: 0;
+  border: 0;
+  border-radius: var(--card-radius);
+  overflow: hidden;
+}
+#modal.battleResultsScreen .resultTeamHead {
+  padding: var(--ui-space-xs) var(--ui-space-sm);
+  min-height: 23px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ui-space-sm);
+  color: #fff;
+  background: var(--result-team-color);
+  margin: 0;
+  text-shadow: 0 1px 2px #0008;
+  font-size: var(--type-caption);
+  font-weight: var(--weight-semibold);
+}
+
+#modal.battleResultsScreen .resultTableTeamLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-sm);
+  min-width: 0;
+}
+#modal.battleResultsScreen .resultTableTeamLabel small {
+  font-size: var(--type-compact);
+  color: #fff;
+  font-weight: var(--weight-semibold);
+}
+#modal.battleResultsScreen .resultTeamHead b {
+  font-size: var(--type-subheading);
+  font-variant-numeric: tabular-nums;
+}
+#modal.battleResultsScreen .resultTeam table {
+  background: rgba(var(--ui-surface-input-rgb), 0.8588);
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: var(--type-caption);
+  line-height: 1.25;
+}
+#modal.battleResultsScreen .resultTeam :is(th, td) {
+  height: 24px;
+  padding: var(--ui-space-2) var(--ui-space-sm);
+  box-sizing: border-box;
+  text-align: left;
+  border-bottom: var(--section-divider-width) solid var(--section-divider);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#modal.battleResultsScreen .resultTeam tbody > tr:last-child > td {
+  border-bottom: 0;
+}
+#modal.battleResultsScreen .resultTeam :is(th, td):first-child {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+#modal.battleResultsScreen .resultTeam :is(th, td):nth-child(n + 3) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+#modal.battleResultsScreen .resultTeam th {
+  background: var(--ui-surface-panel);
+  color: var(--ui-text-muted);
+  font-weight: var(--weight-semibold);
+  font-size: var(--type-micro);
+  letter-spacing: 0.025em;
+  white-space: normal;
+}
+#modal.battleResultsScreen .resultTeam tbody tr:nth-child(even) {
+  background: rgba(var(--ui-surface-panel-rgb), 0.8745);
+}
+#modal.battleResultsScreen .resultTeam tbody td:nth-child(n + 3) {
+  font-weight: var(--weight-medium);
+  color: var(--ui-text);
+}
+#modal.battleResultsScreen .resultTeam td:last-child {
+  font-weight: var(--weight-bold);
+  color: var(--ui-text);
+}
+#modal.battleResultsScreen .resultTeam td.scoreZero {
+  color: var(--ui-text-muted);
+  font-weight: var(--weight-regular);
+}
+#modal.battleResultsScreen .resultTeam tbody tr.ownBattleResults {
+  background: color-mix(in srgb, var(--result-team-color) 33%, rgba(var(--ui-surface-input-rgb), 0.9176));
+  color: #fff;
+  font-weight: var(--weight-heavy);
+}
+#modal.battleResultsScreen .resultTeam .ownBattleResults td:first-child {
+  box-shadow: inset 3px 0 var(--result-team-color);
+}
+#modal.battleResultsScreen .resultTeam .playerAvatar {
+  width: 20px;
+  height: 20px;
+  box-sizing: border-box;
+}
+#modal.battleResultsScreen .resultStats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+  gap: var(--ui-space-10);
+}
+#modal.battleResultsScreen .resultStats > div {
+  display: grid;
+  align-content: start;
+  gap: var(--ui-space-sm);
+  padding: var(--ui-space-lg) var(--ui-space-md);
+  background: var(--ui-surface-panel);
+  border: 1px solid var(--ui-line);
+  text-align: left;
+  min-width: 0;
+}
+#modal.battleResultsScreen .resultStats small {
+  color: var(--ui-text-muted);
+  font-size: var(--type-caption);
+  font-weight: var(--weight-semibold);
+}
+#modal.battleResultsScreen .resultStats strong {
+  font-size: clamp(var(--type-heading), 3vw, var(--type-display));
+  line-height: 1.1;
+  color: #fff;
+  font-weight: var(--weight-heavy);
+  overflow-wrap: normal;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.035em;
+}
+
+#modal.battleResultsScreen .battleLayout-countdown {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ui-space-md);
+  padding: var(--ui-space-10) var(--ui-space-14) var(--ui-space-14);
+  background: var(--ui-surface-panel);
+  border: 1px solid var(--ui-line);
+  color: var(--ui-text);
+}
+#modal.battleResultsScreen .battleLayout-countdown::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: var(--result-countdown-progress, 100%);
+  height: 3px;
+  background: var(--ui-orange);
+  transition: width 1s linear;
+}
+#modal.battleResultsScreen .resultNextBattle {
+  display: grid;
+  gap: var(--ui-space-xs);
+  min-width: 0;
+}
+#modal.battleResultsScreen .resultNextBattle span {
+  font-size: var(--type-compact);
+  font-weight: var(--weight-semibold);
+  color: var(--ui-text-muted);
+  letter-spacing: 0.035em;
+}
+#modal.battleResultsScreen .resultNextBattle strong {
+  font-size: var(--type-card);
+  font-weight: var(--weight-bold);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#modal.battleResultsScreen .battleLayout-countdown b {
+  font-size: var(--type-title-lg);
+  line-height: 1;
+  font-weight: var(--weight-heavy);
+  color: var(--ui-orange-text);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.025em;
+  flex: none;
+}
+#modal.battleResultsScreen .dialog #modalButtons {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--ui-space-10);
+  margin: 0;
+  flex-wrap: nowrap;
+}
+#modal.battleResultsScreen .dialog #modalButtons button {
+  min-height: 42px;
+  padding: var(--ui-space-10) var(--ui-space-18);
+  font-size: var(--type-label);
+  font-weight: var(--weight-bold);
+  line-height: 1.2;
+  font-style: normal;
+  white-space: normal;
+  border: 1px solid var(--ui-line);
+  box-shadow: none;
+}
+#modal.battleResultsScreen .dialog #modalButtons .primary {
+  background: var(--ui-orange);
+  color: #fff;
+  border-color: var(--ui-orange-edge);
+}
+#modal.battleResultsScreen .dialog #modalButtons .primary:disabled {
+  background: var(--ui-surface-raised);
+  color: var(--ui-text-secondary);
+  border-color: var(--ui-line);
+}
+#modal.battleResultsScreen .dialog #modalButtons .resultLeaveButton {
+  background: var(--ui-surface-card);
+  color: var(--ui-text);
+}
+#modal.battleResultsScreen .dialog #modalButtons button:hover:where(:not([aria-disabled='true'])):not(:disabled) {
+  border-color: var(--ui-line-strong);
+}
+@media (max-width: 1100px) {
+  #modal.battleResultsScreen .resultPodiumMetrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }}
+@media (max-width: 959px) {
+  #modal.battleResultsScreen .resultTeamGrid {
+    grid-template-columns: 1fr;
+  }}
+@media (max-width: 680px) {
+  #modal.battleResultsScreen .dialog {
+    width: var(--match-table-width);
+    padding: var(--ui-space-md);
+    gap: var(--ui-space-sm);
+  }
+  #modal.battleResultsScreen .resultTabs button {
+    font-size: var(--type-compact);
+    min-height: 36px;
+  }
+  #modal.battleResultsScreen .resultPodium {
+    grid-template-columns: 1fr;
+  }
+  #modal.battleResultsScreen .resultPodiumCard {
+    padding: var(--ui-space-10);
+    gap: var(--ui-space-sm);
+    grid-template-columns: 1fr 1.2fr;
+  }
+  #modal.battleResultsScreen .resultPodiumHeader {
+    grid-column: 1/-1;
+  }
+  #modal.battleResultsScreen .resultPodiumCard .resultPlayerIdentity {
+    min-height: 70px;
+    font-size: var(--type-label);
+  }
+  #modal.battleResultsScreen .resultPodiumCard .playerAvatar {
+    width: 72px;
+    height: 72px;
+  }
+  #modal.battleResultsScreen .resultPodiumMetrics {
+    padding-top: 0;
+    border-top: 0;
+    align-self: center;
+  }
+  #modal.battleResultsScreen .resultPodiumMetric strong {
+    font-size: var(--type-heading);
+  }
+  #modal.battleResultsScreen .resultSummary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #modal.battleResultsScreen .dialog #modalButtons button {
+    flex: 1;
+    padding: var(--ui-space-sm) var(--ui-space-6);
+    font-size: var(--type-compact);
+  }
+  #modal.battleResultsScreen .battleLayout-countdown b {
+    font-size: var(--type-title);
+  }}
+@media (max-height: 560px) {
+  #modal.battleResultsScreen .dialog {
+    padding: var(--ui-space-md);
+    gap: var(--ui-space-6);
+  }
+  #modal.battleResultsScreen .dialog #modalBody {
+    gap: var(--ui-space-6);
+  }
+  #modal.battleResultsScreen .resultTabs button {
+    min-height: 34px;
+  }
+  #modal.battleResultsScreen .resultContent {
+    max-height: 43vh;
+  }
+  #modal.battleResultsScreen .battleLayout-countdown {
+    padding: var(--ui-space-6) var(--ui-space-10) var(--ui-space-10);
+  }}
+
+@media (max-width: 780px) {
+  #modal.battleResultsScreen .dialog {
+    padding: var(--ui-space-lg);
+  }
+
+  #modal.battleResultsScreen #modalButtons {
+    flex-wrap: wrap;
+  }}
+
+#modal.battleResultsScreen:not([hidden]) {
+  animation: roundResultsBackdropEnter 0.68s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+#modal.battleResultsScreen:not([hidden]) .dialog {
+  animation: roundResultsDialogEnter 0.72s cubic-bezier(0.2, 0.65, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #modal.battleResultsScreen:not([hidden]),
+  #modal.battleResultsScreen:not([hidden]) .dialog {
+    animation-duration: 0.15s;
+    animation-timing-function: linear;
+  }}
+
+#modal.battleResultsScreen .resultTeamHead {
+  min-height: 29px;
+  padding: 5px 9px;
+  font-size: var(--match-table-font);
+}
+
+#modal.battleResultsScreen .resultTeam table {
+  font-size: var(--match-table-font);
+  line-height: 1.15;
+}
+
+#modal.battleResultsScreen .resultTeam :is(th, td) {
+  height: clamp(22px, 3.25vh, 30px);
+  padding: 1px 4px;
+}
+
+#modal.battleResultsScreen .resultTeam th {
+  font-size: var(--match-table-caption);
+}
+
+#modal.battleResultsScreen .resultTeam th:first-child {
+  width: 30px;
+}
+
+#modal.battleResultsScreen .resultTeam th:nth-child(n + 3) {
+  width: 8%;
+}
+
+#modal.battleResultsScreen .resultTeam th:last-child {
+  width: 14%;
+}
+
+#modal.battleResultsScreen .resultTeam :is(th, td):nth-child(n + 3) {
+  text-align: center;
+}
+
+#modal.battleResultsScreen .resultTeam .resultPlayerIdentity {
+  gap: 4px;
+  overflow: hidden;
+  font-weight: var(--weight-medium);
+}
+
+#modal.battleResultsScreen .resultTeam .playerAvatar {
+  width: 17px;
+  height: 17px;
+  font-size: var(--type-micro);
+}
+
+#modal.battleResultsScreen .resultTeam .resultBotIdentity .playerAvatar {
+  width: auto;
+  min-width: 25px;
+  padding: 0 2px;
+  white-space: nowrap;
+}
+
+#modal.battleResultsScreen .resultTeam .matchLevelBadge {
+  min-width: 18px;
+  height: 17px;
+  padding: 0 3px;
+  font-size: var(--type-micro);
+}
+
+@media (max-width: 600px) {
+  #modal.battleResultsScreen .resultTeam table { font-size: var(--type-compact); }
+  #modal.battleResultsScreen .resultTeam th { font-size: var(--type-micro); }
+  #modal.battleResultsScreen .resultTeam :is(th, td) { padding: 1px 3px; }}
+
+/* Окремі панелі й картки мають спільні радіуси; внутрішні комірки таблиці та вкладок суміжні. */
+#modal.battleResultsScreen .dialog { border-radius: var(--panel-radius); }
+#modal.battleResultsScreen .resultTabs,
+#modal.battleResultsScreen .resultPodiumCard,
+#modal.battleResultsScreen .battleLayout-countdown {
+  border-radius: var(--card-radius);
+  overflow: hidden;
+}
+#modal.battleResultsScreen .resultStats > div { border-radius: var(--card-radius); }
+#modal.battleResultsScreen .dialog #modalButtons button { border-radius: var(--button-radius); }
+#modal.battleResultsScreen .dialog :is(.resultTabs button, #modalButtons button):active {
+  transform: none;
+}
+#modal.battleResultsScreen .dialog :is(.resultTabs button, #modalButtons button):focus:not(:focus-visible) {
+  outline: none !important;
+}
+#modal.battleResultsScreen .dialog :is(.resultTabs button, #modalButtons button):focus-visible {
+  outline: 2px solid var(--ui-blue-edge) !important;
+  outline-offset: -3px !important;
+}
+#modal.battleResultsScreen .dialog #modalButtons .primary:hover:not(:disabled) {
+  border-color: var(--ui-orange-edge);
+}
+
+#modal.battleResultsScreen .resultPodiumIdentity .resultIdentityNameRow { justify-content: center; }
+#modal.battleResultsScreen .resultIdentityNameRow > :is(.matchLevelBadge, .premiumCrown) { flex: none; }
+
+/* Рівень у фінальній таблиці й топ-3 — простий [рівень] як у бойовій таблиці. */
+#modal.battleResultsScreen .resultPlayerIdentity .matchLevelBadge {
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ui-text-muted, var(--ui-text));
+  font-variant-numeric: tabular-nums;
+}
+
+/* На низькому екрані, як і в попередній версії, підсумки прокручуються
+   разом з діями; внутрішня таблиця зберігає власний scroll. */
+@media (max-height: 480px) {
+  #modal.battleResultsScreen:not([hidden]) .dialog {
+    overflow-y: auto !important;
+  }
+  #modal.battleResultsScreen .dialog > #modalBody {
+    flex: 0 0 auto;
+  }
+}

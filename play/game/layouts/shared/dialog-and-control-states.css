@@ -1,0 +1,1058 @@
+#matchPanel .matchActions {
+  flex-shrink: 0;
+}
+
+#matchPanel .matchOptionsButton {
+  justify-content: center;
+}
+
+#matchPanel .matchControls[hidden] {
+  display: none !important;
+}
+
+#matchPanel .matchControls {
+  background: var(--ui-surface-deep);
+  border: 1px solid var(--ui-line-subtle);
+  border-radius: var(--ui-radius);
+}
+
+#matchPanel .matchSensitivity b {
+  color: var(--ui-text);
+}
+
+#matchPanel .matchAudio {
+  display: grid;
+  padding: var(--ui-space-10) 0 var(--ui-space-2);
+  border-top: 1px solid #ffffff24;
+}
+
+#matchPanel .matchAudio h3 {
+  font-size: var(--type-compact);
+  letter-spacing: 0.07em;
+  color: var(--ui-text-muted);
+  margin: 0;
+}
+
+#matchPanel .matchGraphics {
+  display: grid;
+  border-top: 1px solid #ffffff24;
+  padding-top: var(--ui-space-10);
+}
+
+#matchPanel .matchGraphics .matchToggle {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ui-space-sm);
+  min-height: 28px;
+}
+
+#matchPanel input:disabled,
+.mainMenuRange input:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+#hud #networkQualityIndicator:not([hidden]) {
+  display: block !important;
+  pointer-events: none;
+  white-space: nowrap;
+  color: var(--ui-text) !important;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadePanel {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeSide {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+
+/* Оболонка меню нерухома. Переходи запускаються лише на вмісті розділів. */
+#modal:not([hidden]) {
+  animation: fadeIn 0.17s ease both;
+}
+
+#modal:not([hidden]) .dialog,
+#teamUI:not([hidden]) > * {
+  animation: roundResultsDialogEnter 0.42s cubic-bezier(0.2, 0.65, 0.3, 1) both;
+}
+
+#teamUI:not([hidden]),
+#shadeTacticalHud:not([hidden]) {
+  animation: fadeIn 0.17s ease both;
+}
+
+#matchPanel:not([hidden]) {
+  animation: fadeSide 0.38s cubic-bezier(0.2, 0.65, 0.3, 1) both;
+}
+
+
+#mainMenu button,
+#matchPanel button,
+#teamUI button,
+#modal button {
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    filter 0.15s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #bootScreen,
+  #bootScreen *,
+  #menu:not([hidden]) #mainMenu,
+  #mainMenu .mainMenuMain > :not([hidden]),
+  #mainMenu .mainMenuOther > .page:not([hidden]),
+  #modal:not([hidden]),
+  #modal:not([hidden]) .dialog,
+  #teamUI:not([hidden]),
+  #teamUI:not([hidden]) > *,
+  #shadeTacticalHud:not([hidden]),
+  #matchPanel:not([hidden]),
+  #matchPanel .matchControls:not([hidden]) {
+    animation: none !important;
+    transition: none !important;
+  }
+  /* Без переміщення, але коротка поява діалогу зберігається. */
+  #modal:not([hidden]) .dialog,
+  #teamUI:not([hidden]) > *,
+  #matchPanel:not([hidden]) {
+    animation: fadeIn 180ms ease-out both !important;
+  }
+}
+
+#matchPanel:focus {
+  outline: none;
+}
+
+#matchPanel .matchControls {
+  padding: var(--ui-space-md);
+  gap: var(--ui-space-10);
+}
+
+#matchPanel .matchSection,
+#matchPanel .matchAudio h3 {
+  font-size: var(--type-compact);
+  font-weight: var(--weight-semibold);
+  line-height: normal;
+  font-style: normal;
+  letter-spacing: 0.09em;
+  color: #92bdea;
+  margin: 0;
+}
+
+#matchPanel .matchControls label {
+  gap: var(--ui-space-6);
+}
+
+#matchPanel .matchSensitivity span {
+  font-weight: var(--weight-medium);
+}
+
+#matchPanel .matchSensitivity b {
+  background: var(--ui-surface-card);
+  border: 1px solid var(--ui-line);
+  min-width: 48px;
+  text-align: center;
+  padding: var(--ui-space-2) var(--ui-space-6);
+  font-size: var(--type-caption);
+}
+
+#matchPanel .matchAudio,
+#matchPanel .matchGraphics {
+  gap: var(--ui-space-10);
+}
+
+#mainMenu button,
+#mainMenu a,
+#mainMenu input,
+#mainMenu select,
+#matchPanel button,
+#matchPanel input,
+#matchPanel select,
+#teamUI button,
+#teamUI select,
+#modal button,
+#modal input,
+#legalPanel button,
+#legalPanel a {
+  transition:
+    background-color 0.23s ease,
+    border-color 0.23s ease,
+    color 0.23s ease,
+    box-shadow 0.23s ease,
+    filter 0.23s ease,
+    opacity 0.23s ease,
+    transform 0.16s ease;
+}
+
+#matchPanel button:not(:disabled):active:where(:not([aria-disabled='true'])),
+#teamUI button:not(:disabled):active:where(:not([aria-disabled='true'])),
+#modal
+  button:not(:disabled):not(.passwordVisibilityToggle):not(.notificationInbox button):active:where(
+    :not(:disabled, [aria-disabled='true'])
+  ),
+#legalPanel button:not(:disabled):active:where(:not([aria-disabled='true'])) {
+  transform: scale(0.985);
+}
+
+#mainMenu .mainMenuRow,
+#mainMenu .mainMenuTabs button,
+#mainMenu .mainMenuChoices button {
+  transition:
+    background-color 0.23s ease,
+    border-color 0.23s ease,
+    color 0.23s ease,
+    box-shadow 0.23s ease,
+    filter 0.23s ease,
+    transform 0.16s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #legalPanel,
+  #legalPanel * {
+    animation: none !important;
+    transition: none !important;
+  }
+  #mainMenu button,
+  #mainMenu input,
+  #mainMenu select,
+  #matchPanel button,
+  #teamUI button,
+  #modal button {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+#mainMenu button:not(:disabled):hover:where(:not([aria-disabled='true'])):not(:where(.menuTop button, .mainMenuFilter, .mainMenuRow, .storeItemTile, .consumableWheelSlot, .consumableInventoryTile, .shopCategoryTile, .inventoryCategoryTile, .teamSelectionChip, .mainMenuNavbtn, .mainMenuTabs button, .commonSubtabs button, .sectionTopTabs button, .profileTabs button, .languageSelectionTile, .reticleShapeOption, .reticleColorSwatch, .reticleTrigger, .giftCard, .clanEmblemGrid button)),
+#matchPanel button:not(:disabled):hover:where(:not([aria-disabled='true'])),
+#teamUI button:not(:disabled):hover:where(:not([aria-disabled='true'])):not(:where(.roleDeploymentMenu, .slotDeploymentMenu, .weaponDeploymentMenu, .deploymentAttachmentCard, .protectOption, .protectionCard, .weaponTabs button, .teamSelectionChip, .portraitDeploymentMenu, .classic-cardCombatLoadout)),
+#modal button:not(:disabled):not(.notificationInbox button):hover:where(:not(:disabled, [aria-disabled='true'], .shopPurchasePresets button)),
+#legalPanel button:not(:disabled):hover:where(:not([aria-disabled='true'])) {
+  filter: brightness(1.11);
+}
+
+#mainMenu button:not(:disabled):active:where(:not([aria-disabled='true'])):not(:where(.menuTop button, .mainMenuFilter, .storeItemTile, .consumableWheelSlot, .consumableInventoryTile, .shopCategoryTile, .inventoryCategoryTile, .teamSelectionChip, .mainMenuNavbtn, .mainMenuTabs button, .commonSubtabs button, .sectionTopTabs button, .profileTabs button, .languageSelectionTile, .reticleShapeOption, .reticleColorSwatch, .reticleTrigger, .giftCard, .clanEmblemGrid button)),
+#matchPanel button:not(:disabled):active:where(:not([aria-disabled='true'])),
+#teamUI button:not(:disabled):active:where(:not([aria-disabled='true'])):not(:where(.roleDeploymentMenu, .slotDeploymentMenu, .weaponDeploymentMenu, .deploymentAttachmentCard, .protectOption, .protectionCard, .weaponTabs button, .teamSelectionChip, .portraitDeploymentMenu, .classic-cardCombatLoadout)),
+#modal
+  button:not(:disabled):not(.passwordVisibilityToggle):not(.notificationInbox button):active:where(
+    :not(:disabled, [aria-disabled='true'], .shopPurchasePresets button)
+  ),
+#legalPanel button:not(:disabled):active:where(:not([aria-disabled='true'])) {
+  filter: brightness(0.95);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #legalPanel.legalClose,
+  #matchChat .chatline {
+    animation: none !important;
+  }
+}
+
+
+#hud #matchBattleHud.warmupMode {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 25px;
+  min-height: 42px;
+  border: 0;
+}
+
+#hud #matchBattleHud.warmupMode .goalBattleHud {
+  font-size: var(--type-card);
+  font-weight: var(--weight-heavy);
+  letter-spacing: 0.035em;
+  padding: 0;
+}
+
+#hud #matchBattleHud.warmupMode .clockBattleHud {
+  font-weight: var(--weight-heavy);
+  font-size: var(--type-heading);
+  color: var(--ui-orange-text);
+  padding: 0;
+}
+
+#hud #matchBattleHud.warmupMode .warmupPlayers {
+  color: var(--ui-text-secondary);
+  font-size: var(--type-label);
+  font-weight: var(--weight-bold);
+  padding: 0 0 0 6px;
+}
+
+@media(max-width:700px){
+  #hud #matchBattleHud.warmupMode {min-height:30px;padding:0 19px;gap:5px;}
+  #hud #matchBattleHud.warmupMode .goalBattleHud {font-size:var(--type-compact);}
+  #hud #matchBattleHud.warmupMode .clockBattleHud {font-size:var(--type-card);}
+  #hud #matchBattleHud.warmupMode .warmupPlayers {font-size:var(--type-compact);padding-left:3px;}
+}
+
+#hud #networkQualityIndicator {
+  left: auto !important;
+  right: var(--hud-edge, 12px) !important;
+  top: auto !important;
+  max-width: none !important;
+  font-size: var(--type-compact) !important;
+  font-weight: var(--weight-medium) !important;
+  line-height: 1.2 !important;
+  font-style: normal !important;
+  background: rgba(var(--ui-surface-deep-rgb), 0.6902) !important;
+  padding: var(--ui-space-xs) var(--ui-space-6) !important;
+  text-align: right;
+}
+
+#hud #networkQualityIndicator.networkQualityStandalone {
+  bottom: calc(var(--hud-bottom, 9px) + 111px) !important;
+}
+
+#hud #networkQualityIndicator[hidden] {
+  display: none !important;
+}
+
+#hud #networkQualityIndicator:not([hidden]) {
+  font-size: var(--type-compact) !important;
+  font-weight: var(--weight-medium) !important;
+  line-height: 1.2 !important;
+  font-style: normal !important;
+  background: rgba(var(--ui-surface-deep-rgb), 0.6902) !important;
+  padding: var(--ui-space-xs) var(--ui-space-6) !important;
+}
+
+#hud {
+  --telemetry-base: calc(var(--hud-bottom, 9px) + clamp(42px, 6.6vh, 72px) + 20px + 35px + 6px + 14px);
+}
+
+#hud #fpsCombatFeedback,
+#hud #networkQualityIndicator.networkQualityStandalone {
+  bottom: var(--telemetry-base) !important;
+}
+
+#hud #networkQualityIndicator {
+  bottom: calc(var(--telemetry-base) + 23px) !important;
+}
+
+@media (max-width: 760px) {
+  #hud {
+    --telemetry-base: calc(var(--hud-bottom, 9px) + 39px + 16px + 28px + 6px + 14px);
+  }
+}
+
+
+.gameVectorIcon {
+  display: block;
+  flex-shrink: 0;
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+
+.mainMenuIcon .gameVectorIcon,
+.uiIcon .gameVectorIcon,
+.modeTacticalHud .gameVectorIcon {
+  width: 100%;
+  height: 100%;
+}
+
+#hud #helmetHudIndicator svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#hud .killWeapon img,
+#hud #slots img,
+#hud .slotTeamDeployment img {
+  image-rendering: auto;
+  object-fit: contain;
+}
+
+#hud.scopeOnly > :not(#scopeBattleHud):not(#hitMarker):not(#board):not(#combatFeedback),
+#hud.hudHidden:not(.scopeOnly)
+  > :not(#reflex):not(#scopeBattleHud):not(#board):not(.deadpanel):not(#deathBattleHud),
+#hud.hudHidden #cross,
+#hud.hudHidden #hitMarker,
+#hud#hud #cross[data-shape='dot'] i,
+#hud#hud #cross[data-shape='circle'] i,
+#hud#hud #cross[data-shape='t'] i:first-child,
+.reticlePreview[data-shape='dot'] i,
+.reticlePreview[data-shape='circle'] i,
+.reticlePreview[data-shape='t'] i:first-child {
+  display: none !important;
+}
+
+#hud#hud #cross[data-shape='dot'] b,
+.reticlePreview[data-shape='dot'] b {
+  --dot-size: calc(4px + var(--reticle-shoot-expansion, 0px) * 0.5);
+  width: var(--dot-size) !important;
+  height: var(--dot-size) !important;
+  left: calc(var(--dot-size) * -0.5) !important;
+  top: calc(var(--dot-size) * -0.5) !important;
+  border-radius: 50%;
+}
+
+#hud#hud #cross[data-shape='circle'] b,
+.reticlePreview[data-shape='circle'] b {
+  --circle-radius: calc(var(--reticle-size, var(--reticle-length, 6px)) + var(--reticle-shoot-expansion, 0px));
+  width: calc(var(--circle-radius) * 2) !important;
+  height: calc(var(--circle-radius) * 2) !important;
+  left: calc(var(--circle-radius) * -1) !important;
+  top: calc(var(--circle-radius) * -1) !important;
+  background: transparent !important;
+  border: 1.5px solid var(--crossBattleStatistics, #fff);
+  border-radius: 50%;
+}
+
+:is(#hud#hud #cross, .reticlePreview)[data-shape='open'] b,
+:is(#hud#hud #cross, .reticlePreview)[data-shape='brackets'] b {
+  display: none !important;
+}
+
+:is(#hud#hud #cross, .reticlePreview)[data-shape='compact'] {
+  --reticle-size: 3px;
+}
+
+:is(#hud#hud #cross, .reticlePreview)[data-shape='long'] {
+  --reticle-size: 10px;
+}
+
+:is(#hud#hud #cross, .reticlePreview)[data-shape='heavy'] i:nth-child(-n + 2) {
+  width: 4px !important;
+  left: -2px !important;
+}
+
+:is(#hud#hud #cross, .reticlePreview)[data-shape='heavy'] i:nth-child(n + 3) {
+  height: 4px !important;
+  top: -2px !important;
+}
+
+:is(#hud#hud #cross, .reticlePreview)[data-shape='x'] {
+  transform: rotate(45deg) !important;
+  transform-origin: 0 0;
+}
+
+:is(#hud#hud #cross, .reticlePreview):is(
+    [data-shape='diamond'],
+    [data-shape='ringdot'],
+    [data-shape='chevron']
+  )
+  i {
+  display: none !important;
+}
+
+:is(#hud#hud #cross, .reticlePreview):is(
+    [data-shape='diamond'],
+    [data-shape='ringdot'],
+    [data-shape='ringcross'],
+    [data-shape='chevron']
+  )
+  b {
+  --shape-radius: calc(6px + var(--reticle-shoot-expansion, 0px));
+  width: calc(var(--shape-radius) * 2) !important;
+  height: calc(var(--shape-radius) * 2) !important;
+  left: calc(var(--shape-radius) * -1) !important;
+  top: calc(var(--shape-radius) * -1) !important;
+  border: 2px solid var(--crossBattleStatistics, #fff);
+  background: transparent !important;
+  box-sizing: border-box !important;
+}
+
+:is(#hud#hud #cross, .reticlePreview)[data-shape='diamond'] b {
+  --shape-radius: calc(5px + var(--reticle-shoot-expansion, 0px));
+  transform: rotate(45deg);
+}
+
+:is(#hud#hud #cross, .reticlePreview):is([data-shape='ringdot'], [data-shape='ringcross'])
+  b {
+  border-radius: 50%;
+}
+
+:is(#hud#hud #cross, .reticlePreview)[data-shape='ringdot'] b::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2px;
+  height: 2px;
+  transform: translate(-50%, -50%);
+  background: var(--crossBattleStatistics, #fff);
+  box-shadow: 0 0 0 1px #141a1c;
+  border-radius: 50%;
+}
+
+:is(#hud#hud #cross, .reticlePreview)[data-shape='ringcross'] b {
+  --shape-radius: calc(5px + var(--reticle-shoot-expansion, 0px));
+  border-width: 1px;
+}
+
+:is(#hud#hud #cross, .reticlePreview)[data-shape='chevron'] b {
+  --shape-radius: calc(4.5px + var(--reticle-shoot-expansion, 0px));
+  top: calc(1.5px - var(--shape-radius)) !important;
+  border-right: 0;
+  border-bottom: 0;
+  transform: rotate(45deg);
+  box-shadow: none !important;
+  filter: drop-shadow(0 1px 1px #000);
+}
+
+:is(#hud#hud #cross, .reticlePreview)[data-shape='brackets'] i:nth-child(-n + 2),
+:is(#hud#hud #cross, .reticlePreview)[data-shape='horizontal'] i:nth-child(-n + 2),
+:is(#hud#hud #cross, .reticlePreview)[data-shape='vertical'] i:nth-child(n + 3) {
+  display: none !important;
+}
+
+:is(#hud#hud #cross, .reticlePreview)[data-shape='brackets'] i:nth-child(n + 3) {
+  width: 5px !important;
+  height: 12px !important;
+  top: -6px !important;
+  box-sizing: border-box !important;
+  border-block: 2px solid var(--crossBattleStatistics, #fff);
+  background: transparent !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 1px 1px #000);
+}
+
+:is(#hud#hud #cross, .reticlePreview)[data-shape='brackets'] i:nth-child(3) {
+  border-left: 2px solid var(--crossBattleStatistics, #fff);
+  left: calc(-1 * var(--gapAdaptiveReticle) - 5px) !important;
+}
+
+:is(#hud#hud #cross, .reticlePreview)[data-shape='brackets'] i:nth-child(4) {
+  border-right: 2px solid var(--crossBattleStatistics, #fff);
+}
+
+#mainMenu .menuSettinglabel small,
+#mainMenu .settingsKeyhint {
+  display: none !important;
+}
+
+#hud .ammo.meleeHudIndicator {
+  grid-template-rows: clamp(42px, 6.6vh, 72px) auto 35px !important;
+}
+
+#hud .ammo.meleeHudIndicator #weapon {
+  white-space: normal !important;
+  overflow-wrap: normal;
+  word-break: normal;
+  line-height: 15px !important;
+}
+
+@media (min-width: 900px) {
+  #hud #slots#slots .slot[data-equip='4'],
+  #hud #slots#slots .slot[data-equip='7'] {
+    grid-template-rows: minmax(20px, 1fr) 27px 14px !important;
+  }
+  #hud #slots#slots .slot[data-equip='4'] span,
+  #hud #slots#slots .slot[data-equip='7'] span {
+    white-space: normal !important;
+    line-height: 12px !important;
+    overflow-wrap: normal;
+    max-height: 26px;
+    font-size: var(--type-micro) !important;
+  }
+}
+
+@media (max-width: 760px) {
+  #hud .ammo.meleeHudIndicator {
+    grid-template-rows: 39px auto 28px !important;
+  }
+}
+
+#scopeBattleHud::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #090b0d;
+  opacity: var(--scope-blackout, 0);
+  pointer-events: none;
+  z-index: 3;
+}
+
+#hud #slots#slots {
+  bottom: calc(var(--hud-bottom) + 61px) !important;
+}
+
+@media (max-width: 760px) {
+  #hud #slots#slots {
+    bottom: calc(var(--hud-bottom) + 128px) !important;
+  }
+}
+
+.shopPurchaseStatus:empty,
+.giftMessage:empty,
+
+.nicknameFreeStatus {
+  color: var(--ui-text-muted);
+  font-size: var(--type-label);
+  margin: var(--ui-space-sm) 0;
+}
+
+.nicknameCoin {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  flex: none;
+  display: block;
+}
+
+.nicknameInlineCoin {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  flex: none;
+  display: block;
+}
+
+.nicknamePrice {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ui-space-2);
+  vertical-align: middle;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+#modal:has(#nameInput) #modalButtons > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  box-sizing: border-box;
+  padding: 0 var(--ui-space-md);
+}
+
+#modalButtons .nicknamePrice {
+  font-size: var(--type-heading);
+  font-weight: var(--weight-bold);
+}
+
+.nicknameFreeStatus .nicknamePrice {
+  margin-inline-start: var(--ui-space-2);
+  color: var(--ui-orange-text);
+  font-size: var(--type-section);
+  font-weight: var(--weight-bold);
+}
+
+.shopPurchaseStatus[data-kind='success'],
+.inlineState[data-kind='success'],
+#modal .coinRewardMessage[data-kind='success'],
+#modal .giftMessage[data-kind='success'],
+.legacyLobbyNote[data-kind='success'],
+#modalBody #nameError[data-state='success'] {
+  color: #80d6a0;
+}
+
+.shopPurchaseStatus[data-kind='error'],
+.inlineState[data-kind='error'],
+#modal .coinRewardMessage[data-kind='error'],
+#modal .giftMessage[data-kind='error'],
+#modalBody #nameError[data-state='invalid'] {
+  color: #ff7777;
+}
+
+.shopPurchaseStatus[data-kind='funds'],
+.shopPurchaseTotal small[data-kind='funds'],
+.inlineState[data-kind='funds'],
+#modal .giftMessage[data-kind='funds'],
+#modalBody #nameError[data-state='funds'],
+.inlineState[data-kind='funds'] > svg {
+  color: var(--ui-orange-text);
+}
+
+#hud #mortarRangeIndicator {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + 28px);
+  transform: translateX(-50%);
+  color: #fff;
+  background: rgba(var(--ui-surface-input-rgb), 0.8);
+  padding: var(--ui-space-6) var(--ui-space-10);
+  border: 1px solid #a9c1d45c;
+  border-radius: var(--ui-radius);
+  font-size: var(--type-label);
+  line-height: 1.2;
+  font-weight: var(--weight-bold);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+#hud #mortarRangeIndicator[hidden] {
+  display: none;
+}
+
+#hud #mortarRangeIndicator.tacticalHudBlocked {
+  color: #ffb6a4;
+  background: #38242be6;
+  border-color: #d5786b80;
+}
+
+#hud #abilityHud {
+  grid-template-columns: 25px minmax(0, 1fr) !important;
+  align-items: center;
+}
+
+#hud #abilityHud .abilityKeyHint,
+#hud #abilityHud kbd {
+  display: grid;
+  place-items: center;
+  min-height: 23px;
+  background: var(--ui-surface-raised);
+  border: 1px solid var(--ui-line-strong);
+  color: var(--ui-text);
+  font-size: var(--type-caption);
+  font-weight: var(--weight-bold);
+  line-height: normal;
+  font-style: normal;
+}
+
+#hud #abilityHud span:nth-child(2) {
+  max-width: none;
+  text-align: left !important;
+  font-size: var(--type-caption);
+  overflow-wrap: normal;
+}
+
+#hud #abilityHud span:nth-child(3) {
+  grid-column: 1/-1;
+  font-size: var(--type-compact);
+  color: var(--ui-text-secondary);
+  white-space: normal !important;
+  text-align: left;
+}
+
+#hud #abilityHud.abilityReady span:nth-child(3) {
+  color: #75d6a1;
+}
+
+#hud #abilityHud.abilityNoTarget i b {
+  background: #70889b;
+}
+#hud #abilityHud.waitingClassAbilities {
+  opacity: 1;
+}
+#hud #abilityHud.waitingClassAbilities span:nth-child(3) {
+  color: #ffca87;
+}
+#hud #abilityHud.waitingClassAbilities i b {
+  background: var(--ui-orange);
+}
+
+#hud .ammo #reserve:empty {
+  display: none !important;
+  min-width: 0;
+}
+
+#hud .ammo #mag {
+  flex: none;
+  text-align: right;
+}
+
+@keyframes roundResultsBackdropEnter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes roundResultsDialogEnter {
+  0%,
+  12% {
+    opacity: 0;
+    translate: 0 14px;
+    scale: 0.985;
+  }
+  100% {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+#hud #helmetHudIndicator {
+  position: relative;
+}
+
+#hud #helmetHudIndicator.broken {
+  opacity: 1;
+  color: var(--ui-text-muted);
+}
+
+#hud #helmetHudIndicator.broken::after {
+  content: '';
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  top: 47%;
+  height: 2px;
+  background: #ff6858;
+  transform: rotate(-42deg);
+  box-shadow: 0 1px 1px #000;
+}
+
+#classAbilityOverlay {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  --ability-rgb: 70, 255, 164;
+  --ability-y: 0%;
+  --ability-alpha: 0;
+  --ability-edge: 0;
+  --ability-scale: 1;
+}
+
+#classAbilityOverlay[hidden],
+#hud.spectating #classAbilityOverlay {
+  display: none !important;
+}
+
+#classAbilityOverlay::before,
+#classAbilityOverlay::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+
+#classAbilityOverlay::before {
+  left: 0;
+  right: 0;
+  bottom: calc(var(--ability-y) - 15vh);
+  height: 30vh;
+  background: linear-gradient(
+    90deg,
+    rgba(var(--ability-rgb), 0.92),
+    rgba(var(--ability-rgb), 0.16) 12%,
+    transparent 23%,
+    transparent 77%,
+    rgba(var(--ability-rgb), 0.16) 88%,
+    rgba(var(--ability-rgb), 0.92)
+  );
+  mask-image: linear-gradient(0deg, transparent, #000 44%, #000 56%, transparent);
+  opacity: var(--ability-alpha);
+}
+
+#classAbilityOverlay::after {
+  inset: 0;
+  box-shadow: inset 0 0 44px rgba(var(--ability-rgb), 0.55);
+  opacity: var(--ability-edge);
+}
+
+#classAbilityOverlay[data-kind='medic']::before {
+  height: 32vh;
+  mask-image: linear-gradient(0deg, transparent, #000 26%, transparent 48%, #000 70%, transparent);
+}
+
+#classAbilityOverlay[data-kind='engineer']::before {
+  height: 21vh;
+  mask-image: repeating-linear-gradient(0deg, transparent 0 12%, #000 13% 21%, transparent 22% 32%);
+}
+
+#classAbilityOverlay[data-kind='support']::before {
+  height: 22vh;
+  mask-image: repeating-linear-gradient(0deg, transparent 0 18%, #000 20% 27%, transparent 28% 35%);
+}
+
+#classAbilityOverlay[data-kind='recon']::before {
+  bottom: 0;
+  height: 100%;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 43%,
+    rgba(var(--ability-rgb), 0.24) 56%,
+    rgba(var(--ability-rgb), 0.7) 74%,
+    transparent 80%
+  );
+  mask-image: none;
+  transform: scale(var(--ability-scale));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #classAbilityOverlay::before {
+    display: none;
+  }
+}
+
+#hud #abilityHud.abilityDeniedState span:nth-child(3) {
+  color: #ffc69a;
+}
+
+
+#hud #matchBattleHud,
+#hud #matchBattleHud.warmupMode {
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+}
+
+#hud[data-minimap='off'] .minimap {
+  display: none !important;
+}
+
+#scene {
+  filter: brightness(var(--scene-brightness, 1));
+}
+
+#classMarks [hidden] {
+  display: none !important;
+}
+
+#hud #matchBattleHud .teamBattleHud i.teamAccessibilitySymbol {
+  background: none;
+  color: var(--t);
+  width: 15px;
+  height: 18px;
+  font-size: var(--type-subheading);
+  font-weight: var(--weight-heavy);
+  line-height: 18px;
+  font-style: normal;
+  text-align: center;
+  text-shadow: 0 1px 2px #000;
+}
+
+:root[data-contrast-markers='on'] #classMarks > span:not([hidden]) {
+  padding: var(--ui-space-xs) var(--ui-space-sm);
+  background: #071019e8;
+  border: 1px solid #d9e8f2;
+  border-radius: var(--ui-radius);
+  color: #fff !important;
+  text-shadow: none;
+}
+
+:root[data-contrast-markers='on'] #classMarks > span:not([hidden]) i {
+  font-weight: var(--weight-heavy);
+  font-size: var(--type-section);
+  text-shadow: 0 0 2px #000;
+}
+
+:root[data-contrast-markers='on'] #classMarks .reconClassAbilities.occluded {
+  border-style: dashed;
+}
+
+:root[data-contrast-markers='on'] #classMarks .reconClassAbilities i {
+  color: #fff;
+}
+
+#hud {
+  zoom: var(--hud-scale, 1);
+}
+
+#hud .minimap {
+  opacity: var(--minimap-opacity, 0.91) !important;
+}
+
+#classMarks .allyHealthBar {
+  display: block;
+  margin: var(--ui-space-xs) auto 0;
+  width: 44px;
+  height: 5px;
+  border: 1px solid #b6d1e0;
+  background: #132431;
+  overflow: hidden;
+}
+
+#classMarks .allyHealthBar em {
+  display: block;
+  height: 100%;
+  background: var(--ally, #61bdf0);
+}
+
+#visualSoundCuePanel {
+  position: absolute;
+  left: 50%;
+  top: 62%;
+  transform: translateX(-50%);
+  display: grid;
+  gap: var(--ui-space-xs);
+  text-align: center;
+  pointer-events: none;
+}
+
+#visualSoundCuePanel > div {
+  padding: var(--ui-space-6) var(--ui-space-10);
+  background: rgba(var(--ui-surface-input-rgb), 0.9098);
+  border: 1px solid #a0c2d6;
+  color: white;
+  border-radius: var(--ui-radius);
+  font-size: var(--type-label);
+  font-weight: var(--weight-bold);
+  white-space: nowrap;
+}
+
+:root[data-large-text='on'] .mainMenuSettingTitle {
+  font-size: var(--type-section) !important;
+}
+
+:root[data-large-text='on'] .mainMenuSettingsTabLabel,
+:root[data-large-text='on'] .mainMenuChoices button,
+:root[data-large-text='on'] #classMarks > span,
+:root[data-large-text='on'] #visualSoundCuePanel > div {
+  font-size: var(--type-subheading) !important;
+}
+
+:root[data-large-text='on'] #hud {
+  font-size: 120%;
+}
+
+#mainMenu .mainMenuChoices.settingsWideChoices {
+  grid-template-columns: repeat(auto-fit, minmax(min(135px, 100%), 1fr));
+  grid-auto-rows: minmax(42px, auto);
+}
+
+#mainMenu .mainMenuChoices.settingsWideChoices button {
+  white-space: normal;
+  min-width: 0;
+  padding: var(--ui-space-6);
+  overflow-wrap: normal;
+}
+
+:root[data-large-text='on'] #mainMenu .mainMenuSetting b,
+:root[data-large-text='on'] #mainMenu .mainMenuSetting kbd,
+:root[data-large-text='on'] #feed,
+:root[data-large-text='on'] #matchChat,
+:root[data-large-text='on'] #notice {
+  font-size: var(--type-subheading) !important;
+}
+
+#mainMenu .gameSettingsCard .mainMenuSetting:last-child,
+#modal .setting:last-child,
+.server-player-roster > .server-player-row:last-child,
+.legacyResultScoreTable tbody > tr:last-child > td {
+  border-bottom: 0;
+}
+
+#hud[data-minimap='off'] #abilityHud {
+  top: var(--hud-edge) !important;
+}

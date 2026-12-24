@@ -1,0 +1,307 @@
+/* Рейтинг гравців і кланів. */
+#mainMenu .leaderboardPage {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+}
+
+#mainMenu .leaderboardPage[hidden] {
+  display: none !important;
+}
+
+.leaderboardHead {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--ui-space-md);
+  flex-wrap: wrap;
+}
+
+.leaderboardMeta {
+  flex: 0 0 auto;
+  min-width: 0;
+  text-align: left;
+  overflow-wrap: normal;
+  color: var(--ui-text-secondary);
+  font-size: var(--type-label);
+  font-weight: var(--weight-semibold);
+}
+
+.leaderboardFilterRow {
+  display: grid;
+  width: min(220px, 100%);
+}
+
+.leaderboardFilterRow .gameDropdown {
+  width: 100%;
+}
+
+.leaderboardFilterRow[hidden] {
+  display: none !important;
+}
+
+
+.leaderboardTableWrap {
+  border-radius: var(--card-radius);
+  flex: 0 0 auto;
+  min-height: 0;
+  border: 1px solid var(--ui-line);
+  background: var(--ui-surface-input);
+  min-width: 0;
+  overflow: hidden;
+}
+
+.leaderboardTableWrap.leaderboardEmpty {
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  flex: 1 1 auto;
+  display: flex;
+  align-items: safe center;
+  justify-content: center;
+}
+
+.leaderboardTable {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: var(--type-list-name);
+}
+
+.leaderboardTable th,
+.leaderboardTable td {
+  padding: var(--ui-space-10) var(--ui-space-md);
+  text-align: center;
+  border-bottom: var(--section-divider-width) solid var(--section-divider);
+  font-variant-numeric: tabular-nums;
+}
+
+.leaderboardTable th {
+  background: var(--ui-surface-card);
+  color: var(--ui-text-secondary);
+  font-size: var(--type-label);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.leaderboardTable th:nth-child(1) {
+  width: 8%;
+}
+.leaderboardTable th:nth-child(2) {
+  width: 42%;
+  text-align: left;
+}
+
+.leaderboardTable tr:nth-child(even) {
+  background: #ffffff04;
+}
+
+.leaderboardTable tr.leaderboardSelf {
+  background: var(--ui-blue-dark);
+}
+
+.leaderboardTable .sorted {
+  color: var(--ui-orange-text);
+  font-weight: var(--weight-bold);
+}
+
+.rankPlace {
+  font-weight: var(--weight-heavy);
+  font-size: var(--type-section);
+  color: var(--ui-text-secondary);
+}
+.rankPlace1 {
+  color: var(--ui-orange-text);
+}
+.rankPlace2 {
+  color: var(--ui-text);
+}
+.rankPlace3 {
+  color: #d99d72;
+}
+
+.leaderboardIdentity {
+  display: flex;
+  gap: var(--ui-space-10);
+  align-items: center;
+  text-align: left;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.leaderboardIdentity .playerAvatar {
+  width: 38px;
+  height: 38px;
+  flex: none;
+  font-size: var(--type-label);
+}
+
+.leaderboardIdentity strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.leaderboardState {
+  text-align: center;
+  width: 100%;
+  min-width: 0;
+}
+.leaderboardLoadMore {
+  flex: 0 0 auto;
+  text-align: center;
+  padding: var(--ui-space-md);
+  color: var(--ui-text-muted);
+  font-size: var(--type-label);
+}
+
+@media (max-width: 620px) {
+  .leaderboardTable td,
+  .leaderboardTable th {
+    padding: var(--ui-space-6) var(--ui-space-xs);
+    font-size: var(--type-caption);
+  }
+  .leaderboardIdentity {
+    gap: var(--ui-space-xs);
+  }
+  .leaderboardIdentity .playerAvatar {
+    width: 25px;
+    height: 25px;
+  }
+  .leaderboardTable th:nth-child(2) {
+    width: 36%;
+  }
+  .leaderboardHead {
+    gap: var(--ui-space-6);
+  }
+}
+
+
+#mainMenu .leaderboardOwn {
+  font-size: var(--type-label);
+  line-height: 1.2;
+  letter-spacing: normal;
+  text-shadow: none;
+  border: 1px solid var(--ui-line-strong);
+  background: linear-gradient(var(--ui-button-top), var(--ui-button-bottom));
+  color: var(--ui-text);
+  border-radius: var(--ui-radius);
+  padding: var(--ui-space-10) var(--ui-space-14);
+  font-weight: var(--weight-bold);
+  box-sizing: border-box;
+  min-height: var(--field-height);
+  min-width: 0;
+  margin: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.leaderboardOwn:disabled {
+  opacity: 0.72;
+  cursor: default;
+}
+
+.leaderboardStatus {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: var(--ui-space-sm);
+  color: var(--ui-text-secondary);
+  font-size: var(--type-caption);
+  text-align: right;
+  min-height: 14px;
+}
+
+#mainMenu
+  .leaderboardPage
+  :is(
+    .leaderboardStatus,
+    .leaderboardMeta,
+    .leaderboardOwn,
+    .leaderboardHead,
+    .leaderboardLoadMore
+  )[hidden] {
+  display: none;
+}
+
+.leaderboardTable th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+@media (max-width: 620px) {
+  #mainMenu .leaderboardOwn {
+    padding: var(--ui-space-sm) var(--ui-space-sm);
+    font-size: var(--type-caption);
+  }
+  .leaderboardStatus {
+    justify-content: flex-start;
+    text-align: left;
+  }
+}
+
+#mainMenu .leaderboardContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-section-gap);
+  min-height: 0;
+}
+
+#mainMenu .clanPlayersRanking {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+#mainMenu .clanRankToolbar .leaderboardMeta {
+  align-self: center;
+  flex: 1 1 220px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  margin-right: auto;
+}
+#mainMenu .clanRankToolbar .leaderboardMeta[hidden],
+#mainMenu .clanRankToolbar.isClan :is(.leaderboardFilterRow:not(.clanRankFilterRow), .leaderboardOwn, .leaderboardMeta) {
+  display: none;
+}
+#mainMenu .clanPlayersRanking > .leaderboardContent {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--nav-content-top) var(--nav-content-inset) var(--nav-scroll-end);
+  scroll-padding-block-end: var(--nav-scroll-end);
+}
+
+
+#mainMenu .clanRankToolbar .leaderboardOwn {
+  flex: 0 1 auto;
+  max-width: 100%;
+}
+#mainMenu .clanRankToolbar .leaderboardOwn[hidden],
+#mainMenu .clanRankToolbar .clanRankFilterRow[hidden] {
+  display: none;
+}
+#mainMenu .clanBody.clanRankingContent {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+}
+#mainMenu .clanRankingContent .leaderboardMeta {
+  text-align: left;
+}
+
+/* Нижню межу таблиці малює контейнер, а не останній рядок. */
+.leaderboardTableWrap:not(.leaderboardEmpty) .leaderboardTable tbody > tr:last-child > td,
+#mainMenu :is(.clanTablePanel, .leaderboardTableWrap) .clanTable tbody > tr:last-child > td {
+  border-bottom: 0;
+}

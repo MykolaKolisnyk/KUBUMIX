@@ -1,0 +1,487 @@
+/* Єдиний шрифт, палітра, типографічна шкала й розміри KUBUMIX. */
+:root {
+  /* Палітра UI KUBUMIX: основні дії, вибір, нейтральні поверхні та читабельний текст. */
+  --ui-orange: #ff9f10;
+  --ui-orange-rgb: 255, 159, 16;
+  --ui-orange-top: #ffa51a;
+  --ui-orange-top-rgb: 255, 165, 26;
+  --ui-orange-bottom: #f58a08;
+  --ui-orange-bottom-rgb: 245, 138, 8;
+  --ui-orange-edge: #ffb950;
+  --ui-orange-edge-rgb: 255, 185, 80;
+  --ui-orange-text: #ff9f10;
+  --ui-orange-text-rgb: 255, 159, 16;
+  --ui-blue: #1c63be;
+  --ui-blue-rgb: 28, 99, 190;
+  --ui-blue-top: #216fda;
+  --ui-blue-top-rgb: 33, 111, 218;
+  --ui-blue-bottom: #1551a8;
+  --ui-blue-bottom-rgb: 21, 81, 168;
+  --ui-blue-edge: #5796ed;
+  --ui-blue-edge-rgb: 87, 150, 237;
+  --ui-blue-text: #9acbff;
+  --ui-blue-text-rgb: 154, 203, 255;
+  --ui-blue-dark: #183d70;
+  --ui-blue-dark-rgb: 24, 61, 112;
+  --ui-surface-deep: #111c26;
+  --ui-surface-deep-rgb: 17, 28, 38;
+  --ui-surface-input: #15232f;
+  --ui-surface-input-rgb: 21, 35, 47;
+  --ui-surface-panel: #1c2934;
+  --ui-surface-panel-rgb: 28, 41, 52;
+  --ui-surface-card: #263541;
+  --ui-surface-card-rgb: 38, 53, 65;
+  --ui-surface-raised: #31414e;
+  --ui-surface-raised-rgb: 49, 65, 78;
+  --ui-button-top: #404951;
+  --ui-button-top-rgb: 64, 73, 81;
+  --ui-button-bottom: #30383f;
+  --ui-button-bottom-rgb: 48, 56, 63;
+  --ui-line: #465867;
+  --ui-line-rgb: 70, 88, 103;
+  --ui-line-strong: #587083;
+  --ui-line-strong-rgb: 88, 112, 131;
+  --ui-line-subtle: #354653;
+  --ui-line-subtle-rgb: 53, 70, 83;
+  --ui-text: #edf4fb;
+  --ui-text-rgb: 237, 244, 251;
+  --ui-neutral-hover-glow: linear-gradient(90deg, rgba(var(--ui-text-rgb), .13), rgba(var(--ui-text-rgb), .04));
+  --ui-neutral-hover-duration: .18s;
+  --ui-secondary-hover-background: linear-gradient(var(--ui-button-top), var(--ui-surface-raised));
+  --ui-text-secondary: #bfceda;
+  --ui-score-target: #dce3e8;
+  --ui-text-secondary-rgb: 191, 206, 218;
+  --ui-text-muted: #9fb3c4;
+  --ui-text-muted-rgb: 159, 179, 196;
+  --ui-price: #ff9f10;
+  --ui-price-rgb: 255, 159, 16;
+  --section-divider: var(--ui-line);
+  --section-divider-width: 1px;
+  /* Єдина компактна прокрутка: нейтральна у спокої, синя при наведенні та русі. */
+  --scrollbar-size: 8px;
+  --scrollbar-track: #182630;
+  --scrollbar-thumb: #758591;
+  --scrollbar-active: var(--ui-blue);
+  --game-font: "Science Gothic", sans-serif;
+  --match-table-width: min(94vw, clamp(880px, 70vw, 1320px));
+  --match-table-font: clamp(11px, calc(10px + .18vw), 13px);
+  --match-table-caption: clamp(10px, calc(9px + .15vw), 12px);
+  --type-micro: 10px;
+  --type-compact: 11px;
+  --type-caption: 12px;
+  --type-label: 12px;
+  --type-body: 13px;
+  --type-card: 14px;
+  --type-subheading: 15px;
+  --type-section: 16px;
+  --type-heading: 18px;
+  --type-title: 20px;
+  --type-heading-lg: 20px;
+  --type-title-lg: 23px;
+  --type-display: 26px;
+  --type-display-lg: 30px;
+  --type-hero: 42px;
+  /* Розміри за призначенням: рядок, читання, акцент та числа не рівні між собою. */
+  --type-reading: clamp(13px, calc(12px + .22dvh), 15px);
+  --type-list-name: clamp(12px, calc(11px + .18dvh), 14px);
+  --type-list-meta: clamp(10px, calc(10px + .10dvh), 12px);
+  --type-card-name: clamp(13px, calc(12px + .20dvh), 15px);
+  --type-panel-title: clamp(18px, calc(16px + .35dvh), 22px);
+  --type-action: clamp(12px, calc(11px + .20dvh), 14px);
+  --type-stat-value: clamp(22px, calc(19px + .55dvh), 27px);
+  --type-combat-value: clamp(25px, 2vw, 32px);
+  --weight-regular: 400;
+  --weight-medium: 450;
+  --weight-semibold: 500;
+  --weight-bold: 550;
+  --weight-heavy: 600;
+  /* Параметри форми: з'єднані комірки лишаються прямокутними, окремі елементи й поверхні мають власні радіуси. */
+  --equipment-stat-rail-height: clamp(5px, .62dvh, 9px);
+  --equipment-stat-rail-bg: var(--ui-surface-raised);
+  --ui-radius: 4px;
+  --button-radius: 4px;
+  --input-radius: 5px;
+  --card-radius: 6px;
+  --panel-radius: 8px;
+  --list-row-radius: 0px;
+  --ui-space-xs: 4px;
+  --ui-space-sm: 8px;
+  --ui-space-md: 12px;
+  --ui-space-lg: 16px;
+  --ui-space-2: 2px;
+  --ui-space-6: 6px;
+  --ui-space-10: 10px;
+  --ui-space-14: 14px;
+  --ui-space-18: 18px;
+  --ui-space-20: 20px;
+  --ui-space-24: 24px;
+  --ui-space-28: 28px;
+  --ui-space-32: 32px;
+  --ui-space-40: 40px;
+  --ui-space-48: 48px;
+}
+html {
+  font-family: var(--game-font);
+  font-synthesis: none;
+  /* Science Gothic ширший: зберігаємо читабельність компактних панелей. */
+  font-stretch: 80%;
+}
+body {
+  font-family: var(--game-font);
+  font-size: var(--type-body);
+  font-weight: var(--weight-regular);
+  line-height: 1.4;
+  letter-spacing: normal;
+}
+button,
+input,
+select,
+textarea,
+option,
+kbd,
+pre,
+code,
+samp,
+svg text {
+  font-family: inherit;
+  font-stretch: inherit;
+  letter-spacing: normal;
+}
+/* Кнопки за замовчуванням мають світлий текст незалежно від кольору фону. */
+button {
+  color: var(--ui-text);
+  font-weight: var(--weight-semibold);
+  line-height: 1.25;
+}
+:where(input[type='button'], input[type='submit'], input[type='reset'], [role='button']) {
+  color: var(--ui-text);
+}
+button :where(strong, b) {
+  font-weight: inherit;
+}
+:where(h1, h2, h3, h4) {
+  line-height: 1.25;
+  font-weight: var(--weight-bold);
+}
+:where(strong, b) { font-weight: var(--weight-semibold); }
+:where(p, label) {
+  line-height: 1.45;
+}
+#mainMenu .shop-item-meta,
+.leaderboardTable td,
+#mainMenu .shopWalletAmount {
+  font-variant-numeric: tabular-nums;
+}
+#mainMenu .shop-item-meta {
+  line-height: 1.35;
+  gap: var(--ui-space-sm);
+}
+#teamUI .weaponCaption,
+#teamUI .deploymentAttachmentCard {
+  line-height: 1.3;
+}
+#teamUI .attachmentCaption {
+  line-height: 1.35;
+}
+
+.equippedItemStatus {
+  display: block;
+  color: #9edcb4;
+  font-size: var(--type-caption);
+  font-weight: var(--weight-bold);
+  line-height: 1.25;
+  white-space: normal;
+  max-width: 100%;
+  margin: var(--ui-space-2) 0 0;
+}
+
+.deploymentItemStats {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ui-space-xs);
+  min-width: 0;
+  container-type: inline-size;
+}
+.deploymentStatsTitle {
+  margin: 0 0 var(--ui-space-xs);
+  padding-bottom: var(--ui-space-xs);
+  border-bottom: var(--section-divider-width) solid var(--section-divider);
+  color: var(--ui-text);
+  font-size: var(--type-card);
+  font-weight: var(--weight-bold);
+  line-height: 1.25;
+  text-align: left;
+  overflow-wrap: normal;
+}
+.deploymentItemStats .stat {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 45%);
+  align-items: center;
+  column-gap: var(--ui-space-sm);
+  row-gap: var(--ui-space-xs);
+  min-height: max(19px, calc(var(--type-label) * 1.4));
+  min-width: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-size: var(--type-label);
+  line-height: 1.3;
+}
+.deploymentItemStats .deploymentStatLabel {
+  grid-column: 1;
+  min-width: 0;
+  color: var(--ui-text-secondary);
+  font-weight: var(--weight-medium);
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+/* Для будь-якої ширини: підпис і значення зверху, шкала на всю ширину нижче. */
+.deploymentItemStats .statRail {
+  grid-column: 1/-1;
+  grid-row: 2;
+  display: block;
+  height: var(--equipment-stat-rail-height);
+  width: 100%;
+  min-width: 0;
+  background: var(--equipment-stat-rail-bg);
+  border-radius: var(--ui-radius);
+  overflow: hidden;
+}
+.deploymentItemStats .statRail i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--stat-color, #8db1cb);
+}
+.deploymentItemStats .deploymentStatValue {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  text-align: right;
+  color: var(--stat-color, var(--ui-text));
+  font-size: calc(var(--type-label) + 1px);
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+[data-stat='damage'] {
+  --stat-color: #f38d83;
+}
+[data-stat='range'] {
+  --stat-color: #79bfff;
+}
+[data-stat='capacity'] {
+  --stat-color: #e9c775;
+}
+[data-stat='reserve'] {
+  --stat-color: #b6a5ef;
+}
+[data-stat='rate'] {
+  --stat-color: #f5ab70;
+}
+[data-stat='reload'] {
+  --stat-color: #8dd4aa;
+}
+[data-stat='class'] {
+  --stat-color: #c4d5e3;
+}
+[data-stat='blockReach'] {
+  --stat-color: #a8a4d9;
+}
+[data-stat='interval'] {
+  --stat-color: #c0d99a;
+}
+[data-stat='radius'] {
+  --stat-color: #72d1d9;
+}
+[data-stat='destruction'] {
+  --stat-color: #cd9c76;
+}
+[data-stat='charges'] {
+  --stat-color: #deb0df;
+}
+[data-stat='durability'] {
+  --stat-color: #e0dca3;
+}
+[data-stat='armor'] {
+  --stat-color: #a1b7f0;
+}
+[data-stat='absorption'] {
+  --stat-color: #b6d9d4;
+}
+[data-stat='movement'] {
+  --stat-color: #91c98d;
+}
+[data-stat='accuracy'] {
+  --stat-color: #e7a7c5;
+}
+[data-stat='recoil'] {
+  --stat-color: #b4c6a0;
+}
+/* Тільки найвужчі панелі можуть переносити надто довгі слова. */
+@container (max-width:209px) {
+  .deploymentItemStats :is(.deploymentStatLabel, .deploymentStatValue) {
+    overflow-wrap: anywhere;
+  }
+}
+
+.gameChevronIcon {
+  display: block;
+  flex: none;
+  width: var(--type-section);
+  height: var(--type-section);
+}
+
+:where(button) { border-radius: var(--button-radius); }
+:where(select, textarea, input:not([type='range'], [type='radio']), .gameDropdownButton) {
+  border-radius: var(--input-radius);
+}
+
+@media (max-width: 959px) {
+  :root { --match-table-width: min(94vw, 760px); }
+}
+
+/* Спільні нативні вертикальні й горизонтальні смуги прокручування. Навмисно приховані лишаються прихованими. */
+@property --scrollbar-current {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #758591;
+}
+* {
+  --scrollbar-current: var(--scrollbar-thumb);
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-current) var(--scrollbar-track);
+}
+.uiScrollActive {
+  --scrollbar-current: var(--scrollbar-active);
+}
+
+@supports selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+  }
+  *::-webkit-scrollbar {
+    width: var(--scrollbar-size);
+    height: var(--scrollbar-size);
+  }
+  *::-webkit-scrollbar-track,
+  *::-webkit-scrollbar-corner {
+    background: var(--scrollbar-track);
+    border-radius: 0;
+  }
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-current);
+    border: 1px solid var(--scrollbar-track);
+    border-radius: 2px;
+    min-height: 24px;
+    min-width: 24px;
+    transition: background-color 170ms ease-out;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *::-webkit-scrollbar-thumb { transition: none; }
+  }
+  *:where(:not(.uiScrollActive))::-webkit-scrollbar-thumb:hover {
+    background-color: var(--scrollbar-active);
+  }
+  *::-webkit-scrollbar-thumb:active {
+    background-color: var(--scrollbar-active);
+  }
+  *::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+}
+
+@media (forced-colors: active) {
+  * {
+    scrollbar-color: auto;
+  }
+  *::-webkit-scrollbar-track,
+  *::-webkit-scrollbar-corner {
+    background: Canvas;
+  }
+  *::-webkit-scrollbar-thumb,
+  *::-webkit-scrollbar-thumb:hover,
+  *::-webkit-scrollbar-thumb:active {
+    background: ButtonText;
+    border-color: Canvas;
+    box-shadow: none;
+  }
+}
+
+/* Виразна типографіка: повертаємо семантичні ваги елементів замість
+   примусових 700 для всього. Заголовки та великі числа лишаються ширшими. */
+:where(h1, h2, h3, .serverDetailTitle, .loadingPercent) {
+  font-stretch: 85%;
+}
+body :is(input, textarea)::placeholder {
+  font-weight: var(--weight-regular);
+}
+
+/* Власні написи переносяться цілими словами, не окремими літерами. */
+body { overflow-wrap: normal; word-break: normal; }
+#mainMenu :is(.mainMenuNav button, .mainMenuFilter, .mainMenuMatchOptionLabel,
+    .serverDetailTitle, .serverDetailValue, .serverDetailNextName,
+    .serverDetailRotationText),
+#modal :is(.nicknameEditForm, .nicknameLabelRow, .nicknameFeedback),
+#teamUI :is(.weaponCaption, .attachmentCaption) {
+  min-width: 0;
+  overflow-wrap: normal;
+}
+#mainMenu :is(.mainMenuNav button, .mainMenuFilter) {
+  white-space: normal;
+}
+
+
+/* Один стан звичайної кнопки: її власний фон і розмір незмінні.
+   Наведення має той самий стриманий градієнт, що й другорядні вкладки.
+   Вкладки, картки, поля, вибрані, основні та недоступні дії залишаються окремими. */
+@layer buttonInteractions {
+  :is(
+    #mainMenu button:not(:where(.menuTop button, .mainMenuNavbtn, .mainMenuTabs button,
+      .commonSubtabs button, .sectionTopTabs button, .profileTabs button, .mainMenuFilter, .mainMenuRow,
+      .mainMenuChoices button, .storeItemTile, .consumableWheelSlot, .consumableInventoryTile,
+      .shopCategoryTile, .inventoryCategoryTile, .teamSelectionChip, .languageSelectionTile,
+      .reticleShapeOption, .reticleColorSwatch, .reticleTrigger, .giftCard,
+      .clanEmblemGrid button, .shop-edit-button)),
+    #modal .dialog button:not(:where(.notificationRow, .notificationDelete, .shopPurchasePresets button,
+      .resultTabs button, .giftCard)),
+    #legalPanel :is(#legalContinue, #legalDownload),
+    .gameQuestionButtons button,
+    #weaponStudioLayer .weaponStudioView button:not(.studioOption),
+    #teamUI .actionsDeploymentMenu button,
+    #matchPanel button, .battleSettingsCloseButton
+  ):where(:not(:disabled, [aria-disabled='true'], .active, .selected, [aria-selected='true'],
+    [aria-current='page'], [aria-pressed='true'], .primary, .mainMenuPrimary, .goldbtn,
+    .shop-buy-button, .premiumShopPurchaseButton, .primaryDeploymentMenu, .coinRewardClaim,
+    .gameQuestionConfirm, .gameQuestionDanger, .reticleColorDone, .gameDropdownButton,
+    .gameSearchClear, .passwordVisibilityToggle)) {
+    box-shadow: none !important;
+    transition: box-shadow 150ms ease, border-color 150ms ease,
+      color 150ms ease, transform 120ms ease !important;
+
+    &:is(:hover, :active) {
+      background: var(--ui-secondary-hover-background) !important;
+      box-shadow: none !important;
+      border-color: var(--ui-line) !important;
+      color: #fff !important;
+      filter: none !important;
+    }
+
+    &:active {
+      transform: scale(0.985) !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      &:is(:active, :not(:active)) {
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+  }
+}

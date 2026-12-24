@@ -1,0 +1,11 @@
+Audio attribution (CC BY 4.0)
+YleArkisto / Yle (Finnish Broadcasting Company), training grenade recordings: https://freesound.org/people/YleArkisto/sounds/256300/ and https://freesound.org/people/YleArkisto/sounds/256295/ — selected, resampled, gain-normalized and faded.
+Slave2theLight, Picking up gun: https://freesound.org/people/Slave2theLight/sounds/157087/ — edited, filtered and faded.
+License: https://creativecommons.org/licenses/by/4.0/
+
+
+Incoming mortar sounds: minomet-7.mp3 (nearby) and minomet-2.mp3 (close), recordings supplied by the project owner. Edited for timing and level; source/licensing terms not independently verified.
+
+2.0.334 — Recorded falling voices (CC0):
+fallPain334: unfa — Oof (original); https://freesound.org/people/unfa/sounds/719053/
+fallDeath334: Craig Smith, USC Cinema Sunset Editorial archive — original Wilhelm take, 27.2298–28.8298 s; https://freesound.org/people/craigsmith/sounds/675810/

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<!-- Оригінальне графіті KUBUMIX: ember. Фарбування, контури та фактура на прозорому фоні. -->
+<defs>
+<linearGradient id="paint" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#ffb24f"/><stop offset=".42" stop-color="#ffb24f"/><stop offset="1" stop-color="#db4628"/></linearGradient>
+<g id="art">
+<path d="M130 13c30 25 52 51 44 84 17-9 20-25 23-37 29 30 43 68 33 109-12 53-60 75-102 74C65 243 22 207 26 153c2-39 32-64 54-83-5 22 2 39 13 47 19-24 34-66 37-104Z" fill="url(#paint)"/>
+<path d="M73 180c-9-33 14-48 36-75-1 20 5 35 20 44 14-25 19-44 19-62 29 36 38 53 34 83-3 35-26 59-55 59-31 0-48-17-54-49Z" fill="#ffb33c"/>
+<path d="M121 151c-5 18-24 31-21 48 3 16 15 24 28 24 17 0 30-13 28-29-2-13-13-21-16-36-5 13-11 17-14 18-4-7-5-15-5-25Z" fill="#fff0a4"/>
+<path d="M38 141c6-25 19-39 34-52M179 103c9-11 14-21 16-34M209 134c11 37-5 68-23 81" stroke="#ffce70" stroke-width="5" stroke-linecap="round" fill="none"/>
+<path d="M44 172q4 29 25 42m126-30q-7 22-26 35M110 115q-3 16 5 31M107 199q1 12 14 15" fill="none" stroke="#ffd28a" opacity=".8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+</defs>
+<g><path d="M43 24l-9 19 13 6 8-18zM211 20l-10 27 11-5 9-16zM14 176l7 14 6-12-6-9zM227 214l16-17-3 23z" fill="#f06336" opacity=".92"/><path d="M43 24l-9 19 13 6 8-18zM211 20l-10 27 11-5 9-16zM14 176l7 14 6-12-6-9zM227 214l16-17-3 23z" fill="none" stroke="#ffd37b" stroke-width="1.5" stroke-linejoin="round"/><g fill="#ffd37b" opacity=".9"><circle cx="38" cy="30" r="3"/><circle cx="224" cy="75" r="2.5"/><circle cx="19" cy="166" r="3.5"/><circle cx="210" cy="236" r="3"/><circle cx="53" cy="232" r="2"/></g></g><g transform="translate(13 13) scale(.8984375)"><use href="#art" color="#ffb24f"/><path d="M130 31q17 21 20 43M57 152q-9 24 3 45m102-51q15 23 12 42" stroke="#ffd37b" fill="none" stroke-width="2.4" stroke-linecap="round" opacity=".8"/></g>
+</svg>

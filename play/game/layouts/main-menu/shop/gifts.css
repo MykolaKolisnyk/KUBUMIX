@@ -1,0 +1,608 @@
+/* Подарунки: каталог, картки, стани та діалог отримання. */
+#mainMenu .giftHeading {
+  margin-bottom: var(--ui-space-18);
+}
+
+#mainMenu .giftHeading h3 {
+  font-size: var(--type-heading);
+  margin: 0 0 var(--ui-space-xs);
+}
+
+#mainMenu .giftHeading p {
+  color: var(--ui-text-muted);
+  font-size: var(--type-body);
+  margin: 0;
+}
+
+#mainMenu .giftGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 215px), min(100%, 230px)));
+  gap: var(--ui-space-14);
+  justify-content: start;
+}
+
+#mainMenu .giftCard {
+  display: grid;
+  justify-items: center;
+  grid-template-rows: 116px auto auto auto;
+  align-content: start;
+  align-items: center;
+  text-align: center;
+  gap: var(--ui-space-sm);
+  padding: var(--ui-space-14) var(--ui-space-md);
+  background: linear-gradient(160deg, var(--ui-surface-raised), var(--ui-surface-panel));
+  border: 1px solid var(--ui-line-strong);
+  border-radius: var(--card-radius);
+  color: var(--ui-text);
+  min-width: 0;
+}
+
+#mainMenu .giftCard:hover:where(:not(:disabled, [aria-disabled='true'])) {
+  background: linear-gradient(160deg, var(--ui-surface-raised), var(--ui-surface-card));
+}
+
+#mainMenu .giftArt {
+  width: 116px;
+  height: 116px;
+  object-fit: contain;
+}
+
+#mainMenu .giftTitle {
+  font-size: var(--type-card);
+  line-height: 1.35;
+  min-height: 0;
+  text-align: center;
+  overflow-wrap: normal;
+}
+
+.giftAmount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ui-space-6);
+  color: var(--ui-orange-text);
+  font-size: var(--type-heading);
+  font-variant-numeric: tabular-nums;
+}
+
+.giftCoin {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+
+#mainMenu .giftStatus {
+  color: #ffce81;
+  font-size: var(--type-caption);
+  font-weight: var(--weight-bold);
+}
+
+#mainMenu .giftStatus.claimed {
+  color: #83d1a9;
+}
+
+.giftState {
+  padding: var(--ui-space-14);
+  color: var(--ui-text-muted);
+  display: flex;
+  gap: var(--ui-space-10);
+  align-items: center;
+}
+
+#modal .giftDialogContent {
+  justify-items: center;
+}
+
+#modal .giftDescription {
+  white-space: pre-wrap;
+  overflow-wrap: normal;
+}
+
+#modal .giftReward > span:first-child {
+  font-size: var(--type-caption);
+  color: #b5c6d4;
+}
+
+#modal .giftMessage {
+  margin: 0;
+  font-size: var(--type-label);
+}
+
+#modal .giftClaim {
+  min-height: 43px;
+  width: 100%;
+  font-weight: var(--weight-semibold);
+}
+
+#modal .giftClaim:disabled {
+  opacity: 0.55;
+}
+
+#modal .giftReceived .giftDialogArt {
+  animation: giftPop 0.48s ease-out;
+}
+
+@keyframes giftPop {
+  0% {
+    transform: scale(0.92);
+  }
+  55% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+#mainMenu .profileGifts {
+  padding: 0;
+}
+
+#mainMenu .giftValidity {
+  font-size: var(--type-caption);
+  line-height: 1.4;
+  color: var(--ui-text-secondary);
+  text-align: center;
+}
+
+#mainMenu .giftStatus.expired {
+  color: #e3a197;
+}
+
+#modal:has(.giftDialogContent) .dialog {
+  width: min(660px, calc(100vw - 24px));
+  max-width: 660px;
+  max-height: calc(100vh - 24px);
+  overflow-y: auto;
+  background: linear-gradient(150deg, var(--ui-surface-card), var(--ui-surface-input));
+  padding: var(--ui-space-20);
+  box-sizing: border-box;
+}
+
+#modal:has(.giftDialogContent) #modalTitle {
+  font-size: clamp(var(--type-section), 3vw, var(--type-title));
+  line-height: 1.22;
+  margin: var(--ui-space-xs) 0 var(--ui-space-lg);
+  color: var(--ui-text);
+  letter-spacing: 0;
+}
+
+#modal:has(.giftDialogContent) #modalLabel {
+  display: none;
+}
+
+#modal:not([hidden]):has(.giftDialogContent) #modalButtons {
+  display: block !important;
+  flex: none;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+#modal .giftDialogContent {
+  display: grid;
+  gap: var(--ui-space-md);
+  padding: 0;
+  text-align: left;
+  justify-items: stretch;
+  min-width: 0;
+}
+
+#modal .giftDialogHero {
+  display: grid;
+  grid-template-columns: minmax(160px, 41%) minmax(0, 1fr);
+  gap: var(--ui-space-14);
+  align-items: stretch;
+}
+
+#modal .giftDialogVisual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at 50% 43%, var(--ui-blue-dark), var(--ui-surface-card) 64%, var(--ui-surface-panel));
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-radius);
+  padding: var(--ui-space-sm);
+  min-width: 0;
+}
+
+#modal .giftDialogArt {
+  width: min(100%, 220px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+#modal .giftDialogStatus {
+  display: inline-block;
+  border-radius: var(--ui-radius);
+  border: 1px solid #5e966f;
+  background: #204136;
+  color: #9deabb;
+  font-size: var(--type-caption);
+  font-weight: var(--weight-bold);
+  padding: var(--ui-space-6) var(--ui-space-10);
+  margin: var(--ui-space-xs) 0 var(--ui-space-6);
+}
+
+#modal .giftDialogStatus.claimed {
+  background: #234839;
+  color: #94ebad;
+}
+
+#modal .giftDialogStatus.expired {
+  background: #423039;
+  border-color: #90616b;
+  color: #e9a3aa;
+}
+
+#modal .giftDialogStatus.scheduled {
+  background: var(--ui-surface-raised);
+  border-color: var(--ui-blue-edge);
+  color: #a9d1ff;
+}
+
+#modal .giftDialogSummary {
+  display: grid;
+  gap: var(--ui-space-sm);
+  align-content: start;
+  min-width: 0;
+}
+
+#modal .giftReward {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  gap: 0 var(--ui-space-10);
+  justify-items: start;
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--ui-space-10) var(--ui-space-md);
+  background: linear-gradient(135deg, #3d3527, #242c33);
+  border: 1px solid #8c7148;
+  border-radius: var(--ui-radius);
+}
+
+#modal .giftReward > span:first-child {
+  grid-column: 1/-1;
+}
+
+#modal .giftReward .giftAmount {
+  font-size: var(--type-title-lg);
+  gap: var(--ui-space-6);
+  align-self: center;
+  line-height: 1.13;
+}
+
+#modal .giftReward .giftAmount .giftCoin {
+  width: 29px;
+  height: 29px;
+}
+
+#modal .giftDetailLabel {
+  display: block;
+  color: var(--ui-text-muted);
+  font-size: var(--type-caption);
+  font-weight: var(--weight-semibold);
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+}
+
+#modal .giftDescriptionPanel {
+  padding: var(--ui-space-10) var(--ui-space-md);
+  border: 1px solid var(--ui-line);
+  background: var(--ui-surface-panel);
+  border-radius: var(--card-radius);
+}
+
+#modal .giftDescription {
+  font-size: var(--type-body);
+  color: var(--ui-text);
+  margin: var(--ui-space-6) 0 0;
+  text-align: left;
+  line-height: 1.4;
+}
+
+#modal .giftValidityRow {
+  display: grid;
+  gap: var(--ui-space-xs);
+  padding: var(--ui-space-sm) var(--ui-space-md);
+}
+
+#modal .giftValidityRow + .giftValidityRow {
+  border-top: var(--section-divider-width) solid var(--section-divider);
+}
+
+#modal .giftValidityRow strong {
+  font-size: var(--type-caption);
+  line-height: 1.4;
+  color: var(--ui-text);
+}
+
+#modal .giftMessage:empty {
+  display: none;
+}
+
+#modal .giftMessage {
+  min-height: 0;
+  background: var(--ui-surface-card);
+  padding: var(--ui-space-10) var(--ui-space-md);
+  border: 1px solid var(--ui-line-strong);
+  border-radius: var(--ui-radius);
+  color: var(--ui-text);
+  text-align: center;
+}
+
+#modal .giftReceived .giftMessage {
+  background: #1e4535;
+  border-color: #538969;
+  color: #adf1b9;
+}
+
+#modal .giftDialogActions {
+  display: grid;
+  grid-template-columns: 1fr 1.65fr;
+  gap: var(--ui-space-10);
+  border-top: var(--section-divider-width) solid var(--section-divider);
+  padding-top: var(--ui-space-md);
+}
+
+#modal .giftDialogActions button {
+  width: 100%;
+  min-height: 42px;
+  margin: 0;
+  font-size: var(--type-label);
+  font-weight: var(--weight-semibold);
+}
+
+#modal .giftDialogActions .giftClose {
+  background: linear-gradient(var(--ui-surface-raised), var(--ui-surface-card));
+  border: 1px solid var(--ui-line-strong);
+  color: var(--ui-text);
+}
+
+#modal .giftDialogActions .giftClaim:disabled {
+  opacity: 0.6;
+}
+
+@media (max-width: 520px) {
+  #modal .giftDialogHero {
+    grid-template-columns: 1fr;
+  }
+  #modal .giftDialogVisual {
+    padding: var(--ui-space-xs);
+  }
+  #modal .giftDialogArt {
+    max-width: 130px;
+  }
+  #modal .giftDialogSummary {
+    gap: var(--ui-space-sm);
+  }
+  #modal:has(.giftDialogContent) .dialog {
+    padding: var(--ui-space-14);
+  }
+}
+
+#mainMenu .giftStatus.scheduled {
+  color: #a9d1ff;
+}
+
+#modal:not([hidden]):has(.giftDialogContent) .dialog {
+  width: min(var(--gift-dialog-max, 660px), 100%) !important;
+  max-width: min(var(--gift-dialog-max, 660px), 100%) !important;
+  max-height: calc(100dvh - 16px) !important;
+  overflow: hidden !important;
+  gap: var(--ui-space-md);
+}
+
+#modal:not([hidden]):has(.giftDialogContent) #modalBody {
+  flex: 0 1 auto !important;
+  min-height: 0;
+  min-width: 0;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  scrollbar-gutter: auto !important;
+
+  box-sizing: border-box;
+}
+
+#modal:not([hidden]):has(.giftDialogContent) #modalTitle {
+  margin: 0 !important;
+}
+
+#modal .giftDialogHero {
+  grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+  min-width: 0;
+  max-width: 100%;
+}
+
+#modal .giftDialogActions {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+}
+
+#modal .giftDialogActions button {
+  min-width: 0 !important;
+  white-space: normal;
+  overflow-wrap: normal;
+}
+
+#modal .giftDialogActions.giftActionsReceived {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+#modal .giftDialogActions .giftClaim[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 520px) {
+  #modal .giftDialogHero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #modal .giftDialogArt {
+    max-width: 120px;
+  }
+}
+
+#mainMenu .profileContent:has(.profileGifts:not([hidden]) > .uiState:only-child) {
+  display: flex;
+  flex-direction: column;
+}
+
+#mainMenu .profileGifts:not([hidden]):has(> .uiState:only-child) {
+  flex: 1;
+  min-height: 125px;
+  display: grid;
+  place-items: center;
+}
+
+#mainMenu .profileGifts > .uiState:only-child {
+  max-width: 420px;
+  margin: auto;
+  min-height: 112px;
+}
+
+
+
+
+
+
+
+
+
+.giftEquipmentList {
+  grid-column: 1/-1;
+  width: 100%;
+  display: grid;
+  gap: var(--ui-space-6);
+  margin-top: var(--ui-space-6);
+}
+
+.giftEquipmentRow {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--ui-space-sm);
+  padding: var(--ui-space-6) var(--ui-space-sm);
+  background: var(--ui-surface-input);
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-radius);
+}
+
+.giftEquipmentRow .shop-item-art {
+  width: 48px;
+  height: 36px;
+  object-fit: contain;
+  margin: 0;
+}
+
+.giftEquipmentName {
+  font-size: var(--type-body);
+  font-weight: var(--weight-semibold);
+  color: var(--ui-text);
+  overflow-wrap: normal;
+}
+
+.giftEquipmentQty {
+  color: var(--ui-orange-text);
+  font-size: var(--type-subheading);
+  white-space: nowrap;
+}
+
+
+
+
+
+
+
+
+
+#modal .giftDialogHero {
+  align-items: start;
+}
+
+#modal .giftDialogVisual {
+  align-self: start;
+  min-height: 0;
+  height: auto;
+  padding: var(--ui-space-lg) var(--ui-space-sm);
+  gap: var(--ui-space-sm);
+}
+
+#modal .giftDialogVisual .giftDialogArt {
+  width: 100%;
+  max-width: 210px;
+  height: auto;
+  aspect-ratio: 1/1;
+  object-fit: contain;
+}
+
+#modal .giftEquipmentList.giftManyItems {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+#modal .giftEquipmentRow {
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  gap: var(--ui-space-6);
+  padding: var(--ui-space-xs) var(--ui-space-6);
+  min-height: 40px;
+}
+
+#modal .giftEquipmentRow .shop-item-art {
+  width: 32px;
+  height: 30px;
+}
+
+#modal .giftEquipmentName {
+  font-size: var(--type-caption);
+  line-height: 1.15;
+}
+
+#modal .giftEquipmentQty {
+  font-size: var(--type-label);
+}
+
+#modal:has(.giftEquipmentList.giftManyItems) .dialog {
+  --gift-dialog-max: 820px;
+}
+
+#modal:has(.giftEquipmentList.giftManyItems) .giftDialogHero {
+  grid-template-columns: minmax(120px, 28%) minmax(0, 1fr);
+}
+
+@media (max-width: 620px) {
+  #modal:has(.giftEquipmentList.giftManyItems) .giftDialogHero {
+    grid-template-columns: 1fr;
+  }
+  #modal .giftDialogVisual .giftDialogArt {
+    max-width: 120px;
+  }
+  #modal .giftDialogVisual {
+    padding: var(--ui-space-6);
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 360px) {
+  #modal .giftEquipmentList.giftManyItems {
+    grid-template-columns: 1fr;
+  }
+}
+
+#mainMenu .shop-content:has(> .profileGifts) {
+  display: flex;
+  flex-direction: column;
+}
+#mainMenu .shop-content > .profileGifts {
+  flex: 1;
+  min-height: 0;
+}
+
+.giftEquipmentRow, #modal .giftEquipmentRow {
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+}

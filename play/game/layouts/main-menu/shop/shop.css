@@ -1,0 +1,2389 @@
+/* Каталог магазину, інвентар і подарунки гравця. */
+#mainMenu .shopPriceCoin {
+  width: 19px;
+  height: 19px;
+  object-fit: contain;
+  vertical-align: middle;
+  margin-right: var(--ui-space-xs);
+}
+
+#mainMenu .shop-item-meta strong {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+#mainMenu .shop-panel {
+  padding: 0;
+  min-width: 0;
+  box-sizing: border-box;
+  display: grid;
+  gap: 0;
+  align-content: start;
+}
+
+#mainMenu .shop-panel[hidden] {
+  display: none !important;
+}
+
+#mainMenu .shop-item-grid {
+  display: grid;
+}
+
+#mainMenu .shop-item-card {
+  border: 1px solid var(--ui-line);
+  border-radius: var(--card-radius);
+  background: var(--ui-surface-card);
+  display: flex;
+  flex-direction: column;
+}
+
+#mainMenu .shop-item-image {
+  background: radial-gradient(ellipse, #3a5266, var(--ui-surface-input));
+  display: grid;
+  place-items: center;
+  border-radius: var(--ui-radius);
+  overflow: hidden;
+}
+
+#mainMenu .shop-item-image img {
+  display: block;
+  min-width: 0;
+  min-height: 0;
+}
+
+#mainMenu .shop-item-type {
+  font-size: var(--type-caption);
+  color: var(--ui-text-muted);
+}
+
+#mainMenu .shop-item-card h3 {
+  margin: 0;
+  color: var(--ui-text);
+  line-height: 1.25;
+  overflow-wrap: normal;
+}
+
+#mainMenu .shop-item-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ui-space-6);
+  font-size: var(--type-caption);
+  color: var(--ui-text-muted);
+}
+
+#mainMenu .shop-item-meta strong {
+  color: var(--ui-price);
+  font-size: var(--type-body);
+  font-weight: var(--weight-semibold);
+  text-align: right;
+}
+
+#mainMenu .shop-buy-button {
+  min-height: 37px;
+  padding: var(--ui-space-sm);
+  color: #fff;
+  font-weight: var(--weight-bold);
+  background: linear-gradient(var(--ui-orange-top), var(--ui-orange-bottom));
+  border: 1px solid var(--ui-orange-edge);
+  border-radius: var(--button-radius);
+}
+
+#mainMenu .shop-buy-button:disabled {
+  background: var(--ui-surface-card);
+  border-color: var(--ui-line);
+  color: var(--ui-text-muted);
+  opacity: 1;
+  cursor: default;
+}
+
+#mainMenu .shop-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ui-space-md);
+  background: #482c28;
+  color: #ffd2ca;
+  padding: var(--ui-space-10);
+  font-size: var(--type-label);
+}
+
+
+
+
+
+
+@media (max-width: 720px) {
+  
+}
+
+
+
+
+
+
+#teamUI .protectionShopHint {
+  display: block;
+  margin-top: var(--ui-space-sm);
+  color: var(--ui-text-secondary);
+  font-size: var(--type-caption);
+}
+
+#mainMenu .profileContent,
+#mainMenu .shop-content,
+#mainMenu .leaderboardContent {
+  padding: var(--ui-space-14);
+  min-width: 0;
+  box-sizing: border-box;
+}
+#mainMenu .shop-content {
+  display: grid;
+  gap: var(--ui-space-md);
+}
+
+#mainMenu .profileInventory .shop-content {
+  padding: var(--ui-space-sm) 0 0;
+}
+#mainMenu .profileInventory > .shopCategoryHeader + .shop-content {
+  padding: var(--nav-content-top) var(--nav-content-inset) var(--nav-content-inset);
+}
+
+@media (max-width: 720px) {
+  #mainMenu .profileContent,
+  #mainMenu .shop-content,
+  #mainMenu .leaderboardContent{
+    padding: var(--ui-space-10);
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media (max-width: 570px) {
+  #mainMenu .mainMenuSettings > .mainMenuTabs {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.emptyEquipmentPreview {
+  display: grid;
+  place-items: center;
+  min-height: 46px;
+  color: #8aa3b4;
+  font-size: var(--type-title-lg);
+  background: #14232d;
+}
+
+#mainMenu .shop-item-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, clamp(174px, 16.1dvh, 285px)), 1fr));
+  gap: var(--ui-space-10);
+  align-items: stretch;
+}
+
+#mainMenu .shop-item-card {
+  gap: var(--ui-space-6);
+  padding: var(--ui-space-10);
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+#mainMenu .shop-item-image {
+  aspect-ratio: 2.35/1;
+  min-height: 76px;
+  max-height: 112px;
+  box-sizing: border-box;
+}
+
+#mainMenu .shop-item-image img {
+  width: 86%;
+  height: 86%;
+  object-fit: contain;
+  align-self: center;
+  justify-self: center;
+}
+
+#mainMenu .shop-item-card h3 {
+  font-size: var(--type-body);
+  min-height: 1.3em;
+}
+
+#mainMenu .shop-item-type {
+  line-height: 1.2;
+  min-height: 1.2em;
+}
+
+#mainMenu .shop-item-meta {
+  margin-top: auto;
+  min-height: 20px;
+}
+
+#mainMenu .shop-item-meta > .shopCoinPrice:only-child {
+  margin-left: auto;
+}
+
+#mainMenu .shop-item-card > .shop-buy-button {
+  margin-top: auto;
+}
+
+#mainMenu .shop-buy-button,
+#mainMenu .shop-edit-button {
+  height: 35px;
+  min-height: 35px;
+  margin: 0;
+  padding: var(--ui-space-6);
+  box-sizing: border-box;
+  font-size: var(--type-label);
+}
+
+.shopCoinPrice {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--ui-space-xs);
+  font-size: var(--type-body);
+  font-weight: var(--weight-semibold);
+  line-height: 1.25;
+  color: var(--ui-price);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.shopCoinPrice img {
+  width: 19px;
+  height: 19px;
+  object-fit: contain;
+  display: block;
+}
+
+#mainMenu .shop-edit-button {
+  margin-top: auto;
+  color: var(--ui-text);
+  background: linear-gradient(var(--ui-blue-top), var(--ui-blue-bottom));
+  border: 1px solid var(--ui-blue-edge);
+  border-radius: var(--ui-radius);
+  font-weight: var(--weight-bold);
+}
+
+#mainMenu .shop-edit-button:hover:where(:not(:disabled, [aria-disabled='true'])) {
+  background: linear-gradient(var(--ui-blue-top), var(--ui-blue-bottom));
+}
+
+@media (max-width: 720px) {
+  #mainMenu .shop-item-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 155px), 1fr));
+  }
+}
+
+@media (max-width: 500px) {
+  #mainMenu .shop-item-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #mainMenu .shop-item-card {
+    padding: var(--ui-space-sm);
+  }
+  #mainMenu .shop-item-image {
+    min-height: 55px;
+  }
+}
+
+#mainMenu :is(.mainMenuFilter.active, .mainMenuPrimary, .mainMenuTabs button.active) {
+  box-shadow: none !important;
+}
+
+#mainNav button.active,
+.inventorytabs button.active {
+  box-shadow: none !important;
+  border: 0 !important;
+}
+
+#teamUI .weaponTabs button.selected {
+  box-shadow: none !important;
+  border: 1px solid var(--item-selection) !important;
+}
+
+#mainNav button.active::after,
+.subbar button.active::after {
+  content: none !important;
+}
+
+#modal .dialog:has(.ui-browserShell-p) {
+  gap: var(--ui-space-10);
+  padding: var(--ui-space-20) var(--ui-space-24);
+}
+
+#modal .dialog:has(.ui-browserShell-p) #modalTitle {
+  margin: 0 !important;
+}
+
+#modal .dialog:has(.ui-browserShell-p) #modalLabel:empty {
+  display: none;
+}
+
+#modal .dialog:has(.ui-browserShell-p) #modalBody {
+  flex: 0 1 auto;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#modal .dialog:has(.ui-browserShell-p) .ui-browserShell-p {
+  margin: 0 !important;
+  padding: 0;
+  line-height: 1.45;
+}
+
+#modal .dialog:has(.ui-browserShell-p) #modalButtons {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.collectionItemArt {
+  object-fit: contain;
+  width: 100%;
+  height: 100%;
+  max-height: 138px;
+}
+
+#mainMenu .shop-item-image:has(.collectionItemArt) {
+  aspect-ratio: 1.65/1;
+  max-height: 158px;
+}
+
+#mainMenu .shopCategoryHome {
+  display: block;
+  align-content: start;
+  --nav-content-top: var(--nav-content-inset, 12px);
+}
+
+#mainMenu .shopCategoryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: var(--ui-space-sm);
+  width: 100%;
+  min-width: 0;
+  align-content: start;
+}
+
+#mainMenu .shopCategoryTile {
+  grid-column: span 1;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) minmax(64px, auto);
+  justify-content: stretch;
+  align-items: stretch;
+  min-width: 0;
+  min-height: clamp(150px, 22vh, 200px);
+  height: clamp(150px, 22vh, 200px);
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--ui-line-strong);
+  border-radius: var(--card-radius);
+  background:
+    radial-gradient(
+      ellipse at 48% 24%,
+      var(--category-active-glow, var(--category-glow, #3b5669)),
+      var(--category-base, var(--ui-surface-card)) 54%,
+      var(--ui-surface-input) 100%
+    );
+  background-size: 100% 100%;
+  background-position: center;
+  color: var(--ui-text);
+  text-align: left;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  font-style: inherit;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+#mainMenu .shopCategoryTile:hover:where(:not(:disabled, [aria-disabled='true'])) {
+  box-shadow: none;
+  filter: none;
+  --category-active-glow: var(--category-hover-glow, #486a81);
+}
+#mainMenu .shopCategoryTile:focus-visible,
+#mainMenu .shopCategoryBack:focus-visible {
+  outline: 2px solid var(--ui-orange-edge);
+  outline-offset: -3px;
+}
+
+#mainMenu :is(.shopCategoryTile, .inventoryCategoryTile).shopCategory-weapons {
+  --category-glow: #3f5e73;
+  --category-base: #243d50;
+  --category-hover-glow: #4c7189;
+}
+#mainMenu :is(.shopCategoryTile, .inventoryCategoryTile).shopCategory-equipment {
+  --category-glow: #465b54;
+  --category-base: #2c3b37;
+  --category-hover-glow: #596f60;
+}
+
+#mainMenu :is(.shopCategoryTile, .inventoryCategoryTile).shopCategory-sprays {
+  --category-glow: #3d5367;
+  --category-base: #293846;
+  --category-hover-glow: #4b657b;
+}
+#mainMenu :is(.shopCategoryTile.shopCategory-premium, .inventoryCategoryTile.shopCategory-gifts) {
+  border-color: #8f713b;
+  --category-glow: #6b5232;
+  --category-base: #403124;
+  --category-hover-glow: #83643b;
+}
+#mainMenu .shopCategoryArt {
+  position: relative;
+  inset: auto;
+  display: grid;
+  place-items: center;
+  justify-content: center;
+  margin: 4px 8px;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+#mainMenu .shopCategoryArt > :is(.shopCategoryModel, .shopCategoryAsset, .skinPortraitCanvas) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
+  object-position: center;
+  filter: drop-shadow(0 7px 8px #07121bb0);
+}
+
+#mainMenu .shopCategoryCopy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20px;
+  grid-template-rows: auto auto;
+  gap: var(--ui-space-xs);
+  min-height: 64px;
+  box-sizing: border-box;
+  align-content: center;
+  align-items: center;
+  padding: var(--ui-space-sm) var(--ui-space-10);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--category-base, var(--ui-surface-card)) 32%, var(--ui-surface-input)),
+    var(--ui-surface-input)
+  );
+  border-top: var(--section-divider-width) solid var(--section-divider);
+}
+
+#mainMenu .shopCategoryTitle {
+  grid-column: 1;
+  grid-row: 1;
+  font-size: clamp(var(--type-body), 1.25vw, var(--type-subheading));
+  font-weight: var(--weight-semibold);
+  line-height: 1.15;
+  color: var(--ui-text);
+}
+#mainMenu .shopCategoryDesc {
+  grid-column: 1;
+  grid-row: 2;
+  color: var(--ui-text-secondary);
+  font-size: clamp(var(--type-compact), 1vw, var(--type-label));
+  font-weight: var(--weight-semibold);
+  line-height: 1.25;
+  white-space: normal;
+  overflow-wrap: normal;
+}
+#mainMenu .shopCategory-premium .shopCategoryTitle {
+  color: #ffc568;
+}
+#mainMenu .shopCategory-premium .shopCategoryCopy {
+  background: linear-gradient(180deg, #35291870, #30261def);
+  border-color: #9b7a444f;
+}
+#mainMenu .shopCategory-premium .shopCategoryDesc {
+  color: #d9c4a1;
+}
+
+#mainMenu .shopCategoryArrow {
+  display: grid;
+  place-items: center;
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: center;
+  width: 20px;
+  height: 25px;
+  color: var(--ui-text-secondary);
+}
+@media (max-width: 850px) {
+  #mainMenu .shopCategoryGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--ui-space-sm);
+  }
+  #mainMenu .shopCategoryTile {
+    grid-column: span 1;
+    min-height: 150px;
+  }
+}
+@media (max-width: 460px) {
+  #mainMenu .shopCategoryGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #mainMenu .shopCategoryTile {
+    min-height: 140px;
+  }
+}
+
+#mainMenu .premiumShopPanel {
+  display: grid;
+  gap: var(--ui-space-sm);
+  min-width: 0;
+  align-content: start;
+}
+#mainMenu .premiumShopStatus {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ui-space-sm);
+  min-height: 42px;
+  padding: var(--ui-space-10) var(--ui-space-14);
+  background: #253541;
+  border: 1px solid #4a6070;
+  border-radius: var(--ui-radius);
+  color: #dbe6ee;
+  font-size: var(--type-body);
+  box-sizing: border-box;
+}
+#mainMenu .premiumShopPlans {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ui-space-sm);
+  width: 100%;
+  min-width: 0;
+}
+
+#mainMenu .premiumShopPlan {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--ui-space-sm);
+  min-width: 0;
+  padding: var(--ui-space-10);
+  border: 1px solid #82663b;
+  border-radius: var(--ui-radius);
+  background: linear-gradient(180deg, #413725, #22313d 65%);
+  box-sizing: border-box;
+  text-align: center;
+}
+
+#mainMenu .premiumShopArt {
+  display: grid;
+  place-items: center;
+  min-height: clamp(65px, 12vh, 100px);
+  background: radial-gradient(ellipse at center, #b383332b, #17263000 75%);
+}
+#mainMenu .premiumShopArt .premiumCrown {
+  color: #ffc55f;
+  filter: drop-shadow(0 5px 8px #b17a2c60);
+}
+
+#mainMenu .premiumShopArt svg {
+  width: clamp(55px, 7vw, 82px);
+  height: auto;
+}
+#mainMenu .premiumShopPlanTitle {
+  margin: 0;
+  color: #f1e7ce;
+  font-size: clamp(var(--type-section), 2vw, var(--type-title-lg));
+  font-weight: var(--weight-bold);
+  line-height: 1.2;
+}
+#mainMenu .premiumShopPrice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ui-space-sm);
+  font-size: var(--type-body);
+  font-weight: var(--weight-semibold);
+  color: var(--ui-price);
+}
+#mainMenu .premiumShopPrice img {
+  width: 19px;
+  height: 19px;
+  object-fit: contain;
+}
+#mainMenu .premiumShopPurchaseButton {
+  min-height: 42px;
+  width: 100%;
+  margin: 0;
+  white-space: normal;
+  box-sizing: border-box;
+}
+#mainMenu .premiumShopPurchaseButton:not(:disabled) {
+  background: linear-gradient(var(--ui-orange-top), var(--ui-orange-bottom));
+  border-color: var(--ui-orange-edge);
+  color: #fff;
+  font-weight: var(--weight-bold);
+}
+#mainMenu .premiumShopFeedback {
+  margin: 0;
+  color: #ffaca4;
+  text-align: center;
+  font-size: var(--type-label);
+  line-height: 1.4;
+}
+#mainMenu .premiumShopFeedback[data-ok='true'] {
+  color: #8cdbab;
+}
+#mainMenu .premiumShopPerks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ui-space-sm);
+  padding: var(--ui-space-10);
+  border: 1px solid #435968;
+  border-radius: var(--ui-radius);
+  background: #1b2c38;
+}
+#mainMenu .premiumShopPerk {
+  display: grid;
+  align-content: center;
+  gap: var(--ui-space-xs);
+  min-width: 0;
+  padding: var(--ui-space-sm);
+  text-align: center;
+}
+#mainMenu .premiumShopPerk strong {
+  font-size: var(--type-body);
+  color: #ffcd77;
+}
+#mainMenu .premiumShopPerk small {
+  font-size: var(--type-caption);
+  color: #b6c8d6;
+  line-height: 1.3;
+  overflow-wrap: normal;
+}
+@media (max-width: 580px) {
+  #mainMenu .premiumShopPlans {
+    gap: var(--ui-space-6);
+  }
+  #mainMenu .premiumShopPlan {
+    padding: var(--ui-space-sm);
+    gap: var(--ui-space-sm);
+  }
+  #mainMenu .premiumShopArt {
+    min-height: 68px;
+  }
+  #mainMenu .premiumShopArt svg {
+    width: 55px;
+  }
+  #mainMenu .premiumShopPlanTitle {
+    font-size: var(--type-subheading);
+  }
+  #mainMenu .premiumShopPurchaseButton {
+    font-size: var(--type-caption);
+    padding: var(--ui-space-6);
+  }
+  #mainMenu .premiumShopPerks {
+    gap: var(--ui-space-xs);
+    padding: var(--ui-space-xs);
+  }
+  #mainMenu .premiumShopPerk {
+    padding: var(--ui-space-6);
+  }
+  #mainMenu .premiumShopPerk strong,
+  #mainMenu .premiumShopPerk small {
+    font-size: var(--type-caption);
+  }
+}
+
+#mainMenu .consumableInventoryLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ui-space-md);
+  align-items: start;
+  min-width: 0;
+}
+#mainMenu .consumableInventoryLayout:has(> .consumableInventoryPreview) {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+#mainMenu .consumableInventoryLibrary,
+#mainMenu .consumableInventoryPreview {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ui-space-md);
+  align-content: start;
+  box-sizing: border-box;
+}
+#mainMenu .consumableInventoryLibrary {
+  padding: var(--ui-space-md);
+  background: var(--ui-surface-panel);
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-radius);
+}
+
+#mainMenu .consumablePreviewName {
+  margin: 0;
+  font-weight: var(--weight-bold);
+  font-size: var(--type-card);
+  color: var(--ui-text);
+}
+#mainMenu .consumableUsageHelp {
+  margin: 0;
+  font-size: var(--type-label);
+  line-height: 1.45;
+  color: var(--ui-text-secondary);
+}
+
+#mainMenu .consumableWheelSetup {
+  display: grid;
+  grid-template-columns: minmax(0, 218px) minmax(0, 1fr);
+  gap: var(--ui-space-lg);
+  align-items: center;
+}
+#mainMenu .consumableWheelSlots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: var(--ui-space-xs);
+  aspect-ratio: 1;
+  min-width: 0;
+}
+#mainMenu .consumableWheelSlot[data-slot='0'] {
+  grid-area: 1/2;
+}
+#mainMenu .consumableWheelSlot[data-slot='1'] {
+  grid-area: 2/3;
+}
+#mainMenu .consumableWheelSlot[data-slot='2'] {
+  grid-area: 3/2;
+}
+#mainMenu .consumableWheelSlot[data-slot='3'] {
+  grid-area: 2/1;
+}
+#mainMenu .consumableSetupHotkey {
+  grid-area: 2/2;
+  place-self: center;
+  display: grid;
+  place-items: center;
+  width: 68%;
+  aspect-ratio: 1;
+  border: 1px solid var(--ui-line-strong);
+  border-radius: 50%;
+  background: var(--ui-surface-input);
+  color: var(--ui-text);
+  font-weight: var(--weight-heavy);
+  font-size: var(--type-section);
+}
+#mainMenu .consumableSetupInfo {
+  display: grid;
+  gap: var(--ui-space-sm);
+  align-content: center;
+  min-width: 0;
+}
+#mainMenu .consumableSelectedSlot {
+  font-size: var(--type-label);
+  color: #ffcc77;
+  overflow-wrap: normal;
+}
+#mainMenu .consumableSetupActions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ui-space-6);
+}
+
+#mainMenu .consumableInventoryGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 103px), 1fr));
+  gap: var(--ui-space-sm);
+  max-width: 100%;
+}
+#mainMenu .consumableInventoryGrid > .consumableUsageHelp {
+  grid-column: 1/-1;
+  text-align: center;
+  padding: var(--ui-space-20) var(--ui-space-sm);
+  border: 1px dashed var(--ui-line);
+  overflow-wrap: normal;
+}
+
+#mainMenu :is(.consumableWheelSlot, .consumableInventoryTile) {
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  justify-items: center;
+  align-items: center;
+  min-height: 0;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-radius);
+  overflow: hidden;
+  background: linear-gradient(145deg, var(--ui-surface-raised), var(--ui-surface-input));
+  color: var(--ui-text);
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  font-style: inherit;
+  cursor: pointer;
+}
+#mainMenu :is(.consumableWheelSlot, .consumableInventoryTile):hover:where(:not(:disabled, [aria-disabled='true'])) {
+  background: var(--ui-surface-raised);
+  filter: none;
+}
+#mainMenu :is(.consumableWheelSlot, .consumableInventoryTile).active {
+  border-color: var(--ui-orange);
+  background: var(--ui-surface-raised);
+  box-shadow: none;
+}
+#mainMenu .consumableInventoryTile {
+  height: 120px;
+  grid-template-rows: minmax(0, 1fr) 38px;
+}
+#mainMenu .consumableWheelSlot strong {
+  font-size: var(--type-title);
+  color: var(--ui-text-muted);
+}
+#mainMenu .consumableSlotBadge {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 var(--ui-space-xs);
+  background: #40586b;
+  color: var(--ui-text);
+  font-size: var(--type-caption);
+  font-weight: var(--weight-bold);
+}
+#mainMenu :is(.consumableWheelSlot, .consumableInventoryTile).active .consumableSlotBadge {
+  background: linear-gradient(var(--ui-orange-top), var(--ui-orange-bottom));
+  color: #fff;
+}
+
+#mainMenu .consumableTileFooter {
+  align-self: stretch;
+  width: 100%;
+  min-height: 21px;
+  box-sizing: border-box;
+  padding: var(--ui-space-2) var(--ui-space-xs);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ui-space-2);
+  background: rgba(var(--ui-surface-deep-rgb), 0.7216);
+  color: var(--ui-text);
+  font-size: var(--type-caption);
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  overflow-wrap: normal;
+}
+#mainMenu .consumableTileCount {
+  white-space: nowrap;
+  color: var(--ui-text-secondary);
+  font-size: var(--type-caption);
+}
+#mainMenu .consumableInventoryIcon {
+  display: block;
+  width: 52px;
+  height: 52px;
+  max-width: 82%;
+  max-height: 90%;
+  object-fit: contain;
+}
+#mainMenu .consumableWheelSlot .consumableInventoryIcon {
+  width: 42px;
+  height: 42px;
+}
+#mainMenu .consumableInventoryPreview {
+  padding: var(--ui-space-md);
+  background: #20323e;
+  border: 1px solid #425b6c;
+  border-radius: var(--ui-radius);
+}
+
+#mainMenu .consumablePreviewSurface {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  place-items: center;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 4/3;
+  max-height: 260px;
+  overflow: hidden;
+  box-sizing: border-box;
+  background-color: #69777a;
+  background-image:
+    linear-gradient(90deg, transparent calc(100% - 2px), #4d595d calc(100% - 2px)),
+    linear-gradient(0deg, transparent calc(100% - 2px), #4d595d calc(100% - 2px)),
+    linear-gradient(180deg, #849092, #69777a);
+  background-size:
+    64px 64px,
+    64px 64px,
+    100% 100%;
+  background-position: center;
+  border: 1px solid var(--ui-line-strong);
+  border-radius: var(--ui-radius);
+}
+#mainMenu .consumablePreviewSurface img {
+  width: 78%;
+  height: 78%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
+}
+#mainMenu .consumableSetupAction {
+  min-height: 40px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  white-space: normal;
+  overflow-wrap: normal;
+  border-radius: var(--ui-radius);
+  box-sizing: border-box;
+  padding: var(--ui-space-sm) var(--ui-space-10);
+  font-size: var(--type-label);
+  font-weight: var(--weight-bold);
+}
+
+@media (max-width: 700px) {
+  #mainMenu .consumableInventoryLayout:has(> .consumableInventoryPreview) {
+    grid-template-columns: 1fr;
+  }
+  #mainMenu .consumablePreviewSurface {
+    aspect-ratio: 2/1;
+  }
+  #mainMenu .consumablePreviewSurface img {
+    height: 88%;
+  }
+}
+@media (max-width: 460px) {
+  #mainMenu .consumableWheelSetup {
+    grid-template-columns: 1fr;
+  }
+  #mainMenu .consumableWheelSlots {
+    width: min(100%, 218px);
+    justify-self: center;
+  }
+  #mainMenu .consumableSetupInfo {
+    gap: var(--ui-space-6);
+  }
+}
+#mainMenu .storeItemInfo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-6);
+  min-width: 0;
+}
+#mainMenu .storeItemName {
+  margin: 0;
+  font-size: var(--type-card-name);
+  font-weight: var(--weight-semibold);
+  line-height: 1.3;
+  color: var(--ui-text);
+  overflow-wrap: normal;
+}
+#mainMenu .storeItemDesc {
+  margin: 0;
+  color: var(--ui-text-secondary);
+  font-size: var(--type-body);
+  line-height: 1.4;
+}
+#mainMenu .storeItemNote {
+  display: block;
+  margin: var(--ui-space-2) 0 0;
+  color: var(--ui-text-muted);
+  font-size: var(--type-caption);
+  line-height: 1.35;
+}
+#mainMenu .storeItemVisual {
+  display: grid;
+  gap: var(--ui-space-xs);
+  align-content: center;
+  min-width: 0;
+}
+#mainMenu .storeItemArt {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid #405766;
+  border-radius: var(--ui-radius);
+}
+#mainMenu .storeItemArt:not(.storeConsumableArt) {
+  background: radial-gradient(ellipse, #395468, #182731);
+}
+#mainMenu .storeItemArt > img {
+  width: 92%;
+  height: 91%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
+}
+#mainMenu .storeItemArt.storeConsumableArt {
+  aspect-ratio: auto;
+}
+#mainMenu .storeConsumableArt > img {
+  width: 80%;
+  height: 82%;
+}
+#mainMenu .storeItemPrice {
+  justify-self: end;
+  font-size: var(--type-body);
+  font-weight: var(--weight-semibold);
+}
+#mainMenu .storeItemBuy {
+  width: 100%;
+  font-weight: var(--weight-semibold);
+  padding: var(--ui-space-xs) var(--ui-space-sm);
+}
+#mainMenu .storeItemStats {
+  margin: var(--ui-space-md) 0 0;
+}
+#mainMenu .storeItemGrid {
+  align-items: stretch;
+  align-content: start;
+  grid-auto-rows: 1fr;
+}
+
+#mainMenu .storeItemGrid:has(> .storeItemGroup) {
+  grid-auto-rows: auto;
+}
+#mainMenu .storeItemGrid:has(> .storeItemGroup) .storeItemTileCaption {
+  min-height: 2.5em;
+}
+#mainMenu .storeItemGroup {
+  grid-column: 1/-1;
+  margin: var(--ui-space-6) 0 0;
+  font-size: var(--type-body);
+  font-weight: var(--weight-semibold);
+  color: #ffc778;
+}
+#mainMenu .storeItemTile {
+  border-radius: var(--card-radius);
+  text-align: left;
+  cursor: pointer;
+  color: var(--ui-text);
+  min-width: 0;
+  background: var(--ui-surface-card);
+  border-color: var(--ui-line);
+}
+#mainMenu .storeItemTile:hover:where(:not(:disabled, [aria-disabled='true'])) {
+  background: var(--ui-surface-raised);
+  filter: none;
+}
+#mainMenu .storeItemTile.active {
+  border-color: var(--ui-orange) !important;
+  background: var(--ui-surface-raised) !important;
+  box-shadow: none !important;
+}
+#mainMenu .storeItemTile .shop-item-image {
+  width: 100%;
+  aspect-ratio: auto;
+}
+#mainMenu .storeItemTile h3 {
+  font-weight: var(--weight-semibold);
+}
+#mainMenu .storeItemGrid[data-category='sprays'] .shop-item-image {
+  aspect-ratio: 1.5;
+}
+#mainMenu :is(.shopCategoryTile, .inventoryCategoryTile).shopCategory-blocks {
+  --category-glow: #365a61;
+  --category-base: #233c43;
+  --category-hover-glow: #49777c;
+}
+
+#mainMenu .mainMenuOther :is(#page-store, .profileInventory) > .shop-content.storeCatalog {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: var(--ui-space-10);
+  align-content: stretch;
+  align-items: start;
+  overflow: hidden !important;
+  scrollbar-gutter: auto !important;
+  padding: var(--nav-content-top) var(--nav-content-inset) var(--nav-content-inset) !important;
+  scroll-padding-block-end: 0;
+}
+#mainMenu
+  .mainMenuOther
+  :is(#page-store, .profileInventory)
+  > .shop-content.storeCatalog:has(> .storeItemPanel:not([hidden])) {
+  grid-template-columns: minmax(0, 1fr) clamp(235px, 28%, 320px);
+}
+#mainMenu .storeCatalogList {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: var(--ui-space-xs);
+  padding-bottom: var(--nav-scroll-end);
+  scroll-padding-block-end: var(--nav-scroll-end);
+  box-sizing: border-box;
+}
+#mainMenu .storeCatalogList:has(> .storeItemGrid > .uiState:only-child) {
+  display: flex;
+  flex-direction: column;
+  padding-right: 0;
+}
+#mainMenu .storeCatalogList > .storeItemGrid:has(> .uiState:only-child) {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  min-height: 0;
+}
+#mainMenu .storeCatalogList > .storeItemGrid > .uiState:only-child {
+  margin: auto;
+  max-width: 560px;
+}
+#mainMenu .storeCatalogList > .shop-notice {
+  margin-bottom: var(--ui-space-sm);
+}
+#mainMenu .storeCatalog > .storeItemPanel {
+  --store-panel-inset: var(--nav-content-inset);
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  max-height: 100%;
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: var(--store-panel-inset, var(--ui-space-10));
+  padding-bottom: var(--nav-scroll-end);
+  scroll-padding-block-end: var(--nav-scroll-end);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-sm);
+  background: var(--ui-surface-card);
+  border: 1px solid var(--ui-line);
+  border-radius: var(--card-radius);
+}
+#mainMenu .storeCatalog > .storeItemPanel[hidden] {
+  display: none !important;
+}
+#mainMenu .storeCatalog .storeItemArt {
+  height: clamp(90px, 15vh, clamp(130px, 12.04dvh, 210px));
+  flex-shrink: 0;
+}
+#mainMenu .storeCatalog .storeItemBuy {
+  height: auto;
+  min-height: var(--ui-control-height);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.25;
+  font-size: var(--type-body);
+  text-transform: uppercase;
+}
+#mainMenu .storeCatalog .storeItemGrid:not([data-category='sprays']) {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 174px), 1fr));
+  gap: var(--ui-space-10);
+}
+#mainMenu .storeCatalog .storeItemGrid[data-category='sprays'] {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, clamp(138px, 12.8dvh, 230px)), 1fr));
+  gap: var(--ui-space-10);
+}
+#mainMenu .storeCatalog .storeItemTile {
+  padding: var(--ui-space-sm);
+  gap: var(--ui-space-6);
+}
+#mainMenu .storeCatalog .storeItemTile .shop-item-image {
+  height: clamp(80px, 12vh, 112px);
+  min-height: 80px;
+  max-height: 112px;
+}
+#mainMenu .storeCatalog .storeItemGrid[data-category='sprays'] .shop-item-image {
+  height: clamp(85px, 12vh, 112px);
+  min-height: 85px;
+  max-height: 112px;
+}
+#mainMenu .storeItemTileCaption {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--ui-space-xs);
+  min-width: 0;
+  width: 100%;
+}
+#mainMenu .storeItemTileCaption h3 {
+  font-size: var(--type-list-name);
+  line-height: 1.25;
+  min-width: 0;
+  text-align: left;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+#mainMenu .storeItemQuantity {
+  font-size: var(--type-caption);
+  color: var(--ui-text-secondary);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--weight-semibold);
+}
+#mainMenu .storeItemTilePrice {
+  font-size: var(--type-body);
+  justify-self: start;
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+}
+#mainMenu .storeItemTilePrice img {
+  width: 19px;
+  height: 19px;
+}
+#mainMenu
+  .mainMenuOther
+  > #page-stats
+  > .profileContent:has(> .profileInventory:not([hidden]) > .shopCategoryHeader) {
+  padding: 0 !important;
+  overflow: hidden !important;
+  scrollbar-gutter: auto !important;
+}
+#mainMenu .profileInventory:has(> .shopCategoryHeader) {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+#mainMenu .profileInventory > .shopCategoryHeader + .shop-content {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+#mainMenu .profileInventory > .shopCategoryHeader + .shop-content:not(.storeCatalog) {
+  overflow: auto;
+  padding-bottom: var(--nav-scroll-end);
+  scroll-padding-block-end: var(--nav-scroll-end);
+  align-content: start;
+}
+#mainMenu .profileInventory > .shopCategoryHeader {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  width: 100%;
+  margin: 0;
+}
+#mainMenu .consumableInventoryTile > .consumableInventoryIcon {
+  width: 68px;
+  height: 68px;
+}
+@media (max-width: 600px) {
+  #mainMenu .mainMenuOther :is(#page-store, .profileInventory) > .shop-content.storeCatalog {
+    gap: var(--ui-space-6);
+  }
+  #mainMenu
+    .mainMenuOther
+    :is(#page-store, .profileInventory)
+    > .shop-content.storeCatalog:has(> .storeItemPanel:not([hidden])) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(100px, 1fr) minmax(0, 1.25fr);
+  }
+  #mainMenu .storeCatalog > .storeItemPanel {
+    grid-column: 1;
+    grid-row: 2;
+    --store-panel-inset: var(--ui-space-6);
+  }
+  #mainMenu .storeCatalog .storeItemGrid:not([data-category='sprays']) {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 132px), 1fr));
+  }
+}
+#mainMenu :is(.shop-buy-button, .premiumShopPurchaseButton):not(:disabled),
+#weaponStudioLayer .weaponStudioView .shop-buy-button:not(:disabled) {
+  color: #fff !important;
+}
+#mainMenu .storeCatalog > .storeItemPanel > * {
+  flex-shrink: 0;
+}
+
+.ui-shophero-span {
+  color: var(--ui-orange-text);
+}
+.shopFinishHeading {
+  margin-top: var(--ui-space-lg);
+}
+
+#mainMenu .storeItemTile.storeItemLocked:disabled {
+  opacity: 1 !important;
+  cursor: not-allowed;
+  background: var(--ui-surface-panel) !important;
+  border-color: var(--ui-line-subtle) !important;
+  box-shadow: none !important;
+}
+#mainMenu .storeItemLocked .shop-item-image {
+  position: relative;
+}
+#mainMenu .storeItemLocked .shop-item-image > img {
+  opacity: 0.31;
+  filter: grayscale(0.8);
+}
+#mainMenu .storeItemLocked .storeItemTileName {
+  color: var(--ui-text-muted);
+}
+#mainMenu .storeItemLockBadge {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ui-space-6);
+  color: var(--ui-text);
+  font-size: var(--type-caption);
+  font-weight: var(--weight-bold);
+  text-align: center;
+  text-shadow: 0 1px 3px #09121a;
+  pointer-events: none;
+}
+#mainMenu .storeItemLockBadge svg {
+  width: 24px;
+  height: 24px;
+  color: var(--ui-orange-text);
+}
+#weaponStudioLayer .studioOptionLocked:disabled {
+  cursor: not-allowed;
+  opacity: 1;
+}
+#weaponStudioLayer .studioOptionLocked .studioOptionArt {
+  position: relative;
+}
+#weaponStudioLayer .studioOptionLocked .studioOptionArt > img {
+  opacity: 0.3;
+  filter: grayscale(0.8);
+}
+#weaponStudioLayer .studioOptionLocked .storeItemLockBadge {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ui-space-xs);
+  font-size: var(--type-caption);
+  color: var(--ui-text);
+  text-shadow: 0 1px 3px #09121a;
+}
+#weaponStudioLayer .studioOptionLocked .storeItemLockBadge svg {
+  width: 20px;
+  height: 20px;
+  color: var(--ui-orange-text);
+}
+
+#mainMenu :is(.shopCategoryTile, .inventoryCategoryTile).shopCategory-skins {
+  --category-glow: #526579;
+  --category-base: #283c4b;
+  --category-hover-glow: #687c91;
+}
+#mainMenu
+  .mainMenuOther
+  :is(#page-store, .profileInventory)
+  > .shop-content.skinSetCatalog:has(> .storeItemPanel:not([hidden])) {
+  grid-template-columns: minmax(0, 1fr) clamp(235px, 36%, 425px);
+}
+#mainMenu .skinSetCatalog .skinSetGrid[data-category='skins'] {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 155px), 1fr));
+  gap: var(--ui-space-sm);
+  align-content: start;
+}
+#mainMenu .skinSetCard {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--ui-space-sm);
+  min-width: 0;
+  padding: var(--ui-space-sm) !important;
+  border: 1px solid var(--ui-line);
+  background: var(--ui-surface-card);
+  border-radius: var(--card-radius);
+}
+#mainMenu .skinSetCardArt {
+  position: relative;
+  height: clamp(92px, 13vh, 128px);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+#mainMenu .skinSetCardArt .skinPortraitCanvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+}
+#mainMenu .skinSetLarge {
+  position: relative;
+  height: clamp(190px, 38vh, 350px);
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 50% 42%, #3c5060, var(--ui-surface-panel) 87%);
+  border-radius: var(--ui-radius);
+  overflow: hidden;
+}
+#mainMenu .skinPreviewCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+#mainMenu .skinPreviewCanvas.dragging {
+  cursor: grabbing;
+}
+#mainMenu .skinSetMeta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: var(--ui-space-xs);
+  width: 100%;
+  min-height: 38px;
+  box-sizing: border-box;
+  padding: 0 var(--ui-space-2) var(--ui-space-2);
+}
+#mainMenu .skinSetCatalog .skinCardName {
+  margin: 0;
+  font-size: var(--type-list-name);
+  line-height: 1.25;
+  overflow-wrap: normal;
+  word-break: normal;
+  white-space: normal;
+  width: 100%;
+  min-height: 0;
+}
+#mainMenu .skinSetMeta .shopCoinPrice {
+  font-size: var(--type-body);
+  flex-shrink: 0;
+}
+#mainMenu .skinClassLabel {
+  color: var(--ui-text-muted);
+  font-size: var(--type-caption);
+  line-height: 1.25;
+  font-weight: var(--weight-medium);
+}
+#mainMenu .skinSetOwned {
+  color: #9edcb4;
+  font-size: var(--type-caption);
+  font-weight: var(--weight-bold);
+  line-height: 1.25;
+  white-space: normal;
+  display: block;
+}
+#mainMenu .skinSetDetail .storeItemName {
+  margin: 0;
+}
+#mainMenu .skinSetTeams {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--ui-space-xs);
+}
+#mainMenu .skinSetTeam.teamSelectionChip {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr;
+  column-gap: var(--ui-space-xs);
+  padding: var(--ui-space-sm) var(--ui-space-xs);
+  min-height: 40px;
+  border-radius: var(--ui-radius);
+}
+#mainMenu .skinSetTeam.teamSelectionChip svg {
+  grid-row: auto;
+  width: 18px;
+  height: 18px;
+}
+#mainMenu .skinSetTeam .teamChipTitle {
+  font-size: var(--type-body);
+  white-space: nowrap;
+}
+#mainMenu .skinSetDetail {
+  container-type: inline-size;
+}
+@container (max-width:380px) {
+  #mainMenu .skinSetTeams {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+#mainMenu .storePriceRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ui-space-sm);
+  width: 100%;
+  box-sizing: border-box;
+  padding-top: var(--ui-space-sm);
+  border-top: var(--section-divider-width) solid var(--section-divider);
+  font-size: var(--type-label);
+  font-weight: var(--weight-medium);
+}
+
+@media (max-width: 600px) {
+  #mainMenu
+    .mainMenuOther
+    :is(#page-store, .profileInventory)
+    > .shop-content.skinSetCatalog:has(> .storeItemPanel:not([hidden])) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    overflow: auto !important;
+    padding-bottom: var(--nav-scroll-end) !important;
+    scroll-padding-block-end: var(--nav-scroll-end);
+  }
+  #mainMenu .skinSetCatalog:has(> .storeItemPanel:not([hidden])) > .storeCatalogList {
+    height: auto;
+    overflow: visible;
+    padding-bottom: 0;
+  }
+  #mainMenu .skinSetCatalog > .storeItemPanel {
+    grid-column: 1;
+    grid-row: 2;
+    max-height: none;
+    overflow: visible;
+    padding-bottom: var(--store-panel-inset, var(--ui-space-10));
+    scroll-padding-block-end: 0;
+  }
+  #mainMenu .skinSetCatalog .skinSetGrid[data-category='skins'] {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 130px), 1fr));
+  }
+}
+
+#mainMenu .skinSetDetail[hidden] {
+  display: none !important;
+}
+
+#mainMenu .inventoryCategoryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: auto;
+  gap: var(--ui-space-10);
+  width: 100%;
+  min-width: 0;
+  align-content: start;
+}
+#mainMenu .inventoryCategoryTile {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: var(--ui-space-6);
+  min-width: 0;
+  min-height: clamp(110px, 15dvh, 146px);
+  margin: 0;
+  padding: var(--ui-space-6) var(--ui-space-10);
+  border: 1px solid var(--ui-line);
+  border-radius: var(--card-radius);
+  background:
+    linear-gradient(90deg, rgba(var(--ui-surface-input-rgb), 0.9333) 0%, rgba(var(--ui-surface-input-rgb), 0.6902) 43%, rgba(var(--ui-surface-input-rgb), 0.1255) 100%),
+    radial-gradient(
+      ellipse at 75% 55%,
+      var(--category-active-glow, var(--category-glow, #3b5669)),
+      var(--category-base, var(--ui-surface-card)) 70%,
+      var(--ui-surface-input)
+    );
+  color: var(--ui-text);
+  text-align: left;
+  box-sizing: border-box;
+  cursor: pointer;
+  overflow: hidden;
+}
+#mainMenu .inventoryCategoryTile:hover:where(:not(:disabled, [aria-disabled='true'])) {
+  filter: none;
+  --category-active-glow: var(--category-hover-glow, #486a81);
+}
+#mainMenu .inventoryCategoryTile:focus-visible {
+  outline: 2px solid var(--ui-orange-edge);
+  outline-offset: -3px;
+}
+#mainMenu .inventoryCategoryCopy {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  align-items: center;
+  gap: var(--ui-space-6);
+  min-width: 0;
+  padding: 0 var(--ui-space-2);
+}
+#mainMenu .inventoryCategoryTitle {
+  font-size: var(--type-card);
+  font-weight: var(--weight-semibold);
+  line-height: 1.2;
+  color: var(--ui-text);
+  overflow-wrap: normal;
+}
+#mainMenu .inventoryCategoryCount {
+  display: grid;
+  place-items: center;
+  min-width: 28px;
+  padding: var(--ui-space-2) var(--ui-space-6);
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface-input);
+  color: var(--ui-text-secondary);
+  font-size: var(--type-caption);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--weight-semibold);
+}
+#mainMenu .inventoryCategoryArrow {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-xs);
+  flex: 0 0 100%;
+  margin-top: var(--ui-space-sm);
+  font-size: var(--type-caption);
+  font-weight: var(--weight-medium);
+  color: var(--ui-text-secondary);
+  line-height: 1.25;
+}
+#mainMenu .inventoryCategoryArt {
+  display: grid;
+  place-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: clamp(86px, 11dvh, 118px);
+  overflow: hidden;
+  pointer-events: none;
+}
+#mainMenu .inventoryCategoryArt > .inventoryCategoryModel:not(.battleCardCover) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
+  object-position: center;
+  filter: drop-shadow(0 3px 4px #0b1826aa);
+}
+@media (max-width: 900px) {
+  #mainMenu .inventoryCategoryGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 520px) {
+  #mainMenu .inventoryCategoryGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+#mainMenu .getInventoryEquipRole {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--ui-space-10);
+  color: var(--ui-text-secondary);
+  font-size: var(--type-caption);
+  font-weight: var(--weight-medium);
+}
+#mainMenu .getInventoryEquipRole select,
+#mainMenu .getInventoryEquipRole .gameDropdown {
+  width: 100%;
+  min-width: 0;
+}
+#mainMenu .inventoryEquipmentClassLabel {
+  color: var(--ui-text-secondary);
+  font-size: var(--type-caption);
+}
+
+#mainMenu .storeItemGrid[data-inventory='true'] .storeItemTileCaption {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--ui-space-xs) var(--ui-space-6);
+  align-items: center;
+}
+#mainMenu .storeItemGrid[data-inventory='true'] .storeItemTileCaption > .equippedItemStatus {
+  grid-column: 1/-1;
+  justify-self: start;
+}
+
+#mainMenu .supplyPreviewSurface {
+  background: radial-gradient(ellipse at center, #344b5c, #182832);
+  border-color: #40576a;
+}
+
+#mainMenu .storeItemPrice,
+.shopCoinPrice .ui-shopSystem-coin-n-span {
+  white-space: nowrap;
+}
+
+@media (max-width: 660px) {
+  #mainMenu .shopCategoryTile {
+    height: clamp(150px, 22vh, 180px);
+  }
+  #mainMenu .inventoryCategoryArt {
+    height: 110px;
+  }
+}
+
+#mainMenu :is(.skinSetCard, .storeItemTile, .consumableInventoryTile)[hidden] {
+  display: none !important;
+}
+
+#mainMenu .skinSetCatalog .skinSetGrid[data-category='skins'][data-inventory='false'] {
+  grid-auto-rows: auto;
+}
+#mainMenu .skinSetGrid[data-inventory='false'] > .skinSetCard {
+  min-height: calc(clamp(92px, 13vh, 128px) + 114px);
+}
+
+#mainMenu .inventoryCategoryTile.shopCategory-skins > .inventoryCategoryArt {
+  align-self: end;
+  margin-bottom: calc(0px - var(--ui-space-6));
+}
+#mainMenu .shopCategoryTile.shopCategory-skins > .shopCategoryArt {
+  margin-bottom: 0;
+}
+#mainMenu .shopCategory-skins .skinPortraitCanvas {
+  filter: none;
+}
+
+/* Масштабується лише обкладинка категорії; рамка, текст і розкладка залишаються нерухомими. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #mainMenu :is(.inventoryCategoryArt, .shopCategoryArt) > * {
+    scale: 1;
+    transition: scale .22s ease;
+  }
+  #mainMenu .shopCategory-skins > :is(.inventoryCategoryArt, .shopCategoryArt) > * {
+    transform-origin: center bottom;
+  }
+  #mainMenu .inventoryCategoryTile:hover:where(:not(:disabled, [aria-disabled='true'])) > .inventoryCategoryArt > * {
+    scale: 1.045;
+  }
+  #mainMenu .shopCategoryTile:hover:where(:not(:disabled, [aria-disabled='true'])) > .shopCategoryArt > * {
+    scale: .95;
+  }
+}
+
+
+#mainMenu .mainMenuOther :is(#page-store, .profileInventory) > .shop-content.battleCardCatalog {
+  grid-template-columns: minmax(0, 1fr) clamp(235px, 35%, 425px);
+}
+#mainMenu .battleCardGrid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+  grid-auto-rows: auto;
+  gap: var(--ui-space-sm);
+  align-content: start;
+}
+#mainMenu .battleCardTile {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  padding: 6px !important;
+  min-height: 155px;
+}
+#mainMenu .battleCardTile[hidden] {
+  display: none !important;
+}
+#mainMenu .battleCardArt {
+  width: 100%;
+  aspect-ratio: 10/7;
+  background-color: #203244;
+  background-size: cover;
+  background-repeat: no-repeat;
+  border-radius: var(--ui-radius);
+  overflow: hidden;
+}
+#mainMenu .battleCardStandard {
+  background: var(--ui-surface-raised);
+}
+#mainMenu .battleCardMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: flex-start;
+  text-align: left;
+  min-height: 42px;
+}
+#mainMenu .battleCardMeta strong {
+  font-size: var(--type-caption);
+  line-height: 1.2;
+}
+#mainMenu .battleCardPreview {
+  border: 1px solid #435566;
+  border-radius: var(--ui-radius);
+  overflow: hidden;
+}
+#mainMenu .battleCardPreviewHead {
+  text-align: center;
+  padding: 9px;
+  background: var(--ui-blue);
+  color: white;
+  font-size: var(--type-subheading);
+  font-weight: var(--weight-bold);
+}
+#mainMenu .battleCardPreview .battleCardArt {
+  height: clamp(150px, 25vh, 240px);
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+#mainMenu .battleCardPreviewCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+#mainMenu .shopCategory-battlecards {
+  --category-glow: #557989;
+  --category-base: #293e4c;
+}
+#mainMenu .inventoryCategoryTile.shopCategory-battlecards .inventoryCategoryModel,
+#mainMenu .shopCategoryTile.shopCategory-battlecards .shopCategoryAsset {
+  object-fit: contain;
+  filter: none;
+  border-radius: var(--ui-radius);
+}
+@media (max-width: 600px) {
+  #mainMenu .mainMenuOther :is(#page-store, .profileInventory) > .shop-content.battleCardCatalog {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    overflow: auto !important;
+    padding-bottom: var(--nav-scroll-end) !important;
+    scroll-padding-block-end: var(--nav-scroll-end);
+  }
+  #mainMenu .battleCardCatalog > .storeCatalogList {
+    height: auto;
+    overflow: visible;
+    padding-bottom: 0;
+  }
+  #mainMenu .battleCardCatalog > .storeItemPanel {
+    grid-column: 1;
+    grid-row: 2;
+    max-height: none;
+    overflow: visible;
+    padding-bottom: var(--store-panel-inset, var(--ui-space-10));
+    scroll-padding-block-end: 0;
+  }
+}
+
+
+
+#mainMenu :is(.skinSetDetail, .battleCardDetail) > .storeItemBuy {
+  margin-block: 0;
+}
+
+#mainMenu .battleCardTile {
+  gap: 8px;
+  padding: 8px !important;
+}
+#mainMenu .battleCardArt {
+  aspect-ratio: 1/1;
+  background-position: center;
+  image-rendering: auto;
+}
+#mainMenu .battleCardPreview .battleCardArt {
+  height: clamp(220px, 36vh, 355px);
+  position: relative;
+  isolation: isolate;
+}
+#mainMenu .battleCardPreview .battleCardArt::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 35%, transparent 25%, #07101b32 100%);
+  z-index: 0;
+  pointer-events: none;
+}
+#mainMenu .battleCardPreviewCanvas {
+  position: relative;
+  z-index: 1;
+  image-rendering: auto;
+  filter: drop-shadow(0 5px 6px #07111a9c);
+}
+#mainMenu .battleCardCover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(4px, 2%, 10px);
+  width: min(100%, 290px);
+  height: 100%;
+  min-width: 0;
+  padding: 5px;
+  box-sizing: border-box;
+}
+#mainMenu .battleCardCoverLayer {
+  display: block;
+  min-width: 0;
+  width: 29%;
+  height: 84%;
+  object-fit: cover;
+  object-position: center;
+  border: 1px solid #80a2b9;
+  border-radius: var(--ui-radius);
+  box-shadow: 0 4px 9px #07121b99;
+  box-sizing: border-box;
+}
+#mainMenu .battleCardCoverLayer:nth-child(2) {
+  height: 96%;
+  border-color: #e0b278;
+}
+#mainMenu .storeItemVisual {
+  gap: 12px;
+  align-content: start;
+}
+#mainMenu .storeItemVisual .storeItemBuy {
+  margin: 0;
+  min-height: var(--ui-control-height);
+}
+
+#mainMenu .inventoryCategoryTile.shopCategory-weapons {
+  grid-template-columns: minmax(88px, 0.72fr) minmax(0, 1.28fr);
+}
+#mainMenu .shopCategoryTile.shopCategory-weapons > .shopCategoryArt {
+  margin-inline: 4px;
+}
+
+#mainMenu
+  :is(.inventoryCategoryTile, .shopCategoryTile).shopCategory-equipment
+  > :is(.inventoryCategoryArt, .shopCategoryArt) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#mainMenu .inventoryCategoryTile.shopCategory-equipment .inventoryCategoryModel,
+#mainMenu .shopCategoryTile.shopCategory-equipment .shopCategoryModel {
+  width: auto;
+  height: 86%;
+  max-width: 94%;
+  max-height: 86%;
+  object-fit: contain;
+  object-position: center;
+}
+#mainMenu .shopCategoryTile.shopCategory-battlecards > .shopCategoryArt,
+#mainMenu .inventoryCategoryTile.shopCategory-battlecards > .inventoryCategoryArt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#mainMenu .battleCardPreviewHead {
+  font-weight: var(--weight-heavy);
+  letter-spacing: 0.035em;
+  color: #fff;
+  text-shadow: 0 1px 2px #0008;
+}
+#mainMenu .battleCardPreview .battleCardArt {
+  height: auto;
+  aspect-ratio: 4/5;
+  max-height: 380px;
+  min-height: 0;
+}
+#mainMenu .battleCardTeams {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+#mainMenu .battleCardLoadout {
+  display: grid;
+  gap: 4px;
+  color: var(--ui-text-secondary);
+  font-size: var(--type-caption);
+}
+#mainMenu .battleCardLoadout strong {
+  color: var(--ui-text);
+  font-weight: var(--weight-semibold);
+}
+
+#mainMenu .storeCatalog .storeItemGrid[data-category] {
+  grid-auto-rows: auto;
+  align-items: stretch;
+}
+#mainMenu .storeCatalog .storeItemGrid[data-category] > .storeItemTile {
+  height: auto;
+  min-height: 0;
+  justify-content: flex-start;
+  align-self: stretch;
+}
+#mainMenu .storeCatalog .storeItemGrid[data-category] .storeItemTileCaption {
+  min-height: 0;
+}
+#mainMenu .battleCardTile > .battleCardArt {
+  aspect-ratio: 4/5;
+}
+
+#mainMenu .storeCatalog .storeItemArt.storeItemOrbit {
+  position: relative;
+  height: clamp(125px, 21vh, 192px);
+  display: block;
+  isolation: isolate;
+}
+#mainMenu .storeItemOrbit > img {
+  position: absolute;
+  inset: 5% 4%;
+  pointer-events: none;
+}
+#mainMenu .storeItemOrbit:has(.storeItemOrbitCanvas[data-rendered='1']) > img {
+  visibility: hidden;
+}
+#mainMenu .storeItemOrbitCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: none;
+  outline-offset: -2px;
+}
+#mainMenu .storeItemOrbitCanvas.dragging {
+  cursor: grabbing;
+}
+#mainMenu .storeItemOrbitCanvas:focus-visible {
+  outline: 1px solid #86a9c7;
+}
+
+@media (width > 600px) and (max-height: 760px) {
+  #mainMenu .storeCatalog > .storeItemPanel {
+    min-height: 0;
+    gap: var(--ui-space-6);
+    padding: var(--ui-space-sm) var(--ui-space-sm) var(--nav-scroll-end);
+  }
+  #mainMenu .storeCatalog .storeItemArt.storeItemOrbit {
+    height: clamp(94px, 18vh, 134px);
+  }
+  #mainMenu .storeCatalog .storeItemGrid[data-category] .shop-item-image {
+    height: clamp(72px, 11vh, 90px);
+    min-height: 72px;
+    max-height: 90px;
+  }
+  #mainMenu .storeCatalog .storeItemTile {
+    padding: var(--ui-space-6);
+    gap: var(--ui-space-xs);
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+/* Подарункові товари: лише текст і кількість, однакові вкладки й коректний прапорець. */
+
+
+
+
+
+
+
+#mainMenu .skinSetTeam.teamSelectionChip {
+  text-align:center; justify-items:center;
+}
+#mainMenu .skinSetTeam .teamChipTitle { text-align:center; width:100%; }
+
+/* Підписи товарів мають той самий двоколонковий формат назва/ціна. */
+#mainMenu .storeItemGrid[data-inventory='false'] .storeItemTileCaption,
+#mainMenu .skinSetMeta,
+#mainMenu .battleCardMeta {
+  display:grid; grid-template-columns:minmax(0,1fr) auto;
+  align-items:center; gap:5px 8px; width:100%; text-align:left;
+}
+#mainMenu :is(.storeItemTileCaption:has(>.shopCoinPrice),.skinSetMeta,.battleCardMeta) > :is(h3,strong) {
+  grid-row:1; grid-column:1; min-width:0; margin:0; width:auto; overflow-wrap: normal;
+}
+#mainMenu :is(.storeItemTileCaption,.skinSetMeta,.battleCardMeta) > .shopCoinPrice {
+  grid-row:1; grid-column:2; justify-self:end; align-self:center; white-space:nowrap;
+  font-size:var(--type-label);
+}
+#mainMenu :is(.storeItemTileCaption:has(>.shopCoinPrice),.skinSetMeta,.battleCardMeta) > small,
+#mainMenu :is(.skinSetMeta,.battleCardMeta):not(:has(>.shopCoinPrice)) > :is(h3,strong) {
+  grid-column:1/-1;
+}
+#mainMenu .premiumShopCaption {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: var(--ui-space-xs);
+  width: 100%;
+  text-align: center;
+}
+#mainMenu .premiumShopCaption > .premiumShopPlanTitle {
+  font-size: var(--type-subheading);
+  min-width: 0;
+  overflow-wrap: normal;
+}
+#mainMenu .premiumShopCaption > .premiumShopPrice {
+  justify-self: center;
+  white-space: nowrap;
+}
+/* Назви й ціни вирівняні з достатньою шириною для звичайних назв. Довгі переклади переносяться без витіснення ціни з картки. 
+*/
+#mainMenu .storeItemGrid[data-inventory='false'] .storeItemTileCaption:has(>.shopCoinPrice) {
+  column-gap: var(--ui-space-xs);
+  align-items: start;
+}
+#mainMenu .storeItemGrid[data-inventory='false'] .storeItemTileCaption:has(>.shopCoinPrice) > h3 {
+  font-size: var(--type-list-name);
+  line-height: 1.25;
+  min-height: 1.25em;
+  overflow-wrap: normal;
+}
+#mainMenu .storeItemGrid[data-inventory='false'] .storeItemTileCaption > .shopCoinPrice {
+  align-self: start;
+  gap: var(--ui-space-2);
+  font-size: var(--type-label);
+  line-height: 1.25;
+}
+#mainMenu .storeItemGrid[data-inventory='false'] .storeItemTileCaption > .shopCoinPrice img {
+  width: 15px;
+  height: 15px;
+}
+
+/* Проміжний стан: не показувати персонажа без готової голови. */
+:is(.skinPortraitCanvas, .skinPreviewCanvas)[data-model-loading="1"] {
+  background: transparent;
+}
+:is(.skinPortraitCanvas, .skinPreviewCanvas)[data-model-error="1"] {
+  opacity: .55;
+}
+
+/* Перший кадр підготовлено на старті; різні розміри плиток не спотворюють портрет. */
+.skinPortraitCanvas { object-fit: contain; }
+
+/* Розділювачі цін належать панелі предмета, не її вмісту з відступами. */
+#mainMenu .storeCatalog > .storeItemPanel > .storePriceRow,
+#mainMenu .storeCatalog > .storeItemPanel > .storeItemVisual > .storePriceRow {
+  margin-inline: calc(-1 * var(--store-panel-inset, var(--ui-space-10)));
+  padding-inline: var(--store-panel-inset, var(--ui-space-10));
+  width: auto;
+}
+@media (width > 760px) {
+  #mainMenu .studioSelection > .studioPrice {
+    width: auto;
+  }
+}
+

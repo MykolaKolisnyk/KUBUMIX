@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<!-- Оригінальне графіті KUBUMIX: phantom. Фарбування, контури та фактура на прозорому фоні. -->
+<defs>
+<linearGradient id="paint" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#e4faff"/><stop offset=".42" stop-color="#e4faff"/><stop offset="1" stop-color="#81a5c8"/></linearGradient>
+<g id="art">
+<path d="M37 149c-9-63 24-117 79-125 46-6 90 24 102 74 6 27-4 50 15 77-19 6-24 18-13 36-22 0-32-7-43-20-12 22-29 37-50 42-7-20-17-29-30-31-13 13-32 18-51 11 7-20 1-30-17-43Z" fill="url(#paint)"/>
+<path d="M45 118c0-46 31-79 72-86 37-5 70 16 86 47-32-21-66-15-81 3-21-17-54-4-77 36Z" fill="#f2faff" opacity=".8"/>
+<path d="M62 108l55 24-24 33-31-13zm132 0-55 24 24 33 31-13z" fill="#23354d"/>
+<path d="M71 127l29 13-9 10-20-9zm114 0-29 13 9 10 20-9z" fill="#95f2ff"/>
+<path d="M101 188q26-35 54 0l-8 17-13-10-9 13-10-13-7 10z" fill="#23354d"/>
+<path d="M50 164q24 17 28 39M205 143q-6 24 9 38" stroke="#6a9cbd" stroke-width="5" fill="none"/>
+<path d="M72 73q21-26 51-24M57 96q-6 15-5 29M177 77q17 14 22 33M109 218l14-12 13 13" fill="none" stroke="#a5d9ef" opacity=".8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+</defs>
+<g><path d="M18 112l-5-21 12 6 6 29zM229 58l13-25 4 25-13 12zM31 222l-14-18 27 5zM222 207l19-11-7 26z" fill="#6ba7ca" opacity=".92"/><path d="M18 112l-5-21 12 6 6 29zM229 58l13-25 4 25-13 12zM31 222l-14-18 27 5zM222 207l19-11-7 26z" fill="none" stroke="#b8f2ff" stroke-width="1.5" stroke-linejoin="round"/><g fill="#b8f2ff" opacity=".9"><circle cx="38" cy="30" r="3"/><circle cx="224" cy="75" r="2.5"/><circle cx="19" cy="166" r="3.5"/><circle cx="210" cy="236" r="3"/><circle cx="53" cy="232" r="2"/></g></g><g transform="translate(13 13) scale(.8984375)"><use href="#art" color="#e4faff"/><path d="M58 82q23-39 64-42M85 181l9 13m76-15-8 16M126 53l13 2" stroke="#b8f2ff" fill="none" stroke-width="2.4" stroke-linecap="round" opacity=".8"/></g>
+</svg>

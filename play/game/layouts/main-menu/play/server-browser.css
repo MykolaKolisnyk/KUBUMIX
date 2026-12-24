@@ -1,0 +1,492 @@
+#mainMenu .mainMenuBrowser .mainMenuTabs {
+  background: transparent !important;
+}
+
+#mainMenu .mainMenuFilter > .mainMenuFilterLabel {
+  flex: 1;
+  min-width: 0;
+}
+
+#mainMenu .serverBrowserMapPreview {
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  image-rendering: auto;
+  border-color: #63778b;
+  box-shadow: 0 4px 10px #0003;
+}
+
+#mainMenu .mainMenuActions .mainMenuPrimary {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--ui-space-sm);
+  min-height: 46px;
+  font-size: var(--type-subheading);
+  box-shadow: none !important;
+  font-weight: var(--weight-semibold);
+}
+
+#mainMenu .mainMenuActions .mainMenuPrimary:hover:where(:not([aria-disabled='true'])):not(:disabled) {
+  box-shadow: 0 3px 14px #ed8b2135 !important;
+}
+
+@media (max-width: 850px) {
+  #mainMenu .mainMenuFilter {
+    gap: var(--ui-space-6);
+  }
+  #mainMenu .mainMenuFilter .mainMenuIcon {
+    width: 19px;
+    height: 19px;
+  }
+}
+
+@media (max-width: 570px) {
+  #mainMenu .mainMenuSplit {
+    grid-template-rows: auto minmax(150px, 1fr) minmax(125px, 38%);
+  }
+  #mainMenu .mainMenuDetails {
+    display: flex;
+    overflow: auto;
+  }
+  #mainMenu .mainMenuDetails .serverBrowserMapPreview {
+    width: min(100%, 260px);
+  }
+}
+
+#mainMenu .mainMenuFilter > .mainMenuFilterLabel {
+  white-space: normal;
+  overflow-wrap: normal;
+  font-stretch: 80%;
+  line-height: 1.25;
+}
+
+@media (max-width: 850px) and (width > 570px) {
+  #mainMenu .mainMenuSplit {
+    grid-template-columns: minmax(126px, 0.82fr) minmax(170px, 1.6fr) minmax(180px, 1.1fr);
+  }
+}
+
+@media (max-width: 570px) {
+  #mainMenu .mainMenuFilters {
+    max-height: 145px;
+  }
+  #mainMenu .mainMenuFilter > .mainMenuFilterLabel {
+    white-space: normal;
+    overflow-wrap: normal;
+  }
+  #mainMenu .mainMenuFilter {
+    min-height: 34px;
+    height: auto;
+  }
+}
+
+#mainMenu .mainMenuList {
+  width: 100%;
+  min-width: 0;
+  align-items: stretch;
+}
+
+#mainMenu .serverBrowserMapHeading {
+  display: flex;
+  gap: var(--ui-space-sm);
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+#mainMenu .serverBrowserMapHeading h2 {
+  min-width: 0;
+  overflow-wrap: normal;
+}
+
+#mainMenu .serverBrowserEmptyActions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--ui-space-10);
+  max-width: 360px;
+}
+
+#mainMenu .serverBrowserEmptyActions > .mainMenuIcon {
+  width: 30px;
+  height: 30px;
+  color: var(--ui-text-muted);
+}
+
+#mainMenu .serverBrowserEmptyActions strong {
+  color: var(--ui-text);
+  font-size: var(--type-card);
+}
+
+#mainMenu .serverBrowserEmptyActions > span:not(.mainMenuIcon) {
+  font-size: var(--type-caption);
+  line-height: 1.5;
+}
+
+#mainMenu .serverBrowserEmptyActions button {
+  margin-top: var(--ui-space-xs);
+  font-size: var(--type-caption);
+}
+
+#mainMenu .serverBrowserOccupancyBar {
+  width: 100%;
+  height: 6px;
+  appearance: none;
+  border: none;
+  background: var(--ui-surface-input);
+  color: var(--ui-blue-text);
+  margin: var(--ui-space-xs) 0 var(--ui-space-sm);
+}
+
+#mainMenu .serverBrowserOccupancyBar::-webkit-progress-bar {
+  background: var(--ui-surface-input);
+}
+
+#mainMenu .serverBrowserOccupancyBar::-webkit-progress-value {
+  background: var(--ui-blue);
+}
+
+#mainMenu .serverBrowserOccupancyBar::-moz-progress-bar {
+  background: var(--ui-blue);
+}
+
+@media (max-width: 850px) {
+  #mainMenu .serverBrowserMapHeading h2 {
+    font-size: var(--type-subheading);
+  }
+}
+
+.legacyServerCreateRules {
+  display: grid;
+  gap: var(--ui-space-sm);
+  padding: 0;
+}
+
+.legacyServerCreateRule {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: var(--ui-space-xs);
+}
+
+.legacyServerCreateRuleLabel {
+  font-size: var(--type-label);
+  color: var(--ui-text);
+  font-weight: var(--weight-semibold);
+}
+
+#mainMenu .mainMenuList {
+  padding: 0 var(--ui-space-sm) var(--ui-space-sm) 0 !important;
+  scroll-padding-block-end: var(--ui-space-sm);
+  scrollbar-gutter: auto !important;
+}
+
+#mainMenu .rotationViewButton {
+  width: 100%;
+  margin: var(--ui-space-6) 0;
+  min-height: 34px;
+}
+
+/* Ротація карт: одна прокрутка по правому краю діалогу, без бічних акцентів. */
+#modal:not([hidden]) .dialog:has(> #modalBody > .rotationMapList) {
+  --dialog-limit: 580px;
+  --rotation-pad: clamp(12px, 2vw, 20px);
+  max-height: min(86dvh, 680px) !important;
+  padding: 0;
+  gap: 0;
+  overflow: hidden !important;
+}
+#modal .dialog:has(> #modalBody > .rotationMapList) > #modalTitle {
+  padding: var(--rotation-pad);
+  border-bottom: var(--section-divider-width) solid var(--section-divider);
+}
+#modal .dialog:has(> #modalBody > .rotationMapList) > #modalBody {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  padding: var(--ui-space-sm) var(--rotation-pad);
+}
+#modal .dialog:has(> #modalBody > .rotationMapList) > #modalButtons {
+  padding: var(--ui-space-md) calc(var(--rotation-pad) + var(--scrollbar-size)) var(--ui-space-md) var(--rotation-pad);
+  border-top: var(--section-divider-width) solid var(--section-divider);
+}
+.rotationMapList {
+  display: grid;
+  gap: var(--ui-space-6);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.rotationMapRow {
+  display: grid;
+  grid-template-columns: 24px clamp(76px, 15vw, 108px) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--ui-space-md);
+  min-height: 62px;
+  min-width: 0;
+  background: var(--ui-surface-card);
+  border: 1px solid var(--ui-line-subtle);
+  padding: var(--ui-space-6) var(--ui-space-10);
+  border-radius: var(--card-radius);
+}
+.rotationMapPosition {
+  color: var(--ui-text-muted);
+  font-size: var(--type-caption);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.rotationMapRow img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+  border-radius: 3px;
+}
+.mainMenuRotationLabel {
+  display: grid;
+  gap: var(--ui-space-2);
+  min-width: 0;
+}
+.rotationMapRow strong {
+  color: var(--ui-text);
+  font-size: var(--type-card);
+  overflow-wrap: normal;
+}
+.rotationMapRow small {
+  color: var(--ui-text-secondary);
+  font-size: var(--type-caption);
+  line-height: 1.25;
+}
+.rotationMapRow.current .mainMenuRotationStatus {
+  color: #efc68c;
+}
+@media (max-width: 440px) {
+  .rotationMapRow {
+    grid-template-columns: 20px clamp(62px, 19vw, 82px) minmax(0, 1fr);
+    gap: var(--ui-space-6);
+    padding-inline: var(--ui-space-6);
+  }
+}
+
+#mainMenu .mainMenuList {
+  gap: var(--ui-space-xs);
+}
+
+
+
+
+#mainMenu .mainMenuList > .uiState {
+  flex: none;
+  margin: auto;
+  max-width: 360px;
+}
+
+/* Компактний зворотний зв'язок каталогу без зміни розмірів станів інших панелей. */
+#mainMenu .mainMenuList > .uiState.uiStateCompact {
+  gap: var(--ui-space-6);
+  padding: var(--ui-space-sm);
+  min-height: 0;
+}
+
+#mainMenu .mainMenuList > .uiState.uiStateCompact > strong {
+  font-size: var(--type-body);
+  font-weight: var(--weight-semibold);
+  line-height: 1.35;
+}
+
+#mainMenu .mainMenuList > .uiState.uiStateCompact > .uiStateDescription {
+  font-size: var(--type-caption);
+  line-height: 1.4;
+}
+
+#mainMenu .mainMenuList > .uiState.uiStateCompact > .uiStateAction {
+  min-height: 32px;
+  height: auto;
+  padding: var(--ui-space-6) var(--ui-space-10);
+  margin-top: var(--ui-space-2);
+  font-size: var(--type-label);
+  font-weight: var(--weight-semibold);
+  line-height: 1.25;
+}
+
+#mainMenu .mainMenuDetails > .uiState {
+  flex: 1 1 auto;
+  margin: auto;
+}
+
+#legacyServerCreateMaps button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+#mainMenu .mainMenuInfo.mainMenuPlayerOccupancy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  row-gap: 8px;
+}
+
+#mainMenu .mainMenuInfo.mainMenuPlayerOccupancy > .mainMenuInfoValue {
+  max-width: none;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  justify-self: end;
+}
+
+#mainMenu .mainMenuPlayerOccupancy .serverBrowserOccupancyBar {
+  grid-column: 1 / -1;
+  margin: 0 0 2px;
+}
+
+/* Спільний ряд сервера або локальної карти: три окремі комірки, одна доступна кнопка рядка. */
+#mainMenu .mainMenuList > .mainMenuRow {
+  --row-top: var(--ui-surface-card);
+  --row-bottom: var(--ui-surface-panel);
+  --row-edge: var(--ui-line-subtle);
+  --row-icon-width: 36px;
+  --row-count-width: 56px;
+  --row-cell-shade: transparent;
+  display: grid;
+  grid-template-columns: var(--row-icon-width) minmax(0, 1fr) var(--row-count-width);
+  grid-template-rows: minmax(0, 1fr);
+  align-items: stretch;
+  flex: none;
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  height: 34px;
+  min-height: 34px;
+  margin: 0;
+  gap: 3px;
+  padding: 0;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: var(--list-row-radius);
+  overflow: hidden;
+  background: transparent;
+  color: #fff;
+  text-align: left;
+  text-shadow: none;
+  box-shadow: none;
+  filter: none;
+}
+/* Єдина палітра для онлайн і офлайн. Статус має пріоритет над синім виділенням. */
+#mainMenu .mainMenuList > .mainMenuRow.selected {
+  --row-top: var(--ui-blue-top);
+  --row-bottom: var(--ui-blue-bottom);
+  --row-edge: var(--ui-blue-edge);
+}
+#mainMenu .mainMenuList > .mainMenuRow.survivalRunning:not(.fullServer) {
+  --row-top: #cf852b;
+  --row-bottom: #9c581c;
+  --row-edge: #ecad5d;
+}
+#mainMenu .mainMenuList > .mainMenuRow.fullServer {
+  --row-top: #b63c3c;
+  --row-bottom: #8d2929;
+  --row-edge: #d96767;
+}
+/* Вибрана недоступна або захищена кімната лишається кольору статусу,
+   а синя рамка всіх трьох комірок показує вибір. */
+#mainMenu .mainMenuList > .mainMenuRow.selected:is(.fullServer, .survivalRunning) {
+  --row-edge: var(--ui-blue-edge);
+}
+#mainMenu .mainMenuList > .mainMenuRow > :is(.mainMenuIcon, .mainMenuCount, .mainMenuRowtext) {
+  box-sizing: border-box;
+  border: 1px solid var(--row-edge);
+  border-radius: var(--list-row-radius);
+  background: linear-gradient(var(--row-top), var(--row-bottom));
+}
+#mainMenu .mainMenuList > .mainMenuRow > :is(.mainMenuIcon, .mainMenuCount) {
+  background:
+    linear-gradient(var(--row-cell-shade), var(--row-cell-shade)),
+    linear-gradient(var(--row-top), var(--row-bottom));
+}
+/* Та сама нейтральна підсвітка, що й у режимів. Один шар над цілим
+   рядком: проміжки між комірками не отримують власного синього фону. */
+#mainMenu .mainMenuList > .mainMenuRow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: var(--ui-neutral-hover-glow);
+  opacity: 0;
+  transition: opacity var(--ui-neutral-hover-duration) ease;
+}
+@media (hover: hover) {
+  #mainMenu .mainMenuList > .mainMenuRow:not(.selected):hover:where(:not(:disabled, [aria-disabled='true'], [aria-pressed='true']))::after {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #mainMenu .mainMenuList > .mainMenuRow::after { transition: none; }
+}
+#mainMenu .mainMenuList > .mainMenuRow:focus-visible {
+  outline: 1px solid white;
+  outline-offset: -2px;
+}
+#mainMenu .mainMenuList > .mainMenuRow > :is(.mainMenuIcon, .mainMenuCount) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  align-self: stretch;
+  justify-self: stretch;
+  color: #fff;
+  font-size: var(--type-label);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+#mainMenu .mainMenuList > .mainMenuRow > .mainMenuIcon svg {
+  width: 20px;
+  height: 20px;
+}
+#mainMenu .mainMenuList > .mainMenuRow > .mainMenuRowtext {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0 9px;
+  gap: 1px;
+}
+#mainMenu .mainMenuRow .mainMenuServerno,
+#mainMenu .mainMenuRow .mainMenuRowMapName {
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  line-height: 1.1;
+  font-weight: var(--weight-semibold);
+}
+#mainMenu .mainMenuRow .mainMenuServerno {
+  font-size: var(--type-list-meta);
+  font-weight: var(--weight-medium);
+  color: var(--ui-text-secondary);
+}
+#mainMenu .mainMenuRow .mainMenuRowMapName {
+  font-size: var(--type-list-name);
+  font-weight: var(--weight-semibold);
+}
+/* Замок тимчасової кімнати праворуч у середній комірці.
+   Улюблені є тільки для офіційних серверів і офлайн-карт. */
+@media (max-width: 850px) {
+  #mainMenu .mainMenuList > .mainMenuRow { --row-icon-width: 26px; --row-count-width: 43px; }
+  #mainMenu .mainMenuList > .mainMenuRow > .mainMenuIcon svg { width: 18px; height: 18px; }
+  #mainMenu .mainMenuList > .mainMenuRow > .mainMenuRowtext { padding-inline: 5px; }
+  #mainMenu .mainMenuList > .mainMenuRow > .mainMenuCount { font-size: var(--type-caption); }
+}
+

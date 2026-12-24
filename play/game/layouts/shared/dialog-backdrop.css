@@ -1,0 +1,174 @@
+/* Спільні діалоги; критичний чорний перший кадр визначено в index.html. */
+/* Локальний шрифт доступний навіть при помилці завантаження інших стилів. */
+@font-face {
+  font-family: "Science Gothic";
+  src: url('../../assets/fonts/sciencegothic-variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 50% 200%;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Science Gothic";
+  src: url('../../assets/fonts/sciencegothic-variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 50% 200%;
+  font-style: oblique 0deg 10deg;
+  font-display: swap;
+}
+/* Спільні затемнення та розмиття фону діалогів. */
+/* Єдиний фон модальних вікон. Ігрові ефекти (біг, пошкодження) не змінюємо. */
+:root {
+  --dialog-dim: rgba(7, 14, 21, 0.52);
+  --dialog-dim-fallback: rgba(7, 14, 21, 0.62);
+  --dialog-blur: 7px;
+}
+:is(#modal, #teamUI.battleRedeploymentMode, #mainMenu.battleSettingsView,
+    .gameQuestion, #accountGate .accAppealBackdrop, .matchConnectOverlay, #fatal) {
+  background: var(--dialog-dim-fallback) !important;
+}
+@supports ((backdrop-filter: blur(7px)) or (-webkit-backdrop-filter: blur(7px))) {
+  :is(#modal, #teamUI.battleRedeploymentMode, #mainMenu.battleSettingsView,
+      .gameQuestion, #accountGate .accAppealBackdrop, .matchConnectOverlay, #fatal) {
+    backdrop-filter: blur(var(--dialog-blur)) !important;
+    -webkit-backdrop-filter: blur(var(--dialog-blur)) !important;
+    background: var(--dialog-dim) !important;
+  }
+}
+/* Критична помилка доступна до завантаження CSS рушія та його модулів. */
+#fatal:not([hidden]) {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  box-sizing: border-box;
+  overflow: auto;
+  color: var(--ui-text, #e8eef5);
+}
+#fatal[hidden] { display: none !important; }
+#fatal .systemErrorCard {
+  box-sizing: border-box;
+  width: min(var(--dialog-default-width, 520px), 100%);
+  max-height: calc(100dvh - 24px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-10, 10px);
+  padding: clamp(15px, 2.4vw, 27px);
+  background: var(--ui-surface-panel, #1b2934);
+  border: 1px solid var(--ui-line, #465b6a);
+  border-radius: var(--panel-radius, 8px);
+  box-shadow: 0 10px 40px #0007;
+  font-family: var(--game-font, "Science Gothic", sans-serif);
+  text-align: left;
+}
+/* Стартовий програмний фокус не малює рамку навколо картки. */
+#fatal .systemErrorCard:focus { outline: none; }
+#fatal .systemErrorCard h2 { margin: 0; font-size: var(--type-heading-lg, 20px); line-height: 1.25; overflow-wrap: normal; }
+#fatal .systemErrorCard p { margin: 0; font-size: var(--type-body, 13px); line-height: 1.45; overflow-wrap: normal; }
+#fatal .systemErrorActions { display: grid; gap: var(--ui-space-sm, 8px); margin-top: 2px; }
+#fatal .systemErrorActions button {
+  box-sizing: border-box; width: 100%; min-height: var(--dialog-action-height, 42px); margin: 0;
+  padding: 10px 14px; border: 1px solid var(--ui-line, #465867); border-radius: var(--button-radius, 4px);
+  background: linear-gradient(var(--ui-button-top, #404951), var(--ui-button-bottom, #30383f)); color: var(--ui-text, #edf4fb);
+  /* Не успадковувати декоративні інтервали і вирівнювання ігрових кнопок. */
+  font: 500 var(--type-label, 13px)/1.3 var(--game-font, "Science Gothic", sans-serif);
+  letter-spacing: normal;
+  text-transform: none;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer; overflow-wrap: normal;
+}
+#fatal .systemErrorActions button.primary {
+  min-height: max(48px, var(--dialog-action-height, 42px)); background: linear-gradient(var(--ui-orange-top, #ffa51a), var(--ui-orange-bottom, #f58a08)); border-color: var(--ui-orange-edge, #ffb950);
+}
+/* Видима рамка потрібна лише при навігації клавіатурою. */
+#fatal .systemErrorActions button:focus:not(:focus-visible) { outline: none; }
+#fatal .systemErrorActions button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+#bootScreen[data-failed='true'] :is(.loadingFooter, .loadRail) { visibility: hidden !important; }
+
+/* Початкова розстановка: карта має залишатися чіткою. */
+#teamUI:not(.battleRedeploymentMode) {background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
+
+/* v2.0.573: спільна висота дій діалогів, без зміни ширини панелей. */
+:root { --dialog-action-height: 42px; --dialog-close-height: 32px; }
+#modal:not(.battleResultsScreen):not(.errorDialog):not(:has(.notificationInbox)) #modalButtons > button,
+.gameQuestionButtons > button,
+#modal .giftDialogActions > button {
+  box-sizing: border-box;
+  min-height: var(--dialog-action-height) !important;
+  height: auto;
+  padding: 8px 14px;
+  border-radius: var(--button-radius);
+  font-size: var(--type-label);
+  line-height: 1.25;
+  white-space: normal;
+}
+#accountGate .accAppealHeader > .accAppealClose,
+#mainMenu.battleSettingsView .battleSettingsCloseButton {
+  /* Службове закриття компактне; основні дії використовують той самий адаптивний стандарт. */
+  box-sizing: border-box;
+  min-height: var(--dialog-close-height) !important;
+  height: auto;
+  padding: 5px 12px;
+  border-radius: var(--button-radius);
+  font-size: var(--type-label);
+  line-height: 1.25;
+  white-space: normal;
+  flex: 0 0 auto;
+  max-width: 50%;
+}
+.gameQuestion:not(.controlBindingCapture) .gameQuestionPanel,
+#accountGate .accAppealPanel { border-radius: var(--panel-radius); }
+.gameQuestion:not(.controlBindingCapture) .gameQuestionPanel {
+  padding: clamp(16px, 2.22dvh, 36px);
+}
+
+/* v2.0.574: вузькі вікна — дії не стискаються до нечитабельних колонок. */
+@media (max-width: 420px) {
+  .gameQuestion:not(.controlBindingCapture) .gameQuestionButtons {
+    flex-direction: column;
+  }
+  .gameQuestion:not(.controlBindingCapture) .gameQuestionButtons > button {
+    flex: 0 0 auto;
+    width: 100%;
+    overflow-wrap: anywhere;
+  }
+  #accountGate .accAppealHeader {
+    flex-wrap: wrap;
+  }
+  #accountGate .accAppealHeader > h2 {
+    flex: 1 1 100%;
+  }
+  #accountGate .accAppealHeader > .accAppealClose {
+    width: 100%;
+    max-width: none;
+    overflow-wrap: anywhere;
+  }
+  #modal .giftDialogActions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #modal .giftDialogActions > button {
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Єдині межі прокручуваного вмісту та довгого тексту діалогів.
+   Власні сітки сповіщень і підсумків лишаються у своїх CSS. */
+#modal .dialog:focus { outline: none; }
+#modal .dialog,
+.gameQuestionPanel,
+#fatal .systemErrorCard {
+  overscroll-behavior: contain;
+  scroll-padding-block: var(--ui-space-sm, 8px);
+}
+.gameQuestionPanel,
+#fatal .systemErrorCard { min-width: 0; overflow-x: hidden; overflow-y: auto; }
+.gameQuestionPanel :is(h2, p, button),
+#fatal .systemErrorCard :is(h2, p, button) {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}

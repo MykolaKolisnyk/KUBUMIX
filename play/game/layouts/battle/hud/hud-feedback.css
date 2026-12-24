@@ -1,0 +1,641 @@
+/* Базові правила, перенесені з великих HUD-таблиць. */
+
+
+#combatFeedback {
+  position: absolute;
+  top: 59%;
+  left: 50%;
+  transform: translateX(-50%);
+  transform-origin: 50% 50%;
+  opacity: 1;
+  transition: opacity 200ms ease-out, transform 200ms cubic-bezier(.2,.8,.25,1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 1.1vw, 22px);
+  color: #edf4fb;
+  font-size: clamp(var(--type-subheading), 1.35vw, var(--type-title));
+  font-weight: var(--weight-heavy);
+  text-shadow: 0 2px 4px #000c;
+  pointer-events: none;
+  text-align: center;
+  line-height: 1.2;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+#combatFeedback[hidden],
+#combatFeedback > .combatFeedbackMetric[hidden] { display: none !important; }
+
+#combatFeedback[data-phase='enter'] {
+  opacity: 0;
+  transform: translate(-50%, 6px) scale(.85);
+  transition: none;
+}
+
+#combatFeedback[data-phase='exit'] {
+  opacity: 0;
+  transform: translate(-50%, -10px);
+  transition: opacity 400ms ease-in, transform 400ms ease-out;
+}
+
+#hud.scopeOnly:not(.hudHidden) #combatFeedback {
+  top: calc(50% + 105px);
+  z-index: 4;
+}
+
+#hud.scopeOnly.hudHidden #combatFeedback,
+#hud.spectating #combatFeedback {
+  display: none !important;
+}
+
+/* Спільний рядок без плиток: звичайні векторні іконки, лише числа. */
+#combatFeedback > .combatFeedbackMetric {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(4px, .4vw, 8px);
+  flex: none;
+}
+#combatFeedback .combatFeedbackMetric > .gameVectorIcon {
+  width: 1.15em;
+  height: 1.15em;
+  flex: none;
+  filter: drop-shadow(0 1px 2px #000b);
+}
+#combatFeedback .combatFeedbackHeadshots > .gameVectorIcon {
+  width: 1.55em;
+  height: 1.17em;
+}
+#combatFeedback .combatFeedbackCount {
+  display: inline-block;
+}
+#combatFeedback .combatFeedbackHeadshots,
+#combatFeedback > #xpToast {
+  color: #ffce70;
+}
+#combatFeedback .combatFeedbackAssists {
+  color: #a3ceff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #combatFeedback { transition: none; }
+}
+
+#respawnCountdownNotice {
+  position: absolute;
+  bottom: 11%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: var(--ui-space-sm) var(--ui-space-14);
+  background: rgba(var(--ui-surface-deep-rgb), 0.8078);
+  color: #fff;
+  font-size: var(--type-label);
+  font-weight: var(--weight-semibold);
+  line-height: normal;
+  font-style: normal;
+  pointer-events: none;
+}
+
+
+
+#hud #feed {
+  --kill-row: 29px;
+  --kill-gap: 5px;
+  --kill-step: calc(var(--kill-row) + var(--kill-gap));
+  --kill-icon: 77px;
+  position: absolute;
+  right: var(--hud-edge, 18px);
+  left: auto;
+  top: var(--hud-edge, 18px);
+  width: min(480px, 44vw);
+  height: calc(5 * var(--kill-step));
+  text-align: right;
+  font-size: clamp(var(--type-label), 0.92vw, var(--type-subheading));
+  font-weight: var(--weight-bold);
+  line-height: 1.2;
+  font-style: normal;
+  color: #fff;
+  pointer-events: none;
+  text-shadow: none;
+  filter: none;
+}
+
+#hud #feed > .killFeedLine {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: max-content;
+  max-width: 100%;
+  transform: translate3d(0, calc(var(--kill-index, 0) * var(--kill-step)), 0);
+  opacity: 1;
+  transition:
+    transform 260ms cubic-bezier(0.2, 0.75, 0.25, 1),
+    opacity 240ms ease-out;
+  will-change: transform, opacity;
+}
+
+#hud #feed > .killFeedEntering {
+  animation: combatFeedAppear 260ms cubic-bezier(0.15, 0.75, 0.25, 1) both;
+}
+
+#hud #feed > .killFeedLeaving {
+  animation: none;
+  opacity: 0;
+}
+
+@keyframes combatFeedAppear {
+  from {
+    translate: 32px 0;
+    opacity: 0;
+  }
+  to {
+    translate: 0 0;
+    opacity: 1;
+  }
+}
+
+#hud #feed .killCombatFeed {
+  background: rgba(8, 13, 19, 0.69);
+  border: 0;
+  border-radius: var(--ui-radius);
+  box-shadow: none;
+  text-shadow: none;
+  padding: 0 var(--ui-space-sm);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--ui-space-6);
+  height: var(--kill-row);
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+#hud #feed .killName,
+#hud #feed .killFeedMessage {
+  min-width: 0;
+  max-width: 130px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: var(--weight-bold);
+  text-shadow: none;
+}
+
+#hud #feed .killFeedMessage {
+  max-width: 100%;
+}
+
+#hud #feed .killAssistSeparator {
+  flex: none;
+  color: #fff;
+  font-weight: var(--weight-bold);
+}
+
+#hud #feed .killWeapon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  color: #fff;
+}
+
+#hud #feed .killWeapon img {
+  display: block;
+  width: auto;
+  max-width: var(--kill-icon);
+  height: calc(var(--kill-row) - 6px);
+  object-fit: contain;
+  filter: none;
+}
+
+/* Холодна зброя пропорційна довгій навіть у компактному HUD. */
+#hud #feed .killWeapon[data-weapon-size='melee'] img {
+  max-width: calc(var(--kill-icon) * 0.60);
+  height: calc((var(--kill-row) - 6px) * 0.72);
+}
+
+#hud #feed .killCause {
+  color: #e0e8ed;
+  flex: 0 1 auto;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#hud #feed .killWeapon svg {
+  display: block;
+  width: 21px;
+  height: 18px;
+  color: #fff;
+  filter: none;
+}
+
+#hud #feed .killHeadEquipmentStrip,
+#hud #feed .killHead {
+  flex: none;
+  color: #fff;
+}
+
+#hud #feed .killHeadEquipmentStrip svg {
+  display: block;
+  width: 28px;
+  height: 19px;
+  filter: none;
+}
+
+#hud #feed .teamChangeFeed {
+  flex-wrap: nowrap;
+  gap: var(--ui-space-xs);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #hud #feed > .killFeedLine {
+    transition: none;
+    animation: none;
+  }
+}
+
+@media (max-width: 760px) {
+  #hud #feed {
+    top: 58px;
+    width: 47vw;
+    --kill-row: 24px;
+    --kill-gap: 4px;
+    --kill-icon: 58px;
+    font-size: var(--type-caption);
+  }
+  #hud #feed .killCombatFeed {
+    gap: var(--ui-space-xs);
+    padding: 0 var(--ui-space-xs);
+  }
+  #hud #feed .killName {
+    max-width: 90px;
+  }
+  #hud #feed .killHeadEquipmentStrip svg {
+    width: 22px;
+    height: 15px;
+  }
+}
+
+#damageNumbers {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  overflow: hidden;
+}
+
+.damageNumber {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: clamp(var(--type-compact), 1.2vw, var(--type-subheading));
+  font-weight: var(--weight-semibold);
+  line-height: 1;
+  font-style: normal;
+  color: #fff2ca;
+  text-shadow: 0 1px 2px #000;
+  white-space: nowrap;
+}
+
+.damageNumber.headBattleResults {
+  color: #ffcc77;
+  font-size: clamp(var(--type-caption), 1.35vw, var(--type-section));
+}
+
+
+
+#hud #hitMarker {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 112px;
+  height: 112px;
+  transform: translate(-50%, -50%);
+  overflow: visible;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0;
+  color: #fff;
+}
+
+#hud #hitMarker[hidden] {
+  display: none !important;
+}
+
+#hud #hitMarker:not([hidden]) {
+  display: block !important;
+  visibility: visible;
+}
+
+#hud #hitMarker svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+#hud #hitMarker path {
+  fill: none;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+
+#hud #hitMarker .hitMarkerOutline {
+  stroke: #10171c;
+  stroke-width: 5.6;
+}
+
+#hud #hitMarker .hitMarkerLines {
+  stroke: currentColor;
+  stroke-width: 3.2;
+}
+
+#hud #hitMarker[data-kind='head'] {
+  color: #ffb32b;
+}
+
+#hud #hitMarker[data-kind='kill'] {
+  color: #ff5148;
+}
+
+#battleRedeployHint {
+  position: absolute;
+  bottom: calc(var(--telemetry-base) + 47px);
+  right: var(--hud-edge);
+  left: auto;
+  transform: none;
+  padding: var(--ui-space-sm) var(--ui-space-10);
+  background: rgba(var(--ui-surface-input-rgb), 0.851);
+  border: 1px solid var(--ui-line-strong);
+  border-radius: var(--ui-radius);
+  color: #fff;
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+  pointer-events: none;
+  text-shadow: 0 1px 2px #000;
+}
+#battleRedeployHint[hidden] {
+  display: none !important;
+}
+
+.matchLevelBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-width: 24px;
+  padding: var(--ui-space-2) var(--ui-space-xs);
+  box-sizing: border-box;
+  background: var(--ui-surface-raised);
+  border: 1px solid var(--ui-line-strong);
+  border-radius: var(--ui-radius);
+  font-size: var(--type-compact);
+  line-height: 1.05;
+  font-weight: var(--weight-bold);
+  color: var(--ui-text);
+  font-variant-numeric: tabular-nums;
+  text-shadow: none;
+  vertical-align: middle;
+}
+
+.resultPlayerName {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.matchChatIdentity {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ui-space-xs);
+  vertical-align: middle;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+
+.matchChatIdentity .playerAvatar {
+  width: 16px;
+  height: 16px;
+  font-size: var(--type-micro);
+  flex: none;
+}
+
+.matchChatIdentity .matchLevelBadge {
+  min-width: 19px;
+  font-size: var(--type-micro);
+  padding: var(--ui-space-2) var(--ui-space-xs);
+}
+
+.matchChatTeam {
+  font-weight: var(--weight-bold);
+}
+
+#battleRedeployHint {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-10);
+}
+
+#battleRedeployHint kbd {
+  display: grid;
+  place-items: center;
+  min-width: 27px;
+  height: 27px;
+  background: var(--ui-surface-raised);
+  border: 1px solid var(--ui-line-strong);
+  color: #fff;
+  font-size: var(--type-card);
+  font-weight: var(--weight-bold);
+  line-height: normal;
+  font-style: normal;
+}
+
+#battleRedeployHint .gameVectorIcon {
+  width: 28px;
+  height: 28px;
+  color: #fff;
+}
+
+.teamChangeFeed {
+  gap: var(--ui-space-6);
+  flex-wrap: wrap;
+}
+.matchChatIdentity .matchChatLevel {
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--weight-semibold);
+  color: inherit;
+  white-space: nowrap;
+}
+
+#hud #battlePerformancePanel {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ui-space-xs);
+  pointer-events: none;
+  z-index: 8;
+}
+#hud #battlePerformancePanel :is(#fpsCombatFeedback, #networkQualityIndicator, #netHud) {
+  position: static !important;
+  inset: auto !important;
+  max-width: none !important;
+  font-size: var(--type-compact) !important;
+  font-weight: var(--weight-medium) !important;
+  line-height: 1.25 !important;
+  font-style: normal !important;
+  letter-spacing: 0 !important;
+  white-space: nowrap;
+  background: rgba(var(--ui-surface-deep-rgb), 0.6902) !important;
+  padding: var(--ui-space-xs) var(--ui-space-6) !important;
+  border: 0 !important;
+}
+#hud #battlePerformancePanel :is(#fpsCombatFeedback, #networkQualityIndicator, #netHud)[hidden] {
+  display: none !important;
+}
+#hud[data-minimap='off'] #battlePerformancePanel {
+  left: 16px !important;
+  top: 16px !important;
+}
+@media (max-width: 700px) {
+  #hud #battlePerformancePanel :is(#fpsCombatFeedback, #networkQualityIndicator, #netHud) {
+    font-size: var(--type-micro) !important;
+  }
+}
+
+.allyClassAbilities.allyMarkerOccluded {
+  opacity: 0.85;
+}
+.allyClassAbilities.allyMarkerScreenEdge {
+  opacity: 0.8;
+}
+
+
+#menu.menuHiddenDuringStartup {
+  visibility: hidden;
+}
+.fatalEventDetails {
+  white-space: pre-wrap;
+  max-height: 30vh;
+  overflow: auto;
+}
+.battleScoreObjective {
+  --team: #d8ed68;
+}
+.infectionScoreGroup {
+  --team: #f58d76;
+}
+.infectionScoreHumans {
+  --team: #88c4ff;
+}
+.infectionScoreZombies {
+  --team: #b6d77e;
+}
+
+#hud #battleNoticeStack {
+  position: absolute;
+  left: var(--notice-left, var(--hud-edge, 18px));
+  top: var(--notice-top, var(--hud-edge, 18px));
+  width: var(--notice-width, var(--hud-wing, 240px));
+  max-width: 36vw;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+  z-index: 8;
+  pointer-events: none;
+}
+
+#hud #battleNoticeStack > #abilityHud {
+  position: static !important;
+  inset: auto !important;
+  transform: none !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0;
+  order: 0;
+}
+
+#hud #battleNoticeStack > :is(#notice, .lootPickupPrompt, .sprayStatusNotice) {
+  position: static;
+  inset: auto;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 8px 11px;
+  border: 0;
+  border-left: 3px solid var(--notice-color, var(--ui-orange-edge));
+  border-radius: var(--ui-radius);
+  background: rgba(var(--ui-surface-deep-rgb), 0.9098);
+  color: var(--ui-text);
+  font-size: var(--type-label);
+  font-weight: var(--weight-semibold);
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-align: left;
+  white-space: pre-line;
+  overflow-wrap: normal;
+  text-shadow: 0 1px 2px #0009;
+}
+
+#hud #battleNoticeStack > .sprayStatusNotice {
+  order: 1;
+}
+#hud #battleNoticeStack > #notice {
+  order: 2;
+}
+#hud #battleNoticeStack > .lootPickupPrompt {
+  --notice-color: #69b5ef;
+  order: 3;
+}
+
+#hud #battleNoticeStack > :is(#notice, .lootPickupPrompt, .sprayStatusNotice):empty,
+#hud.spectating #battleNoticeStack {
+  display: none !important;
+}
+
+@media (max-width: 760px), (max-height: 600px) {
+  #hud #battleNoticeStack > :is(#notice, .lootPickupPrompt, .sprayStatusNotice) {
+    padding: 6px 8px;
+    font-size: var(--type-caption);
+  }
+}
+
+#hud #battleNoticeStack > #notice {
+  display: grid;
+  gap: 5px;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+#hud #battleNoticeStack .battleNoticeRow {
+  border-radius: var(--ui-radius);
+  padding: 8px 11px;
+  background: rgba(var(--ui-surface-deep-rgb), 0.9098);
+  color: var(--ui-text);
+  border-left: 3px solid var(--ui-orange-edge);
+  text-align: left;
+  font-size: var(--type-label);
+  font-weight: var(--weight-semibold);
+  line-height: 1.35;
+  overflow-wrap: normal;
+}
+
+#hud #netHud {
+  display: none !important;
+}
+
+#ghost .buildFace {
+  fill: rgba(255, 255, 255, 0.13);
+  stroke: #ffffff;
+  stroke-width: 1.8px;
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+}
+

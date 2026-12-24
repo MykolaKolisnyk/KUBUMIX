@@ -1,0 +1,151 @@
+/* Єдиний екран інформації для всіх п’яти ігрових режимів. */
+#hud #modeIntro:is([data-mode="0"], [data-mode="1"], [data-mode="2"], [data-mode="3"], [data-mode="5"]) {
+  position: absolute;
+  z-index: 22;
+  top: clamp(52px, 8vh, 82px);
+  left: 50%;
+
+  width: min(460px, calc(100vw - 36px));
+  min-height: 82px;
+
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+
+  align-items: stretch;
+  background: rgba(var(--ui-surface-deep-rgb), 0.88);
+  color: #fff;
+
+  clip-path: polygon(0 0, 100% 0, calc(100% - 19px) 100%, 19px 100%);
+
+  transform: translateX(-50%);
+  pointer-events: none;
+  letter-spacing: normal;
+  text-shadow: none;
+}
+
+#hud #modeIntro:is([data-mode="0"], [data-mode="1"], [data-mode="2"], [data-mode="3"], [data-mode="5"])[hidden] {
+  display: none !important;
+}
+
+#hud #modeIntro:is([data-mode="0"], [data-mode="1"], [data-mode="2"], [data-mode="3"], [data-mode="5"]) .modeIntroIcon {
+  display: grid;
+  place-items: center;
+  padding: var(--ui-space-10) var(--ui-space-sm) var(--ui-space-10) var(--ui-space-lg);
+
+  background: var(--mode-intro-team, rgba(0, 0, 0, 0.4));
+
+  clip-path: polygon(0 0, calc(100% - 19px) 0, 100% 100%, 0 100%);
+}
+
+#hud #modeIntro:is([data-mode="0"], [data-mode="1"], [data-mode="2"], [data-mode="3"], [data-mode="5"]) .modeIntroIcon svg {
+  display: block;
+  width: 39px;
+  height: 39px;
+  color: #fff;
+}
+
+#hud #modeIntro:is([data-mode="0"], [data-mode="1"], [data-mode="2"], [data-mode="3"], [data-mode="5"]) .modeIntroContent {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--ui-space-xs);
+  padding: var(--ui-space-md) var(--ui-space-28) var(--ui-space-14) var(--ui-space-md);
+  min-width: 0;
+}
+
+#hud #modeIntro:is([data-mode="0"], [data-mode="1"], [data-mode="2"], [data-mode="3"], [data-mode="5"]) .modeIntroTitle {
+  font-size: clamp(var(--type-section), 2vw, var(--type-title));
+  font-weight: var(--weight-heavy);
+  line-height: 1.14;
+  color: #fff;
+  letter-spacing: 0;
+}
+
+#hud #modeIntro:is([data-mode="0"], [data-mode="1"], [data-mode="2"], [data-mode="3"], [data-mode="5"]) .modeIntroDescription {
+  font-size: var(--type-label);
+  line-height: 1.35;
+  font-weight: var(--weight-medium);
+  color: var(--ui-text-secondary);
+  white-space: normal;
+}
+
+#hud #modeIntro:is([data-mode="0"], [data-mode="1"], [data-mode="2"], [data-mode="3"], [data-mode="5"]) .modeIntroTimer {
+  position: absolute;
+  left: 19px;
+  right: 19px;
+  bottom: 0;
+  height: 3px;
+  background: #ffffff1a;
+  overflow: hidden;
+}
+
+#hud #modeIntro:is([data-mode="0"], [data-mode="1"], [data-mode="2"], [data-mode="3"], [data-mode="5"]) .modeIntroTimer i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+#hud #modeIntro:is([data-mode="0"], [data-mode="1"], [data-mode="2"], [data-mode="3"], [data-mode="5"]).modeIntroActive {
+  animation: modeIntroVisibility var(--mode-intro-duration, 5000ms) linear both;
+}
+
+#hud #modeIntro:is([data-mode="0"], [data-mode="1"], [data-mode="2"], [data-mode="3"], [data-mode="5"]).modeIntroActive .modeIntroTimer i {
+  animation: modeIntroCountdown var(--mode-intro-duration, 5000ms) linear both;
+}
+
+@keyframes modeIntroCountdown {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes modeIntroVisibility {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -8px);
+  }
+  4%,
+  92% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -4px);
+  }
+}
+
+@media (max-width: 600px) {
+  #hud #modeIntro:is([data-mode="0"], [data-mode="1"], [data-mode="2"], [data-mode="3"], [data-mode="5"]) {
+    width: min(390px, calc(100vw - 24px));
+    grid-template-columns: 66px minmax(0, 1fr);
+    min-height: 72px;
+    top: 48px;
+  }
+  #hud #modeIntro:is([data-mode="0"], [data-mode="1"], [data-mode="2"], [data-mode="3"], [data-mode="5"]) .modeIntroIcon svg {
+    width: 31px;
+    height: 31px;
+  }
+  #hud #modeIntro:is([data-mode="0"], [data-mode="1"], [data-mode="2"], [data-mode="3"], [data-mode="5"]) .modeIntroContent {
+    padding: var(--ui-space-10) var(--ui-space-20) var(--ui-space-md) var(--ui-space-sm);
+  }
+  #hud #modeIntro:is([data-mode="0"], [data-mode="1"], [data-mode="2"], [data-mode="3"], [data-mode="5"]) .modeIntroDescription {
+    font-size: var(--type-caption);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #hud #modeIntro:is([data-mode="0"], [data-mode="1"], [data-mode="2"], [data-mode="3"], [data-mode="5"]).modeIntroActive {
+    animation: none;
+  }
+  #hud #modeIntro:is([data-mode="0"], [data-mode="1"], [data-mode="2"], [data-mode="3"], [data-mode="5"]).modeIntroActive .modeIntroTimer i {
+    animation-timing-function: steps(5, end);
+  }
+}

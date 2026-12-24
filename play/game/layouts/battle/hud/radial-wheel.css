@@ -1,0 +1,153 @@
+/* Спільне бойове колесо спреїв і блоків та повідомлення спрею. */
+.radialSelectionWheel {
+  position: fixed;
+  z-index: 190;
+  pointer-events: none;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(42vh, 380px, 78vw);
+  aspect-ratio: 1;
+  border: 2px solid var(--ui-line-strong);
+  border-radius: 50%;
+  --spray-sector-active: #91632fe8;
+  background: var(
+    --wheel-background,
+    conic-gradient(
+      from -45deg,
+      var(--spray-sector-up, rgba(var(--ui-surface-input-rgb), 0.9098)) 0 25%,
+      var(--spray-sector-right, rgba(var(--ui-surface-card-rgb), 0.9098)) 25% 50%,
+      var(--spray-sector-down, rgba(var(--ui-surface-input-rgb), 0.9098)) 50% 75%,
+      var(--spray-sector-left, rgba(var(--ui-surface-card-rgb), 0.9098)) 75% 100%
+    )
+  );
+  box-shadow: 0 0 32px #0009;
+  color: var(--ui-text);
+}
+
+.radialSelectionWheel[data-active='0'] {
+  --spray-sector-up: var(--spray-sector-active);
+}
+.radialSelectionWheel[data-active='1'] {
+  --spray-sector-right: var(--spray-sector-active);
+}
+.radialSelectionWheel[data-active='2'] {
+  --spray-sector-down: var(--spray-sector-active);
+}
+.radialSelectionWheel[data-active='3'] {
+  --spray-sector-left: var(--spray-sector-active);
+}
+.radialSelectionWheel:not(.supplySelectionWheel)::before,
+.radialSelectionWheel:not(.supplySelectionWheel)::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 100%;
+  height: 1px;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: #63788b;
+}
+.radialSelectionWheel:not(.supplySelectionWheel)::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+.radialWheelChoice {
+  position: absolute;
+  left: var(--wheel-x);
+  top: var(--wheel-y);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: var(--ui-space-xs);
+  width: 29%;
+  height: 29%;
+  transform: translate(-50%, -50%);
+  font-size: var(--type-caption);
+}
+.radialWheelChoice[data-slot='0'] {
+  left: 50%;
+  top: 19%;
+}
+.radialWheelChoice[data-slot='1'] {
+  left: 81%;
+  top: 50%;
+}
+.radialWheelChoice[data-slot='2'] {
+  left: 50%;
+  top: 81%;
+}
+.radialWheelChoice[data-slot='3'] {
+  left: 19%;
+  top: 50%;
+}
+.radialWheelChoice span {
+  max-width: 100%;
+  text-align: center;
+  line-height: 1.15;
+  overflow-wrap: normal;
+}
+.radialWheelChoice.active {
+  color: var(--ui-orange-text);
+}
+.radialWheelChoice img {
+  width: 68%;
+  height: 68%;
+  object-fit: contain;
+}
+.radialWheelChoice strong {
+  font-size: var(--type-display-lg);
+  color: var(--ui-text-muted);
+}
+.radialWheelCenter {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 26%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--ui-line-strong);
+  background: var(--ui-surface-deep);
+  border-radius: 50%;
+  font-size: var(--type-title);
+  font-weight: var(--weight-heavy);
+}
+
+.sprayStatusNotice {
+  position: absolute;
+  z-index: 9;
+  left: 16px;
+  top: 16px;
+  width: 240px;
+  max-width: 80vw;
+  pointer-events: none;
+  padding: var(--ui-space-sm) var(--ui-space-10);
+  border-left: 3px solid var(--ui-orange-edge);
+  background: rgba(var(--ui-surface-deep-rgb), 0.8667);
+  color: #f5e7cf;
+  font-size: var(--type-caption);
+  font-weight: var(--weight-semibold);
+  font-style: normal;
+  line-height: 1.35;
+  overflow-wrap: normal;
+}
+.radialSelectionWheel[hidden],
+.sprayStatusNotice[hidden] {
+  display: none !important;
+}
+
+body:has(#hud[hidden]) :is(.radialSelectionWheel, .sprayStatusNotice) {
+  display: none;
+}
+
+.radialSelectionWheel[data-locked='true'] .radialWheelChoice {
+  opacity: 0.48;
+}
+.radialSelectionWheel[data-locked='true'] .radialWheelCenter {
+  color: #ffca87;
+  font-variant-numeric: tabular-nums;
+}
