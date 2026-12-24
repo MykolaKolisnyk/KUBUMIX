@@ -2,7 +2,7 @@
 (() => {
   const controls=new Map();
   let opened=null,serial=0,frame=0;
-  const SELECTORS='#siteLanguage,#documentLanguage,#birthYear,#supportTopic';
+  const SELECTORS='#siteLanguage,#documentLanguage,#birthDay,#birthMonth,#birthYear,#supportTopic';
   const languageControl=select=>select.id==='siteLanguage'||select.id==='documentLanguage';
   function paintLanguageFlag(container,code){
     if(typeof window.createGameLanguageFlag!=='function'||container.dataset.flag===code)return;

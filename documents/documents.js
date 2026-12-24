@@ -120,7 +120,7 @@
   setLocale(locale);
   (async()=>{
     try{
-      const response=await fetch('../assets/documents.json?v=20261224-4');
+      const response=await fetch('../assets/documents.json?v=20261224-14');
       if(!response.ok)throw Error('documents');pack=await response.json();
       for(const code of Object.keys(LANGUAGES)){
         if(!Array.isArray(pack[code])||!documentIds.every(id=>pack[code].some(d=>d.id===id)))throw Error('documents locale');

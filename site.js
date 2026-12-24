@@ -38,14 +38,22 @@
   let token='', profile=null, mode='login', playAfterAuth=false, loading=false, recoveryToken='';
   try {const cached=sessionStorage.getItem(SESSION_KEY);if(TOKEN.test(cached||''))token=cached}catch{}
   const storeSession=(value)=>{token=TOKEN.test(value||'')?value:'';try{if(token)sessionStorage.setItem(SESSION_KEY,token);else sessionStorage.removeItem(SESSION_KEY)}catch{}};
-  const yearSelect=$('birthYear');
-  for(let y=nowYear;y>=1900;y--){const opt=document.createElement('option');opt.className='select-option option-birth-year';opt.value=String(y);opt.textContent=String(y);yearSelect.append(opt)}
-  const checkedAge=()=>{const y=Number(yearSelect.value), age=nowYear-y;return Number.isInteger(y)&&y>=1900&&y<=nowYear&&(age>MIN_AGE||(age===MIN_AGE&&$('ageConfirm').checked))};
-  yearSelect.addEventListener('change',()=>{const selected=Number(yearSelect.value);$('ageConfirmRow').hidden=selected!==nowYear-MIN_AGE;$('ageConfirm').checked=false;const underage=!!yearSelect.value&&nowYear-selected<MIN_AGE;$('authSubmit').disabled=underage||loading;message(underage?'underage':'',underage)});
+  const yearSelect=$('birthYear'),monthSelect=$('birthMonth'),daySelect=$('birthDay');
+  const birthSelects=[daySelect,monthSelect,yearSelect];
+  function addBirthOption(select,value,caption){const opt=document.createElement('option');opt.className='select-option option-birth-date';opt.value=String(value);opt.textContent=caption;select.append(opt)}
+  for(let y=nowYear;y>=1900;y--)addBirthOption(yearSelect,y,String(y));
+  for(let m=1;m<=12;m++)addBirthOption(monthSelect,m,String(m).padStart(2,'0'));
+  function updateBirthDays(){const year=Number(yearSelect.value),month=Number(monthSelect.value),prev=daySelect.value;const count=month?new Date(Date.UTC(year||2000,month,0)).getUTCDate():31;
+    while(daySelect.options.length>1)daySelect.remove(1);for(let d=1;d<=count;d++)addBirthOption(daySelect,d,String(d).padStart(2,'0'));daySelect.value=Number(prev)<=count?prev:''}
+  updateBirthDays();
+  function birthDate(){const y=Number(yearSelect.value),m=Number(monthSelect.value),d=Number(daySelect.value);if(!y||!m||!d)return '';const date=new Date(Date.UTC(y,m-1,d));return date.getUTCFullYear()===y&&date.getUTCMonth()===m-1&&date.getUTCDate()===d?date.toISOString().slice(0,10):''}
+  function checkedAge(){const date=birthDate();if(!date)return false;const now=new Date(),limit=new Date(Date.UTC(now.getUTCFullYear()-MIN_AGE,now.getUTCMonth(),now.getUTCDate()));return date<=limit.toISOString().slice(0,10)}
+  function birthAgeInvalid(){return !!birthDate()&&!checkedAge()}
+  for(const select of birthSelects)select.addEventListener('change',()=>{if(select!==daySelect)updateBirthDays();const underage=birthAgeInvalid();$('authSubmit').disabled=underage||loading;message(underage?'underage':'',underage)});
   let authNotice={key:'',error:false};
   function renderAuthNotice(){$('authMessage').textContent=authNotice.key?t(authNotice.key):'';$('authMessage').classList.toggle('error',authNotice.error)}
   const message=(key,error=false)=>{authNotice={key,error};renderAuthNotice()};
-  const errorKey=(code)=>({invalid_credentials:'invalidCredentials',invalid_email:'invalidEmail',email_not_confirmed:'emailNotConfirmed',account_exists:'accountExists',underage:'underage',weak_password:'weakPassword',rate_limited:'rateLimited',blocked:'blocked',unavailable:'authUnavailable'}[code]||'actionFailed');
+  const errorKey=(code)=>({invalid_birth_date:'invalidBirthDate',invalid_credentials:'invalidCredentials',invalid_email:'invalidEmail',email_not_confirmed:'emailNotConfirmed',account_exists:'accountExists',underage:'underage',weak_password:'weakPassword',rate_limited:'rateLimited',blocked:'blocked',unavailable:'authUnavailable'}[code]||'actionFailed');
   async function request(path,body={},auth='',root=API){
     const headers={'Content-Type':'application/json'};if(auth)headers.Authorization='Bearer '+auth;
     let res,data;
@@ -68,12 +76,12 @@
     $('authTabs').hidden=reset||recover; $('passwordRow').hidden=recover; $('password').required=!recover; $('backToLogin').hidden=!recover;
     $('loginTab').classList.toggle('active',!reg&&!reset&&!recover);$('registerTab').classList.toggle('active',reg);
     $('loginTab').setAttribute('aria-pressed',String(!reg&&!reset));$('registerTab').setAttribute('aria-pressed',String(reg));
-    $('emailRow').hidden=reset;$('email').required=!reset;$('registerFields').hidden=!(reg||reset);$('birthYearRow').hidden=reset;$('termsRow').hidden=!reg;$('ageConfirmRow').hidden=reset||Number(yearSelect.value)!==nowYear-MIN_AGE;$('forgotPassword').hidden=reg||reset||recover;
+    $('emailRow').hidden=reset;$('email').required=!reset;$('registerFields').hidden=!(reg||reset);$('birthDateRow').hidden=!reg;$('termsRow').hidden=!reg;$('forgotPassword').hidden=reg||reset||recover;
     $('password').autocomplete=(reg||reset)?'new-password':'current-password';
     $('password').minLength=(reg||reset)?12:1;
-    $('repeatPassword').required=reg||reset;yearSelect.required=reg;$('termsAccepted').required=reg;
-    $('authSubmit').disabled=loading||(reg&&!!yearSelect.value&&nowYear-Number(yearSelect.value)<MIN_AGE);
-    $('repeatPassword').value='';$('password').value='';$('ageConfirm').checked=false;$('termsAccepted').checked=false;
+    $('repeatPassword').required=reg||reset;birthSelects.forEach(select=>select.required=reg);$('termsAccepted').required=reg;
+    $('authSubmit').disabled=loading||(reg&&birthAgeInvalid());
+    $('repeatPassword').value='';$('password').value='';$('termsAccepted').checked=false;
     document.querySelectorAll('[data-password]').forEach(b=>{const input=$(b.dataset.password);input.type='password';b.classList.remove('revealed');b.setAttribute('aria-pressed','false');b.setAttribute('aria-label',t('showPassword'))});
     $('authForm').querySelectorAll('input,select').forEach(el=>el.setCustomValidity(''));renderModeLabels();message('');
   }
@@ -151,7 +159,7 @@
     if(reg||reset){
       if(pass.length<12){message('weakPassword',true);return}
       if(pass!==$('repeatPassword').value){message('passwordMismatch',true);return}
-      if(reg&&!checkedAge()){message('underage',true);return}
+      if(reg&&!birthDate()){message('invalidBirthDate',true);return}if(reg&&!checkedAge()){message('underage',true);return}
       if(reg&&!$('termsAccepted').checked){message('termsRequired',true);return}
     }
     loading=true;$('authSubmit').disabled=true;message(recover?'recoverSending':reset?'resetting':reg?'creatingAccount':'checkingAccount');
@@ -161,13 +169,13 @@
         if(!recoveryToken){message('recoveryInvalid',true);return}
         await request('/api/site/reset-password',{accessToken:recoveryToken,password:pass});recoveryToken='';signedOut();setMode('login');message('passwordChanged');return;
       }
-      const value=await request(reg?'/api/site/register':'/api/site/login',reg?{email,password:pass,birthYear:Number(yearSelect.value),ageConfirmed:checkedAge(),termsAccepted:$('termsAccepted').checked}:{email,password:pass});
+      const value=await request(reg?'/api/site/register':'/api/site/login',reg?{email,password:pass,birthDate:birthDate(),termsAccepted:$('termsAccepted').checked}:{email,password:pass});
       if(value.pendingConfirmation){setMode('login');message('pendingConfirmation');return}
       if(!TOKEN.test(value.token||'')||!value.profile)throw new Error('unavailable');
       storeSession(value.token);if(!paintSession(value)){signedOut();throw new Error('unavailable')}
       $('authDialog').close();if(playAfterAuth)await play();else $('profile').scrollIntoView({behavior:'smooth'});
     }catch(e){message(errorKey(e.code||e.message),true)}
-    finally{loading=false;$('authSubmit').disabled=mode==='register'&&!!yearSelect.value&&nowYear-Number(yearSelect.value)<MIN_AGE;$('password').value='';$('repeatPassword').value=''}
+    finally{loading=false;$('authSubmit').disabled=mode==='register'&&birthAgeInvalid();$('password').value='';$('repeatPassword').value=''}
   });
   $('forgotPassword').addEventListener('click',()=>{if(!loading){setMode('recover');$('email').focus({preventScroll:true})}});
   $('backToLogin').addEventListener('click',()=>{if(!loading){setMode('login');$('email').focus({preventScroll:true})}});
