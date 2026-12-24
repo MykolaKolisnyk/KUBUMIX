@@ -59,11 +59,56 @@
   function birthDate(){const y=Number(yearSelect.value),m=Number(monthSelect.value),d=Number(daySelect.value);if(!y||!m||!d)return '';const date=new Date(Date.UTC(y,m-1,d));return date.getUTCFullYear()===y&&date.getUTCMonth()===m-1&&date.getUTCDate()===d?date.toISOString().slice(0,10):''}
   function checkedAge(){const date=birthDate();if(!date)return false;const now=new Date(),limit=new Date(Date.UTC(now.getUTCFullYear()-MIN_AGE,now.getUTCMonth(),now.getUTCDate()));return date<=limit.toISOString().slice(0,10)}
   function birthAgeInvalid(){return !!birthDate()&&!checkedAge()}
-  for(const select of birthSelects)select.addEventListener('change',()=>{if(select!==daySelect)updateBirthDays();const underage=birthAgeInvalid();$('authSubmit').disabled=underage||loading;message(underage?'underage':'',underage)});
-  let authNotice={key:'',error:false};
-  function renderAuthNotice(){$('authMessage').textContent=authNotice.key?t(authNotice.key):'';$('authMessage').classList.toggle('error',authNotice.error)}
-  const message=(key,error=false)=>{authNotice={key,error};renderAuthNotice()};
-  const errorKey=(code)=>({invalid_birth_date:'invalidBirthDate',invalid_credentials:'invalidCredentials',invalid_email:'invalidEmail',email_not_confirmed:'emailNotConfirmed',account_exists:'accountExists',underage:'underage',weak_password:'weakPassword',rate_limited:'rateLimited',blocked:'blocked',unavailable:'authUnavailable'}[code]||'actionFailed');
+  let lastUnderage=false;
+  for(const select of birthSelects)select.addEventListener('change',()=>{
+    if(select!==daySelect)updateBirthDays();
+    const underage=birthAgeInvalid();
+    $('authSubmit').disabled=underage||loading;
+    if(underage&&!lastUnderage&&mode==='register')message('underage',true,'birthYear');
+    lastUnderage=underage;
+  });
+  const authFeedbackDialog=$('authFeedbackDialog');
+  let authNotice={kind:'idle',key:'',focusId:''};
+  const authInfoTitle={pendingConfirmation:'authCheckEmailTitle',recoverySent:'authCheckEmailTitle',emailConfirmed:'authEmailConfirmedTitle',passwordChanged:'authPasswordChangedTitle'};
+  function renderAuthNotice(){
+    const waiting=authNotice.kind==='loading';
+    authFeedbackDialog.dataset.kind=authNotice.kind;
+    $('authFeedbackLoader').hidden=!waiting;
+    $('authFeedbackNotice').hidden=waiting||authNotice.kind==='idle';
+    if(waiting){
+      authFeedbackDialog.removeAttribute('aria-labelledby');authFeedbackDialog.removeAttribute('aria-describedby');
+      authFeedbackDialog.setAttribute('aria-label',t(authNotice.key));$('authFeedbackLoader').setAttribute('aria-label',t(authNotice.key));
+    }else{
+      authFeedbackDialog.removeAttribute('aria-label');authFeedbackDialog.setAttribute('aria-labelledby','authFeedbackTitle');authFeedbackDialog.setAttribute('aria-describedby','authFeedbackDescription');
+      $('authFeedbackTitle').textContent=authNotice.kind==='error'?t('authErrorTitle'):t(authInfoTitle[authNotice.key]||'authCheckEmailTitle');
+      $('authFeedbackDescription').textContent=authNotice.key?t(authNotice.key):'';
+    }
+  }
+  function showAuthFeedback(kind,key,focusId=''){
+    authNotice={kind,key,focusId};renderAuthNotice();
+    if(!authFeedbackDialog.open)authFeedbackDialog.showModal();
+    (kind==='loading'?$('authFeedbackLoader'):$('authFeedbackOkay')).focus({preventScroll:true});
+  }
+  const message=(key,error=false,focusId='')=>{if(key)showAuthFeedback(error?'error':'notice',key,focusId)};
+  function closeAuthFeedback(restoreFocus=true){
+    if(!authFeedbackDialog.open)return;
+    const focusId=authNotice.focusId;
+    // Keep the current appearance while the native dialog's close animation finishes.
+    authNotice={kind:'idle',key:'',focusId:''};
+    authFeedbackDialog.close();
+    if(restoreFocus&&$('authDialog').open)requestAnimationFrame(()=>{
+      if(authFeedbackDialog.open||!$('authDialog').open)return;
+      const field=focusId?$(focusId):$('authSubmit');
+      const control=field?.tagName==='SELECT'?field.closest('.select-control')?.querySelector('.button-select-trigger')||field:field;
+      if(control&&!control.disabled)control.focus();
+      else $('authTitle').focus?.({preventScroll:true});
+    });
+  }
+  function dismissAuthFeedback(){if(authNotice.kind!=='loading'&&!loading)closeAuthFeedback()}
+  $('authFeedbackOkay').addEventListener('click',dismissAuthFeedback);
+  $('closeAuthFeedback').addEventListener('click',dismissAuthFeedback);
+  authFeedbackDialog.addEventListener('cancel',event=>{event.preventDefault();dismissAuthFeedback()});
+  const errorKey=(code)=>({invalid_birth_date:'invalidBirthDate',invalid_credentials:'invalidCredentials',invalid_email:'invalidEmail',email_not_confirmed:'emailNotConfirmed',account_exists:'accountExists',underage:'underage',weak_password:'weakPassword',terms_required:'termsRequired',rate_limited:'rateLimited',blocked:'blocked',unavailable:'authUnavailable'}[code]||'actionFailed');
   async function request(path,body={},auth='',root=API){
     const headers={'Content-Type':'application/json'};if(auth)headers.Authorization='Bearer '+auth;
     let res,data;
@@ -96,7 +141,7 @@
     $('authSubmit').disabled=loading||(reg&&birthAgeInvalid());
     $('repeatPassword').value='';$('password').value='';$('termsAccepted').checked=false;
     document.querySelectorAll('[data-password]').forEach(b=>{const input=$(b.dataset.password);input.type='password';b.classList.remove('revealed');b.setAttribute('aria-pressed','false');b.setAttribute('aria-label',t('showPassword'))});
-    $('authForm').querySelectorAll('input,select').forEach(el=>el.setCustomValidity(''));renderModeLabels();message('');$('authPanelContent').scrollTop=0;
+    $('authForm').querySelectorAll('input,select').forEach(el=>el.setCustomValidity(''));renderModeLabels();$('authPanelContent').scrollTop=0;
   }
   function openAuth(next='login',forPlay=false){
     playAfterAuth=forPlay;setMode(next);
@@ -105,9 +150,11 @@
   }
   document.querySelectorAll('[data-auth]').forEach(b=>b.addEventListener('click',()=>openAuth(b.dataset.auth)));
   $('loginTab').addEventListener('click',()=>setMode('login'));$('registerTab').addEventListener('click',()=>setMode('register'));
-  $('closeAuth').addEventListener('click',()=>$('authDialog').close());$('authDialog').addEventListener('close',()=>{$('password').value='';$('repeatPassword').value='';message('')});
+  $('closeAuth').addEventListener('click',()=>{if(!loading)$('authDialog').close()});
+  $('authDialog').addEventListener('cancel',event=>{if(loading)event.preventDefault()});
+  $('authDialog').addEventListener('close',()=>{$('password').value='';$('repeatPassword').value=''});
   document.querySelectorAll('[data-password]').forEach(b=>b.addEventListener('click',()=>{const input=$(b.dataset.password),show=input.type==='password';input.type=show?'text':'password';b.classList.toggle('revealed',show);b.setAttribute('aria-pressed',String(show));b.setAttribute('aria-label',t(show?'hidePassword':'showPassword'))}));
-  for(const form of [$('authForm'),$('supportForm')]){
+  for(const form of [$('supportForm')]){
     form.addEventListener('invalid',event=>{
       const el=event.target,valid=el.validity;if(!valid)return;
       const key=el.id==='termsAccepted'?'termsRequired':el.id==='supportConsent'?'consentRequired':valid.valueMissing?(el.tagName==='SELECT'?'selectRequired':'fieldRequired'):valid.typeMismatch?'invalidEmail':valid.tooShort?(el.id==='supportMessage'?'shortMessage':'weakPassword'):'checkData';
@@ -166,29 +213,57 @@
     if(loading)return;loading=true;
     try{if(token)await request('/api/signout',{},token)}catch{}finally{signedOut();loading=false;location.hash='home'}
   });
-  $('authForm').addEventListener('submit',async e=>{
-    e.preventDefault();if(loading)return;
-    const email=$('email').value.trim(),pass=$('password').value,reg=mode==='register',reset=mode==='reset',recover=mode==='recover';
-    if(reg||reset){
-      if(pass.length<12){message('weakPassword',true);return}
-      if(pass!==$('repeatPassword').value){message('passwordMismatch',true);return}
-      if(reg&&!birthDate()){message('invalidBirthDate',true);return}if(reg&&!checkedAge()){message('underage',true);return}
-      if(reg&&!$('termsAccepted').checked){message('termsRequired',true);return}
+  function validateAuth(email,pass,reg,reset,recover){
+    if(!reset&&(!email||email.length>254||$('email').validity.typeMismatch))return ['invalidEmail','email'];
+    if(!recover){
+      if(!pass)return ['fieldRequired','password'];
+      if(pass.length>128)return ['checkData','password'];
     }
-    loading=true;$('authSubmit').disabled=true;message(recover?'recoverSending':reset?'resetting':reg?'creatingAccount':'checkingAccount');
+    if(reg||reset){
+      if(pass.length<12)return ['weakPassword','password'];
+      if(pass!==$('repeatPassword').value)return ['passwordMismatch','repeatPassword'];
+      if(reg&&!birthDate()){
+        const missing=birthSelects.find(select=>!select.value);
+        return ['invalidBirthDate',missing?.id||'birthDay'];
+      }
+      if(reg&&!checkedAge())return ['underage','birthYear'];
+      if(reg&&!$('termsAccepted').checked)return ['termsRequired','termsAccepted'];
+    }
+    if(reset&&!recoveryToken)return ['recoveryInvalid','password'];
+    return null;
+  }
+  function authErrorFocus(key){
+    return ({invalidCredentials:'password',invalidEmail:'email',emailNotConfirmed:'email',accountExists:'email',weakPassword:'password',invalidBirthDate:'birthDay',underage:'birthYear',termsRequired:'termsAccepted',passwordMismatch:'repeatPassword'})[key]||'authSubmit';
+  }
+  $('authForm').addEventListener('submit',async e=>{
+    e.preventDefault();if(loading||authFeedbackDialog.open)return;
+    const email=$('email').value.trim(),pass=$('password').value,reg=mode==='register',reset=mode==='reset',recover=mode==='recover';
+    const invalid=validateAuth(email,pass,reg,reset,recover);
+    if(invalid){message(invalid[0],true,invalid[1]);return}
+    loading=true;$('authSubmit').disabled=true;
+    showAuthFeedback('loading',recover?'recoverSending':reset?'resetting':reg?'creatingAccount':'checkingAccount');
     try{
-      if(recover){await request('/api/site/recover',{email});if(mode==='recover')message('recoverySent');return;}
+      if(recover){
+        await request('/api/site/recover',{email});message('recoverySent',false,'email');return;
+      }
       if(reset){
-        if(!recoveryToken){message('recoveryInvalid',true);return}
-        await request('/api/site/reset-password',{accessToken:recoveryToken,password:pass});recoveryToken='';signedOut();setMode('login');message('passwordChanged');return;
+        await request('/api/site/reset-password',{accessToken:recoveryToken,password:pass});
+        recoveryToken='';signedOut();setMode('login');message('passwordChanged',false,'email');return;
       }
       const value=await request(reg?'/api/site/register':'/api/site/login',reg?{email,password:pass,birthDate:birthDate(),termsAccepted:$('termsAccepted').checked}:{email,password:pass});
-      if(value.pendingConfirmation){setMode('login');message('pendingConfirmation');return}
+      // Registration must always await confirmation; a returned session is never accepted here.
+      if(reg&&value?.pendingConfirmation!==true)throw new Error('unavailable');
+      if(value.pendingConfirmation===true){setMode('login');message('pendingConfirmation',false,'email');return}
       if(!TOKEN.test(value.token||'')||!value.profile)throw new Error('unavailable');
       storeSession(value.token);if(!paintSession(value)){signedOut();throw new Error('unavailable')}
-      $('authDialog').close();if(playAfterAuth)await play();else $('profile').scrollIntoView({behavior:'smooth'});
-    }catch(e){message(errorKey(e.code||e.message),true)}
-    finally{loading=false;$('authSubmit').disabled=mode==='register'&&birthAgeInvalid();$('password').value='';$('repeatPassword').value=''}
+      closeAuthFeedback(false);$('authDialog').close();
+      if(playAfterAuth)await play();else $('profile').scrollIntoView({behavior:'smooth'});
+    }catch(e){
+      const key=errorKey(e.code||e.message);message(key,true,authErrorFocus(key));
+    }finally{
+      loading=false;$('authSubmit').disabled=mode==='register'&&birthAgeInvalid();
+      if(authNotice.kind==='loading')closeAuthFeedback();
+    }
   });
   $('forgotPassword').addEventListener('click',()=>{if(!loading){setMode('recover');$('email').focus({preventScroll:true})}});
   $('backToLogin').addEventListener('click',()=>{if(!loading){setMode('login');$('email').focus({preventScroll:true})}});
@@ -268,13 +343,13 @@
   const fragment=new URLSearchParams(location.hash.replace(/^#/,'')), authType=fragment.get('type');
   if(fragment.has('access_token')||fragment.has('error_description')){
     const u=new URL(location.href);u.hash='';history.replaceState(null,'',u.href);
+    if(fragment.has('error_description')){openAuth('login');message('linkInvalid',true,'email');return;}
     if(authType==='recovery'&&fragment.get('access_token')){
       recoveryToken=fragment.get('access_token');openAuth('reset');return;
     }
-    if(authType==='signup'||authType==='email'){
-      openAuth('login');message('emailConfirmed');return;
+    if((authType==='signup'||authType==='email')&&fragment.get('access_token')){
+      openAuth('login');message('emailConfirmed',false,'email');return;
     }
-    if(fragment.has('error_description')){openAuth('login');message('linkInvalid',true);return;}
   }
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const observer=new IntersectionObserver(entries=>{for(const item of entries){if(item.isIntersecting){item.target.classList.add('in-view');observer.unobserve(item.target)}}},{threshold:.12});
