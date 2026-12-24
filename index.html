@@ -18,8 +18,8 @@
 <link rel="icon" href="assets/game-head.webp">
 <link rel="preload" as="image" href="assets/game-background.webp">
 <link rel="preload" as="font" type="font/woff2" href="assets/sciencegothic-variable.woff2" crossorigin>
-<link rel="stylesheet" href="css/styles.css?v=20261224-52">
-<script src="js/device.js?v=20261224-48" defer></script><script src="js/locales.js?v=20261224-52" defer></script><script src="js/session.js?v=20261224-44" defer></script><script src="js/account-header.js?v=20261224-44" defer></script><script src="js/game-modal.js?v=20261224-51" defer></script><script src="js/main.js?v=20261224-48" defer></script>
+<link rel="stylesheet" href="css/styles.css?v=20261224-53">
+<script src="js/device.js?v=20261224-48" defer></script><script src="js/locales.js?v=20261224-53" defer></script><script src="js/session.js?v=20261224-44" defer></script><script src="js/account-header.js?v=20261224-44" defer></script><script src="js/game-modal.js?v=20261224-51" defer></script><script src="js/main.js?v=20261224-48" defer></script>
 <script src="js/flags.js?v=20261224-44" defer></script><script src="js/select.js?v=20261224-44" defer></script><script src="js/navigation.js?v=20261224-47" defer></script></head>
 <body class="site-body">
 <header class="topbar site-header">
@@ -58,24 +58,29 @@
       <div class="feature-card-copy">
         <section class="feature-subsection feature-subsection-teams">
           <div class="feature-subsection-heading"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" class="icon icon-feature-subsection"><path d="M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm8 0a3 3 0 1 0 0-6M2 20v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3m2-7h2a4 4 0 0 1 4 4v3" class="icon-path"></path></svg><h4 data-i18n="teamsLabel" class="text-feature-subsection-title">Teams and modes</h4></div>
-          <p data-i18n="teamsDesc" class="text-feature-description">Join team battles, choose a role, create a clan and play with friends.</p>
+          <p data-i18n="teamsDesc" class="text-feature-description">Five modes with different objectives and maps.</p>
+          <ul class="feature-detail-list"><li><strong data-i18n="aboutBattleName">Battle</strong><span data-i18n="aboutBattleDesc">Four teams battle for the center; reach 500 points to win.</span></li><li><strong data-i18n="aboutCounterName">Counter</strong><span data-i18n="aboutCounterDesc">Two teams compete to reach 250 eliminations.</span></li><li><strong data-i18n="aboutInfectionName">Infection</strong><span data-i18n="aboutInfectionDesc">Survive or infect all opponents.</span></li><li><strong data-i18n="aboutSurvivalName">Survival</strong><span data-i18n="aboutSurvivalDesc">Fight off waves of zombies together.</span></li><li><strong data-i18n="aboutCaptureName">Capture</strong><span data-i18n="aboutCaptureDesc">Four teams capture and hold sectors; reach 500 points.</span></li></ul>
         </section>
         <section class="feature-subsection feature-subsection-build">
           <div class="feature-subsection-heading"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true" class="icon icon-feature-subsection"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5zm0 20V12m9-5-9 5-9-5" class="icon-path"></path></svg><h4 data-i18n="buildLabel" class="text-feature-subsection-title">Building and destruction</h4></div>
-          <p data-i18n="buildDesc" class="text-feature-description">Build cover, destroy blocks and use the voxel world to your advantage during a match.</p>
+          <p data-i18n="buildDesc" class="text-feature-description">Build walls and cover from blocks, destroy fortifications and open new paths. The battlefield changes in real time.</p>
         </section>
       </div>
     </article>
     <article class="feature-card feature-card-classes">
       <header class="feature-card-top"><span class="text-feature-card-number">02</span><h3 data-i18n="featureCategoryClasses" class="text-feature-category">Classes and progression</h3></header>
       <div class="feature-card-copy">
+        <section class="feature-subsection feature-subsection-combat-classes">
+          <div class="feature-subsection-heading"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon icon-feature-subsection"><path d="M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2M8 21h8"></path></svg><h4 data-i18n="classSummaryLabel" class="text-feature-subsection-title">Five combat classes</h4></div>
+          <ul class="feature-detail-list"><li><strong data-i18n="aboutAssaultName">Assault</strong><span data-i18n="aboutAssaultDesc">Restores their own health and armor.</span></li><li><strong data-i18n="aboutReconName">Recon</strong><span data-i18n="aboutReconDesc">Marks enemies for the team.</span></li><li><strong data-i18n="aboutMedicName">Medic</strong><span data-i18n="aboutMedicDesc">Heals themselves or allies.</span></li><li><strong data-i18n="aboutEngineerName">Engineer</strong><span data-i18n="aboutEngineerDesc">Repairs armor and helmets and replenishes blocks.</span></li><li><strong data-i18n="aboutSupportName">Support</strong><span data-i18n="aboutSupportDesc">Resupplies ammunition for themselves and allies.</span></li></ul>
+        </section>
         <section class="feature-subsection feature-subsection-weapons">
           <div class="feature-subsection-heading"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" class="icon icon-feature-subsection"><circle cx="12" cy="12" r="7" class="icon-circle"></circle><path d="M12 2v6m0 8v6M2 12h6m8 0h6" class="icon-path"></path></svg><h4 data-i18n="weaponsLabel" class="text-feature-subsection-title">Weapons and equipment</h4></div>
-          <p data-i18n="weaponsDesc" class="text-feature-description">Choose your class, weapons, equipment and character appearance.</p>
+          <p data-i18n="weaponsDesc" class="text-feature-description">Choose primary and secondary weapons, grenades, special equipment and appearance to suit your class.</p>
         </section>
         <section class="feature-subsection feature-subsection-progression">
           <div class="feature-subsection-heading"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon icon-feature-subsection"><path d="M3 20h18M5 16l5-5 4 4 6-8m-6 0h6v6" class="icon-path"></path></svg><h4 data-i18n="progressionLabel" class="text-feature-subsection-title">Player progression</h4></div>
-          <p data-i18n="progressionDesc" class="text-feature-description">Earn experience, level up, unlock equipment and track your statistics in your KUBUMIX ID profile.</p>
+          <p data-i18n="progressionDesc" class="text-feature-description">Earn experience, level up and unlock equipment. Track statistics and rankings, create a clan or join one.</p>
         </section>
       </div>
     </article>
@@ -84,11 +89,15 @@
       <div class="feature-card-copy">
         <section class="feature-subsection feature-subsection-engine">
           <div class="feature-subsection-heading"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon icon-feature-subsection"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16" class="icon-path"></path></svg><h4 data-i18n="engineLabel" class="text-feature-subsection-title">In-house engine</h4></div>
-          <p data-i18n="engineDesc" class="text-feature-description">KUBUMIX runs on its own game engine, ENGINE, designed for voxel worlds and gameplay directly in the browser.</p>
+          <p data-i18n="engineDesc" class="text-feature-description">ENGINE was built specifically for KUBUMIX: it handles the voxel world, models and map changes during battle.</p>
         </section>
         <section class="feature-subsection feature-subsection-webgpu">
           <div class="feature-subsection-heading"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon icon-feature-subsection"><rect x="4" y="4" width="16" height="16" rx="2" class="icon-rectangle"></rect><path d="M9 9h6v6H9zM9 1v3m6-3v3M9 20v3m6-3v3M1 9h3m-3 6h3m16-6h3m-3 6h3" class="icon-path"></path></svg><h4 data-i18n="webgpuLabel" class="text-feature-subsection-title">WebGPU graphics</h4></div>
-          <p data-i18n="webgpuDesc" class="text-feature-description">WebGPU powers the 3D world, lighting, shadows, materials and visual effects.</p>
+          <p data-i18n="webgpuDesc" class="text-feature-description">WebGPU powers 3D graphics, lighting, shadows, materials and effects. Adjust quality to suit your PC.</p>
+        </section>
+        <section class="feature-subsection feature-subsection-online">
+          <div class="feature-subsection-heading"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon icon-feature-subsection"><path d="M3 3h7v6H3zM14 3h7v6h-7zM8.5 15h7v6h-7zM6.5 9v3H17.5V9M12 12v3"></path></svg><h4 data-i18n="onlinePlayLabel" class="text-feature-subsection-title">Online play and KUBUMIX ID</h4></div>
+          <p data-i18n="onlinePlayDesc" class="text-feature-description">Play on online servers directly in a WebGPU-compatible browser on a PC or laptop. Your progress is saved to your account.</p>
         </section>
       </div>
     </article>
