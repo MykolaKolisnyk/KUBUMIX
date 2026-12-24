@@ -1,0 +1,69 @@
+'use strict';
+// Єдиний компактний акаунт у шапці сайту та документів.
+(() => {
+  const validImage=value=>typeof value==='string'&&value.length<=160000&&/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(value);
+  const clanEmblems=new Set(['wolf','eagle','bear','fox','skull','lightning','mountain','fortress','dragon','eye','helmet','shovels']);
+  window.createKUBUMIXAccountHeader=({translate:t,assetBase='assets/'})=>{
+    const $=id=>document.getElementById(id);
+    const wrapper=$('accountProfile'),chip=$('accountChip'),menu=$('accountMenu'),avatar=$('headerAvatar'),emblem=$('clanEmblem'),actions=$('accountActions');
+    const defaultAvatar=assetBase+'game-head.webp';
+    let current=null,sequence=0;
+    function setMenu(open,focus=false){
+      open=!!open&&!wrapper.hidden;
+      menu.hidden=!open;chip.setAttribute('aria-expanded',String(open));
+      if(!open&&focus&&!wrapper.hidden)chip.focus({preventScroll:true});
+    }
+    const close=()=>setMenu(false);
+    chip.addEventListener('click',()=>setMenu(menu.hidden));
+    document.addEventListener('pointerdown',e=>{if(!menu.hidden&&!wrapper.contains(e.target))close()},true);
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){e.preventDefault();e.stopPropagation();setMenu(false,true)}},true);
+    wrapper.addEventListener('focusout',e=>{if(!menu.hidden&&e.relatedTarget&&!wrapper.contains(e.relatedTarget))close()});
+    document.addEventListener('kubumix:reset-transient',close);
+    avatar.addEventListener('error',()=>{if(avatar.getAttribute('src')!==defaultAvatar)avatar.src=defaultAvatar});
+    const clanFallback=assetBase+'clans/wolf.webp';
+    emblem.addEventListener('error',()=>{if(!emblem.hidden&&emblem.getAttribute('src')!==clanFallback)emblem.src=clanFallback});
+    function repaint(){
+      if(!current)return;
+      const clan=current.clan;
+      const clanText=clan ? clan.name : current.clanStatus==='loading'?t('loading'):current.clanStatus==='error'?t('clanUnavailable'):t('noClan');
+      $('headerNickname').textContent=current.nickname;
+      $('clanName').textContent=clanText;
+      $('clanName').title=clanText;
+      $('profileId').textContent='KUBUMIX ID: '+current.id;
+      $('profileLevel').textContent=t('levelValue',{value:current.level??'—'});
+      $('clanLevel').textContent=clan&&Number.isInteger(clan.level)?t('clanLevelValue',{value:clan.level}):'';
+      $('clanLevel').hidden=!$('clanLevel').textContent;
+      chip.setAttribute('aria-label',t('myProfile')+': '+current.nickname+', '+clanText);
+      chip.title=current.nickname+' · '+clanText;
+      const src=validImage(current.avatar)?current.avatar:defaultAvatar;
+      if(avatar.getAttribute('src')!==src)avatar.src=src;
+      emblem.hidden=!clan;
+      if(clan){
+        const path=clanEmblems.has(clan.emblem)?assetBase+'clans/'+clan.emblem+'.webp':validImage(clan.emblem)?clan.emblem:clanFallback;
+        if(emblem.getAttribute('src')!==path)emblem.src=path;
+      }else emblem.removeAttribute('src');
+    }
+    function hide(){
+      ++sequence;current=null;close();wrapper.hidden=true;actions.hidden=false;
+      $('headerNickname').textContent='';$('clanName').textContent='';$('profileId').textContent='';$('profileLevel').textContent='';$('clanLevel').textContent='';
+      if(avatar.getAttribute('src')!==defaultAvatar)avatar.src=defaultAvatar;
+      emblem.hidden=true;emblem.removeAttribute('src');
+    }
+    function show(value,session,fetchClan){
+      const p=value?.profile,save=value?.save||{};
+      if(!p||!Number.isSafeInteger(Number(p.playerId))||Number(p.playerId)<1)return false;
+      const id=String(p.playerId),same=current?.id===id,request=++sequence;
+      current={id,nickname:typeof save.nickname==='string'&&save.nickname.trim()?save.nickname:typeof p.nickname==='string'&&p.nickname.trim()?p.nickname:'PLAYER_'+id,avatar:save.avatar||p.avatarUrl||'',level:Number.isSafeInteger(Number(p.level))&&Number(p.level)>0?Number(p.level):null,clan:same?current.clan:null,clanStatus:same?current.clanStatus:'loading'};
+      actions.hidden=true;wrapper.hidden=false;repaint();
+      Promise.resolve().then(()=>fetchClan(session)).then(data=>{
+        if(request!==sequence||current?.id!==id)return;
+        if(Number.isSafeInteger(Number(data?.playerLevel))&&Number(data.playerLevel)>0)current.level=Number(data.playerLevel);
+        const c=data?.clan;
+        current.clan=c?{name:String(c.name||'')+(c.tag?' ['+c.tag+']':''),level:c.level,emblem:c.emblem}:null;
+        current.clanStatus='ready';repaint();
+      }).catch(()=>{if(request===sequence&&current?.id===id&&current.clanStatus!=='ready'){current.clanStatus='error';repaint()}});
+      return true;
+    }
+    return Object.freeze({show,hide,repaint,close});
+  };
+})();

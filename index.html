@@ -18,8 +18,8 @@
 <link rel="icon" href="assets/game-head.webp">
 <link rel="preload" as="image" href="assets/game-background.webp">
 <link rel="preload" as="font" type="font/woff2" href="assets/sciencegothic-variable.woff2" crossorigin>
-<link rel="stylesheet" href="css/styles.css?v=20261224-35">
-<script src="js/locales.js?v=20261224-36" defer></script><script src="js/session.js?v=20261224-35" defer></script><script src="js/main.js?v=20261224-35" defer></script>
+<link rel="stylesheet" href="css/styles.css?v=20261224-37">
+<script src="js/locales.js?v=20261224-36" defer></script><script src="js/session.js?v=20261224-35" defer></script><script src="js/account-header.js?v=20261224-37" defer></script><script src="js/main.js?v=20261224-37" defer></script>
 <script src="js/flags.js?v=20261224-31" defer></script><script src="js/select.js?v=20261224-35" defer></script><script src="js/navigation.js?v=20261224-31" defer></script></head>
 <body class="site-body">
 <header class="topbar site-header">
@@ -28,7 +28,13 @@
   <div class="header-actions"><div class="site-language"><label class="sr-only" for="siteLanguage" data-i18n="language">Language</label><select id="siteLanguage" data-i18n-aria-label="language" aria-label="Language" class="field-select field-site-language-select"><option value="en" selected class="select-option">English</option><option value="uk" class="select-option">Українська</option><option value="cs" class="select-option">Čeština</option><option value="de" class="select-option">Deutsch</option><option value="es" class="select-option">Español</option><option value="fr" class="select-option">Français</option><option value="id" class="select-option">Bahasa Indonesia</option><option value="it" class="select-option">Italiano</option><option value="pl" class="select-option">Polski</option><option value="pt-BR" class="select-option">Português (Brasil)</option><option value="ro" class="select-option">Română</option><option value="tr" class="select-option">Türkçe</option></select></div><div class="account-actions" id="accountActions">
     <button class="button button-secondary button-header-account button-header-login" data-auth="login" data-i18n="signIn">Sign in</button><button class="button button-primary button-header-account button-header-register" data-auth="register" data-i18n="register">Register</button>
   </div>
-  <button class="button-account-chip button-control" id="accountChip" type="button" hidden aria-label="My profile" data-i18n-aria-label="myProfile"><img id="headerAvatar" src="assets/game-head.webp" alt="" class="image-header-avatar image-account-chip-avatar"><span class="text-account-chip-copy"><b id="headerNickname" class="text-header-nickname"></b><small id="headerId" class="text-header-id"></small></span></button></div>
+  <div id="accountProfile" class="header-account-profile" hidden>
+    <button class="button-account-chip button-control" id="accountChip" type="button" aria-label="My profile" data-i18n-aria-label="myProfile" aria-expanded="false" aria-controls="accountMenu"><img id="headerAvatar" src="assets/game-head.webp" alt="" class="image-header-avatar image-account-chip-avatar"><span class="text-account-chip-copy"><b id="headerNickname" class="text-header-nickname"></b><span class="header-clan-line"><img id="clanEmblem" alt="" hidden class="image-header-clan"><small id="clanName" class="text-header-clan"></small></span></span><svg class="icon-account-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
+    <div id="accountMenu" class="header-account-menu" hidden>
+      <div class="header-account-details"><b id="profileId" class="text-account-id"></b><small id="profileLevel" class="text-account-level"></small><small id="clanLevel" class="text-account-level" hidden></small></div>
+      <button type="button" id="logout" class="button-control button-header-logout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon"><path d="M10 17l5-5-5-5m5 5H3m9-9h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></svg><span data-i18n="signOut">Sign out</span></button>
+    </div>
+  </div></div>
 </header>
 <main class="site-main">
 <section id="home" class="hero home">
@@ -42,14 +48,6 @@
     <div class="hero-meta"><span class="text-age-mark text-hero-meta-item">16+</span><span class="hero-meta-icon icon-hero-pc" role="img" aria-label="PC" data-i18n-aria-label="pc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon icon-hero-meta"><path class="icon-path" d="M3 4h18v13H3z M8 21h8 M12 17v4"></path></svg></span><span class="hero-meta-icon icon-hero-browser" role="img" aria-label="Browser" data-i18n-aria-label="browser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon icon-hero-meta"><path class="icon-path" d="M3 4h18v16H3z M3 9h18 M6 6.5h.1 M8 6.5h.1 M10 6.5h.1"></path></svg></span><span class="hero-meta-icon icon-hero-online" role="img" aria-label="Online" data-i18n-aria-label="online"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon icon-hero-meta"><path class="icon-path" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z M2 12h20 M12 2c5 5 5 15 0 20 M12 2c-5 5-5 15 0 20"></path></svg></span></div>
   </div>
   <div class="hero-bottom"><a href="#about" aria-label="Learn more" data-i18n-aria-label="learnMore" class="link link-hero-scroll"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" class="icon"><path d="m6 9 6 6 6-6" class="icon-path"></path></svg></a></div>
-</section>
-<section id="profile" class="section profile-section profile" hidden>
-  <div class="section-heading"><h2 data-i18n="myProfile" class="text-section-title">My profile</h2></div>
-  <div class="profile-card">
-    <div class="identity"><img id="profileAvatar" src="assets/game-head.webp" alt="Profile avatar" data-i18n-alt="avatarAlt" class="image-profile-avatar image-identity-avatar"><div class="identity-copy"><h3 id="profileNickname" class="text-profile-nickname"></h3><p id="profileId" class="text-profile-id"></p><p class="text-muted text-profile-level" id="profileLevel"></p></div></div>
-    <div class="clan-box"><img id="clanEmblem" alt="" hidden class="image-clan-emblem"><div class="clan-copy"><small data-i18n="clan" class="text-clan-label">Clan</small><b id="clanName" class="text-clan-name">No clan</b><p id="clanLevel" class="text-muted text-clan-level"></p></div></div>
-    <div class="profile-actions"><button class="button button-primary button-profile-play" id="profilePlay" data-i18n="play">Play</button><button class="button button-secondary button-logout" id="logout" data-i18n="signOut">Sign out</button></div>
-  </div>
 </section>
 <section id="about" class="section about">
   <div class="section-heading"><h2 data-i18n="about" class="text-section-title">About the game</h2></div>

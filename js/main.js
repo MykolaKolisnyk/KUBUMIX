@@ -22,7 +22,7 @@
     renderModeLabels();
     renderNicknameStatus();
     renderAuthNotice();
-    paintProfileLanguage();
+    accountHeader.repaint();
     renderSupportNotice();
     renderNews();
     if($('newsDialog').open&&currentNews)openNews(currentNews);
@@ -35,9 +35,8 @@
   const browserSession=window.KUBUMIXBrowserSession;
   const MIN_AGE=16, nowYear=new Date().getUTCFullYear();
   const TOKEN=/^[A-Za-z0-9_-]{43}$/;
-  const validImage=(s)=>typeof s==='string' && s.length<=160000 && /^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(s);
-  const emblems=new Set(['wolf','eagle','bear','fox','skull','lightning','mountain','fortress','dragon','eye','helmet','shovels']);
-  let token='', profile=null, mode='login', playAfterAuth=false, loading=false, recoveryToken='';
+  const accountHeader=window.createKUBUMIXAccountHeader({translate:t,assetBase:'assets/'});
+  let token='', mode='login', playAfterAuth=false, loading=false, recoveryToken='';
   token=browserSession.read();
   const storeSession=(value,remember=false)=>{token=TOKEN.test(value||'')?value:'';if(token)browserSession.save(token,remember);else browserSession.clear()};
   const yearSelect=$('birthYear'),monthSelect=$('birthMonth'),daySelect=$('birthDay');
@@ -179,7 +178,7 @@
     renderModeLabels();
   }
   function openAuth(next='login',forPlay=false){
-    playAfterAuth=forPlay;setMode(next);
+    accountHeader.close();playAfterAuth=forPlay;setMode(next);
     if(!$('authDialog').open)$('authDialog').showModal();
     (next==='reset'?$('password'):$('email')).focus({preventScroll:true});
   }
@@ -197,54 +196,27 @@
     },true);
     for(const type of ['input','change'])form.addEventListener(type,event=>event.target.setCustomValidity?.(''));
   }
-  function paintProfileLanguage(){
-    if(!profile)return;
-    text('profileLevel','levelValue',{value:profile.level??'—'});
-    if(profile.clanStatus==='loading')text('clanName','loading');
-    else if(profile.clanStatus==='error')text('clanName','clanUnavailable');
-    else if(!profile.clan)text('clanName','noClan');
-    else $('clanName').textContent=profile.clan.name;
-    $('clanLevel').textContent=profile.clan&&Number.isInteger(profile.clan.level)?t('clanLevelValue',{value:profile.clan.level}):'';
-  }
-  function avatar(id,src){$(id).src=validImage(src)?src:'assets/game-head.webp'}
   function paintSession(value){
-    if(!value?.profile||!Number.isSafeInteger(Number(value.profile.playerId))||Number(value.profile.playerId)<1){profile=null;return false}
-    const p=value.profile,save=value.save||{};
-    const id=String(p.playerId);
-    profile={id,nickname:typeof save.nickname==='string'&&save.nickname.trim()?save.nickname:typeof p.nickname==='string'&&p.nickname.trim()?p.nickname:'PLAYER_'+id,avatar:save.avatar||p.avatarUrl||'',level:Number.isSafeInteger(Number(p.level))&&Number(p.level)>0?Number(p.level):null};
-    $('accountActions').hidden=true;$('accountChip').hidden=false;$('profile').hidden=false;
-    $('headerNickname').textContent=profile.nickname;$('headerId').textContent='ID: '+id;
-    $('profileNickname').textContent=profile.nickname;$('profileId').textContent='KUBUMIX ID: '+id;
-    profile.clanStatus='loading';profile.clan=null;paintProfileLanguage();
-    avatar('headerAvatar',profile.avatar);avatar('profileAvatar',profile.avatar);
-    $('clanEmblem').hidden=true;
-    refreshClan(token,id);return true;
+    return accountHeader.show(value,token,session=>request('/api/clans',{action:'mine'},session,RANKING));
   }
-  async function refreshClan(session,id){
-    try{
-      const data=await request('/api/clans',{action:'mine'},session,RANKING);
-      if(session!==token||profile?.id!==id)return;
-      if(Number.isSafeInteger(Number(data.playerLevel))&&Number(data.playerLevel)>0)profile.level=Number(data.playerLevel);
-      const c=data.clan;profile.clanStatus='ready';profile.clan=c?{name:String(c.name||'')+(c.tag?' ['+c.tag+']':''),level:c.level}:null;paintProfileLanguage();if(!c)return;
-      $('clanEmblem').src=emblems.has(c.emblem)?'assets/clans/'+c.emblem+'.webp':validImage(c.emblem)?c.emblem:'assets/clans/wolf.webp';
-      $('clanEmblem').hidden=false;
-    }catch{if(session===token&&profile?.id===id){profile.clanStatus='error';paintProfileLanguage()}}
-  }
-  function signedOut(){profile=null;storeSession('');$('accountActions').hidden=false;$('accountChip').hidden=true;$('profile').hidden=true}
-  window.addEventListener('storage',event=>{if(event.key===browserSession.key&&token&&event.oldValue===token&&event.newValue!==token&&browserSession.read()!==token){token='';profile=null;$('accountActions').hidden=false;$('accountChip').hidden=true;$('profile').hidden=true}});
+  function signedOut(){storeSession('');accountHeader.hide()}
+  window.addEventListener('storage',event=>{if(event.key===browserSession.key&&token&&event.oldValue===token&&event.newValue!==token&&browserSession.read()!==token){token='';accountHeader.hide()}});
+  let lastProfileRefresh=0;
   async function restoreSession(){
-    if(!token)return false;
-    try{const value=await request('/api/session',{},token);if(!paintSession(value)){signedOut();return false}return true}catch(e){if(e.status===401||e.status===403)signedOut();return false}
+    if(!token)return false;const session=token;lastProfileRefresh=Date.now();
+    try{const value=await request('/api/session',{},session);if(session!==token)return false;if(!paintSession(value)){signedOut();return false}return true}catch(e){if(session===token&&(e.status===401||e.status===403))signedOut();return false}
   }
+  window.addEventListener('focus',()=>{if(token&&!loading&&Date.now()-lastProfileRefresh>2500)void restoreSession()});
+  window.addEventListener('pageshow',event=>{if(event.persisted&&token&&!loading)void restoreSession()});
   async function play(){
+    accountHeader.close();
     if(!token){openAuth('login',true);return}
     const valid=await restoreSession();
     if(valid){location.href=new URL('play/',location.href).href}
     else if(!token)openAuth('login',true);
     else {openAuth('login',true);message('sessionFailed',true)}
   }
-  for(const id of ['playButton','profilePlay'])$(id).addEventListener('click',play);
-  $('accountChip').addEventListener('click',()=>{$('profile').scrollIntoView({behavior:'smooth'})});
+  $('playButton').addEventListener('click',play);
   $('logout').addEventListener('click',async()=>{
     if(loading)return;loading=true;
     try{if(token)await request('/api/signout',{},token)}catch{}finally{signedOut();loading=false;location.hash='home'}
@@ -298,7 +270,7 @@
       if(!TOKEN.test(value.token||'')||!value.profile)throw new Error('unavailable');
       storeSession(value.token,remember);if(!paintSession(value)){signedOut();throw new Error('unavailable')}
       closeAuthFeedback(false);$('authDialog').close();
-      if(playAfterAuth)await play();else $('profile').scrollIntoView({behavior:'smooth'});
+      if(playAfterAuth)await play();
     }catch(e){
       const key=errorKey(e.code||e.message);message(key,true,authErrorFocus(key));
     }finally{

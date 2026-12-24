@@ -20,7 +20,8 @@
   const extraKeys=['documentsIntro','allDocuments','openDocument'];
   let locale='en';
   try{const saved=localStorage.getItem(LOCALE_KEY);if(Object.hasOwn(LANGUAGES,saved))locale=saved}catch{}
-  const t=(key)=>{const index=extraKeys.indexOf(key);return index>=0?extra[locale][index]:LANGUAGES[locale][key]??LANGUAGES.en[key]??key};
+  const t=(key,params={})=>{const index=extraKeys.indexOf(key);return (index>=0?extra[locale][index]:LANGUAGES[locale][key]??LANGUAGES.en[key]??key).replace(/\{([a-zA-Z]+)\}/g,(_,name)=>String(params[name]??''))};
+  const accountHeader=window.createKUBUMIXAccountHeader({translate:t,assetBase:'../assets/'});
   const documentIds=['terms','rules','privacy','rights','safety'];
   const wanted=new URLSearchParams(location.search).get('doc');
   const docId=documentIds.includes(wanted)?wanted:null;
@@ -122,10 +123,33 @@
     if(!Object.hasOwn(LANGUAGES,code))return;
     locale=code;
     if(explicit)try{localStorage.setItem(LOCALE_KEY,locale)}catch{}
-    localize();render();
+    localize();render();accountHeader.repaint();
     document.dispatchEvent(new CustomEvent('kubumix:site-language-changed',{detail:{locale}}));
   }
   $('siteLanguage').addEventListener('change',()=>setLocale($('siteLanguage').value,true));
   setLocale(locale);
+  const browserSession=window.KUBUMIXBrowserSession;
+  const root='https://vcfemeccohqyowkxrajv.supabase.co/functions/v1/';
+  let activeToken='',loadSequence=0,lastChecked=0,leaving=false;
+  async function request(service,path,token,body={}){
+    const res=await fetch(root+service+path,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify(body),cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(18000)});
+    const result=await res.json();if(!res.ok||result?.error)throw Object.assign(new Error('request_failed'),{status:res.status});return result;
+  }
+  async function restoreAccount(){
+    if(leaving)return;const token=browserSession.read(),seq=++loadSequence;lastChecked=Date.now();
+    if(!token){activeToken='';accountHeader.hide();return}
+    try{
+      const value=await request('account','/api/session',token);
+      if(seq!==loadSequence||browserSession.read()!==token)return;
+      if(!accountHeader.show(value,token,s=>request('ranking','/api/clans',s,{action:'mine'}))){browserSession.clear();accountHeader.hide();return}
+      activeToken=token;
+    }catch(e){if(seq!==loadSequence)return;if((e.status===401||e.status===403)&&browserSession.read()===token){browserSession.clear();activeToken='';accountHeader.hide()}}
+  }
+  $('logout').addEventListener('click',async()=>{if(leaving)return;leaving=true;++loadSequence;const token=activeToken||browserSession.read();try{if(token)await request('account','/api/signout',token)}catch{}finally{browserSession.clear();activeToken='';accountHeader.hide();leaving=false}});
+  window.addEventListener('storage',event=>{if(event.key===browserSession.key)void restoreAccount()});
+  window.addEventListener('pageshow',event=>{if(event.persisted)void restoreAccount()});
+  window.addEventListener('focus',()=>{if(Date.now()-lastChecked>2500)void restoreAccount()});
+  void restoreAccount();
+
 
 })();
