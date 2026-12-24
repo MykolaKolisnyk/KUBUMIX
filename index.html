@@ -18,8 +18,8 @@
 <link rel="icon" href="assets/game-head.webp">
 <link rel="preload" as="image" href="assets/game-background.webp">
 <link rel="preload" as="font" type="font/woff2" href="assets/sciencegothic-variable.woff2" crossorigin>
-<link rel="stylesheet" href="css/styles.css?v=20261224-38">
-<script src="js/locales.js?v=20261224-38" defer></script><script src="js/session.js?v=20261224-35" defer></script><script src="js/account-header.js?v=20261224-37" defer></script><script src="js/game-modal.js?v=20261224-38" defer></script><script src="js/main.js?v=20261224-38" defer></script>
+<link rel="stylesheet" href="css/styles.css?v=20261224-39">
+<script src="js/locales.js?v=20261224-38" defer></script><script src="js/session.js?v=20261224-35" defer></script><script src="js/account-header.js?v=20261224-39" defer></script><script src="js/game-modal.js?v=20261224-38" defer></script><script src="js/main.js?v=20261224-38" defer></script>
 <script src="js/flags.js?v=20261224-31" defer></script><script src="js/select.js?v=20261224-35" defer></script><script src="js/navigation.js?v=20261224-31" defer></script></head>
 <body class="site-body">
 <header class="topbar site-header">
@@ -31,7 +31,8 @@
   <div id="accountProfile" class="header-account-profile" hidden>
     <button class="button-account-chip button-control" id="accountChip" type="button" aria-label="My profile" data-i18n-aria-label="myProfile" aria-expanded="false" aria-controls="accountMenu"><img id="headerAvatar" src="assets/game-head.webp" alt="" class="image-header-avatar image-account-chip-avatar"><span class="text-account-chip-copy"><b id="headerNickname" class="text-header-nickname"></b><span class="header-clan-line"><img id="clanEmblem" alt="" hidden class="image-header-clan"><small id="clanName" class="text-header-clan"></small></span></span><svg class="icon-account-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
     <div id="accountMenu" class="header-account-menu" hidden>
-      <div class="header-account-details"><b id="profileId" class="text-account-id"></b><small id="profileLevel" class="text-account-level"></small><small id="clanLevel" class="text-account-level" hidden></small></div>
+      <div class="header-menu-identity"><img id="menuAvatar" src="assets/game-head.webp" alt="" class="image-account-menu-avatar"><b id="menuNickname" class="text-account-menu-nickname"></b><span class="account-menu-clan-line"><img id="menuClanEmblem" alt="" hidden class="image-account-menu-clan"><small id="menuClan" class="text-account-menu-clan"></small></span></div>
+      <div class="header-account-details"><b id="profileId" class="text-account-id"></b></div>
       <button type="button" id="logout" class="button-control button-header-logout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon"><path d="M10 17l5-5-5-5m5 5H3m9-9h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></svg><span data-i18n="signOut">Sign out</span></button>
     </div>
   </div></div>

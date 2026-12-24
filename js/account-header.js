@@ -5,7 +5,7 @@
   const clanEmblems=new Set(['wolf','eagle','bear','fox','skull','lightning','mountain','fortress','dragon','eye','helmet','shovels']);
   window.createKUBUMIXAccountHeader=({translate:t,assetBase='assets/'})=>{
     const $=id=>document.getElementById(id);
-    const wrapper=$('accountProfile'),chip=$('accountChip'),menu=$('accountMenu'),avatar=$('headerAvatar'),emblem=$('clanEmblem'),actions=$('accountActions');
+    const wrapper=$('accountProfile'),chip=$('accountChip'),menu=$('accountMenu'),avatars=[$('headerAvatar'),$('menuAvatar')],emblems=[$('clanEmblem'),$('menuClanEmblem')],actions=$('accountActions');
     const defaultAvatar=assetBase+'game-head.webp';
     let current=null,sequence=0;
     function setMenu(open,focus=false){
@@ -19,9 +19,9 @@
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){e.preventDefault();e.stopPropagation();setMenu(false,true)}},true);
     wrapper.addEventListener('focusout',e=>{if(!menu.hidden&&e.relatedTarget&&!wrapper.contains(e.relatedTarget))close()});
     document.addEventListener('kubumix:reset-transient',close);
-    avatar.addEventListener('error',()=>{if(avatar.getAttribute('src')!==defaultAvatar)avatar.src=defaultAvatar});
+    for(const avatar of avatars)avatar.addEventListener('error',()=>{if(avatar.getAttribute('src')!==defaultAvatar)avatar.src=defaultAvatar});
     const clanFallback=assetBase+'clans/wolf.webp';
-    emblem.addEventListener('error',()=>{if(!emblem.hidden&&emblem.getAttribute('src')!==clanFallback)emblem.src=clanFallback});
+    for(const emblem of emblems)emblem.addEventListener('error',()=>{if(!emblem.hidden&&emblem.getAttribute('src')!==clanFallback)emblem.src=clanFallback});
     function repaint(){
       if(!current)return;
       const clan=current.clan;
@@ -29,25 +29,24 @@
       $('headerNickname').textContent=current.nickname;
       $('clanName').textContent=clanText;
       $('clanName').title=clanText;
-      $('profileId').textContent='KUBUMIX ID: '+current.id;
-      $('profileLevel').textContent=t('levelValue',{value:current.level??'—'});
-      $('clanLevel').textContent=clan&&Number.isInteger(clan.level)?t('clanLevelValue',{value:clan.level}):'';
-      $('clanLevel').hidden=!$('clanLevel').textContent;
+      $('menuNickname').textContent=current.nickname+' ['+(current.level??'—')+']';
+      $('menuClan').textContent=clanText;
+      $('profileId').textContent='ID: '+current.id;
       chip.setAttribute('aria-label',t('myProfile')+': '+current.nickname+', '+clanText);
       chip.title=current.nickname+' · '+clanText;
       const src=validImage(current.avatar)?current.avatar:defaultAvatar;
-      if(avatar.getAttribute('src')!==src)avatar.src=src;
-      emblem.hidden=!clan;
-      if(clan){
-        const path=clanEmblems.has(clan.emblem)?assetBase+'clans/'+clan.emblem+'.webp':validImage(clan.emblem)?clan.emblem:clanFallback;
-        if(emblem.getAttribute('src')!==path)emblem.src=path;
-      }else emblem.removeAttribute('src');
+      for(const avatar of avatars)if(avatar.getAttribute('src')!==src)avatar.src=src;
+      for(const emblem of emblems){
+        emblem.hidden=!clan;
+        if(clan){const path=clanEmblems.has(clan.emblem)?assetBase+'clans/'+clan.emblem+'.webp':validImage(clan.emblem)?clan.emblem:clanFallback;if(emblem.getAttribute('src')!==path)emblem.src=path;}
+        else emblem.removeAttribute('src');
+      }
     }
     function hide(){
       ++sequence;current=null;close();wrapper.hidden=true;actions.hidden=false;
-      $('headerNickname').textContent='';$('clanName').textContent='';$('profileId').textContent='';$('profileLevel').textContent='';$('clanLevel').textContent='';
-      if(avatar.getAttribute('src')!==defaultAvatar)avatar.src=defaultAvatar;
-      emblem.hidden=true;emblem.removeAttribute('src');
+      for(const id of ['headerNickname','clanName','profileId','menuNickname','menuClan'])$(id).textContent='';
+      for(const avatar of avatars)if(avatar.getAttribute('src')!==defaultAvatar)avatar.src=defaultAvatar;
+      for(const emblem of emblems){emblem.hidden=true;emblem.removeAttribute('src')}
     }
     function show(value,session,fetchClan){
       const p=value?.profile,save=value?.save||{};
