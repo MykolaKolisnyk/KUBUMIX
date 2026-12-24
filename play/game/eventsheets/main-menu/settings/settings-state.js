@@ -2,19 +2,7 @@
 
 'use strict';
 
-// Сенсорний профіль не змінює параметри миші й клавіш.
-const touchControlDefaults = Object.freeze({
-  touchSensitivity: 1,
-  touchAimSensitivity: 1,
-  touchInvertX: false,
-  touchInvertY: false,
-  touchAimToggle: false,
-  touchCrouchToggle: false,
-  touchButtonScale: 1,
-  touchOpacity: 0.8
-});
 const defaultGameSettings = {
-  ...touchControlDefaults,
   musicVolume: 0.35,
   menuUiVolume: 0.8,
   menuMusic: true,
@@ -120,17 +108,6 @@ function normalizeGraphics(settings) {
 function indicatorEnabled(value) {
   return value === true || value === 1 || value === 'true' || value === '1';
 }
-// Налаштування могли бути збережені старим або іншим пристроєм.
-function normalizeTouchControls(settings) {
-  for (const [key, min, max] of [
-    ['touchSensitivity', 0.25, 3],
-    ['touchAimSensitivity', 0.25, 3],
-    ['touchButtonScale', 0.75, 1.4],
-    ['touchOpacity', 0.35, 1]
-  ]) settings[key] = Math.max(min, Math.min(max, graphicsNumber(settings[key], touchControlDefaults[key])));
-  for (const key of ['touchInvertX', 'touchInvertY', 'touchAimToggle', 'touchCrouchToggle'])
-    settings[key] = indicatorEnabled(settings[key]);
-}
 function setAntialiasing(value) {
   cfg.ssaa = graphicsNumber(value, defaultGameSettings.ssaa);
   normalizeGraphics(cfg);
@@ -154,6 +131,7 @@ function setGraphicsQuality(value) {
 let xp = 0;
 try {
   const previous = JSON.parse(accountStore.getItem('settings') || '{}') || {};
+  for (const key of ['touchSensitivity','touchAimSensitivity','touchInvertX','touchInvertY','touchAimToggle','touchCrouchToggle','touchButtonScale','touchOpacity']) delete previous[key];
   cfg = { ...cfg, ...previous };
   // Старі профілі більше не містять вибору ракурсу.
   delete cfg.cameraView;
@@ -215,7 +193,6 @@ try {
   xp = progression.normalize(accountStore.getItem('xp'));
 } catch {}
 normalizeGraphics(cfg);
-normalizeTouchControls(cfg);
 // Відзначаємо стандартні/нормалізовані поля як початковий вигляд, без запису на сервер.
 accountStore.seedAccountSettingsView?.(JSON.stringify(cfg));
 // Синхронізуємо ефект диму для всіх заставок після читання профілю.

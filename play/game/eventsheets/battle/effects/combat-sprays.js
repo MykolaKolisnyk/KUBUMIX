@@ -361,7 +361,7 @@ function sprayEligible() {
     !player.awaitingDeployment &&
     !window.isBattleSettingsOpen?.() &&
     !window.studioRangeSession &&
-    isCombatInputFocused() &&
+    document.pointerLockElement === canvas &&
     !document.hidden
   );
 }

@@ -15,19 +15,12 @@ function isScoreboardMovementActive() {
 // Перехід до захопленого курсора асинхронний: не скидаємо ввід під час TAB.
 function isMovementInputFocused() {
   return state === 'play' && !document.hidden && !window.isBattleSettingsOpen?.() &&
-    (document.pointerLockElement === canvas || window.gameTouchInput?.active() || isScoreboardMovementActive() ||
+    (document.pointerLockElement === canvas || isScoreboardMovementActive() ||
       (scoreboardRelockDeadline > performance.now() && !!player && !player.dead));
 }
 function isCombatInputFocused() {
   return isMovementInputFocused() && $('board').hidden &&
-    (document.pointerLockElement === canvas || window.gameTouchInput?.active()) && !scoreboardRelockDeadline;
-}
-// Налаштування сенсорного керування не впливають на клавіатуру та мишу.
-function inputAimToggle() {
-  return window.gameTouchInput?.enabled() ? cfg.touchAimToggle === true : cfg.aimToggle;
-}
-function inputCrouchToggle() {
-  return window.gameTouchInput?.enabled() ? cfg.touchCrouchToggle === true : cfg.crouchToggle;
+    document.pointerLockElement === canvas && !scoreboardRelockDeadline;
 }
 function resetScoreboardPointer() {
   scoreboardPointerPosition = null;
@@ -44,7 +37,6 @@ function closeMovementScoreboard() {
   resetScoreboardPointer();
   cancelScoreboardRelock();
   if (state !== 'play' || document.hidden || window.isBattleSettingsOpen?.()) return;
-  if (window.gameTouchInput?.enabled()) return;
   scoreboardRelockDeadline = performance.now() + 1000;
   scoreboardRelockTimer = setTimeout(() => {
     cancelScoreboardRelock();
@@ -66,7 +58,7 @@ function smoothMouseInput(x, y, now) {
   return [dx * (1 - a), dy * (1 - a)];
 }
 function flushMouseSmoothing(now) {
-  if (!isCombatInputFocused() || !player || player.dead || window.gameTouchInput?.enabled()) {
+  if (!isCombatInputFocused() || !player || player.dead) {
     mouseSmoothingState = [0, 0, -Infinity];
     return;
   }
@@ -136,15 +128,12 @@ document.addEventListener('mousemove', (e) => {
     return;
   }
   if (isCombatInputFocused() && player && !player.dead) {
-    const touch = e.gameTouchInput === true;
-    const sensitivity = touch ? (cfg.touchSensitivity ?? 1) : cfg.sensitivity,
-      aimSensitivity = touch ? (cfg.touchAimSensitivity ?? 1) : (cfg.aimSensitivity ?? 1),
-      invertX = touch ? cfg.touchInvertX : cfg.invertX,
-      invertY = touch ? cfg.touchInvertY : cfg.invertY;
-    const sensitivityScale = 0.0022 * sensitivity * aimMouseScale() * (mouse[1] ? aimSensitivity : 1);
-    const x = e.movementX * sensitivityScale * (invertX ? -1 : 1),
-      y = e.movementY * sensitivityScale * (invertY ? -1 : 1);
-    const [dx, dy] = touch ? [x, y] : smoothMouseInput(x, y, performance.now());
+    const mouseSensitivityScale = 0.0022 * cfg.sensitivity * aimMouseScale() * (mouse[1] ? (cfg.aimSensitivity ?? 1) : 1);
+    const [dx, dy] = smoothMouseInput(
+      e.movementX * mouseSensitivityScale * (cfg.invertX ? -1 : 1),
+      e.movementY * mouseSensitivityScale * (cfg.invertY ? -1 : 1),
+      performance.now()
+    );
     player.yaw += dx;
     player.pitch = clamp(player.pitch - dy, -1.42, 1.42);
   }
@@ -170,7 +159,7 @@ document.addEventListener('mousedown', (e) => {
 });
 document.addEventListener('mouseup', (e) => {
   if (e.button === 0) mouse[0] = false;
-  if (e.button === 2 && !inputAimToggle()) mouse[1] = false;
+  if (e.button === 2 && !cfg.aimToggle) mouse[1] = false;
 });
 document.addEventListener(
   'wheel',
@@ -192,7 +181,7 @@ document.addEventListener('keydown', (e) => {
   if (!isCombatInputFocused() && !SCOREBOARD_MOVEMENT_KEYS.has(code) && code !== 'Escape' && code !== 'Tab') return;
   if (!isMovementInputFocused() && code !== 'Escape' && code !== 'Tab') return;
   const previousMovementControls = e.repeat || typeof getMovementControlsBeforeChange !== 'function' ? null : getMovementControlsBeforeChange(code);
-  if (inputCrouchToggle() && ['ControlLeft', 'ControlRight'].includes(code)) {
+  if (cfg.crouchToggle && ['ControlLeft', 'ControlRight'].includes(code)) {
     if (!e.repeat) keys[code] = !keys[code];
   } else keys[code] = true;
   if (['Space', 'Tab', 'ControlLeft', 'ControlRight'].includes(code) || e.ctrlKey) e.preventDefault();
@@ -224,7 +213,7 @@ document.addEventListener('keyup', (e) => {
   let code = e.code;
   const previousMovementControls = typeof getMovementControlsBeforeChange === 'function' ? getMovementControlsBeforeChange(code) : null;
   const jumpReleased = code === 'Space' && !!keys.Space;
-  if (!inputCrouchToggle() || !['ControlLeft', 'ControlRight'].includes(code)) keys[code] = false;
+  if (!cfg.crouchToggle || !['ControlLeft', 'ControlRight'].includes(code)) keys[code] = false;
   if (jumpReleased) sendJumpInputChange(false);
   else if (previousMovementControls) sendMovementInputChange(code, previousMovementControls);
   if (code === 'Tab' && !$('board').hidden) {

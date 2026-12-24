@@ -76,7 +76,7 @@
   });
   const authFeedbackDialog=$('authFeedbackDialog');
   let authNotice={kind:'idle',key:'',focusId:''};
-  const authInfoTitle={nicknameDefaulted:'authCheckEmailTitle',pendingConfirmation:'authCheckEmailTitle',recoverySent:'authCheckEmailTitle',emailConfirmed:'authEmailConfirmedTitle',passwordChanged:'authPasswordChangedTitle',supportSent:'supportSentTitle'};
+  const authInfoTitle={nicknameDefaulted:'authCheckEmailTitle',pendingConfirmation:'authCheckEmailTitle',recoverySent:'authCheckEmailTitle',emailConfirmed:'authEmailConfirmedTitle',passwordChanged:'authPasswordChangedTitle',supportSent:'supportSentTitle',pcOnly:'pcOnlyTitle'};
   function renderAuthNotice(){
     const waiting=authNotice.kind==='loading';
     authFeedbackDialog.dataset.kind=authNotice.kind;
@@ -226,6 +226,7 @@
   window.addEventListener('pageshow',event=>{if(event.persisted&&token&&!loading)void restoreSession()});
   async function play(){
     accountHeader.close();
+    if(window.KUBUMIXDevice?.mobile()){message('pcOnly');return;}
     if(gameModal.active())return;
     if(!token){openAuth('login',true);return}
     gameModal.open();
@@ -419,12 +420,14 @@
     const observer=new IntersectionObserver(entries=>{for(const item of entries){if(item.isIntersecting){item.target.classList.add('in-view');observer.unobserve(item.target)}}},{threshold:.12});
     document.querySelectorAll('.section-heading,.feature-card,.support-intro,.support-form,.news-list').forEach(el=>{el.classList.add('reveal');observer.observe(el)});
   }
+  const desktopOnlyRequested=new URL(location.href).searchParams.get('pcOnly')==='1';
+  if(desktopOnlyRequested){const url=new URL(location.href);url.searchParams.delete('pcOnly');history.replaceState(null,'',url.href);void restoreSession();message('pcOnly');return;}
   const authRequested=new URL(location.href).searchParams.get('auth');
   if(authRequested==='login'||authRequested==='register'){const url=new URL(location.href);url.searchParams.delete('auth');history.replaceState(null,'',url.href);restoreSession().then(ok=>{if(!ok)openAuth(authRequested)});return;}
   const signInRequested=new URL(location.href).searchParams.get('signin')==='1';
   if(signInRequested){
     const url=new URL(location.href);url.searchParams.delete('signin');history.replaceState(null,'',url.href);
-    if(token)void play();else openAuth('login',true);
+    void play();
   } else restoreSession();
 })();
 

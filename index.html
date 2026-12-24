@@ -18,8 +18,8 @@
 <link rel="icon" href="assets/game-head.webp">
 <link rel="preload" as="image" href="assets/game-background.webp">
 <link rel="preload" as="font" type="font/woff2" href="assets/sciencegothic-variable.woff2" crossorigin>
-<link rel="stylesheet" href="css/styles.css?v=20261224-47">
-<script src="js/locales.js?v=20261224-47" defer></script><script src="js/session.js?v=20261224-44" defer></script><script src="js/account-header.js?v=20261224-44" defer></script><script src="js/game-modal.js?v=20261224-47" defer></script><script src="js/main.js?v=20261224-46" defer></script>
+<link rel="stylesheet" href="css/styles.css?v=20261224-48">
+<script src="js/device.js?v=20261224-48" defer></script><script src="js/locales.js?v=20261224-48" defer></script><script src="js/session.js?v=20261224-44" defer></script><script src="js/account-header.js?v=20261224-44" defer></script><script src="js/game-modal.js?v=20261224-48" defer></script><script src="js/main.js?v=20261224-48" defer></script>
 <script src="js/flags.js?v=20261224-44" defer></script><script src="js/select.js?v=20261224-44" defer></script><script src="js/navigation.js?v=20261224-47" defer></script></head>
 <body class="site-body">
 <header class="topbar site-header">
@@ -46,7 +46,7 @@
       <button class="button button-primary button-play" id="playButton"><span data-i18n="play" class="text-play">Play</span></button>
       <a class="button button-secondary link" href="#about" data-i18n="about">About the game</a>
     </div>
-    <div class="hero-meta"><span class="text-age-mark text-hero-meta-item">16+</span><span class="hero-meta-icon icon-hero-pc" role="img" aria-label="PC" data-i18n-aria-label="pc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon icon-hero-meta"><path class="icon-path" d="M3 4h18v13H3z M8 21h8 M12 17v4"></path></svg></span><span class="hero-meta-icon icon-hero-phone" role="img" aria-label="Phone" data-i18n-aria-label="phone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon icon-hero-meta"><rect x="6.5" y="2.5" width="11" height="19" rx="2"></rect><path d="M10.5 18.5h3"></path></svg></span></div>
+    <div class="hero-meta"><span class="text-age-mark text-hero-meta-item">16+</span><span class="hero-meta-icon icon-hero-pc" role="img" aria-label="PC / laptop" data-i18n-aria-label="pcLaptop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon icon-hero-meta"><path class="icon-path" d="M3 4h18v13H3z M8 21h8 M12 17v4"></path></svg></span><span class="hero-meta-icon icon-hero-browser" role="img" aria-label="Browser" data-i18n-aria-label="browser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon icon-hero-meta"><path class="icon-path" d="M3 4h18v16H3z M3 9h18 M6 6.5h.1 M8 6.5h.1 M10 6.5h.1"></path></svg></span></div>
   </div>
   <div class="hero-bottom"><a href="#about" aria-label="Learn more" data-i18n-aria-label="learnMore" class="link link-hero-scroll"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" class="icon"><path d="m6 9 6 6 6-6" class="icon-path"></path></svg></a></div>
 </section>
@@ -156,6 +156,7 @@
 </dialog>
 <dialog id="gameDialog" class="dialog-base dialog-game" aria-label="KUBUMIX game" data-i18n-aria-label="gameWindowTitle">
   <div class="game-window">
+    <button type="button" id="gameToolbarReveal" class="game-toolbar-reveal" aria-label="Show game controls" data-i18n-aria-label="gameToolbar" hidden></button>
     <div class="game-toolbar">
       <p id="gameCloseNotice" class="text-game-close-notice" role="status" aria-live="polite"></p>
       <button type="button" id="fullscreenGame" class="button-close button-control button-close-game" aria-label="Fullscreen" title="Fullscreen" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon"><path id="gameFullscreenIcon" d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"></path></svg></button>

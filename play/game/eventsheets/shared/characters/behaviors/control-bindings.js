@@ -216,7 +216,7 @@ function handleRemappedMouseInput(e) {
     e.type === 'mouseup' &&
     typeof state !== 'undefined' &&
     state === 'play' &&
-    isCombatInputFocused()
+    document.pointerLockElement === canvas
   ) {
     e.stopImmediatePropagation();
     return;
@@ -225,7 +225,7 @@ function handleRemappedMouseInput(e) {
     e.type !== 'mousedown' ||
     typeof state === 'undefined' ||
     state !== 'play' ||
-    !isCombatInputFocused()
+    document.pointerLockElement !== canvas
   )
     return;
   const code = raw === mouseButtonBindings.fire ? 0 : raw === mouseButtonBindings.aim ? 2 : -1;

@@ -7,34 +7,42 @@
     const gameWindow=dialog.querySelector('.game-window'),fullButton=$('fullscreenGame'),fullIcon=$('gameFullscreenIcon');
     let frame=null,closing=false,forceClose=false,generation=0,noticeKey='';
     const activeFull=()=>document.fullscreenElement===gameWindow;
-    const mobile=()=>matchMedia('(pointer:coarse) and (hover:none)').matches;
+    const toolbar=gameWindow.querySelector('.game-toolbar'),reveal=$('gameToolbarReveal');
+    let hideTimer=0;
+    function showToolbar(){clearTimeout(hideTimer);gameWindow.classList.add('toolbar-visible')}
+    function hideToolbar(delay=180){clearTimeout(hideTimer);hideTimer=setTimeout(()=>{if(activeFull()&&!noticeKey&&!toolbar.matches(':hover')&&!reveal.matches(':hover'))gameWindow.classList.remove('toolbar-visible')},delay)}
+    reveal.addEventListener('pointerenter',showToolbar);reveal.addEventListener('pointerleave',()=>hideToolbar());
+    reveal.addEventListener('focus',showToolbar);reveal.addEventListener('click',()=>{showToolbar();fullButton.focus({preventScroll:true})});
+    toolbar.addEventListener('pointerenter',showToolbar);toolbar.addEventListener('pointerleave',()=>hideToolbar());
+    toolbar.addEventListener('focusin',showToolbar);toolbar.addEventListener('focusout',()=>hideToolbar());
     function syncFullscreen(){
       const active=activeFull(),label=t(active?'gameFullscreenExit':'gameFullscreen');
-      fullButton.hidden=!document.fullscreenEnabled;
+      fullButton.hidden=!document.fullscreenEnabled;reveal.hidden=!active;
       fullButton.setAttribute('aria-pressed',String(active));
       fullButton.setAttribute('aria-label',label);fullButton.title=label;
       fullIcon.setAttribute('d',active?'M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5':'M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5');
     }
-    async function toggleFullscreen(automatic=false){
+    async function toggleFullscreen(){
       if(!dialog.open||closing||!document.fullscreenEnabled)return false;
       try{
         if(activeFull())await document.exitFullscreen();
         else{await gameWindow.requestFullscreen();frame?.focus({preventScroll:true})}
         if(noticeKey==='gameFullscreenFailed')setState('');
         return true;
-      }catch{if(!automatic)setState('gameFullscreenFailed');return false}
+      }catch{setState('gameFullscreenFailed');return false}
       finally{syncFullscreen()}
     }
     window.KUBUMIXGameFullscreen=Object.freeze({active:activeFull,toggle:toggleFullscreen});
     fullButton.addEventListener('click',()=>toggleFullscreen());
-    document.addEventListener('fullscreenchange',syncFullscreen);
+    document.addEventListener('fullscreenchange',()=>{syncFullscreen();if(activeFull()){showToolbar();hideToolbar(1400)}else{clearTimeout(hideTimer);gameWindow.classList.remove('toolbar-visible')}});
     syncFullscreen();
     function translate(){notice.textContent=noticeKey?t(noticeKey):'';if(frame)frame.title=t('gameWindowTitle');syncFullscreen()}
-    function setState(key){noticeKey=key;translate()}
+    function setState(key){noticeKey=key;translate();if(key)showToolbar();else hideToolbar()}
     function open(){
       if(dialog.open)return false;
       ++generation;closing=false;forceClose=false;loader.hidden=false;button.disabled=false;setState('');
-      dialog.classList.toggle('mobile-game',mobile());dialog.showModal();syncFullscreen();button.focus({preventScroll:true});if(mobile()&&document.fullscreenEnabled&&navigator.userActivation?.isActive)void toggleFullscreen(true);return true;
+      if(window.KUBUMIXDevice?.mobile())return false;
+      dialog.showModal();syncFullscreen();button.focus({preventScroll:true});return true;
     }
     function mount(){
       if(!dialog.open||frame)return false;
@@ -47,6 +55,7 @@
     }
     function dismiss(reason='user'){
       if(!dialog.open)return;
+      clearTimeout(hideTimer);gameWindow.classList.remove('toolbar-visible');
       if(activeFull())document.exitFullscreen().catch(()=>{});
       const mounted=!!frame;++generation;closing=false;forceClose=false;button.disabled=false;setState('');
       const node=frame;frame=null;

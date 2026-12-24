@@ -56,7 +56,7 @@ function tickThrow(now) {
     player.zombie ||
     player.spawn !== a.spawn ||
     document.hidden ||
-    !isCombatInputFocused()
+    document.pointerLockElement !== canvas
   ) {
     throwAction = null;
     return;

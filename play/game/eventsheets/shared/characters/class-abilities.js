@@ -75,7 +75,7 @@ window.addEventListener(
       player.dead ||
       player.zombie ||
       player.awaitingDeployment ||
-      !isCombatInputFocused()
+      document.pointerLockElement !== canvas
     )
       return;
     e.preventDefault();

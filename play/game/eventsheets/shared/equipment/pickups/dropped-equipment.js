@@ -155,7 +155,7 @@ function tryAutomaticPickup() {
     reload ||
     mouse[0] ||
     mouse[1] ||
-    !isCombatInputFocused()
+    document.pointerLockElement !== canvas
   )
     return;
   const now = performance.now();

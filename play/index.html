@@ -4,6 +4,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="referrer" content="no-referrer" />
+    <script src="../js/device.js?v=20261224-48"></script>
+    <script>if(window.KUBUMIXDevice?.mobile()){const target=new URL("../",location.href);target.searchParams.set("pcOnly","1");try{window.top.location.replace(target.href)}catch{location.replace(target.href)}}</script>
     <script src="../js/session.js?v=20261224-44"></script>
     <script src="game/eventsheets/authorization/site-session.js?v=20261224-38"></script>
     <!-- Критичний перший кадр: працює ще до завантаження зовнішніх CSS та JS. -->
@@ -43,7 +45,7 @@
         transition: none;
       }
     </style>
-    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>KUBUMIX</title>
     <meta name="description" content="EVERY BLOCK. EVERY BATTLE. YOUR STORY. KUBUMIX is a free-to-play voxel first-person shooter featuring online multiplayer battles and destructible environments." />
     <meta property="og:title" content="KUBUMIX" />
@@ -57,7 +59,7 @@
 
     <script src="game/eventsheets/startup/startup-hooks.js?v=2.0.770-no-inbox" data-stage="session"></script>
     <script src="engine/core/startup/desktop-viewport.js?v=2.0.770-no-inbox"></script>
-    <script src="game/eventsheets/startup/browser-shell.js?v=20261224-47"></script>
+    <script src="game/eventsheets/startup/browser-shell.js?v=20261224-48"></script>
     <script src="game/eventsheets/shared/interface/icons.js?v=2.0.770-no-inbox"></script>
     <script src="game/eventsheets/loading/loading-progress.js?v=2.0.770-no-inbox"></script>
     <script src="engine/ui/ui-motion.js?v=2.0.770-no-inbox"></script>
@@ -74,7 +76,7 @@
     <link rel="stylesheet" href="engine/ui/question-dialog.css?v=2.0.770-no-inbox" />
     <link rel="stylesheet" href="game/layouts/battle/hud/stamina.css?v=2.0.770-no-inbox" />
     <link rel="stylesheet" href="game/layouts/shared/dialog-and-control-states.css?v=2.0.770-no-inbox" />
-    <link rel="stylesheet" href="game/layouts/main-menu/settings/settings.css?v=20261224-47" />
+    <link rel="stylesheet" href="game/layouts/main-menu/settings/settings.css?v=2.0.770-no-inbox" />
     <link rel="stylesheet" href="game/layouts/battle/hud/hud-feedback.css?v=2.0.770-no-inbox" />
     <link rel="stylesheet" href="game/layouts/battle/deployment/death-card.css?v=2.0.770-no-inbox" />
     <link rel="stylesheet" href="game/layouts/battle/modes/survival/supplies.css?v=2.0.770-no-inbox" />
@@ -106,9 +108,7 @@
     <link rel="stylesheet" href="game/layouts/main-menu/play/server-details.css?v=2.0.770-no-inbox" />
     <link rel="stylesheet" href="engine/ui/form-controls.css?v=2.0.770-no-inbox" />
     <link rel="stylesheet" href="game/layouts/shared/typography.css?v=2.0.770-no-inbox" />
-    <link rel="stylesheet" href="game/layouts/loading/loading.css?v=20261224-47" />
-    <link rel="stylesheet" href="game/layouts/shared/mobile-layout.css?v=20261224-47" />
-    <link rel="stylesheet" href="game/layouts/battle/hud/touch-controls.css?v=20261224-47" />
+    <link rel="stylesheet" href="game/layouts/loading/loading.css?v=2.0.770-no-inbox" />
     <meta data-game-style="game/layouts/battle/hud/mode-intro.css?v=2.0.770-no-inbox" data-load-group="battle" />
     <script src="engine/ui/form-controls.js?v=2.0.770-no-inbox"></script>
     <script src="engine/core/startup/module-loader.js?v=2.0.770-no-inbox"></script>
@@ -483,7 +483,7 @@
 <template id="shop-category-tile-template"><button type="button" class="shopCategoryTile"><span class="shopCategoryArt" aria-hidden="true"></span><span class="shopCategoryCopy"><strong class="shopCategoryTitle"></strong><span class="shopCategoryDesc"></span><span class="shopCategoryArrow" aria-hidden="true"></span></span></button></template>
 
     <script type="application/json" data-game-module="game/data/config/runtime-config.js?v=2.0.770-no-inbox"></script>
-    <script type="application/json" data-game-module="game/eventsheets/shared/characters/behaviors/control-bindings.js?v=20261224-47"></script>
+    <script type="application/json" data-game-module="game/eventsheets/shared/characters/behaviors/control-bindings.js?v=2.0.770-no-inbox"></script>
     <script
       type="application/json"
       data-game-module="engine/core/physics/character-motion.js?v=2.0.770-no-inbox"
@@ -667,8 +667,8 @@
     <script type="application/json" data-game-module="game/eventsheets/battle/match/match-config.js?v=2.0.770-no-inbox"></script>
     <script type="application/json" data-game-module="game/families/characters/player-physics.js?v=2.0.770-no-inbox"></script>
     
-    <script type="application/json" data-game-module="game/eventsheets/main-menu/settings/settings-state.js?v=20261224-47"></script>
-    <script type="application/json" data-game-module="game/eventsheets/battle/match/match-lifecycle.js?v=20261224-47"></script>
+    <script type="application/json" data-game-module="game/eventsheets/main-menu/settings/settings-state.js?v=20261224-48"></script>
+    <script type="application/json" data-game-module="game/eventsheets/battle/match/match-lifecycle.js?v=2.0.770-no-inbox"></script>
     <script type="application/json" data-game-module="game/eventsheets/battle/hud/battle-notices.js?v=2.0.770-no-inbox"></script>
     
     
@@ -687,7 +687,7 @@
     <script type="application/json" data-game-module="game/eventsheets/battle/weapons/weapon-fire.js?v=2.0.770-no-inbox"></script>
     
     <script type="application/json" data-game-module="game/families/weapons/animation/weapon-reload-clips.js?v=2.0.770-no-inbox"></script>
-    <script type="application/json" data-game-module="game/eventsheets/shared/weapons/weapon-actions.js?v=20261224-47"></script>
+    <script type="application/json" data-game-module="game/eventsheets/shared/weapons/weapon-actions.js?v=2.0.770-no-inbox"></script>
     <script type="application/json" data-game-module="game/eventsheets/battle/characters/actor-visibility.js?v=2.0.770-no-inbox"></script>
     <script type="application/json" data-game-module="game/eventsheets/battle/match/match-simulation.js?v=2.0.770-no-inbox"></script>
     
@@ -710,10 +710,9 @@
     
     
     
-    <script type="application/json" data-game-module="game/eventsheets/main-menu/settings/base-settings-panel.js?v=20261224-47"></script>
+    <script type="application/json" data-game-module="game/eventsheets/main-menu/settings/base-settings-panel.js?v=2.0.770-no-inbox"></script>
     <script type="application/json" data-game-module="game/eventsheets/main-menu/main/base-menu.js?v=2.0.770-no-inbox"></script>
-    <script type="application/json" data-game-module="game/eventsheets/shared/characters/behaviors/desktop-input.js?v=20261224-47"></script>
-    <script type="application/json" data-game-module="game/eventsheets/shared/characters/behaviors/touch-input.js?v=20261224-47"></script>
+    <script type="application/json" data-game-module="game/eventsheets/shared/characters/behaviors/desktop-input.js?v=2.0.770-no-inbox"></script>
     <script type="application/json" data-game-module="game/eventsheets/battle/deployment/deployment-camera.js?v=2.0.770-no-inbox"></script>
     <script type="application/json" data-game-module="game/eventsheets/startup/game-loop.js?v=2.0.770-no-inbox"></script>
     <script type="application/json" data-game-module="game/eventsheets/battle/maps/map-loading.js?v=2.0.770-no-inbox"></script>
@@ -810,7 +809,7 @@
     <script type="application/json" data-game-module="game/eventsheets/battle/audio/voice-and-mechanics.js?v=2.0.770-no-inbox"></script>
     <script type="application/json" data-game-module="engine/audio/sound-engine.js?v=2.0.770-no-inbox"></script>
     <script type="application/json" data-game-module="game/eventsheets/battle/audio/actor-and-match-audio.js?v=2.0.770-no-inbox"></script>
-    <script type="application/json" data-game-module="game/eventsheets/battle/audio/projectile-and-equipment-audio.js?v=20261224-47"></script>
+    <script type="application/json" data-game-module="game/eventsheets/battle/audio/projectile-and-equipment-audio.js?v=2.0.770-no-inbox"></script>
     <script type="application/json" data-game-module="game/eventsheets/battle/feedback/kill-feedback.js?v=2.0.770-no-inbox"></script>
     <script type="application/json" data-game-module="game/families/equipment/pickups/pickup-models.js?v=2.0.770-no-inbox"></script>
     <script type="application/json" data-game-module="game/eventsheets/battle/match/match-pickups-and-stats.js?v=2.0.770-no-inbox"></script>
@@ -818,7 +817,7 @@
     <script type="application/json" data-game-module="game/families/characters/character-joint-physics.js?v=2.0.770-no-inbox"></script>
     <script
       type="application/json"
-      data-game-module="game/eventsheets/battle/characters/presentation.js?v=20261224-47"
+      data-game-module="game/eventsheets/battle/characters/presentation.js?v=2.0.770-no-inbox"
     ></script>
     <script
       type="application/json"
@@ -834,7 +833,7 @@
       data-game-module="game/families/characters/presentation/face-skins.js?v=2.0.770-no-inbox"
     ></script>
     <script type="application/json" data-game-module="engine/rendering/terrain/terrain-section-render.js?v=2.0.770-no-inbox"></script>
-    <script type="application/json" data-game-module="game/eventsheets/battle/loading/loading-guide.js?v=20261224-47"></script>
+    <script type="application/json" data-game-module="game/eventsheets/battle/loading/loading-guide.js?v=2.0.770-no-inbox"></script>
     <script type="application/json" data-game-module="game/eventsheets/startup/asset-loading.js?v=2.0.770-no-inbox"></script>
     <script type="application/json" data-game-module="game/eventsheets/battle/loading/battle-preflight.js?v=2.0.770-no-inbox"></script>
     <script type="application/json" data-game-module="game/eventsheets/battle/loading/battle-loading.js?v=2.0.770-no-inbox"></script>
@@ -967,7 +966,7 @@
     ></script>
     <script type="application/json" data-game-module="game/families/weapons/animation/weapon-animation.js?v=2.0.770-no-inbox"></script>
     <script type="application/json" data-game-module="game/families/equipment/held-equipment.js?v=2.0.770-no-inbox"></script>
-    <script type="application/json" data-game-module="game/eventsheets/shared/equipment/pickups/dropped-equipment.js?v=20261224-47"></script>
+    <script type="application/json" data-game-module="game/eventsheets/shared/equipment/pickups/dropped-equipment.js?v=2.0.770-no-inbox"></script>
     <script type="application/json" data-game-module="game/families/equipment/pickups/pickup-outline.js?v=2.0.770-no-inbox"></script>
     <script type="application/json" data-game-module="game/eventsheets/main-menu/profile/inventory/equipment-preview-motion.js?v=2.0.770-no-inbox"></script>
     <script type="application/json" data-game-module="game/families/characters/presentation/first-person/held-motion.js?v=2.0.770-no-inbox"></script>
@@ -1012,7 +1011,7 @@
     ></script>
     <script
       type="application/json"
-      data-game-module="game/eventsheets/battle/weapons/grenade-throw.js?v=20261224-47"
+      data-game-module="game/eventsheets/battle/weapons/grenade-throw.js?v=2.0.770-no-inbox"
     ></script>
     <script
       type="application/json"
@@ -1063,7 +1062,7 @@
     <script type="application/json" data-game-module="game/eventsheets/shared/weapons/special/mines/placement.js?v=2.0.770-no-inbox"></script>
     <script type="application/json" data-game-module="game/eventsheets/shared/equipment/special/cooldown-state.js?v=2.0.770-no-inbox"></script>
     <script type="application/json" data-game-module="game/object-types/weapons/special/lx-10-pike/reload.js?v=2.0.770-no-inbox"></script>
-    <script type="application/json" data-game-module="game/eventsheets/shared/weapons/special/heavy-weapon-actions.js?v=20261224-47"></script>
+    <script type="application/json" data-game-module="game/eventsheets/shared/weapons/special/heavy-weapon-actions.js?v=2.0.770-no-inbox"></script>
     <script type="application/json" data-game-module="game/eventsheets/shared/equipment/special/use-and-sync.js?v=2.0.770-no-inbox"></script>
     <script type="application/json" data-game-module="game/eventsheets/battle/hud/tactical-hud.js?v=2.0.770-no-inbox"></script>
     <script type="application/json" data-game-module="game/eventsheets/battle/hud/battle-pause-menu.js?v=2.0.770-no-inbox"></script>
@@ -1088,7 +1087,7 @@
       type="application/json"
       data-game-module="game/families/weapons/weapon-grip-points.js?v=2.0.770-no-inbox"
     ></script>
-    <script type="application/json" data-game-module="game/eventsheets/battle/projectiles/grenades/throw-preview.js?v=20261224-47"></script>
+    <script type="application/json" data-game-module="game/eventsheets/battle/projectiles/grenades/throw-preview.js?v=2.0.770-no-inbox"></script>
     <script type="application/json" data-game-module="game/eventsheets/battle/effects/blast-feedback.js?v=2.0.770-no-inbox"></script>
     <script
       type="application/json"
@@ -1145,7 +1144,7 @@
     
     <script
       type="application/json"
-      data-game-module="game/eventsheets/battle/effects/combat-sprays.js?v=20261224-47"
+      data-game-module="game/eventsheets/battle/effects/combat-sprays.js?v=2.0.770-no-inbox"
     ></script>
     <script
       type="application/json"
@@ -1155,13 +1154,13 @@
     <script type="application/json" data-game-module="game/eventsheets/main-menu/clans/clan-service.js?v=2.0.770-no-inbox"></script>
     <script type="application/json" data-game-module="game/eventsheets/main-menu/clans/clan-widgets.js?v=2.0.770-no-inbox" data-load-group="clans"></script>
     <script type="application/json" data-game-module="game/eventsheets/main-menu/clans/clans.js?v=2.0.770-no-inbox" data-load-group="clans"></script>
-    <script type="application/json" data-game-module="game/eventsheets/main-menu/settings/settings-view.js?v=20261224-47" data-load-group="settings"></script>
+    <script type="application/json" data-game-module="game/eventsheets/main-menu/settings/settings-view.js?v=2.0.770-no-inbox" data-load-group="settings"></script>
     <script type="application/json" data-game-module="game/eventsheets/main-menu/profile/menu-wallet.js?v=2.0.770-no-inbox"></script>
     <script type="application/json" data-game-module="game/eventsheets/main-menu/profile/menu-profile.js?v=2.0.770-no-inbox"></script>
     <script type="application/json" data-game-module="game/eventsheets/main-menu/play/server-details.js?v=2.0.770-no-inbox"></script>
     <script type="application/json" data-game-module="game/eventsheets/main-menu/play/server-browser.js?v=2.0.770-no-inbox"></script>
     <script type="application/json" data-game-module="game/eventsheets/main-menu/main/menu-music.js?v=2.0.770-no-inbox"></script>
-    <script type="application/json" data-game-module="game/eventsheets/main-menu/main/main-menu.js?v=20261224-47"></script>
+    <script type="application/json" data-game-module="game/eventsheets/main-menu/main/main-menu.js?v=20261224-48"></script>
     <script
       type="application/json"
       data-game-module="game/eventsheets/battle/hud/scoreboard/player-actions.js?v=2.0.770-no-inbox"
@@ -1206,7 +1205,7 @@
     ></script>
     <script
       type="application/json"
-      data-game-module="game/eventsheets/shared/characters/class-abilities.js?v=20261224-47"
+      data-game-module="game/eventsheets/shared/characters/class-abilities.js?v=2.0.770-no-inbox"
     ></script>
     <script
       type="application/json"
@@ -1248,7 +1247,7 @@
     ></script>
     <script
       type="application/json"
-      data-game-module="game/eventsheets/battle/hud/battle-redeployment.js?v=20261224-47"
+      data-game-module="game/eventsheets/battle/hud/battle-redeployment.js?v=2.0.770-no-inbox"
     ></script>
     <script
       type="application/json"

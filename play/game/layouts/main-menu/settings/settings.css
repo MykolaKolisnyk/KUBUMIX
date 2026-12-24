@@ -778,31 +778,3 @@
   overflow-wrap: normal;
 }
 
-
-/* Перемикач профілів керування: обидві платформи доступні навіть на малому екрані. */
-#mainMenu .gameSettingsCard > .settingsDeviceChoices {
-  box-sizing: border-box;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-auto-rows: minmax(44px, auto);
-  width: 100%;
-  padding: var(--ui-space-sm) var(--ui-space-md);
-}
-#mainMenu .gameSettingsCard > .settingsDeviceChoices > button {
-  height: auto;
-  min-height: 44px;
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
-@media (pointer: coarse) {
-  #mainMenu .mainMenuSettingsrows[data-controls-device='touch'] .gameSettingsCard .mainMenuSetting {
-    min-height: 54px;
-  }
-}
-@media (max-width: 570px) {
-  #mainMenu .gameSettingsCard > .settingsDeviceChoices {
-    padding-inline: var(--ui-space-sm);
-  }
-  #mainMenu .mainMenuSettingsrows[data-controls-device='touch'] .gameSettingsCard .mainMenuSettingTitle {
-    overflow-wrap: anywhere;
-  }
-}

@@ -31,7 +31,7 @@ function beginReload() {
 }
 function cancelAimOnEquip() {
   aim = false;
-  if (inputAimToggle()) mouse[1] = false;
+  if (cfg.aimToggle) mouse[1] = false;
   if (typeof firstPersonMotionState !== 'undefined') {
     firstPersonMotionState.ads = 0;
     firstPersonMotionState.adsVelocity = 0;
@@ -39,7 +39,7 @@ function cancelAimOnEquip() {
 }
 function pressAim() {
 
-  if (!inputAimToggle()) {
+  if (!cfg.aimToggle) {
     mouse[1] = true;
     return;
   }

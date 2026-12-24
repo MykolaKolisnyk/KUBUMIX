@@ -11,7 +11,7 @@ function heavyCrouch() {
     selectedSpecialKind === 'lx80' &&
     state === 'play' &&
     !document.hidden &&
-    isCombatInputFocused()
+    document.pointerLockElement === canvas
   );
 }
 function tickHeavy(now) {
