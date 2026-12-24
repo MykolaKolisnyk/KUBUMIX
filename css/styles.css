@@ -183,11 +183,10 @@
 @media(prefers-reduced-motion:reduce){.auth-feedback-ring{animation:none}}
 @media(max-width:480px){.auth-feedback-notice{padding:27px 21px 22px}}
 
-/* Registration nickname and live availability occupy a single compact caption row. */
-.registration-nickname-caption{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.text-registration-nickname-status{font-size:10px;line-height:1.3;font-weight:500;color:#aebdd0}
+/* Registration nickname: label above input; compact game-style feedback directly below. */
+.text-registration-nickname-status{display:block;margin-top:5px;min-width:0;font-size:11px;line-height:1.35;font-weight:500;color:#aebdd0;overflow-wrap:anywhere}
 .text-registration-nickname-status[data-state=available]{color:#82d39c}
-.text-registration-nickname-status[data-state=taken],.text-registration-nickname-status[data-state=invalid]{color:#ff9b93}
+.text-registration-nickname-status[data-state=taken],.text-registration-nickname-status[data-state=invalid],.text-registration-nickname-status[data-state=reserved],.text-registration-nickname-status[data-state=tooShort]{color:#ff9b93}
 .field-registration-nickname[aria-invalid=true]{border-color:#bc635b}
 .select-list-option{transition:none}
 @media(hover:hover){.select-list-option:not([aria-disabled=true]):hover{background:#283d51;color:#fff}.select-list-option[aria-selected=true]:not([aria-disabled=true]):hover{background:#226fce;color:#fff}}

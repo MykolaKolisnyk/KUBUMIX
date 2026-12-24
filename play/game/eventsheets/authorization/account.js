@@ -174,10 +174,7 @@
     const n = String(name ?? '')
       .trim()
       .toLowerCase();
-    return (
-      n === 'player' ||
-      (/^player_?[0-9]+$/.test(n) && (!profile || n !== 'player_' + String(profile.playerId)))
-    );
+    return /^player_?[0-9]+$/.test(n) && (!profile || n !== 'player_' + String(profile.playerId));
   }
   const readSession = () => siteSession?.read() || '';
   const saveSession = (t) => siteSession?.save(t) === true;
@@ -1192,7 +1189,7 @@
     String(name || '')
       .trim()
       .toLowerCase();
-  const ownName = (name) => !!token && name !== 'player' && name === normName(cache.get('nickname'));
+  const ownName = (name) => !!token && !!name && name === normName(cache.get('nickname'));
   // Спільні портрети дозволені тільки за перевіреним медіа-форматом.
   const validAvatar = url => typeof url==='string' && url.length<=60000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(url);
   function addAvatarImage(node, url) {
@@ -1249,7 +1246,7 @@
     syncAvatarIdentity();
     const name = normName(cache.get('nickname')),
       url = avatarURL();
-    if (token && name && name !== 'player') rememberAvatar(name, url, Date.now() + 300000);
+    if (token && name) rememberAvatar(name, url, Date.now() + 300000);
     for (const node of document.querySelectorAll('.playerAvatar'))
       if (node._avatarSelf || ownName(node._avatarName)) addAvatarImage(node, url);
   }
@@ -1337,7 +1334,7 @@
     }
     syncAvatarIdentity();
     const normalized = normName(name);
-    if (bot || localOnly || !token || blocked || !normalized || normalized === 'player') {
+    if (bot || localOnly || !token || blocked || !normalized) {
       if (!bot && !localOnly) addAvatarImage(node, seed);
       return node;
     }

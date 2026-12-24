@@ -130,10 +130,9 @@
         return;
       }
       if (
-        v.toLowerCase() === 'player' ||
-        (/^player_?[0-9]+$/i.test(v) &&
-          (!window.accountService.signedIn ||
-            v.toLowerCase() !== 'player_' + String(window.accountService.profile?.playerId)))
+        /^player_?[0-9]+$/i.test(v) &&
+        (!window.accountService.signedIn ||
+          v.toLowerCase() !== 'player_' + String(window.accountService.profile?.playerId))
       ) {
         status('invalid', tr("THIS NICKNAME IS NOT AVAILABLE", "ЦЕЙ НІКНЕЙМ НЕДОСТУПНИЙ"));
         return;
