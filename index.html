@@ -18,8 +18,8 @@
 <link rel="icon" href="assets/game-head.webp">
 <link rel="preload" as="image" href="assets/game-background.webp">
 <link rel="preload" as="font" type="font/woff2" href="assets/sciencegothic-variable.woff2" crossorigin>
-<link rel="stylesheet" href="css/styles.css?v=20261224-37">
-<script src="js/locales.js?v=20261224-36" defer></script><script src="js/session.js?v=20261224-35" defer></script><script src="js/account-header.js?v=20261224-37" defer></script><script src="js/main.js?v=20261224-37" defer></script>
+<link rel="stylesheet" href="css/styles.css?v=20261224-38">
+<script src="js/locales.js?v=20261224-38" defer></script><script src="js/session.js?v=20261224-35" defer></script><script src="js/account-header.js?v=20261224-37" defer></script><script src="js/game-modal.js?v=20261224-38" defer></script><script src="js/main.js?v=20261224-38" defer></script>
 <script src="js/flags.js?v=20261224-31" defer></script><script src="js/select.js?v=20261224-35" defer></script><script src="js/navigation.js?v=20261224-31" defer></script></head>
 <body class="site-body">
 <header class="topbar site-header">
@@ -152,6 +152,17 @@
     <p id="authFeedbackDescription" class="text-auth-feedback-description"></p>
     <button type="button" id="authFeedbackOkay" class="button button-primary button-auth-feedback-okay" data-i18n="authFeedbackOkay">OK</button>
   </section>
+</dialog>
+<dialog id="gameDialog" class="dialog-base dialog-game" aria-label="KUBUMIX game" data-i18n-aria-label="gameWindowTitle">
+  <div class="game-window">
+    <div class="game-toolbar">
+      <p id="gameCloseNotice" class="text-game-close-notice" role="status" aria-live="polite"></p>
+      <button type="button" id="closeGame" class="button-close button-control button-close-game" aria-label="Close game" data-i18n-aria-label="gameClose" title="Close game" data-i18n-title="gameClose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" class="icon"><path d="m6 6 12 12M18 6 6 18" class="icon-path"></path></svg></button>
+    </div>
+    <div id="gameStage" class="game-stage">
+      <div id="gameInitialLoading" class="game-initial-loading" role="status" aria-busy="true" data-i18n-aria-label="loading" aria-label="Loading"><div class="auth-feedback-spinner" aria-hidden="true"><img src="assets/game-head.webp" class="image-auth-feedback-head" alt="" draggable="false"><span class="auth-feedback-ring"></span></div></div>
+    </div>
+  </div>
 </dialog>
 <dialog id="newsDialog" class="dialog-base dialog-news" aria-labelledby="newsTitle"><header class="news-dialog-header"><button class="button-close button-control button-close-news" id="closeNews" type="button" aria-label="Close" data-i18n-aria-label="close"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" class="icon"><path d="m6 6 12 12M18 6 6 18" class="icon-path"></path></svg></button><time id="newsDate" class="text-news-date"></time><h2 id="newsTitle" class="text-news-title"></h2></header><div id="newsBody" class="news-dialog-body news-body"></div></dialog>
 <noscript data-i18n="noScript" class="text-site-noscript">JavaScript is required to access the website and game.</noscript>

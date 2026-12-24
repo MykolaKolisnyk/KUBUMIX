@@ -23,6 +23,7 @@
     renderNicknameStatus();
     renderAuthNotice();
     accountHeader.repaint();
+    gameModal.translate();
     renderSupportNotice();
     renderNews();
     if($('newsDialog').open&&currentNews)openNews(currentNews);
@@ -39,6 +40,12 @@
   let token='', mode='login', playAfterAuth=false, loading=false, recoveryToken='';
   token=browserSession.read();
   const storeSession=(value,remember=false)=>{token=TOKEN.test(value||'')?value:'';if(token)browserSession.save(token,remember);else browserSession.clear()};
+  const gameModal=window.createKUBUMIXGameModal({
+    translate:t,
+    onClosed:(reason,mounted)=>{if(reason==='user'&&mounted&&token)void restoreSession()},
+    onReturn:()=>{token=browserSession.read();if(!token)accountHeader.hide();openAuth('login',true)}
+  });
+
   const yearSelect=$('birthYear'),monthSelect=$('birthMonth'),daySelect=$('birthDay');
   const birthSelects=[daySelect,monthSelect,yearSelect];
   function addBirthOption(select,value,caption){const opt=document.createElement('option');opt.className='select-option option-birth-date';opt.value=String(value);opt.textContent=caption;select.append(opt)}
@@ -210,10 +217,14 @@
   window.addEventListener('pageshow',event=>{if(event.persisted&&token&&!loading)void restoreSession()});
   async function play(){
     accountHeader.close();
+    if(gameModal.active())return;
     if(!token){openAuth('login',true);return}
+    gameModal.open();
     const valid=await restoreSession();
-    if(valid){location.href=new URL('play/',location.href).href}
-    else if(!token)openAuth('login',true);
+    if(!gameModal.active())return;
+    if(valid){gameModal.mount();return}
+    gameModal.dismiss('validation');
+    if(!token)openAuth('login',true);
     else {openAuth('login',true);message('sessionFailed',true)}
   }
   $('playButton').addEventListener('click',play);
@@ -353,7 +364,8 @@
     ++supportGeneration;supportForm.reset();$('supportEmail').value='';$('supportName').value='';$('supportMessage').value='';$('supportWebsite').value='';$('supportTopic').selectedIndex=0;$('supportConsent').checked=false;$('supportCounter').textContent='0 / 5000';supportMessage('');
     supportForm.querySelectorAll('input,select,textarea').forEach(el=>el.setCustomValidity(''));
   }
-  function resetTransientViews(){
+  function resetTransientViews(event){
+    if(event?.type!=='pagehide'&&gameModal.active())void gameModal.requestClose();
     if(!loading){
       if(authFeedbackDialog.open)closeAuthFeedback(false);
       if($('authDialog').open)$('authDialog').close();else resetAuthFields();
@@ -366,7 +378,7 @@
   }
   window.addEventListener('hashchange',resetTransientViews);
   window.addEventListener('pagehide',resetTransientViews);
-  window.addEventListener('pageshow',event=>{if(event.persisted)resetTransientViews()});
+  window.addEventListener('pageshow',event=>{if(event.persisted)resetTransientViews(event)});
   for(const link of document.querySelectorAll('a[href^="#"]'))link.addEventListener('click',()=>{if(link.hash===location.hash)resetTransientViews()});
   $('siteLanguage').addEventListener('change',()=>setLocale($('siteLanguage').value,true));
   setLocale(locale);
@@ -392,7 +404,7 @@
   const signInRequested=new URL(location.href).searchParams.get('signin')==='1';
   if(signInRequested){
     const url=new URL(location.href);url.searchParams.delete('signin');history.replaceState(null,'',url.href);
-    restoreSession().then(ok=>{if(ok)location.replace(new URL('play/',location.href).href);else openAuth('login',true)});
+    if(token)void play();else openAuth('login',true);
   } else restoreSession();
 })();
 
