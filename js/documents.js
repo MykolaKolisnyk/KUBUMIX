@@ -143,7 +143,7 @@
       if(seq!==loadSequence||browserSession.read()!==token)return;
       if(!accountHeader.show(value,token,s=>request('ranking','/api/clans',s,{action:'mine'}))){browserSession.clear();accountHeader.hide();return}
       activeToken=token;
-    }catch(e){if(seq!==loadSequence)return;if((e.status===401||e.status===403)&&browserSession.read()===token){browserSession.clear();activeToken='';accountHeader.hide()}}
+    }catch(e){if(seq!==loadSequence)return;if((e.status===401||e.status===403)&&browserSession.read()===token){browserSession.clear();activeToken='';accountHeader.hide()}else if($('accountProfile').hidden)accountHeader.hide()}
   }
   $('logout').addEventListener('click',async()=>{if(leaving)return;leaving=true;++loadSequence;const token=activeToken||browserSession.read();try{if(token)await request('account','/api/signout',token)}catch{}finally{browserSession.clear();activeToken='';accountHeader.hide();leaving=false}});
   window.addEventListener('storage',event=>{if(event.key===browserSession.key)void restoreAccount()});

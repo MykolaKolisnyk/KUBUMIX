@@ -38,7 +38,7 @@
   const TOKEN=/^[A-Za-z0-9_-]{43}$/;
   const accountHeader=window.createKUBUMIXAccountHeader({translate:t,assetBase:'assets/'});
   let token='', mode='login', playAfterAuth=false, loading=false, recoveryToken='';
-  token=browserSession.read();
+  token=browserSession.read();if(!token)accountHeader.hide();
   const storeSession=(value,remember=false)=>{token=TOKEN.test(value||'')?value:'';if(token)browserSession.save(token,remember);else browserSession.clear()};
   const gameModal=window.createKUBUMIXGameModal({
     translate:t,
@@ -210,8 +210,8 @@
   window.addEventListener('storage',event=>{if(event.key===browserSession.key&&token&&event.oldValue===token&&event.newValue!==token&&browserSession.read()!==token){token='';accountHeader.hide()}});
   let lastProfileRefresh=0;
   async function restoreSession(){
-    if(!token)return false;const session=token;lastProfileRefresh=Date.now();
-    try{const value=await request('/api/session',{},session);if(session!==token)return false;if(!paintSession(value)){signedOut();return false}return true}catch(e){if(session===token&&(e.status===401||e.status===403))signedOut();return false}
+    if(!token){accountHeader.hide();return false}const session=token;lastProfileRefresh=Date.now();
+    try{const value=await request('/api/session',{},session);if(session!==token)return false;if(!paintSession(value)){signedOut();return false}return true}catch(e){if(session===token){if(e.status===401||e.status===403)signedOut();else if($('accountProfile').hidden)accountHeader.hide()}return false}
   }
   window.addEventListener('focus',()=>{if(token&&!loading&&Date.now()-lastProfileRefresh>2500)void restoreSession()});
   window.addEventListener('pageshow',event=>{if(event.persisted&&token&&!loading)void restoreSession()});
