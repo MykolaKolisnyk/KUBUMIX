@@ -58,7 +58,7 @@
         if(request!==sequence||current?.id!==id)return;
         if(Number.isSafeInteger(Number(data?.playerLevel))&&Number(data.playerLevel)>0)current.level=Number(data.playerLevel);
         const c=data?.clan;
-        current.clan=c?{name:String(c.name||'')+(c.tag?' ['+c.tag+']':''),level:c.level,emblem:c.emblem}:null;
+        current.clan=c?{name:String(c.name||'')+(c.tag?' ('+c.tag+')':'')+' ['+(Number.isSafeInteger(Number(c.level))&&Number(c.level)>0?Number(c.level):'—')+']',level:c.level,emblem:c.emblem}:null;
         current.clanStatus='ready';repaint();
       }).catch(()=>{if(request===sequence&&current?.id===id&&current.clanStatus!=='ready'){current.clanStatus='error';repaint()}});
       return true;
