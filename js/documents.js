@@ -26,8 +26,6 @@
   const wanted=new URLSearchParams(location.search).get('doc');
   const docId=documentIds.includes(wanted)?wanted:null;
   if(docId)for(const link of document.querySelectorAll('.account-actions a[href*="auth="]')){const target=new URL(link.href);target.searchParams.set('return','documents');target.searchParams.set('doc',docId);link.href=target.href}
-  const canonical=document.querySelector('link[rel=canonical]')||document.head.appendChild(Object.assign(document.createElement('link'),{rel:'canonical'}));
-  canonical.href='https://mykolakolisnyk.github.io/KUBUMIX/documents.html'+(docId?'?doc='+encodeURIComponent(docId):'');
   let pack=null;
   try{
     const embedded=JSON.parse($('documentsData').textContent);
@@ -102,7 +100,8 @@
     if(!docId){
       $('documentsPageTitle').textContent=t('documents');
       $('documentsPageIntro').textContent=t('documentsIntro');$('documentsPageIntro').hidden=false;
-      document.title=t('documents')+' | KUBUMIX';
+      const title=t('documents')+' | KUBUMIX',description=t('documentsIntro');
+      window.KUBUMIXMetadata.update({path:'documents.html',title,description,index:wanted===null});
       records.forEach((record,i)=>grid.append(makeTile(record,i)));
       heading.hidden=false;overview.hidden=false;return;
     }
@@ -111,8 +110,7 @@
     const title=legalDisplay(item.title,locale),lead=legalDisplay(item.lead,locale);
     $('documentsPageTitle').textContent=title;
     $('documentsPageIntro').textContent=lead;$('documentsPageIntro').hidden=!lead;
-    document.title=title+' | KUBUMIX';
-    document.querySelector('meta[name=description]').setAttribute('content',lead);
+    window.KUBUMIXMetadata.update({path:'documents.html?doc='+encodeURIComponent(docId),title:title+' | KUBUMIX',description:lead});
     for(const part of item.sections){
       const section=node('section','document-page-section');
       section.append(node('h2','text-document-section-title',legalDisplay(part.title,locale)),node('p','text-document-paragraph',legalDisplay(part.body,locale)));
