@@ -1,5 +1,5 @@
 'use strict';
-// Єдиний компактний акаунт у шапці сайту та документів.
+ 
 (() => {
   const validImage=value=>typeof value==='string'&&value.length<=160000&&/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(value);
   const clanEmblems=new Set(['wolf','eagle','bear','fox','skull','lightning','mountain','fortress','dragon','eye','helmet','shovels']);
@@ -7,6 +7,8 @@
     const $=id=>document.getElementById(id);
     const wrapper=$('accountProfile'),chip=$('accountChip'),menu=$('accountMenu'),avatars=[$('headerAvatar'),$('menuAvatar')],emblems=[$('clanEmblem'),$('menuClanEmblem')],actions=$('accountActions');
     const defaultAvatar=assetBase+'game-head.webp';
+    const browserSession=window.KUBUMIXBrowserSession;
+    const cacheLifetime=15*60*1000;
     let current=null,sequence=0;
     function setMenu(open,focus=false){
       open=!!open&&!wrapper.hidden;
@@ -25,7 +27,7 @@
     function repaint(){
       if(!current)return;
       const clan=current.clan;
-      const clanText=clan ? clan.name : current.clanStatus==='loading'?t('loading'):current.clanStatus==='error'?t('clanUnavailable'):t('noClan');
+      const clanText=clan ? clan.name : current.clanStatus==='error'?t('clanUnavailable'):t('noClan');
       $('headerNickname').textContent=current.nickname;
       $('clanName').textContent=clanText;
       $('clanName').title=clanText;
@@ -48,21 +50,38 @@
       for(const avatar of avatars)if(avatar.getAttribute('src')!==defaultAvatar)avatar.src=defaultAvatar;
       for(const emblem of emblems){emblem.hidden=true;emblem.removeAttribute('src')}
     }
+    function validSnapshot(p){
+      return p&&typeof p.id==='string'&&/^\d+$/.test(p.id)&&typeof p.nickname==='string'&&p.nickname.length<=80&&(p.avatar===''||validImage(p.avatar))&&p.clanStatus==='ready'&&(!p.clan||typeof p.clan.name==='string');
+    }
+    function restore(session){
+      const cached=browserSession.readProfile(session);
+      if(!cached||!validSnapshot(cached.data))return false;
+      const fresh=Date.now()-cached.at<=cacheLifetime&&Date.now()>=cached.at;
+      ++sequence;current=cached.data;actions.hidden=true;wrapper.hidden=false;repaint();return fresh;
+    }
+    function normalizeClan(c){
+      return c?{name:String(c.name||'')+(c.tag?' ('+c.tag+')':'')+' ['+(Number.isSafeInteger(Number(c.level))&&Number(c.level)>0?Number(c.level):'—')+']',level:c.level,emblem:c.emblem}:null;
+    }
     function show(value,session,fetchClan){
       const p=value?.profile,save=value?.save||{};
       if(!p||!Number.isSafeInteger(Number(p.playerId))||Number(p.playerId)<1)return false;
       const id=String(p.playerId),same=current?.id===id,request=++sequence;
-      current={id,nickname:typeof save.nickname==='string'&&save.nickname.trim()?save.nickname:typeof p.nickname==='string'&&p.nickname.trim()?p.nickname:'PLAYER_'+id,avatar:save.avatar||p.avatarUrl||'',level:Number.isSafeInteger(Number(p.level))&&Number(p.level)>0?Number(p.level):null,clan:same?current.clan:null,clanStatus:same?current.clanStatus:'loading'};
-      actions.hidden=true;wrapper.hidden=false;repaint();
+      const image=save.avatar||p.avatarUrl||'';
+      current={id,nickname:typeof save.nickname==='string'&&save.nickname.trim()?save.nickname:typeof p.nickname==='string'&&p.nickname.trim()?p.nickname:'PLAYER_'+id,avatar:validImage(image)?image:'',level:Number.isSafeInteger(Number(p.level))&&Number(p.level)>0?Number(p.level):null,clan:same?current.clan:null,clanStatus:same?current.clanStatus:'pending'};
+      function applyClan(c){
+        if(request!==sequence||current?.id!==id)return;
+        current.clan=normalizeClan(c);current.clanStatus='ready';actions.hidden=true;wrapper.hidden=false;repaint();
+        browserSession.saveProfile(session,current);
+      }
+      if(Object.hasOwn(value,'clan')){applyClan(value.clan);return true}
+       
       Promise.resolve().then(()=>fetchClan(session)).then(data=>{
         if(request!==sequence||current?.id!==id)return;
         if(Number.isSafeInteger(Number(data?.playerLevel))&&Number(data.playerLevel)>0)current.level=Number(data.playerLevel);
-        const c=data?.clan;
-        current.clan=c?{name:String(c.name||'')+(c.tag?' ('+c.tag+')':'')+' ['+(Number.isSafeInteger(Number(c.level))&&Number(c.level)>0?Number(c.level):'—')+']',level:c.level,emblem:c.emblem}:null;
-        current.clanStatus='ready';repaint();
-      }).catch(()=>{if(request===sequence&&current?.id===id&&current.clanStatus!=='ready'){current.clanStatus='error';repaint()}});
+        applyClan(data?.clan);
+      }).catch(()=>{if(request===sequence&&current?.id===id){current.clanStatus='error';actions.hidden=true;wrapper.hidden=false;repaint()}});
       return true;
     }
-    return Object.freeze({show,hide,repaint,close});
+    return Object.freeze({show,restore,hide,repaint,close});
   };
 })();

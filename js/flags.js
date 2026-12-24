@@ -1,7 +1,7 @@
 'use strict';
 (() => {
   const NS = 'http://www.w3.org/2000/svg';
-  // Повноколірні прапори мов уже в бібліотеці іконок: без запиту зображення при відкритті вкладки.
+   
   const languageFlagMarkup = Object.freeze({
     "cs": "<rect x=\"0\" y=\"0\" width=\"36\" height=\"12\" fill=\"#fff\" /><rect x=\"0\" y=\"12\" width=\"36\" height=\"12\" fill=\"#d7141a\" /><path fill=\"#11457e\" d=\"M0 0 18 12 0 24Z\" />",
     "de": "<rect x=\"0\" y=\"0\" width=\"36\" height=\"8\" fill=\"#000\" /><rect x=\"0\" y=\"8\" width=\"36\" height=\"8\" fill=\"#dd0000\" /><rect x=\"0\" y=\"16\" width=\"36\" height=\"8\" fill=\"#ffce00\" />",

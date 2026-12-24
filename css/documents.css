@@ -1,4 +1,4 @@
-/* The website's own documents pages use the same palette, typography and header. */
+ 
 .documents-page{min-height:100dvh;display:flex;flex-direction:column}
 .documents-page .documents-topbar{flex:none}
 .documents-page .link-documents-current{color:var(--text)}

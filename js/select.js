@@ -50,7 +50,7 @@
     const items=Array.from(control.menu.children);
     if(!items.length)return;
     index=Math.max(0,Math.min(items.length-1,index));control.active=index;
-    // Only keyboard navigation owns the persistent focus highlight. Pointer hover is CSS-only.
+     
     items.forEach((item,i)=>item.classList.toggle('active',keyboard&&i===index));
     const item=items[index];control.button.setAttribute('aria-activedescendant',item.id);
     if(scroll)item.scrollIntoView({block:'nearest',inline:'nearest'});

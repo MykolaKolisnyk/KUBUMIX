@@ -49,7 +49,7 @@
     for(const attr of ['aria-label','content'])document.querySelectorAll('[data-i18n-'+attr+']').forEach(el=>el.setAttribute(attr,t(el.getAttribute('data-i18n-'+attr))));
     $('siteLanguage').value=locale;
   }
-  // Display only: the original legal source remains byte-for-byte unchanged.
+   
   function legalDisplay(value,code){
     const raw=String(value??'');if(!raw||raw!==raw.toLocaleUpperCase(code))return raw;
     const standalone=(word)=>new RegExp('(?<![\\p{L}\\p{N}])'+word+'(?![\\p{L}\\p{N}])','giu');
@@ -130,25 +130,31 @@
   setLocale(locale);
   const browserSession=window.KUBUMIXBrowserSession;
   const root='https://vcfemeccohqyowkxrajv.supabase.co/functions/v1/';
-  let activeToken='',loadSequence=0,lastChecked=0,leaving=false;
+  let activeToken='',loadSequence=0,leaving=false,profileRequest=null;
   async function request(service,path,token,body={}){
     const res=await fetch(root+service+path,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify(body),cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(18000)});
     const result=await res.json();if(!res.ok||result?.error)throw Object.assign(new Error('request_failed'),{status:res.status});return result;
   }
-  async function restoreAccount(){
-    if(leaving)return;const token=browserSession.read(),seq=++loadSequence;lastChecked=Date.now();
+  async function restoreAccount(force=false){
+    if(leaving)return;const token=browserSession.read();
     if(!token){activeToken='';accountHeader.hide();return}
-    try{
-      const value=await request('account','/api/session',token);
-      if(seq!==loadSequence||browserSession.read()!==token)return;
-      if(!accountHeader.show(value,token,s=>request('ranking','/api/clans',s,{action:'mine'}))){browserSession.clear();accountHeader.hide();return}
-      activeToken=token;
-    }catch(e){if(seq!==loadSequence)return;if((e.status===401||e.status===403)&&browserSession.read()===token){browserSession.clear();activeToken='';accountHeader.hide()}else if($('accountProfile').hidden)accountHeader.hide()}
+    if(!force&&accountHeader.restore(token)){activeToken=token;return}
+    if(profileRequest?.token===token)return profileRequest.promise;
+    const seq=++loadSequence,entry={token,promise:null};profileRequest=entry;
+    entry.promise=(async()=>{
+      try{
+        const value=await request('account','/api/session',token);
+        if(seq!==loadSequence||browserSession.read()!==token)return;
+        if(!accountHeader.show(value,token,s=>request('ranking','/api/clans',s,{action:'mine'}))){browserSession.clear();accountHeader.hide();return}
+        activeToken=token;
+      }catch(e){if(seq!==loadSequence)return;if((e.status===401||e.status===403)&&browserSession.read()===token){browserSession.clear();activeToken='';accountHeader.hide()}else if($('accountProfile').hidden)accountHeader.hide()}
+      finally{if(profileRequest===entry)profileRequest=null}
+    })();
+    return entry.promise;
   }
   $('logout').addEventListener('click',async()=>{if(leaving)return;leaving=true;++loadSequence;const token=activeToken||browserSession.read();try{if(token)await request('account','/api/signout',token)}catch{}finally{browserSession.clear();activeToken='';accountHeader.hide();leaving=false}});
-  window.addEventListener('storage',event=>{if(event.key===browserSession.key)void restoreAccount()});
+  window.addEventListener('storage',event=>{if(event.key===browserSession.key)void restoreAccount();else if(event.key===browserSession.profileKey&&browserSession.read()){if(event.newValue)accountHeader.restore(browserSession.read());else if(!browserSession.readProfile())void restoreAccount(true)}});
   window.addEventListener('pageshow',event=>{if(event.persisted)void restoreAccount()});
-  window.addEventListener('focus',()=>{if(Date.now()-lastChecked>2500)void restoreAccount()});
   void restoreAccount();
 
 

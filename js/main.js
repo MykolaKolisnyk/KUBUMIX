@@ -42,7 +42,7 @@
   const storeSession=(value,remember=false)=>{token=TOKEN.test(value||'')?value:'';if(token)browserSession.save(token,remember);else browserSession.clear()};
   const gameModal=window.createKUBUMIXGameModal({
     translate:t,
-    onClosed:(reason,mounted)=>{if(reason==='user'&&mounted&&token)void restoreSession()},
+    onClosed:(reason,mounted)=>{if(reason==='user'&&mounted&&token)void restoreSession(true)},
     onReturn:()=>{token=browserSession.read();if(!token)accountHeader.hide();openAuth('login',true)}
   });
 
@@ -100,7 +100,7 @@
   function closeAuthFeedback(restoreFocus=true){
     if(!authFeedbackDialog.open)return;
     const focusId=authNotice.focusId;
-    // Keep the current appearance while the native dialog's close animation finishes.
+     
     authNotice={kind:'idle',key:'',focusId:''};
     authFeedbackDialog.close();
     if(restoreFocus&&$('authDialog').open)requestAnimationFrame(()=>{
@@ -208,19 +208,28 @@
   }
   function signedOut(){storeSession('');accountHeader.hide()}
   window.addEventListener('storage',event=>{if(event.key===browserSession.key&&token&&event.oldValue===token&&event.newValue!==token&&browserSession.read()!==token){token='';accountHeader.hide()}});
-  let lastProfileRefresh=0;
-  async function restoreSession(){
-    if(!token){accountHeader.hide();return false}const session=token;lastProfileRefresh=Date.now();
-    try{const value=await request('/api/session',{},session);if(session!==token)return false;if(!paintSession(value)){signedOut();return false}return true}catch(e){if(session===token){if(e.status===401||e.status===403)signedOut();else if($('accountProfile').hidden)accountHeader.hide()}return false}
+  let profileRequest=null;
+  async function restoreSession(force=false){
+    if(!token){accountHeader.hide();return false}
+    const session=token;
+    if(!force&&accountHeader.restore(session))return true;
+    if(profileRequest?.session===session)return profileRequest.promise;
+    const entry={session,promise:null};profileRequest=entry;
+    entry.promise=(async()=>{
+      try{const value=await request('/api/session',{},session);if(session!==token)return false;if(!paintSession(value)){signedOut();return false}return true}
+      catch(e){if(session===token){if(e.status===401||e.status===403)signedOut();else if($('accountProfile').hidden)accountHeader.hide()}return false}
+      finally{if(profileRequest===entry)profileRequest=null}
+    })();
+    return entry.promise;
   }
-  window.addEventListener('focus',()=>{if(token&&!loading&&Date.now()-lastProfileRefresh>2500)void restoreSession()});
+  window.addEventListener('storage',event=>{if(event.key===browserSession.profileKey&&token&&browserSession.read()===token){if(event.newValue)accountHeader.restore(token);else if(!browserSession.readProfile(token))void restoreSession(true)}});
   window.addEventListener('pageshow',event=>{if(event.persisted&&token&&!loading)void restoreSession()});
   async function play(){
     accountHeader.close();
     if(gameModal.active())return;
     if(!token){openAuth('login',true);return}
     gameModal.open();
-    const valid=await restoreSession();
+    const valid=await restoreSession(true);
     if(!gameModal.active())return;
     if(valid){gameModal.mount();return}
     gameModal.dismiss('validation');
@@ -275,7 +284,7 @@
         recoveryToken='';signedOut();setMode('login');message('passwordChanged',false,'email');return;
       }
       const value=await request(reg?'/api/site/register':'/api/site/login',reg?{email,password:pass,nickname:nicknameInput.value.trim(),birthDate:birthDate(),termsAccepted:$('termsAccepted').checked}:{email,password:pass});
-      // Registration must always await confirmation; a returned session is never accepted here.
+       
       if(reg&&value?.pendingConfirmation!==true)throw new Error('unavailable');
       if(value.pendingConfirmation===true){setMode('login');message(value.nicknameDefaulted?'nicknameDefaulted':'pendingConfirmation',false,'email');return}
       if(!TOKEN.test(value.token||'')||!value.profile)throw new Error('unavailable');
@@ -382,8 +391,8 @@
   for(const link of document.querySelectorAll('a[href^="#"]'))link.addEventListener('click',()=>{if(link.hash===location.hash)resetTransientViews()});
   $('siteLanguage').addEventListener('change',()=>setLocale($('siteLanguage').value,true));
   setLocale(locale);
-  // Supabase email links return a short-lived native session in the fragment.
-  // Strip the token from the URL before any interaction; keep it solely in memory for reset.
+   
+   
   const fragment=new URLSearchParams(location.hash.replace(/^#/,'')), authType=fragment.get('type');
   if(fragment.has('access_token')||fragment.has('error_description')){
     const u=new URL(location.href);u.hash='';history.replaceState(null,'',u.href);

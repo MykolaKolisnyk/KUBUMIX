@@ -1,5 +1,5 @@
 'use strict';
-// Вбудований запуск оригінальної гри: один iframe, одна сесія, без токена в URL.
+ 
 (() => {
   window.createKUBUMIXGameModal=({translate:t,onClosed=()=>{},onReturn=()=>{}})=>{
     const $=id=>document.getElementById(id);
@@ -44,7 +44,7 @@
       closing=false;button.disabled=false;forceClose=true;setState('gameCloseUnsaved');button.focus({preventScroll:true});
     }
     button.addEventListener('click',requestClose);
-    // Escape belongs to the game (pointer lock / pause); closing the frame is explicit.
+     
     dialog.addEventListener('cancel',event=>event.preventDefault());
     window.addEventListener('message',event=>{
       if(!frame||event.origin!==location.origin||event.source!==frame.contentWindow||event.data?.type!=='kubumix:game-return')return;

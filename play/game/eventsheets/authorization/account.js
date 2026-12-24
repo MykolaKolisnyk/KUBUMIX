@@ -348,6 +348,7 @@
           if (token !== saveToken || blocked) return false;
           if (!Number.isSafeInteger(result?.revision) || result.revision <= saveRevision) throw Error('Invalid save revision');
           revision = result.revision;
+          if(profile&&Number.isSafeInteger(Number(result.level))&&Number(result.level)>0&&profile.level!==Number(result.level)){profile.level=Number(result.level);window.KUBUMIXBrowserSession?.invalidateProfile()}
           for (const [k, v] of Object.entries(changes)) {
             if (k === 'xp' && result.xp != null && Number.isFinite(Number(result.xp))) {
               const desired = Number(submitted.xp), confirmed = Number(result.xp), current = Number(cache.get('xp') ?? desired);
@@ -389,6 +390,7 @@
     revision = v.revision;
     profile = {
       playerId: v.profile.playerId,
+      level: Number(v.profile.level)||1,
       createdAt: v.profile.createdAt,
       avatarUrl: v.profile.avatarUrl || '',
       isOwner: v.profile.isOwner === true
@@ -1036,6 +1038,7 @@
       setAccountSaveValue(cache, 'avatar', value);
       profile.avatarUrl = value || '';
       finishLocal('avatar', value, value);
+      window.KUBUMIXBrowserSession?.invalidateProfile();
       setStatus(pending.size ? 'saving' : 'saved');
       refreshOwnAvatars();
     } catch (e) {
@@ -1081,6 +1084,7 @@
       revision = result.revision;
       cache.set('nickname', name);
       finishLocal('nickname', name, name);
+      window.KUBUMIXBrowserSession?.invalidateProfile();
       if (nicknameChangeCoinCost) void shopEconomy.refresh(true);
       setStatus(pending.size ? 'saving' : 'saved');
       return name;
@@ -1505,7 +1509,7 @@
     },
     clans: (data) => {
       if (!token || blocked || banScreen) return Promise.reject(Error('unauthorized'));
-      return api('/api/clans', data, token, false, root.replace(/account$/, 'ranking'));
+      return api('/api/clans', data, token, false, root.replace(/account$/, 'ranking')).then(result=>{if(!result?.error&&!['mine','list','ranking','detail','check'].includes(data?.action))window.KUBUMIXBrowserSession?.invalidateProfile();return result});
     },
     leaderboard: (sort, offset) =>
       api('/api/leaderboard', { sort, offset }, token, false, root.replace(/account$/, 'ranking')),
