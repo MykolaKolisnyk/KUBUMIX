@@ -35,7 +35,7 @@
   const MIN_AGE=16, nowYear=new Date().getUTCFullYear();
   const TOKEN=/^[A-Za-z0-9_-]{43}$/;
   const accountHeader=window.createKUBUMIXAccountHeader({translate:t,assetBase:'assets/'});
-  let token='', mode='login', playAfterAuth=false, loading=false, recoveryToken='';
+  let token='', mode='login', playAfterAuth=false, loading=false, recoveryToken='', postAuthReturn='';
   token=browserSession.read();if(!token)accountHeader.hide();
   const storeSession=(value,remember=false)=>{token=TOKEN.test(value||'')?value:'';if(token)browserSession.save(token,remember);else browserSession.clear()};
   const gameModal=window.createKUBUMIXGameModal({
@@ -191,7 +191,7 @@
   $('loginTab').addEventListener('click',()=>{if(!loading)setMode('login')});$('registerTab').addEventListener('click',()=>{if(!loading)setMode('register')});
   $('closeAuth').addEventListener('click',()=>{if(!loading)$('authDialog').close()});
   $('authDialog').addEventListener('cancel',event=>{if(loading)event.preventDefault()});
-  $('authDialog').addEventListener('close',()=>{resetAuthFields();recoveryToken=''});
+  $('authDialog').addEventListener('close',()=>{resetAuthFields();recoveryToken='';postAuthReturn=''});
   document.querySelectorAll('[data-password]').forEach(b=>b.addEventListener('click',()=>{const input=$(b.dataset.password),show=input.type==='password';input.type=show?'text':'password';b.classList.toggle('revealed',show);b.setAttribute('aria-pressed',String(show));b.setAttribute('aria-label',t(show?'hidePassword':'showPassword'))}));
   for(const form of [$('supportForm')]){
     form.addEventListener('invalid',event=>{
@@ -205,7 +205,14 @@
     return accountHeader.show(value,token,session=>request('/api/clans',{action:'mine'},session,RANKING));
   }
   function signedOut(){storeSession('');accountHeader.hide()}
-  window.addEventListener('storage',event=>{if(event.key===browserSession.key&&token&&event.oldValue===token&&event.newValue!==token&&browserSession.read()!==token){token='';accountHeader.hide()}});
+  let sessionRefreshTimer=0;
+  function syncBrowserSession(){
+    const next=browserSession.read();if(next===token)return false;
+    clearTimeout(sessionRefreshTimer);token=next;accountHeader.hide();
+    if(next&&!accountHeader.restore(next))sessionRefreshTimer=setTimeout(()=>{if(token===next)void restoreSession()},150);
+    return true;
+  }
+  window.addEventListener('storage',event=>{if(event.key===browserSession.key||event.key===null)syncBrowserSession()});
   let profileRequest=null;
   async function restoreSession(force=false){
     if(!token){accountHeader.hide();return false}
@@ -221,7 +228,7 @@
     return entry.promise;
   }
   window.addEventListener('storage',event=>{if(event.key===browserSession.profileKey&&token&&browserSession.read()===token){if(event.newValue)accountHeader.restore(token);else if(!browserSession.readProfile(token))void restoreSession(true)}});
-  window.addEventListener('pageshow',event=>{if(event.persisted&&token&&!loading)void restoreSession()});
+  window.addEventListener('pageshow',event=>{if(event.persisted&&!loading&&!syncBrowserSession()&&token)void restoreSession()});
   async function play(){
     accountHeader.close();
     if(window.KUBUMIXDevice?.mobile()){message('pcOnly');return;}
@@ -288,7 +295,10 @@
       if(value.pendingConfirmation===true){setMode('login');message(value.nicknameDefaulted?'nicknameDefaulted':'pendingConfirmation',false,'email');return}
       if(!TOKEN.test(value.token||'')||!value.profile)throw new Error('unavailable');
       storeSession(value.token,remember);if(!paintSession(value)){signedOut();throw new Error('unavailable')}
+      const destination=postAuthReturn;
+      if(destination)await accountHeader.ready();
       closeAuthFeedback(false);$('authDialog').close();
+      if(destination&&token===value.token){postAuthReturn='';location.assign(destination);return}
       if(playAfterAuth)await play();
     }catch(e){
       const key=errorKey(e.code||e.message);message(key,true,authErrorFocus(key));
@@ -357,8 +367,23 @@
   }
   const desktopOnlyRequested=new URL(location.href).searchParams.get('pcOnly')==='1';
   if(desktopOnlyRequested){const url=new URL(location.href);url.searchParams.delete('pcOnly');history.replaceState(null,'',url.href);void restoreSession();message('pcOnly');return;}
-  const authRequested=new URL(location.href).searchParams.get('auth');
-  if(authRequested==='login'||authRequested==='register'){const url=new URL(location.href);url.searchParams.delete('auth');history.replaceState(null,'',url.href);restoreSession().then(ok=>{if(!ok)openAuth(authRequested)});return;}
+  const authUrl=new URL(location.href),authRequested=authUrl.searchParams.get('auth');
+  if(authRequested==='login'||authRequested==='register'){
+    const page=authUrl.searchParams.get('return');
+    if(page==='news'){
+      const target=new URL('news.html',location.href),article=authUrl.searchParams.get('article');
+      if(article&&/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,119}$/.test(article))target.searchParams.set('article',article);
+      postAuthReturn=target.href;
+    }else if(page==='documents'){
+      const target=new URL('documents.html',location.href),doc=authUrl.searchParams.get('doc');
+      if(['terms','rules','privacy','rights','safety'].includes(doc))target.searchParams.set('doc',doc);
+      postAuthReturn=target.href;
+    }
+    for(const param of ['auth','return','article','doc'])authUrl.searchParams.delete(param);
+    history.replaceState(null,'',authUrl.href);
+    restoreSession().then(async ok=>{if(!ok){openAuth(authRequested);return}if(postAuthReturn){await accountHeader.ready();const destination=postAuthReturn;postAuthReturn='';if(token)location.assign(destination)}});
+    return;
+  }
   const signInRequested=new URL(location.href).searchParams.get('signin')==='1';
   if(signInRequested){
     const url=new URL(location.href);url.searchParams.delete('signin');history.replaceState(null,'',url.href);

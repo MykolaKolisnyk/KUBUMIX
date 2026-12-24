@@ -307,12 +307,12 @@
 }
 @media(max-width:420px){
  .topbar.header-wrapped .button-header-account,.topbar .header-actions .button-header-account{width:auto;min-width:46px;max-width:100px;padding:4px 7px;font-size:10.5px}
- .topbar.header-wrapped .button-header-account[data-auth="login"]{max-width:76px}
+ .topbar.header-wrapped .button-header-login{max-width:76px}
 }
 @media(max-width:350px){
  .topbar .image-header-logo{width:58px}
  .topbar.header-wrapped .button-header-account,.topbar .header-actions .button-header-account{font-size:10px;max-width:90px;padding-inline:5px}
- .topbar.header-wrapped .button-header-account[data-auth="login"]{max-width:68px}
+ .topbar.header-wrapped .button-header-login{max-width:68px}
  .site-language .button-select-trigger:has(.icon-select-trigger-flag){min-width:51px;padding-inline:5px;gap:4px}
 }
 
@@ -325,3 +325,5 @@
 textarea{resize:none}
 
 .site-body{display:flex;flex-direction:column;min-height:100dvh}.site-body>.topbar{flex:none}.site-body>.site-main{flex:1 0 auto;min-height:0}.site-body>.footer{margin-top:auto}
+
+@media(max-width:350px){.topbar .link-brand-logo,.topbar.header-wrapped .link-brand-logo{width:min(58px,100%);max-width:100%;overflow:hidden}.topbar .image-header-logo{max-width:100%;width:100%;object-fit:contain}}

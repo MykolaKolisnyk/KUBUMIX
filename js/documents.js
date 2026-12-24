@@ -25,6 +25,7 @@
   const documentIds=['terms','rules','privacy','rights','safety'];
   const wanted=new URLSearchParams(location.search).get('doc');
   const docId=documentIds.includes(wanted)?wanted:null;
+  if(docId)for(const link of document.querySelectorAll('.account-actions a[href*="auth="]')){const target=new URL(link.href);target.searchParams.set('return','documents');target.searchParams.set('doc',docId);link.href=target.href}
   const canonical=document.querySelector('link[rel=canonical]')||document.head.appendChild(Object.assign(document.createElement('link'),{rel:'canonical'}));
   canonical.href='https://mykolakolisnyk.github.io/KUBUMIX/documents.html'+(docId?'?doc='+encodeURIComponent(docId):'');
   let pack=null;

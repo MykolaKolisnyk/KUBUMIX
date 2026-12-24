@@ -9,7 +9,7 @@
     const defaultAvatar=assetBase+'game-head.webp';
     const browserSession=window.KUBUMIXBrowserSession;
     const cacheLifetime=15*60*1000;
-    let current=null,sequence=0;
+    let current=null,sequence=0,pending=Promise.resolve();
     function setMenu(open,focus=false){
       open=!!open&&!wrapper.hidden;
       menu.hidden=!open;chip.setAttribute('aria-expanded',String(open));
@@ -73,15 +73,15 @@
         current.clan=normalizeClan(c);current.clanStatus='ready';actions.hidden=true;wrapper.hidden=false;repaint();
         browserSession.saveProfile(session,current);
       }
-      if(Object.hasOwn(value,'clan')){applyClan(value.clan);return true}
+      if(Object.hasOwn(value,'clan')){applyClan(value.clan);pending=Promise.resolve();return true}
        
-      Promise.resolve().then(()=>fetchClan(session)).then(data=>{
+      pending=Promise.resolve().then(()=>fetchClan(session)).then(data=>{
         if(request!==sequence||current?.id!==id)return;
         if(Number.isSafeInteger(Number(data?.playerLevel))&&Number(data.playerLevel)>0)current.level=Number(data.playerLevel);
         applyClan(data?.clan);
       }).catch(()=>{if(request===sequence&&current?.id===id){current.clanStatus='error';actions.hidden=true;wrapper.hidden=false;repaint()}});
       return true;
     }
-    return Object.freeze({show,restore,hide,repaint,close});
+    return Object.freeze({show,restore,hide,repaint,close,ready:()=>pending});
   };
 })();

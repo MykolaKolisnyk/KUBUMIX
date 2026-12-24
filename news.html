@@ -10,13 +10,13 @@
   <title>News center | KUBUMIX</title>
   <link rel="icon" href="assets/game-head.webp">
   <link rel="preload" as="font" type="font/woff2" href="assets/sciencegothic-variable.woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=20261224-59">
+  <link rel="stylesheet" href="css/styles.css?v=20261224-60">
   <link rel="stylesheet" href="css/news.css?v=20261224-news-comments-polish">
   <script src="js/locales.js?v=20261224-57" defer></script>
   <script src="js/flags.js?v=20261224-44" defer></script>
   <script src="js/session.js?v=20261224-44" defer></script>
-  <script src="js/account-header.js?v=20261224-44" defer></script>
-  <script src="js/news.js?v=20261224-news-comments-polish" defer></script>
+  <script src="js/account-header.js?v=20261224-60" defer></script>
+  <script src="js/news.js?v=20261224-60" defer></script>
   <script src="js/select.js?v=20261224-44" defer></script>
   <script src="js/navigation.js?v=20261224-47" defer></script>
 </head>
@@ -26,7 +26,7 @@
     <nav aria-label="Navigation" data-i18n-aria-label="navigation" class="header-nav">
       <a href="./#home" data-i18n="home" class="link link-header">Home</a>
       <a href="./#about" data-i18n="about" class="link link-header">About the game</a>
-      <a href="./#news" data-i18n="news" class="link link-header">News</a>
+      <a href="news.html" data-i18n="news" class="link link-header">News</a>
       <a href="./#support" data-i18n="support" class="link link-header">Support</a>
       <a href="documents.html" data-i18n="documents" class="link link-header link-header-documents">Documents</a>
     </nav>
@@ -38,8 +38,8 @@
         </select>
       </div>
       <div class="account-actions" id="accountActions" hidden>
-        <a href="./?auth=login" data-i18n="signIn" class="button button-secondary link button-header-account button-header-login">Sign in</a>
-        <a href="./?auth=register" data-i18n="register" class="button button-primary link button-header-account button-header-register">Register</a>
+        <a href="./?auth=login&amp;return=news" data-i18n="signIn" class="button button-secondary link button-header-account button-header-login">Sign in</a>
+        <a href="./?auth=register&amp;return=news" data-i18n="register" class="button button-primary link button-header-account button-header-register">Register</a>
       </div>
       <div id="accountProfile" class="header-account-profile" hidden>
     <button class="button-account-chip button-control" id="accountChip" type="button" aria-label="My profile" data-i18n-aria-label="myProfile" aria-expanded="false" aria-controls="accountMenu"><img id="headerAvatar" src="assets/game-head.webp" alt="" class="image-header-avatar image-account-chip-avatar"><span class="text-account-chip-copy"><b id="headerNickname" class="text-header-nickname"></b><span class="header-clan-line"><img id="clanEmblem" alt="" hidden class="image-header-clan"><small id="clanName" class="text-header-clan"></small></span></span><svg class="icon-account-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
