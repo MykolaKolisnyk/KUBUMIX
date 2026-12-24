@@ -26,7 +26,14 @@
   const docId=documentIds.includes(wanted)?wanted:null;
   const canonical=document.querySelector('link[rel=canonical]')||document.head.appendChild(Object.assign(document.createElement('link'),{rel:'canonical'}));
   canonical.href='https://mykolakolisnyk.github.io/KUBUMIX/documents/'+(docId?'?doc='+encodeURIComponent(docId):'');
-  let pack=null,state='loading';
+  let pack=null;
+  try{
+    const embedded=JSON.parse($('documentsData').textContent);
+    for(const code of Object.keys(LANGUAGES)){
+      if(!Array.isArray(embedded[code])||embedded[code].length!==documentIds.length||!documentIds.every(id=>embedded[code].some(d=>d.id===id)))throw Error('documents locale');
+    }
+    pack=embedded;
+  }catch{}
   const svgNS='http://www.w3.org/2000/svg';
   function node(tag,cls,text=''){
     const el=document.createElement(tag);el.className=cls;el.textContent=text;return el;
@@ -59,6 +66,8 @@
     result=result.replace(standalone('mykola kol[iı]snyk'),'Mykola Kolisnyk').replace(standalone('микола колісник'),'Микола Колісник');
     if(code==='en')result=result.replace(standalone('i'),'I').replace(standalone('ukrainian'),'Ukrainian').replace(standalone('ukraine'),'Ukraine');
     if(code==='de')result=result.replace(standalone('sie'),'Sie').replace(standalone('ihr(e[nmrs]?)?'),v=>v[0].toUpperCase()+v.slice(1));
+    const copyright=raw.match(/^©2026 KUBUMIX\. (?:MYKOLA KOLISNYK|МИКОЛА КОЛІСНИК)\./u);
+    if(copyright)result=result.replace(/^©2026 KUBUMIX\.\s*[^.]+\./u,copyright[0]);
     return result;
   }
   const documentIconPaths={
@@ -81,33 +90,33 @@
     return link;
   }
   function render(){
-    const main=$('documentsMain'),grid=$('documentsGrid'),article=$('documentArticle'),status=$('documentsStatus');
-    main.classList.toggle('document-reading',!!docId);$('documentsBreadcrumb').hidden=!docId;
-    $('documentsOverview').hidden=!!docId;article.hidden=true;
+    const main=$('documentsMain'),heading=$('documentsPageHeading'),overview=$('documentsOverview'),grid=$('documentsGrid'),article=$('documentArticle'),status=$('documentsStatus');
+    main.classList.toggle('document-reading',!!docId);
+    heading.hidden=true;overview.hidden=true;article.hidden=true;status.hidden=true;
     grid.replaceChildren();article.replaceChildren();
-    $('documentsPageTitle').textContent=t('documents');
-    document.title=t('documents')+' | KUBUMIX';
-    $('documentsPageIntro').textContent=docId?'':t('documentsIntro');
-    $('documentsPageIntro').hidden=!!docId;
-    if(state!=='ready'){status.hidden=false;status.textContent=t(state==='error'?'documentFailed':'loading');return}
-    const records=pack[locale]||pack.en;
-    if(!Array.isArray(records)||records.length!==5){status.hidden=false;status.textContent=t('documentFailed');return}
-    status.hidden=true;
+    const records=pack?.[locale]||pack?.en;
+    if(!Array.isArray(records)){status.textContent=t('documentFailed');status.hidden=false;return}
+    $('documentsBreadcrumb').hidden=!docId;
     if(!docId){
-      records.forEach((record,i)=>grid.append(makeTile(record,i)));return;
+      $('documentsPageTitle').textContent=t('documents');
+      $('documentsPageIntro').textContent=t('documentsIntro');$('documentsPageIntro').hidden=false;
+      document.title=t('documents')+' | KUBUMIX';
+      records.forEach((record,i)=>grid.append(makeTile(record,i)));
+      heading.hidden=false;overview.hidden=false;return;
     }
     const item=records.find(record=>record.id===docId);
-    if(!item){status.hidden=false;status.textContent=t('documentFailed');return}
-    $('documentsPageTitle').textContent=legalDisplay(item.title,locale);
-    $('documentsPageIntro').textContent=legalDisplay(item.lead,locale);$('documentsPageIntro').hidden=!item.lead;
-    document.title=legalDisplay(item.title,locale)+' | KUBUMIX';
-    document.querySelector('meta[name=description]').setAttribute('content',legalDisplay(item.lead,locale));
+    if(!item){status.textContent=t('documentFailed');status.hidden=false;return}
+    const title=legalDisplay(item.title,locale),lead=legalDisplay(item.lead,locale);
+    $('documentsPageTitle').textContent=title;
+    $('documentsPageIntro').textContent=lead;$('documentsPageIntro').hidden=!lead;
+    document.title=title+' | KUBUMIX';
+    document.querySelector('meta[name=description]').setAttribute('content',lead);
     for(const part of item.sections){
       const section=node('section','document-page-section');
       section.append(node('h2','text-document-section-title',legalDisplay(part.title,locale)),node('p','text-document-paragraph',legalDisplay(part.body,locale)));
       article.append(section);
     }
-    article.lang=locale;article.hidden=false;
+    article.lang=locale;heading.hidden=false;article.hidden=false;
   }
   function setLocale(code,explicit=false){
     if(!Object.hasOwn(LANGUAGES,code))return;
@@ -118,15 +127,5 @@
   }
   $('siteLanguage').addEventListener('change',()=>setLocale($('siteLanguage').value,true));
   setLocale(locale);
-  (async()=>{
-    try{
-      const response=await fetch('../assets/documents.json?v=20261224-22');
-      if(!response.ok)throw Error('documents');pack=await response.json();
-      for(const code of Object.keys(LANGUAGES)){
-        if(!Array.isArray(pack[code])||!documentIds.every(id=>pack[code].some(d=>d.id===id)))throw Error('documents locale');
-      }
-      state='ready';
-    }catch{state='error'}
-    render();
-  })();
+
 })();
