@@ -86,7 +86,7 @@
     $('authSubmit').disabled=loading||(reg&&birthAgeInvalid());
     $('repeatPassword').value='';$('password').value='';$('termsAccepted').checked=false;
     document.querySelectorAll('[data-password]').forEach(b=>{const input=$(b.dataset.password);input.type='password';b.classList.remove('revealed');b.setAttribute('aria-pressed','false');b.setAttribute('aria-label',t('showPassword'))});
-    $('authForm').querySelectorAll('input,select').forEach(el=>el.setCustomValidity(''));renderModeLabels();message('');
+    $('authForm').querySelectorAll('input,select').forEach(el=>el.setCustomValidity(''));renderModeLabels();message('');$('authPanelContent').scrollTop=0;
   }
   function openAuth(next='login',forPlay=false){
     playAfterAuth=forPlay;setMode(next);
