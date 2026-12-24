@@ -108,6 +108,13 @@
     serverSave.clear();
     for (const [k,v] of next) serverSave.set(k,v);
     revision = latest.revision;
+    if (!pending.has('avatar')) {
+      const value = getAccountSaveValue(next, 'avatar');
+      setAccountSaveValue(cache, 'avatar', value);
+      setAccountSaveValue(clientBase, 'avatar', value);
+      profile.avatarUrl = value || '';
+      refreshOwnAvatars();
+    }
     needsRebase = false;
     return true;
   }
@@ -1027,6 +1034,7 @@
       if (token !== session || blocked || !Number.isSafeInteger(result.revision) || result.revision <= previousRevision) throw Error('sync_unavailable');
       revision = result.revision;
       setAccountSaveValue(cache, 'avatar', value);
+      profile.avatarUrl = value || '';
       finishLocal('avatar', value, value);
       setStatus(pending.size ? 'saving' : 'saved');
       refreshOwnAvatars();
@@ -1196,11 +1204,13 @@
     if (!validAvatar(url)) {
       if (node._avatarUrl) {
         node._avatarUrl = '';
-        node.textContent = node._avatarFallback;
+        node.replaceChildren();
       }
       return;
     }
     if (node._avatarUrl === url) return;
+    // Do not retain the replaced custom image while the new one decodes.
+    node.replaceChildren();
     node._avatarUrl = url;
     const img = uiElement('img', 'ui-account-addAvatarImage-img');
     img.alt = '';
@@ -1212,7 +1222,7 @@
     img.onerror = () => {
       if (node._avatarUrl !== url) return;
       node._avatarUrl = '';
-      node.textContent = node._avatarFallback;
+      node.replaceChildren();
     };
     img.src = url;
   }
@@ -1246,7 +1256,7 @@
     syncAvatarIdentity();
     const name = normName(cache.get('nickname')),
       url = avatarURL();
-    if (token && name) rememberAvatar(name, url, Date.now() + 300000);
+    if (token && name) rememberAvatar(name, url, Date.now() + 60000);
     for (const node of document.querySelectorAll('.playerAvatar'))
       if (node._avatarSelf || ownName(node._avatarName)) addAvatarImage(node, url);
   }
@@ -1272,7 +1282,7 @@
           : Object.hasOwn(result?.avatars || {}, name)
             ? result.avatars[name]
             : '';
-        rememberAvatar(name, validAvatar(url) ? url : '', Date.now() + 300000);
+        rememberAvatar(name, validAvatar(url) ? url : '', Date.now() + 60000);
         for (const node of avatarQueue.get(name) || []) if (node.isConnected) addAvatarImage(node, url);
         avatarQueue.delete(name);
       }
@@ -1313,14 +1323,8 @@
   }
   window.makePlayerAvatar = (name, self = false, bot = false, localOnly = false, actor = null, seed = '') => {
     const node = document.createElement('span');
-    node.className = 'playerAvatar';
-    node._avatarFallback = bot
-      ? (gameLanguage === 'uk' ? 'БОТ' : 'BOT')
-      : Array.from(String(name || '—'))
-          .slice(0, 2)
-          .join('')
-          .toUpperCase();
-    node.textContent = node._avatarFallback;
+    node.className = bot ? 'playerAvatar playerAvatarBot' : 'playerAvatar';
+    if (bot) node.textContent = gameLanguage === 'uk' ? 'БОТ' : 'BOT';
     node.setAttribute('aria-hidden', 'true');
     if (self) {
       node._avatarSelf = true;

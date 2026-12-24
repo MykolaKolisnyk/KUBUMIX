@@ -384,6 +384,13 @@
   border-radius: var(--ui-radius);
 }
 
+.playerAvatar:not(.playerAvatarBot) {
+  background-image: url("../../assets/ui/game-head.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
 .playerAvatar img {
   width: 100%;
   height: 100%;
