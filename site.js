@@ -104,7 +104,7 @@
       if(reg&&!checkedAge()){message('KUBUMIX доступний з 16 років.',true);return}
       if(reg&&!$('termsAccepted').checked){message('Потрібно прийняти документи KUBUMIX.',true);return}
     }
-    loading=true;$('authSubmit').disabled=true;message(reset?'Змінюємо пароль…':reg?'Створюємо акаунт…':'Перевіряємо акаунт…');
+    loading=true;$('authSubmit').disabled=true;message(reset?'Зміна пароля…':reg?'Створення акаунта…':'Перевірка акаунта…');
     try{
       if(reset){
         if(!recoveryToken){message('Посилання відновлення недійсне. Запросіть новий лист.',true);return}
@@ -149,41 +149,48 @@
   document.querySelectorAll('[data-document]').forEach(b=>b.addEventListener('click',()=>showDocument(b.dataset.document)));
   $('documentLanguage').addEventListener('change',()=>showDocument(currentDocument));
   $('closeDocument').addEventListener('click',()=>$('documentDialog').close());
+  const NEWS_PER_PAGE=9;
+  let newsEntries=[],newsPage=1;
+  const displayDate=value=>new Intl.DateTimeFormat('uk-UA',{dateStyle:'long',timeZone:'UTC'}).format(new Date(value)).replace(' р.','р.');
+  const validNewsImage=value=>typeof value==='string'&&/^assets\/news\/[a-zA-Z0-9_./-]+\.(webp|png|jpe?g)$/i.test(value)&&!value.includes('..');
+  function newsImage(path){const image=document.createElement('img');image.src=path;image.alt='';image.loading='lazy';image.addEventListener('error',()=>image.remove());return image}
+  function openNews(item){
+    const date=$('newsDate');date.dateTime=item.date;date.textContent=displayDate(item.date);$('newsTitle').textContent=item.title;
+    const body=$('newsBody');body.replaceChildren();
+    if(validNewsImage(item.image))body.append(newsImage(item.image));
+    const paragraphs=typeof item.body==='string'&&item.body.trim()?item.body.trim().split(/\n\s*\n/):[item.summary];
+    for(const paragraph of paragraphs){const p=document.createElement('p');p.textContent=paragraph;body.append(p)}
+    const dialog=$('newsDialog');if(!dialog.open)dialog.showModal();dialog.scrollTop=0;
+  }
+  $('closeNews').addEventListener('click',()=>$('newsDialog').close());
+  function renderNews(){
+    const list=$('newsList'),pagination=$('newsPagination'),pageCount=Math.ceil(newsEntries.length/NEWS_PER_PAGE);
+    if(!pageCount){list.replaceChildren();const empty=document.createElement('p');empty.className='news-empty';empty.textContent='Поки що новин немає.';list.append(empty);pagination.hidden=true;return}
+    newsPage=Math.max(1,Math.min(pageCount,newsPage));list.replaceChildren();
+    for(const item of newsEntries.slice((newsPage-1)*NEWS_PER_PAGE,newsPage*NEWS_PER_PAGE)){
+      const article=document.createElement('article');article.className='news-card';
+      if(validNewsImage(item.image))article.append(newsImage(item.image));
+      const content=document.createElement('div');content.className='news-card-content';
+      const date=document.createElement('time');date.dateTime=item.date;date.textContent=displayDate(item.date);
+      const title=document.createElement('h3');title.textContent=item.title;
+      const excerpt=document.createElement('p');excerpt.textContent=item.summary;
+      const button=document.createElement('button');button.type='button';button.className='news-read-button';button.textContent='Читати';button.setAttribute('aria-label','Читати: '+item.title);
+      const icon=document.createElement('span');icon.className='news-read-chevron';icon.setAttribute('aria-hidden','true');button.append(icon);button.addEventListener('click',()=>openNews(item));
+      content.append(date,title,excerpt,button);article.append(content);list.append(article);
+    }
+    pagination.hidden=false;pagination.replaceChildren();
+    function go(page){if(page<1||page>pageCount||page===newsPage)return;newsPage=page;renderNews();pagination.querySelector('[aria-current="page"]')?.focus({preventScroll:true})}
+    function arrow(label,direction,disabled){const button=document.createElement('button');button.type='button';button.className='news-page-arrow '+direction;button.setAttribute('aria-label',label);button.disabled=disabled;const icon=document.createElement('span');icon.setAttribute('aria-hidden','true');button.append(icon);button.addEventListener('click',()=>go(newsPage+(direction==='prev'?-1:1)));return button}
+    pagination.append(arrow('Попередня сторінка','prev',newsPage===1));
+    const numbers=document.createElement('div');numbers.className='news-page-numbers';
+    for(let page=1;page<=pageCount;page++){const button=document.createElement('button');button.type='button';button.className='news-page-number';button.textContent=String(page);button.setAttribute('aria-label','Сторінка '+page);if(page===newsPage)button.setAttribute('aria-current','page');button.addEventListener('click',()=>go(page));numbers.append(button)}
+    pagination.append(numbers,arrow('Наступна сторінка','next',newsPage===pageCount));
+    const selected=numbers.querySelector('[aria-current="page"]');if(selected&&numbers.scrollWidth>numbers.clientWidth)numbers.scrollLeft=selected.offsetLeft-numbers.offsetLeft-(numbers.clientWidth-selected.offsetWidth)/2;
+  }
   async function loadNews(){
     const list=$('newsList');
-    try{
-      const res=await fetch('news.json',{cache:'no-cache'});if(!res.ok)throw Error('news');
-      const raw=await res.json();if(!Array.isArray(raw))throw Error('news');
-      const entries=raw.filter(x=>x&&x.published!==false&&typeof x.id==='string'&&typeof x.title==='string'&&typeof x.summary==='string'&&typeof x.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&Number.isFinite(Date.parse(x.date))).sort((a,b)=>b.date.localeCompare(a.date));
-      list.replaceChildren();
-      for(const item of entries){
-        const hasBody=typeof item.body==='string'&&item.body.trim().length>0;
-        const hasImage=typeof item.image==='string'&&/^assets\/news\/[a-zA-Z0-9_./-]+\.(webp|png|jpe?g)$/i.test(item.image)&&!item.image.includes('..');
-        const expandable=hasBody||hasImage;
-        const article=document.createElement(expandable?'details':'article');article.className='news-card';
-        const row=document.createElement(expandable?'summary':'div');row.className='news-row';
-        const date=document.createElement('time');date.dateTime=item.date;date.textContent=new Intl.DateTimeFormat('uk-UA',{dateStyle:'long',timeZone:'UTC'}).format(new Date(item.date)).replace(' р.','р.');
-        const content=document.createElement('div');content.className='news-row-copy';
-        const title=document.createElement('h3');title.textContent=item.title;
-        const excerpt=document.createElement('p');excerpt.textContent=item.summary;
-        content.append(title,excerpt);row.append(date,content);
-        if(expandable){
-          const action=document.createElement('span');action.className='news-row-action';action.setAttribute('aria-hidden','true');
-          const label=document.createElement('span');label.textContent='Читати';label.className='news-row-label';
-          const icon=document.createElement('span');icon.className='news-row-chevron';action.append(label,icon);row.append(action);
-          article.addEventListener('toggle',()=>{label.textContent=article.open?'Згорнути':'Читати'});
-        }
-        article.append(row);
-        if(expandable){
-          const body=document.createElement('div');body.className='news-article-body';
-          if(hasImage){const img=document.createElement('img');img.src=item.image;img.alt='';img.loading='lazy';img.addEventListener('error',()=>img.remove());body.append(img)}
-          if(hasBody){for(const paragraph of item.body.trim().split(/\n\s*\n/)){const p=document.createElement('p');p.textContent=paragraph;body.append(p)}}
-          article.append(body);
-        }
-        list.append(article);
-      }
-      if(!entries.length){const empty=document.createElement('p');empty.className='news-empty';empty.textContent='Поки що новин немає.';list.append(empty)}
-    }catch{list.innerHTML='<p class="news-empty">Не вдалося завантажити новини. Спробуйте пізніше.</p>'}
+    try{const res=await fetch('news.json',{cache:'no-cache'});if(!res.ok)throw Error('news');const raw=await res.json();if(!Array.isArray(raw))throw Error('news');newsEntries=raw.filter(x=>x&&x.published!==false&&typeof x.id==='string'&&typeof x.title==='string'&&typeof x.summary==='string'&&typeof x.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&Number.isFinite(Date.parse(x.date))).sort((a,b)=>b.date.localeCompare(a.date));newsPage=1;renderNews()}
+    catch{list.innerHTML='<p class="news-empty">Не вдалося завантажити новини. Спробуйте пізніше.</p>';$('newsPagination').hidden=true}
   }
   loadNews();
   const supportForm=$('supportForm'),supportButton=$('supportSubmit'),supportStatus=$('supportStatus');
@@ -193,7 +200,7 @@
     event.preventDefault();if(supportSending)return;
     const email=$('supportEmail').value.trim(),name=$('supportName').value.trim(),topic=$('supportTopic').value,messageText=$('supportMessage').value.trim(),consent=$('supportConsent').checked,website=$('supportWebsite').value;
     if(messageText.length<20){supportStatus.textContent='Введіть щонайменше 20 символів.';supportStatus.classList.add('error');return}
-    supportSending=true;supportButton.disabled=true;supportStatus.classList.remove('error');supportStatus.textContent='Надсилаємо звернення…';
+    supportSending=true;supportButton.disabled=true;supportStatus.classList.remove('error');supportStatus.textContent='Надсилання звернення…';
     try{
       const res=await fetch(API.replace(/account$/,'support'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,name,topic,message:messageText,consent,website}),credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(30000)});
       const data=await res.json();

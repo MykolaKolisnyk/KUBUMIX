@@ -8,8 +8,9 @@
 <title>KUBUMIX</title>
 <link rel="icon" href="assets/game-head.webp">
 <link rel="preload" as="image" href="assets/game-background.webp">
-<link rel="stylesheet" href="styles.css?v=20261224-6">
-<script src="site.js?v=20261224-6" defer></script>
+<link rel="preload" as="font" type="font/woff2" href="play/game/assets/fonts/sciencegothic-variable.woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=20261224-7">
+<script src="site.js?v=20261224-7" defer></script>
 </head>
 <body>
 <header class="topbar">
@@ -52,9 +53,10 @@
 <section id="news" class="section news-section">
   <div class="section-heading"><h2>Новини</h2></div>
   <div id="newsList" class="news-list" aria-live="polite"><p class="news-empty">Завантаження новин…</p></div>
+  <nav id="newsPagination" class="news-pagination" aria-label="Сторінки новин" hidden></nav>
 </section>
 <section id="support" class="section support-section">
-  <div class="support-intro"><h2>Є запитання?<br>Напишіть нам.</h2><p>Щось не працює, є ідея або потрібна допомога з акаунтом? Розкажіть, що сталося. Якщо питання стосується гри, вкажіть свій KUBUMIX ID.</p>
+  <div class="support-intro"><h2>Є запитання?<br>Напишіть мені.</h2><p>Щось не працює, є ідея або потрібна допомога з акаунтом? Розкажіть, що сталося. Якщо питання стосується гри, вкажіть свій KUBUMIX ID.</p>
     <a class="support-email" href="mailto:kubumix.support@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" width="26" height="26"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span><small>Або безпосередньо на пошту</small><b>kubumix.support@gmail.com</b></span></a><p class="support-safety">Не надсилайте паролі, коди підтвердження або банківські дані.</p></div>
   <form id="supportForm" class="support-form">
     <div class="support-fields"><label>Ваш email<input id="supportEmail" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="name@example.com"></label><label>Ім’я або нік (необов’язково)<input id="supportName" name="name" maxlength="80" autocomplete="nickname" placeholder="Ваш нік"></label></div>
@@ -94,6 +96,7 @@
   <div class="documents-header"><div><h2 id="documentsHeading">Документи</h2></div><label for="documentLanguage" class="document-language">Мова<select id="documentLanguage"><option value="uk">Українська</option><option value="en">English</option><option value="cs">Čeština</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="id">Bahasa Indonesia</option><option value="it">Italiano</option><option value="pl">Polski</option><option value="pt-BR">Português</option><option value="ro">Română</option><option value="tr">Türkçe</option></select></label><button class="close" id="closeDocument" type="button" aria-label="Закрити">×</button></div>
   <div class="documents-layout"><nav id="documentNav" aria-label="Документи KUBUMIX"></nav><article id="documentContent"><h3 id="documentTitle"></h3><p id="documentLead" class="muted"></p><div id="documentBody"></div></article></div>
 </dialog>
+<dialog id="newsDialog" class="auth-dialog news-dialog" aria-labelledby="newsTitle"><button class="close" id="closeNews" type="button" aria-label="Закрити">×</button><time id="newsDate"></time><h2 id="newsTitle"></h2><div id="newsBody" class="news-dialog-body"></div></dialog>
 <noscript>Для доступу до сайту і гри потрібен JavaScript.</noscript>
 </body>
 </html>
