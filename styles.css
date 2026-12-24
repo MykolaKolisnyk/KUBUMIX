@@ -88,3 +88,5 @@
 .site-root{scrollbar-gutter:stable}
 .site-root:has(.dialog-base[open]),.site-root:has(.dialog-base[open]) .site-body{overflow:hidden;overscroll-behavior:none}
 .dialog-base[open]{overscroll-behavior:contain}
+
+.footer{justify-content:center;align-items:center;text-align:center}.text-footer-copyright{display:block;width:100%;text-align:center}
