@@ -5,11 +5,11 @@
   const SELECTORS='#siteLanguage,#documentLanguage,#birthDay,#birthMonth,#birthYear,#supportTopic';
   const languageControl=select=>select.id==='siteLanguage'||select.id==='documentLanguage';
   function paintLanguageFlag(container,code){
-    if(typeof window.createGameLanguageFlag!=='function'||container.dataset.flag===code)return;
-    const flag=window.createGameLanguageFlag(code);flag.classList.add('icon','language-flag-icon');flag.querySelectorAll('*').forEach(node=>node.classList.add('icon-shape'));container.replaceChildren(flag);container.dataset.flag=code;
+    if(typeof window.createLanguageFlag!=='function'||container.dataset.flag===code)return;
+    const flag=window.createLanguageFlag(code);flag.classList.add('icon','language-flag-icon');flag.querySelectorAll('*').forEach(node=>node.classList.add('icon-shape'));container.replaceChildren(flag);container.dataset.flag=code;
   }
   function paintOption(control,item,option){
-    if(languageControl(control.select)&&typeof window.createGameLanguageFlag==='function'){
+    if(languageControl(control.select)&&typeof window.createLanguageFlag==='function'){
       let flag=item.querySelector('.icon-select-option-flag'),label=item.querySelector('.text-select-option');
       if(!flag){flag=document.createElement('span');flag.className='icon-select-option-flag';label=document.createElement('span');label.className='text-select-option';item.replaceChildren(flag,label)}
       paintLanguageFlag(flag,option.value);label.textContent=option.textContent;
@@ -46,11 +46,12 @@
     control.menu.hidden=true;if(opened===control)opened=null;
     if(focus&&control.button.isConnected)control.button.focus({preventScroll:true});
   }
-  function highlight(control,index,scroll=true){
+  function highlight(control,index,scroll=true,keyboard=true){
     const items=Array.from(control.menu.children);
     if(!items.length)return;
     index=Math.max(0,Math.min(items.length-1,index));control.active=index;
-    items.forEach((item,i)=>item.classList.toggle('active',i===index));
+    // Only keyboard navigation owns the persistent focus highlight. Pointer hover is CSS-only.
+    items.forEach((item,i)=>item.classList.toggle('active',keyboard&&i===index));
     const item=items[index];control.button.setAttribute('aria-activedescendant',item.id);
     if(scroll)item.scrollIntoView({block:'nearest',inline:'nearest'});
   }
@@ -84,7 +85,7 @@
       control.select.dispatchEvent(new Event('change',{bubbles:true}));
     }
   }
-  function open(control){
+  function open(control,keyboard=false){
     if(control.select.disabled)return;
     if(control.open){close(control,true);return}
     if(opened)close(opened);
@@ -92,14 +93,13 @@
     menu.replaceChildren();
     Array.from(select.options).forEach((option,index)=>{
       const item=document.createElement('div');item.id=menu.id+'-opt-'+index;item.className='select-list-option';item.setAttribute('role','option');item.setAttribute('aria-selected',String(option.selected));item.setAttribute('aria-disabled',String(option.disabled));paintOption(control,item,option);
-      item.addEventListener('pointermove',()=>{if(!option.disabled)highlight(control,index,false)});
       item.addEventListener('pointerdown',event=>event.preventDefault());
       item.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();choose(control,index)});
       menu.append(item);
     });
     control.open=true;opened=control;control.wrapper.classList.add('open');button.setAttribute('aria-expanded','true');menu.hidden=false;
     if(control.popover){try{menu.showPopover()}catch{control.popover=false;menu.removeAttribute('popover')}}
-    reposition(control);highlight(control,Math.max(0,select.selectedIndex));button.focus({preventScroll:true});
+    reposition(control);highlight(control,Math.max(0,select.selectedIndex),true,keyboard);button.focus({preventScroll:true});
   }
   function move(control,delta){
     let index=control.active;
@@ -118,7 +118,7 @@
     if(controls.has(select))return;
     const wrapper=document.createElement('span');wrapper.className='select-control';
     const trigger=document.createElement('button');trigger.type='button';trigger.className='button-control button-select-trigger';trigger.setAttribute('role','combobox');trigger.setAttribute('aria-haspopup','listbox');trigger.setAttribute('aria-expanded','false');
-    let flag=null;if(languageControl(select)&&typeof window.createGameLanguageFlag==='function'){flag=document.createElement('span');flag.className='icon-select-trigger-flag';trigger.append(flag)}
+    let flag=null;if(languageControl(select)&&typeof window.createLanguageFlag==='function'){flag=document.createElement('span');flag.className='icon-select-trigger-flag';trigger.append(flag)}
     const display=document.createElement('span');display.className='text-select-value';trigger.append(display);
     const chevron=document.createElement('span');chevron.className='icon-select-arrow';chevron.setAttribute('aria-hidden','true');trigger.append(chevron);
     const menu=document.createElement('div');menu.id='k-select-list-'+(++serial);menu.className='select-menu';menu.setAttribute('role','listbox');menu.hidden=true;
@@ -126,20 +126,20 @@
     trigger.setAttribute('aria-controls',menu.id);
     select.before(wrapper);wrapper.append(select,trigger,menu);select.classList.add('field-select-native');select.tabIndex=-1;select.setAttribute('aria-hidden','true');
     const control={select,wrapper,button:trigger,value:display,flag,menu,popover,active:0,open:false};controls.set(select,control);
-    trigger.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();open(control)});
+    trigger.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();open(control,event.detail===0)});
     trigger.addEventListener('keydown',event=>{
       const k=event.key;
       if(k==='Escape'&&control.open){event.preventDefault();event.stopImmediatePropagation();close(control,true);return}
       if(k==='Tab'){close(control);return}
       if(k==='ArrowDown'||k==='ArrowUp'){
-        event.preventDefault();if(!control.open)open(control);else move(control,k==='ArrowDown'?1:-1);return
+        event.preventDefault();if(!control.open)open(control,true);else move(control,k==='ArrowDown'?1:-1);return
       }
       if(control.open&&(k==='Home'||k==='End')){event.preventDefault();highlight(control,k==='Home'?0:select.options.length-1);return}
       if((k==='Enter'||k===' ')&&control.open){event.preventDefault();event.stopPropagation();choose(control,control.active);return}
-      if(k.length===1&&!event.ctrlKey&&!event.altKey&&!event.metaKey&&k!==' '){event.preventDefault();if(!control.open)open(control);typeahead(control,k)}
+      if(k.length===1&&!event.ctrlKey&&!event.altKey&&!event.metaKey&&k!==' '){event.preventDefault();if(!control.open)open(control,true);typeahead(control,k)}
     });
     select.addEventListener('change',()=>sync(control));
-    select.addEventListener('invalid',event=>{event.preventDefault();if(!control.open)open(control);trigger.focus({preventScroll:true})});
+    select.addEventListener('invalid',event=>{event.preventDefault();if(!control.open)open(control,true);trigger.focus({preventScroll:true})});
     new MutationObserver(()=>sync(control)).observe(select,{subtree:true,childList:true,characterData:true,attributes:true});
     sync(control);
   }

@@ -20,6 +20,7 @@
     translateStatic();
     updateBirthMonthLabels();
     renderModeLabels();
+    renderNicknameStatus();
     renderAuthNotice();
     paintProfileLanguage();
     renderSupportNotice();
@@ -69,7 +70,7 @@
   });
   const authFeedbackDialog=$('authFeedbackDialog');
   let authNotice={kind:'idle',key:'',focusId:''};
-  const authInfoTitle={pendingConfirmation:'authCheckEmailTitle',recoverySent:'authCheckEmailTitle',emailConfirmed:'authEmailConfirmedTitle',passwordChanged:'authPasswordChangedTitle'};
+  const authInfoTitle={nicknameDefaulted:'authCheckEmailTitle',pendingConfirmation:'authCheckEmailTitle',recoverySent:'authCheckEmailTitle',emailConfirmed:'authEmailConfirmedTitle',passwordChanged:'authPasswordChangedTitle'};
   function renderAuthNotice(){
     const waiting=authNotice.kind==='loading';
     authFeedbackDialog.dataset.kind=authNotice.kind;
@@ -108,7 +109,7 @@
   $('authFeedbackOkay').addEventListener('click',dismissAuthFeedback);
   $('closeAuthFeedback').addEventListener('click',dismissAuthFeedback);
   authFeedbackDialog.addEventListener('cancel',event=>{event.preventDefault();dismissAuthFeedback()});
-  const errorKey=(code)=>({invalid_birth_date:'invalidBirthDate',invalid_credentials:'invalidCredentials',invalid_email:'invalidEmail',email_not_confirmed:'emailNotConfirmed',account_exists:'accountExists',underage:'underage',weak_password:'weakPassword',terms_required:'termsRequired',rate_limited:'rateLimited',blocked:'blocked',unavailable:'authUnavailable'}[code]||'actionFailed');
+  const errorKey=(code)=>({invalid_nickname:'registrationNicknameInvalid',nickname_taken:'registrationNicknameTaken',invalid_birth_date:'invalidBirthDate',invalid_credentials:'invalidCredentials',invalid_email:'invalidEmail',email_not_confirmed:'emailNotConfirmed',account_exists:'accountExists',underage:'underage',weak_password:'weakPassword',terms_required:'termsRequired',rate_limited:'rateLimited',blocked:'blocked',unavailable:'authUnavailable'}[code]||'actionFailed');
   async function request(path,body={},auth='',root=API){
     const headers={'Content-Type':'application/json'};if(auth)headers.Authorization='Bearer '+auth;
     let res,data;
@@ -116,6 +117,23 @@
     if(!res.ok||data?.error)throw Object.assign(new Error(data?.error||'unavailable'),{code:data?.error||'unavailable',status:res.status});
     return data;
   }
+  const nicknameInput=$('registrationNickname'),nicknameStatus=$('registrationNicknameStatus');
+  let nicknameTimer=0,nicknameSequence=0,nicknameState='default';
+  const nicknameKeys={default:'registrationNicknameDefault',invalid:'registrationNicknameInvalid',checking:'registrationNicknameChecking',available:'registrationNicknameAvailable',taken:'registrationNicknameTaken',unavailable:'registrationNicknameUnavailable'};
+  const validNickname=value=>{const n=value.trim();return Array.from(n).length>=3&&Array.from(n).length<=12&&!/[\u0000-\u001f\u007f]/.test(value)&&!/^player(?:_?[0-9]+)?$/i.test(n)};
+  function renderNicknameStatus(){nicknameStatus.textContent=t(nicknameKeys[nicknameState]);nicknameStatus.dataset.state=nicknameState;nicknameInput.setAttribute('aria-invalid',String(nicknameState==='invalid'||nicknameState==='taken'))}
+  function setNicknameState(state){nicknameState=state;renderNicknameStatus()}
+  function scheduleNicknameCheck(){
+    clearTimeout(nicknameTimer);const sequence=++nicknameSequence,value=nicknameInput.value.trim();
+    if(!value){setNicknameState('default');return}
+    if(!validNickname(nicknameInput.value)){setNicknameState('invalid');return}
+    setNicknameState('checking');
+    nicknameTimer=setTimeout(async()=>{
+      try{const result=await request('/api/site/nickname/check',{nickname:value});if(sequence===nicknameSequence&&mode==='register')setNicknameState(result.available===true?'available':'taken')}
+      catch(e){if(sequence===nicknameSequence&&mode==='register')setNicknameState(e.code==='invalid_nickname'?'invalid':'unavailable')}
+    },380);
+  }
+  nicknameInput.addEventListener('input',scheduleNicknameCheck);
   function renderModeLabels(){
     const reg=mode==='register',reset=mode==='reset',recover=mode==='recover';
     const artMode=reg?'Register':reset?'Reset':recover?'Recover':'Login';
@@ -134,6 +152,7 @@
     $('authTabs').hidden=reset||recover; $('passwordRow').hidden=recover; $('password').required=!recover; $('backToLogin').hidden=!recover;
     $('loginTab').classList.toggle('active',!reg&&!reset&&!recover);$('registerTab').classList.toggle('active',reg);
     $('loginTab').setAttribute('aria-pressed',String(!reg&&!reset));$('registerTab').setAttribute('aria-pressed',String(reg));
+    $('registrationNicknameRow').hidden=!reg;clearTimeout(nicknameTimer);++nicknameSequence;nicknameInput.value='';setNicknameState('default');
     $('emailRow').hidden=reset;$('email').required=!reset;$('registerFields').hidden=!(reg||reset);$('birthDateRow').hidden=!reg;$('termsRow').hidden=!reg;$('forgotPassword').hidden=reg||reset||recover;
     $('password').autocomplete=(reg||reset)?'new-password':'current-password';
     $('password').minLength=(reg||reset)?12:1;
@@ -222,6 +241,8 @@
     if(reg||reset){
       if(pass.length<12)return ['weakPassword','password'];
       if(pass!==$('repeatPassword').value)return ['passwordMismatch','repeatPassword'];
+      if(reg&&nicknameInput.value.trim()&&!validNickname(nicknameInput.value))return ['registrationNicknameInvalid','registrationNickname'];
+      if(reg&&nicknameState==='taken')return ['registrationNicknameTaken','registrationNickname'];
       if(reg&&!birthDate()){
         const missing=birthSelects.find(select=>!select.value);
         return ['invalidBirthDate',missing?.id||'birthDay'];
@@ -233,7 +254,7 @@
     return null;
   }
   function authErrorFocus(key){
-    return ({invalidCredentials:'password',invalidEmail:'email',emailNotConfirmed:'email',accountExists:'email',weakPassword:'password',invalidBirthDate:'birthDay',underage:'birthYear',termsRequired:'termsAccepted',passwordMismatch:'repeatPassword'})[key]||'authSubmit';
+    return ({registrationNicknameInvalid:'registrationNickname',registrationNicknameTaken:'registrationNickname',invalidCredentials:'password',invalidEmail:'email',emailNotConfirmed:'email',accountExists:'email',weakPassword:'password',invalidBirthDate:'birthDay',underage:'birthYear',termsRequired:'termsAccepted',passwordMismatch:'repeatPassword'})[key]||'authSubmit';
   }
   $('authForm').addEventListener('submit',async e=>{
     e.preventDefault();if(loading||authFeedbackDialog.open)return;
@@ -250,10 +271,10 @@
         await request('/api/site/reset-password',{accessToken:recoveryToken,password:pass});
         recoveryToken='';signedOut();setMode('login');message('passwordChanged',false,'email');return;
       }
-      const value=await request(reg?'/api/site/register':'/api/site/login',reg?{email,password:pass,birthDate:birthDate(),termsAccepted:$('termsAccepted').checked}:{email,password:pass});
+      const value=await request(reg?'/api/site/register':'/api/site/login',reg?{email,password:pass,nickname:nicknameInput.value.trim(),birthDate:birthDate(),termsAccepted:$('termsAccepted').checked}:{email,password:pass});
       // Registration must always await confirmation; a returned session is never accepted here.
       if(reg&&value?.pendingConfirmation!==true)throw new Error('unavailable');
-      if(value.pendingConfirmation===true){setMode('login');message('pendingConfirmation',false,'email');return}
+      if(value.pendingConfirmation===true){setMode('login');message(value.nicknameDefaulted?'nicknameDefaulted':'pendingConfirmation',false,'email');return}
       if(!TOKEN.test(value.token||'')||!value.profile)throw new Error('unavailable');
       storeSession(value.token);if(!paintSession(value)){signedOut();throw new Error('unavailable')}
       closeAuthFeedback(false);$('authDialog').close();
