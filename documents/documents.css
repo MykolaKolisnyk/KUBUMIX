@@ -12,7 +12,7 @@
 .link-documents-tile:hover,.link-documents-tile:focus-visible{border-color:#527eac;background:linear-gradient(145deg,#20364b,#172736);transform:translateY(-3px)}
 .documents-tile-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}
 .text-documents-tile-index{font-family:var(--display);font-size:21px;line-height:1;font-weight:750;font-stretch:90%;color:var(--orange)}
-.documents-tile-icon{color:#a9c6e4;flex:none;width:26px;height:26px}
+.documents-tile-icon{display:block;color:#b9d1e8;flex:none;width:32px;height:32px;overflow:visible}
 .text-documents-tile-title{font-family:var(--display);font-size:clamp(17px,1.9vw,21px);font-weight:700;line-height:1.3;margin:0 0 12px}
 .text-documents-tile-description{line-height:1.55;font-size:13px;font-weight:400;color:var(--muted);margin:0 0 18px;flex:1}
 .documents-tile-action{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#cde2f8;font-size:12px;font-weight:600}

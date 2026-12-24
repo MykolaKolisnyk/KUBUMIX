@@ -32,7 +32,7 @@
     const el=document.createElement(tag);el.className=cls;el.textContent=text;return el;
   }
   function icon(cls,shape){
-    const svg=document.createElementNS(svgNS,'svg');svg.setAttribute('class','icon '+cls);svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.7');svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');
+    const svg=document.createElementNS(svgNS,'svg');svg.setAttribute('class','icon '+cls);svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width',cls.includes('documents-tile-icon')?'2':'1.7');svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');
     const p=document.createElementNS(svgNS,'path');p.setAttribute('class','icon-path');p.setAttribute('d',shape);svg.append(p);return svg;
   }
   function localize(){
@@ -62,11 +62,11 @@
     return result;
   }
   const documentIconPaths={
-    terms:'M5 3h9l5 5v13H5z M14 3v5h5 M8 11h8 M8 14h5 M8 17h2l1-1 2 2 3-3',
-    rules:'M8 5h12v16H4V5h4 M9 3h6v4H9z M7 11l1 1 2-2 M12 11h5 M7 16l1 1 2-2 M12 16h5',
-    privacy:'M7 10V7a5 5 0 0 1 10 0v3 M5 10h14v11H5z M12 14v3',
-    rights:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z M15.5 8.5a5 5 0 1 0 0 7',
-    safety:'M12 3l8 3v6c0 5-3.5 8.2-8 10-4.5-1.8-8-5-8-10V6z M12 8v8 M8 12h8'
+    terms:'M5 3H14L19 8V21H5Z M14 3V8H19 M8 12H16 M8 16H16',
+    rules:'M4 3H20V21H4Z M7 8L8.5 9.5L11 6.5 M13 8H17 M7 15L8.5 16.5L11 13.5 M13 15H17',
+    privacy:'M7 11V7A5 5 0 0 1 17 7V11 M4 11H20V21H4Z M12 14V18',
+    rights:'M12 3A9 9 0 1 0 12 21A9 9 0 1 0 12 3Z M15.5 8.5C14.6 7.6 13.4 7 12 7A5 5 0 0 0 12 17C13.4 17 14.6 16.4 15.5 15.5',
+    safety:'M4 3H20V14L12 21L4 14Z M8 12L11 15L16 9'
   };
   function makeTile(item,index){
     const title=legalDisplay(item.title,locale),lead=legalDisplay(item.lead,locale);
