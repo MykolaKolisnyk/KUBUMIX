@@ -459,7 +459,7 @@ Enter — global chat, T — team chat.|ENTER — ЗАГАЛЬНИЙ ЧАТ, T �
   const roots =
     '#menu,#mainMenu,#modal,#teamUI,#bootScreen,#hud,#accountGate,#sideTacticalHud,#matchPanel,#deadPanel,#gameQuestion,#weaponStudioLayer,#fatal,.accAppealBackdrop';
   const skip =
-    'script,style,textarea,input,#nameText,.playerNameButton,#profileAccount,#lobbyName,#chatLog,#feed,.server-row strong,#nickname,#nameInput,#workName,#edTitle,#languageSelect,#legalPanel,.scorePlayerIdentity,.leaderboardNickname,.resultPlayerIdentity,.watchName,.combatCardPlayerName,.playerAvatar,.matchChatIdentity,.chatline,.notificationBody,.notificationTitle,.notificationReaderBody,.accAppealMessage,.profileNickname,.topClanRow.hasClan .topClanName,.clanUserName,.clanUserTag,.clanDescription,[data-preserve-case],[contenteditable=true],[data-no-translate]';
+    'script,style,textarea,input,#nameText,.playerNameButton,#profileAccount,#lobbyName,#chatLog,#feed,.server-row strong,#nickname,#nameInput,#workName,#edTitle,#languageSelect,.scorePlayerIdentity,.leaderboardNickname,.resultPlayerIdentity,.watchName,.combatCardPlayerName,.playerAvatar,.matchChatIdentity,.chatline,.notificationBody,.notificationTitle,.notificationReaderBody,.accAppealMessage,.profileNickname,.topClanRow.hasClan .topClanName,.clanUserName,.clanUserTag,.clanDescription,[data-preserve-case],[contenteditable=true],[data-no-translate]';
   function canTranslateAttrs(e) {
     return (
       e.matches('input,textarea') && !e.matches('[data-no-translate]') && !e.parentElement?.closest(skip)

@@ -571,8 +571,6 @@
         boot.dataset.phase = 'loading'; boot.dataset.failed = 'true';
         boot.classList.remove('bootFading', 'bootPhaseExit'); boot.hidden = false;
       }
-      const legal = document.getElementById('legalPanel');
-      if (legal) legal.hidden = true;
       const gate = document.getElementById('accountGate');
       if (gate) gate.hidden = true;
       show('LOADING ERROR', code === 'MATERIAL_TEXTURES'

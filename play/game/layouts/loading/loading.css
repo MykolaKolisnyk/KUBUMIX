@@ -90,8 +90,7 @@
 }
 
 /* Картки поверх фонового зображення; розкладка незмінна. */
-#accountGate > .accCard,
-#legalPanel > .legalShell {
+#accountGate > .accCard {
   position: relative;
   z-index: 1;
 }
@@ -178,10 +177,9 @@ html[data-session-start] #accountGate {
   transition: none;
 }
 /* Усі заставки мають одну сцену й один псевдоелемент затемнення.
-   Заставки завантаження та входу мають затемнення; меню і документи — без нього.
+   Заставки завантаження та входу мають затемнення; меню — без нього.
    Бойові налаштування залишаються поверх реального бою. */
 #accountGate,
-#legalPanel,
 #mainMenu:not(.battleSettingsView) {
   background: #101820;
 }
@@ -224,7 +222,7 @@ html[data-session-start] #accountGate {
     object-position: 12% center;
   }
 }
-:is(#bootScreen, #accountGate, #welcomePanel .welcomeArtwork) > .loadingWallpaperScene::before {
+:is(#bootScreen, #accountGate) > .loadingWallpaperScene::before {
   content: '';
   position: absolute;
   inset: 0;

@@ -9,7 +9,7 @@
 
   // Один стандарт прокрутки для каталогу, вкладок, списків та інших UI.
   // Камера, native scroll, масштаб і керування в бою мають пріоритет.
-  const scrollAreaSelector = '#menu, #mainMenu, #weaponStudioLayer, #teamUI, #modal, #legalPanel, #accountGate, #welcomePanel, #matchPanel, #fatal, .gameQuestion, .gameDropdownList';
+  const scrollAreaSelector = '#menu, #mainMenu, #weaponStudioLayer, #teamUI, #modal, #accountGate, #matchPanel, #fatal, .gameQuestion, .gameDropdownList';
   const wheelFieldSelector = 'input, textarea, select, [contenteditable]:not([contenteditable=false]), .studioPreviewStage';
   function uiArea(target) {
     const area = target?.closest?.(scrollAreaSelector);
@@ -113,7 +113,6 @@
     add(screen('bootScreen'));
     const root = document.documentElement;
     if (!root.hasAttribute('data-first-paint') && !root.hasAttribute('data-session-start')) add(screen('accountGate'));
-    add(screen('legalPanel'));
     const menu = screen('menu'), main = screen('mainMenu');
     if (menu && !menu.hidden && !menu.classList.contains('menuHiddenDuringStartup') &&
         main && !main.classList.contains('battleSettingsView')) add(main);

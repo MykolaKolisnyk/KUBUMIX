@@ -402,23 +402,6 @@
   overscroll-behavior: contain;
 }
 
-#legalPanel .legalShell,
-#legalPanel .legalGrid {
-  min-width: 0;
-  min-height: 0;
-}
-
-#legalPanel .legalScroll {
-  overflow-wrap: anywhere;
-  overscroll-behavior: contain;
-}
-
-#legalPanel .legalHeader,
-#legalPanel .legalFooter {
-  flex: none;
-  min-width: 0;
-}
-
 #modal {
   box-sizing: border-box;
   padding: var(--ui-space-sm);
@@ -623,34 +606,6 @@
     padding: var(--ui-space-sm);
   }
 
-  #legalPanel {
-    padding: var(--ui-space-sm);
-  }
-
-  #legalPanel .legalHeader,
-  #legalPanel .legalFooter {
-    padding: var(--ui-space-sm) var(--ui-space-14);
-  }
-
-  #legalPanel .legalNav {
-    padding: var(--ui-space-10);
-    gap: var(--ui-space-sm);
-  }
-
-  #legalPanel .legalTab {
-    min-height: 36px;
-    padding: var(--ui-space-sm);
-  }
-
-  #legalPanel .legalScroll {
-    padding: var(--ui-space-md) var(--ui-space-lg);
-  }
-
-  #legalPanel #legalContinue {
-    min-width: 140px;
-    padding: var(--ui-space-10) var(--ui-space-14);
-  }
-
   #matchPanel {
     width: min(330px, 58vw);
     padding: var(--ui-space-md);
@@ -772,38 +727,6 @@
     min-height: 32px;
     padding: var(--ui-space-sm);
     font-size: var(--type-label);
-  }
-
-  #legalPanel .legalLogo {
-    width: 36px;
-    height: 36px;
-  }
-
-  #legalPanel .legalHeader,
-  #legalPanel .legalFooter {
-    padding: var(--ui-space-6) var(--ui-space-10);
-    gap: var(--ui-space-6);
-  }
-
-  #legalPanel .legalNav {
-    padding: var(--ui-space-6);
-    gap: var(--ui-space-6);
-  }
-
-  #legalPanel .legalTab {
-    min-height: 30px;
-    padding: var(--ui-space-6);
-    font-size: var(--type-caption);
-  }
-
-  #legalPanel .legalFooter p {
-    font-size: var(--type-compact);
-    margin-bottom: 0;
-  }
-
-  #legalPanel #legalContinue {
-    font-size: var(--type-caption);
-    padding: var(--ui-space-sm) var(--ui-space-10);
   }
 
   #matchPanel {
@@ -2020,7 +1943,7 @@ body.matchTransition #board {
 /* Адаптивність за логічними розмірами ігрового вікна.
    Компенсація browser zoom у desktop-viewport.js також нормалізує пороги
    медіазапитів; звичайні розміри вікна використовують початкові правила. */
-:is(#mainMenu, #accountGate, #legalPanel, #teamUI, #modal, #matchPanel, #weaponStudioLayer, .gameQuestion, #fatal, .gameDropdownList) {
+:is(#mainMenu, #accountGate, #teamUI, #modal, #matchPanel, #weaponStudioLayer, .gameQuestion, #fatal, .gameDropdownList) {
   --type-body: clamp(12px, max(calc(11px + .16dvh), calc(4.1px + .8dvh)), 22px);
   --type-label: clamp(11px, max(calc(10px + .16dvh), calc(4.2px + .7dvh)), 20px);
   --type-caption: clamp(11px, max(calc(10px + .12dvh), calc(3.8px + .7dvh)), 19px);

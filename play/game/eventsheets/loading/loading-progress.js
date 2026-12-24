@@ -22,7 +22,6 @@
     images: ["PREPARING MENU ARTWORK...", "ГОТУЄМО ЗОБРАЖЕННЯ МЕНЮ..."],
     data: ["SYNCHRONIZING GAME DATA...", "СИНХРОНІЗУЄМО ІГРОВІ ДАНІ..."],
     fonts: ["PREPARING FONTS...", "ГОТУЄМО ШРИФТИ..."],
-    documents: ["PREPARING DOCUMENTS...", "ГОТУЄМО ДОКУМЕНТИ..."],
     portraits: ["PREPARING CHARACTER PORTRAITS...", "ГОТУЄМО ПОРТРЕТИ БІЙЦІВ..."],
     items: ["PREPARING EQUIPMENT PREVIEWS...", "ГОТУЄМО ЗОБРАЖЕННЯ СПОРЯДЖЕННЯ..."],
     map: ["PREPARING THE BATTLEFIELD...", "ГОТУЄМО ПОЛЕ БОЮ..."],

@@ -33,12 +33,12 @@
     $('loginTab').setAttribute('aria-pressed',String(!reg&&!reset));$('registerTab').setAttribute('aria-pressed',String(reg));
     $('authTitle').textContent=reset?'Відновлення пароля':reg?'Створи акаунт':'З поверненням!';
     $('authSubtitle').textContent=reset?'Створи новий пароль для свого KUBUMIX ID.':reg?'Отримай свій KUBUMIX ID. Гра доступна з 16 років.':'Увійди до свого KUBUMIX ID.';
-    $('emailRow').hidden=reset;$('email').required=!reset;$('registerFields').hidden=!(reg||reset);$('birthYearRow').hidden=reset;$('registerNotice').hidden=!reg;$('ageConfirmRow').hidden=reset||Number(yearSelect.value)!==nowYear-MIN_AGE;$('forgotPassword').hidden=reg||reset;
+    $('emailRow').hidden=reset;$('email').required=!reset;$('registerFields').hidden=!(reg||reset);$('birthYearRow').hidden=reset;$('termsRow').hidden=!reg;$('ageConfirmRow').hidden=reset||Number(yearSelect.value)!==nowYear-MIN_AGE;$('forgotPassword').hidden=reg||reset;
     $('password').autocomplete=(reg||reset)?'new-password':'current-password';
     $('password').minLength=(reg||reset)?12:1;
-    $('repeatPassword').required=reg||reset;yearSelect.required=reg;
+    $('repeatPassword').required=reg||reset;yearSelect.required=reg;$('termsAccepted').required=reg;
     $('authSubmit').textContent=reset?'Зберегти пароль':reg?'Зареєструватися':'Увійти';$('authSubmit').disabled=loading||(reg&&!!yearSelect.value&&nowYear-Number(yearSelect.value)<MIN_AGE);
-    $('repeatPassword').value='';$('password').value='';$('ageConfirm').checked=false;
+    $('repeatPassword').value='';$('password').value='';$('ageConfirm').checked=false;$('termsAccepted').checked=false;
     document.querySelectorAll('[data-password]').forEach(b=>{const input=$(b.dataset.password);input.type='password';b.classList.remove('revealed');b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','Показати пароль')});
     message('');
   }
@@ -102,6 +102,7 @@
       if(pass.length<12){message('Пароль має містити щонайменше 12 символів.',true);return}
       if(pass!==$('repeatPassword').value){message('Паролі не збігаються.',true);return}
       if(reg&&!checkedAge()){message('KUBUMIX доступний з 16 років.',true);return}
+      if(reg&&!$('termsAccepted').checked){message('Потрібно прийняти документи KUBUMIX.',true);return}
     }
     loading=true;$('authSubmit').disabled=true;message(reset?'Змінюємо пароль…':reg?'Створюємо акаунт…':'Перевіряємо акаунт…');
     try{
@@ -109,7 +110,7 @@
         if(!recoveryToken){message('Посилання відновлення недійсне. Запитай новий лист.',true);return}
         await request('/api/site/reset-password',{accessToken:recoveryToken,password:pass});recoveryToken='';signedOut();setMode('login');message('Пароль змінено. Увійди з новим паролем.');return;
       }
-      const value=await request(reg?'/api/site/register':'/api/site/login',reg?{email,password:pass,birthYear:Number(yearSelect.value),ageConfirmed:checkedAge(),termsAccepted:true}:{email,password:pass});
+      const value=await request(reg?'/api/site/register':'/api/site/login',reg?{email,password:pass,birthYear:Number(yearSelect.value),ageConfirmed:checkedAge(),termsAccepted:$('termsAccepted').checked}:{email,password:pass});
       if(value.pendingConfirmation){setMode('login');message('Перевір email і підтвердь реєстрацію. Після цього увійди.');return}
       if(!TOKEN.test(value.token||'')||!value.profile)throw new Error('unavailable');
       storeSession(value.token);if(!paintSession(value)){signedOut();throw new Error('unavailable')}
@@ -121,15 +122,73 @@
     if(loading)return;const input=$('email');if(!input.value||!input.checkValidity()){message('Введи email для відновлення пароля.',true);input.focus();return}
     loading=true;try{await request('/api/site/recover',{email:input.value.trim()});message('Якщо акаунт існує, інструкцію надіслано на email.')}catch(e){message(errorText(e.code),true)}finally{loading=false}
   });
-  async function showDocument(id){
-    try{if(!docCache){const r=await fetch('assets/documents.json');if(!r.ok)throw Error('documents');docCache=await r.json()}const d=docCache.find(x=>x.id===id);if(!d)throw Error('documents');
-      $('documentTitle').textContent=d.title;$('documentBody').replaceChildren();
-      for(const s of d.sections){const title=document.createElement('h3'),p=document.createElement('p');title.textContent=s.title;p.textContent=s.body;$('documentBody').append(title,p)}
-    }catch{$('documentTitle').textContent='Документи';$('documentBody').textContent='Не вдалося завантажити документ.'}
-    $('documentDialog').showModal();
+  let currentDocument='terms';
+  async function showDocument(id=currentDocument) {
+    const dialog=$('documentDialog');
+    if(!dialog.open)dialog.showModal();
+    try {
+      if(!docCache){const r=await fetch('assets/documents.json?v=20261224-4');if(!r.ok)throw Error('documents');docCache=await r.json()}
+      const locale=$('documentLanguage').value;
+      const docs=docCache[locale]||docCache.uk;
+      if(!Array.isArray(docs)||!docs.length)throw Error('documents');
+      const d=docs.find(x=>x.id===id)||docs[0];currentDocument=d.id;
+      $('documentNav').replaceChildren();
+      for(const entry of docs){
+        const button=document.createElement('button');button.type='button';button.textContent=entry.title;button.className='document-item';
+        button.setAttribute('aria-current',String(entry.id===d.id));button.addEventListener('click',()=>showDocument(entry.id));$('documentNav').append(button);
+      }
+      $('documentTitle').textContent=d.title;$('documentLead').textContent=d.lead||'';$('documentBody').replaceChildren();
+      $('documentContent').lang=locale;
+      for(const section of d.sections){
+        const title=document.createElement('h4'),paragraph=document.createElement('p');
+        title.textContent=section.title;paragraph.textContent=section.body;$('documentBody').append(title,paragraph);
+      }
+      $('documentContent').scrollTop=0;
+    }catch{$('documentTitle').textContent='Документи';$('documentLead').textContent='';$('documentBody').textContent='Не вдалося завантажити документ.'}
   }
   document.querySelectorAll('[data-document]').forEach(b=>b.addEventListener('click',()=>showDocument(b.dataset.document)));
-  $('termsLink').addEventListener('click',()=>showDocument('terms'));$('privacyLink').addEventListener('click',()=>showDocument('privacy'));$('closeDocument').addEventListener('click',()=>$('documentDialog').close());
+  $('documentLanguage').addEventListener('change',()=>showDocument(currentDocument));
+  $('closeDocument').addEventListener('click',()=>$('documentDialog').close());
+  async function loadNews(){
+    const list=$('newsList');
+    try{
+      const res=await fetch('news.json',{cache:'no-cache'});if(!res.ok)throw Error('news');
+      const raw=await res.json();if(!Array.isArray(raw))throw Error('news');
+      const entries=raw.filter(x=>x&&x.published!==false&&typeof x.id==='string'&&typeof x.title==='string'&&typeof x.summary==='string'&&typeof x.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&Number.isFinite(Date.parse(x.date))).sort((a,b)=>b.date.localeCompare(a.date));
+      list.replaceChildren();
+      for(const item of entries){
+        const article=document.createElement('article');article.className='news-card';
+        if(typeof item.image==='string'&&/^assets\/news\/[a-zA-Z0-9_./-]+\.(webp|png|jpe?g)$/i.test(item.image)&&!item.image.includes('..')){
+          const img=document.createElement('img');img.src=item.image;img.alt='';img.loading='lazy';img.addEventListener('error',()=>img.remove());article.append(img);
+        }
+        const content=document.createElement('div');content.className='news-copy';
+        const date=document.createElement('time');date.dateTime=item.date;date.textContent=new Intl.DateTimeFormat('uk-UA',{dateStyle:'long',timeZone:'UTC'}).format(new Date(item.date));
+        const title=document.createElement('h3');title.textContent=item.title;const summary=document.createElement('p');summary.textContent=item.summary;content.append(date,title,summary);
+        if(typeof item.body==='string'&&item.body.trim()){
+          const details=document.createElement('details'),button=document.createElement('summary');button.textContent='Читати далі';const body=document.createElement('p');body.textContent=item.body;details.append(button,body);content.append(details);
+        }
+        article.append(content);list.append(article);
+      }
+      if(!entries.length){const empty=document.createElement('p');empty.className='news-empty';empty.textContent='Поки що новин немає.';list.append(empty)}
+    }catch{list.innerHTML='<p class="news-empty">Не вдалося завантажити новини. Спробуй пізніше.</p>'}
+  }
+  loadNews();
+  const supportForm=$('supportForm'),supportButton=$('supportSubmit'),supportStatus=$('supportStatus');
+  let supportSending=false;
+  $('supportMessage').addEventListener('input',()=>{$('supportCounter').textContent=$('supportMessage').value.length+' / 5000'});
+  supportForm.addEventListener('submit',async event=>{
+    event.preventDefault();if(supportSending)return;
+    const email=$('supportEmail').value.trim(),name=$('supportName').value.trim(),topic=$('supportTopic').value,messageText=$('supportMessage').value.trim(),consent=$('supportConsent').checked,website=$('supportWebsite').value;
+    if(messageText.length<20){supportStatus.textContent='Введи щонайменше 20 символів.';supportStatus.classList.add('error');return}
+    supportSending=true;supportButton.disabled=true;supportStatus.classList.remove('error');supportStatus.textContent='Надсилаємо звернення…';
+    try{
+      const res=await fetch(API.replace(/account$/,'support'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,name,topic,message:messageText,consent,website}),credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(30000)});
+      const data=await res.json();
+      if(!res.ok||data.ok!==true)throw Object.assign(Error('support'),{code:data.error});
+      supportForm.reset();$('supportCounter').textContent='0 / 5000';supportStatus.textContent='Повідомлення надіслано. Відповідь надійде на твій email.';
+    }catch(e){supportStatus.classList.add('error');supportStatus.textContent=e.code==='rate_limited'?'Забагато звернень. Спробуй пізніше.':e.code==='invalid'?'Перевір введені дані.':e.code==='consent_required'?'Потрібна згода на обробку звернення.':'Не вдалося надіслати. Напиши напряму на kubumix.support@gmail.com.'}
+    finally{supportSending=false;supportButton.disabled=false}
+  });
   // Supabase email links return a short-lived native session in the fragment.
   // Strip the token from the URL before any interaction; keep it solely in memory for reset.
   const fragment=new URLSearchParams(location.hash.replace(/^#/,'')), authType=fragment.get('type');
@@ -145,7 +204,7 @@
   }
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const observer=new IntersectionObserver(entries=>{for(const item of entries){if(item.isIntersecting){item.target.classList.add('in-view');observer.unobserve(item.target)}}},{threshold:.12});
-    document.querySelectorAll('.section-heading,.features article').forEach(el=>{el.classList.add('reveal');observer.observe(el)});
+    document.querySelectorAll('.section-heading,.features article,.support-intro,.support-form,.news-list').forEach(el=>{el.classList.add('reveal');observer.observe(el)});
   }
   const signInRequested=new URL(location.href).searchParams.get('signin')==='1';
   if(signInRequested){

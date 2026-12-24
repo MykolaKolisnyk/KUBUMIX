@@ -252,7 +252,7 @@ function createMenuWalletView(mainMenuContext) {
       if (reward?.ready) { dailyRewardShown = true; return; }
     }
     if (!reward?.ready || document.hidden || !$('modal').hidden ||
-        !$('welcomePanel').hidden || !$('legalPanel').hidden || !$('bootScreen').hidden ||
+        !$('bootScreen').hidden ||
         $('menu').hidden || $('menu').inert) return;
     showDailyReward();
   }

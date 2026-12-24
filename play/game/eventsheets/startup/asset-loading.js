@@ -147,8 +147,7 @@ async function startupAssets() {
     }],
     ['images', () => optionalStartupTask(() => menuImages, 2500)],
     ['fonts', () => fontReady],
-    ['data', () => window.accountService?.platformQA ? Promise.resolve() : optionalStartupTask(() => menuData, 1800)],
-    ['documents', () => loadLegalPack(gameLanguage)]
+    ['data', () => window.accountService?.platformQA ? Promise.resolve() : optionalStartupTask(() => menuData, 1800)]
   ], 78, 94, setLoadingProgress);
   if (window.startupError) return;
   // Необов'язкові 3D-мініатюри створюємо лише для показаних карток. Модулі, стилі, спільні моделі й атласи меню вже підготовлені.

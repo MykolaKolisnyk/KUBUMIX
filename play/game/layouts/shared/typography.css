@@ -451,7 +451,6 @@ body { overflow-wrap: normal; word-break: normal; }
       .clanEmblemGrid button, .shop-edit-button)),
     #modal .dialog button:not(:where(.notificationRow, .notificationDelete, .shopPurchasePresets button,
       .resultTabs button, .giftCard)),
-    #legalPanel :is(#legalContinue, #legalDownload),
     .gameQuestionButtons button,
     #weaponStudioLayer .weaponStudioView button:not(.studioOption),
     #teamUI .actionsDeploymentMenu button,

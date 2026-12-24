@@ -262,9 +262,6 @@
 
   window.notificationsCenter.attach(q('.notificationButton'));
   q('.fullscreenButton').onclick = () => window.toggleGameFullscreen();
-  const openDocumentsButton = q('.documentsButton');
-  openDocumentsButton.append(icon('documents'));
-  openDocumentsButton.onclick = () => window.openDocuments?.(openDocumentsButton);
   q('.muteButton').onclick = () => {
     cfg.menuMusic = cfg.menuMusic === false;
     save();
@@ -427,7 +424,6 @@
       settings?.reset();
     }
     paintHeaderProfile(rankButton);
-    openDocumentsButton.title = openDocumentsButton.ariaLabel = tr("DOCUMENTS", "ДОКУМЕНТИ");
     let mb = q('.muteButton'),
       fb = q('.fullscreenButton');
     const soundIcon = cfg.menuMusic === false ? 'musicOff' : 'music';
