@@ -206,7 +206,7 @@
       const icon=document.createElement('span');icon.className='icon-news-read-chevron';icon.setAttribute('aria-hidden','true');button.append(icon);button.addEventListener('click',()=>openNews(item));
       content.append(date,title,excerpt,button);article.append(content);list.append(article);
     }
-    pagination.hidden=false;pagination.replaceChildren();
+    pagination.hidden=pageCount<=1;pagination.replaceChildren();if(pageCount<=1)return;
     function go(page){if(page<1||page>pageCount||page===newsPage)return;newsPage=page;renderNews();pagination.querySelector('[aria-current="page"]')?.focus({preventScroll:true})}
     function arrow(label,direction,disabled){const button=document.createElement('button');button.type='button';button.className='button-control button-news-page-arrow '+direction;button.setAttribute('aria-label',label);button.disabled=disabled;const icon=document.createElement('span');icon.className='icon-news-page-arrow';icon.setAttribute('aria-hidden','true');button.append(icon);button.addEventListener('click',()=>go(newsPage+(direction==='prev'?-1:1)));return button}
     pagination.append(arrow(t('previousPage'),'prev',newsPage===1));
