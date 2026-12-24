@@ -61,11 +61,18 @@
     if(code==='de')result=result.replace(standalone('sie'),'Sie').replace(standalone('ihr(e[nmrs]?)?'),v=>v[0].toUpperCase()+v.slice(1));
     return result;
   }
+  const documentIconPaths={
+    terms:'M5 3h9l5 5v13H5z M14 3v5h5 M8 11h8 M8 14h5 M8 17h2l1-1 2 2 3-3',
+    rules:'M8 5h12v16H4V5h4 M9 3h6v4H9z M7 11l1 1 2-2 M12 11h5 M7 16l1 1 2-2 M12 16h5',
+    privacy:'M7 10V7a5 5 0 0 1 10 0v3 M5 10h14v11H5z M12 14v3',
+    rights:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z M15.5 8.5a5 5 0 1 0 0 7',
+    safety:'M12 3l8 3v6c0 5-3.5 8.2-8 10-4.5-1.8-8-5-8-10V6z M12 8v8 M8 12h8'
+  };
   function makeTile(item,index){
     const title=legalDisplay(item.title,locale),lead=legalDisplay(item.lead,locale);
     const link=node('a','link link-documents-tile');link.href='?doc='+encodeURIComponent(item.id);
     const top=node('div','documents-tile-top');
-    top.append(node('span','text-documents-tile-index',String(index+1).padStart(2,'0')),icon('documents-tile-icon','M6 3h8l5 5v13H6z M14 3v6h5 M9 13h7 M9 16h7'));
+    top.append(node('span','text-documents-tile-index',String(index+1).padStart(2,'0')),icon('documents-tile-icon icon-document-'+item.id,documentIconPaths[item.id]));
     const heading=node('h2','text-documents-tile-title',title);
     const text=node('p','text-documents-tile-description',lead);
     const action=node('div','documents-tile-action');
@@ -76,7 +83,7 @@
   function render(){
     const main=$('documentsMain'),grid=$('documentsGrid'),article=$('documentArticle'),status=$('documentsStatus');
     main.classList.toggle('document-reading',!!docId);$('documentsBreadcrumb').hidden=!docId;
-    $('documentsOverview').hidden=!!docId;$('documentActions').hidden=true;article.hidden=true;
+    $('documentsOverview').hidden=!!docId;article.hidden=true;
     grid.replaceChildren();article.replaceChildren();
     $('documentsPageTitle').textContent=t('documents');
     document.title=t('documents')+' | KUBUMIX';
@@ -100,7 +107,7 @@
       section.append(node('h2','text-document-section-title',legalDisplay(part.title,locale)),node('p','text-document-paragraph',legalDisplay(part.body,locale)));
       article.append(section);
     }
-    article.lang=locale;article.hidden=false;$('documentActions').hidden=false;
+    article.lang=locale;article.hidden=false;
   }
   function setLocale(code,explicit=false){
     if(!Object.hasOwn(LANGUAGES,code))return;

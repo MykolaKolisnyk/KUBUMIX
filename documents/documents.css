@@ -30,8 +30,6 @@
 .document-page-section:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
 .text-document-section-title{font-family:var(--display);font-size:clamp(17px,1.8vw,20px);font-weight:700;line-height:1.4;margin:0 0 9px;color:#eff5fc;overflow-wrap:anywhere}
 .text-document-paragraph{font-size:15px;line-height:1.75;color:#c9d5e2;font-weight:390;font-stretch:90%;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
-.documents-article-actions{padding-top:15px;margin-top:26px;border-top:1px solid var(--line)}
-.link-documents-return-button{min-height:47px}
 .text-documents-page-status{color:var(--muted);font-size:15px;padding:10px 0}
 .documents-footer{margin-top:auto}
 @media(max-width:850px){.link-documents-tile{flex-basis:calc((100% - 16px)/2)}.documents-main{width:calc(100% - 64px)}}
