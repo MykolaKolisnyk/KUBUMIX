@@ -8,21 +8,22 @@
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://mykolakolisnyk.github.io/KUBUMIX/news.html">
   <title>News center | KUBUMIX</title>
-  <link rel="icon" href="assets/game-head.webp">
+  <link rel="icon" href="assets/site-head.webp">
   <link rel="preload" as="font" type="font/woff2" href="assets/sciencegothic-variable.woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=20261224-60">
+  <link rel="stylesheet" href="css/styles.css?v=20261224-61">
   <link rel="stylesheet" href="css/news.css?v=20261224-news-comments-polish">
-  <script src="js/locales.js?v=20261224-57" defer></script>
+  <script src="js/locales.js?v=20261224-61" defer></script>
   <script src="js/flags.js?v=20261224-44" defer></script>
   <script src="js/session.js?v=20261224-44" defer></script>
-  <script src="js/account-header.js?v=20261224-60" defer></script>
-  <script src="js/news.js?v=20261224-60" defer></script>
+  <script src="js/account-header.js?v=20261224-61" defer></script>
+  <script src="js/news.js?v=20261224-61" defer></script>
   <script src="js/select.js?v=20261224-44" defer></script>
   <script src="js/navigation.js?v=20261224-47" defer></script>
 </head>
 <body class="site-body news-center-page" data-news-view="center">
+<a class="site-skip-link" href="#newsCenterMain" data-i18n="skipToContent">Skip to content</a>
   <header class="topbar site-header">
-    <a href="./" class="link-brand link-brand-logo link" aria-label="KUBUMIX home" data-i18n-aria-label="homeLabel"><img src="assets/game-logo.webp" alt="KUBUMIX" width="112" height="56" class="image-header-logo"></a>
+    <a href="./" class="link-brand link-brand-logo link" aria-label="KUBUMIX home" data-i18n-aria-label="homeLabel"><img src="assets/site-logo.webp" alt="KUBUMIX" width="112" height="56" class="image-header-logo"></a>
     <nav aria-label="Navigation" data-i18n-aria-label="navigation" class="header-nav">
       <a href="./#home" data-i18n="home" class="link link-header">Home</a>
       <a href="./#about" data-i18n="about" class="link link-header">About the game</a>
@@ -42,16 +43,16 @@
         <a href="./?auth=register&amp;return=news" data-i18n="register" class="button button-primary link button-header-account button-header-register">Register</a>
       </div>
       <div id="accountProfile" class="header-account-profile" hidden>
-    <button class="button-account-chip button-control" id="accountChip" type="button" aria-label="My profile" data-i18n-aria-label="myProfile" aria-expanded="false" aria-controls="accountMenu"><img id="headerAvatar" src="assets/game-head.webp" alt="" class="image-header-avatar image-account-chip-avatar"><span class="text-account-chip-copy"><b id="headerNickname" class="text-header-nickname"></b><span class="header-clan-line"><img id="clanEmblem" alt="" hidden class="image-header-clan"><small id="clanName" class="text-header-clan"></small></span></span><svg class="icon-account-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
+    <button class="button-account-chip button-control" id="accountChip" type="button" aria-label="My profile" data-i18n-aria-label="myProfile" aria-expanded="false" aria-controls="accountMenu"><img id="headerAvatar" src="assets/site-head.webp" alt="" class="image-header-avatar image-account-chip-avatar"><span class="text-account-chip-copy"><b id="headerNickname" class="text-header-nickname"></b><span class="header-clan-line"><img id="clanEmblem" alt="" hidden class="image-header-clan"><small id="clanName" class="text-header-clan"></small></span></span><svg class="icon-account-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
     <div id="accountMenu" class="header-account-menu" hidden>
-      <div class="header-menu-identity"><img id="menuAvatar" src="assets/game-head.webp" alt="" class="image-account-menu-avatar"><b id="menuNickname" class="text-account-menu-nickname"></b><span class="account-menu-clan-line"><img id="menuClanEmblem" alt="" hidden class="image-account-menu-clan"><small id="menuClan" class="text-account-menu-clan"></small></span></div>
+      <div class="header-menu-identity"><img id="menuAvatar" src="assets/site-head.webp" alt="" class="image-account-menu-avatar"><b id="menuNickname" class="text-account-menu-nickname"></b><span class="account-menu-clan-line"><img id="menuClanEmblem" alt="" hidden class="image-account-menu-clan"><small id="menuClan" class="text-account-menu-clan"></small></span></div>
       <div class="header-account-details"><b id="profileId" class="text-account-id"></b></div>
       <button type="button" id="logout" class="button-control button-header-logout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon"><path d="M9 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4m1-8h11m-4-4 4 4-4 4"/></svg><span data-i18n="signOut">Sign out</span></button>
     </div>
   </div>
     </div>
   </header>
-  <main id="newsCenterMain" class="site-main news-center-main">
+  <main id="newsCenterMain" class="site-main news-center-main" tabindex="-1">
     <header class="news-center-heading">
       <a href="./#news" class="news-center-back link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="m12 19-7-7 7-7m-7 7h14"/></svg><span data-i18n="newsBackHome">Back to home</span></a>
       <h1 class="news-center-title" data-i18n="newsCenterTitle">News center</h1>

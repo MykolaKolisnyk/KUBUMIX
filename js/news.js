@@ -38,10 +38,15 @@
   }
   function cover(item,cls){
     const holder=node('div',cls);
-    if(imagePath(item.cover)||imagePath(item.image)){
-      const art=image(imagePath(item.cover)?item.cover:item.image,'news-cover-image');
-      art.addEventListener('error',()=>{art.remove();holder.classList.add('news-cover-fallback');holder.append(image('assets/game-logo.webp','news-cover-logo','KUBUMIX'))},{once:true});holder.append(art);
-    }else{holder.classList.add('news-cover-fallback');holder.append(image('assets/game-logo.webp','news-cover-logo','KUBUMIX'))}
+    const original=imagePath(item.cover)?item.cover:imagePath(item.image)?item.image:'';
+    const thumbnail=cls==='news-card-cover'&&imagePath(item.thumbnail)?item.thumbnail:'';
+    const placeholder=()=>{holder.classList.add('news-cover-fallback');holder.append(image('assets/site-logo.webp','news-cover-logo','KUBUMIX'))};
+    function attach(path){
+      const art=image(path,'news-cover-image');
+      art.addEventListener('error',()=>{art.remove();if(path!==original&&original)attach(original);else placeholder()},{once:true});
+      holder.append(art);
+    }
+    if(thumbnail||original)attach(thumbnail||original);else placeholder();
     return holder;
   }
   function card(item){
@@ -60,7 +65,7 @@
     list.replaceChildren();list.setAttribute('aria-busy',String(state==='loading'));
     if(state==='loading'){
       const box=node('div','news-state news-state-loading');box.setAttribute('role','status');box.setAttribute('aria-label',t('newsLoading'));
-      const spinner=node('div','news-spinner');spinner.setAttribute('aria-hidden','true');spinner.append(image('assets/game-head.webp','news-spinner-head'),node('span','news-spinner-ring'));box.append(spinner);list.append(box);return;
+      const spinner=node('div','news-spinner');spinner.setAttribute('aria-hidden','true');spinner.append(image('assets/site-head.webp','news-spinner-head'),node('span','news-spinner-ring'));box.append(spinner);list.append(box);return;
     }
     if(state==='error'){showStatus(t('newsLoadError'),true);return;}
     if(!entries.length){showStatus(t('newsEmpty'));return;}
@@ -118,7 +123,7 @@
     function renderComment(c){
       const row=node('article','news-comment');
       const header=node('div','news-comment-header');
-      const avatar=image(validAvatar(c.avatar)?c.avatar:'assets/game-head.webp','news-comment-avatar');avatar.alt='';avatar.addEventListener('error',()=>{if(avatar.getAttribute('src')!=='assets/game-head.webp')avatar.src='assets/game-head.webp'});
+      const avatar=image(validAvatar(c.avatar)?c.avatar:'assets/site-head.webp','news-comment-avatar');avatar.alt='';avatar.addEventListener('error',()=>{if(avatar.getAttribute('src')!=='assets/site-head.webp')avatar.src='assets/site-head.webp'});
       const info=node('div','news-comment-info'),who=node('strong','news-comment-name',(c.nickname||'Player')+' ['+(Number(c.level)||1)+']');
       const clan=node('span','news-comment-clan',c.clan?(c.clan+(c.clanTag?' ['+c.clanTag+']':'')):t('noClan'));
       const timestamp=node('time','news-comment-date',date(c.createdAt));timestamp.dateTime=c.createdAt;

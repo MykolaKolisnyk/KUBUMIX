@@ -8,7 +8,8 @@
 - `date` — дата публікації у форматі YYYY-MM-DD.
 - `category` — `announcement` (оголошення), `update` (оновлення) або `news` (новина).
 - `title`, `summary`, `body` — англійські назва, короткий опис і текст; абзаци розділяються `\n\n`.
-- `cover` — шлях до обкладинки.
+- `cover` — шлях до повнорозмірної обкладинки.
+- `thumbnail` — необов’язковий шлях до оптимізованої мініатюри для списку новин. Якщо її немає, використовується `cover`.
 - `images` — список шляхів до додаткових фотографій.
 - `translations` — переклади (за потреби): en, uk, cs, de, es, fr, id, it, pl, pt-BR, ro, tr. Якщо перекладу немає, використовується англійський текст.
 - `published` — true для опублікованої новини, false для чернетки.
@@ -26,6 +27,7 @@
   "summary": "A concise summary.",
   "body": "First paragraph.\n\nSecond paragraph.",
   "cover": "assets/news/example-cover.webp",
+  "thumbnail": "assets/news/example-thumbnail.webp",
   "images": [
     "assets/news/example-photo.webp"
   ],

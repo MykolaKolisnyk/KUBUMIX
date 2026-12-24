@@ -73,6 +73,7 @@
     "images": [
       "assets/news/new-chapter-gameplay.webp",
       "assets/news/new-chapter-map-flooded-archipelago.webp"
-    ]
+    ],
+    "thumbnail": "assets/news/new-chapter-thumbnail.webp"
   }
 ]
