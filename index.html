@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="KUBUMIX — командний воксельний онлайн-шутер у браузері.">
+<meta name="theme-color" content="#111c26">
+<title>KUBUMIX — EVERY BLOCK. EVERY BATTLE. YOUR STORY.</title>
+<link rel="icon" href="assets/game-head.webp">
+<link rel="preload" as="image" href="assets/game-background.webp">
+<link rel="stylesheet" href="styles.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <a href="#home" class="brand" aria-label="KUBUMIX Головна"><img src="assets/game-head.webp" alt="" width="34" height="34"><span>KUBU<strong>MIX</strong></span></a>
+  <nav aria-label="Навігація"><a href="#home">Головна</a><a href="#about">Про гру</a><a href="#maps">Карти</a></nav>
+  <div class="account-actions" id="accountActions">
+    <button class="button secondary" data-auth="login">Увійти</button><button class="button primary" data-auth="register">Реєстрація</button>
+  </div>
+  <button class="account-chip" id="accountChip" type="button" hidden aria-label="Мій профіль"><img id="headerAvatar" src="assets/game-head.webp" alt=""><span><b id="headerNickname"></b><small id="headerId"></small></span></button>
+</header>
+<main>
+<section id="home" class="hero">
+  <div class="hero-content">
+    <img class="hero-logo" src="assets/game-logo.webp" alt="KUBUMIX">
+    <p class="eyebrow">EVERY BLOCK. EVERY BATTLE. YOUR STORY.</p>
+    <h1>Кожен блок.<br>Кожен бій.</h1>
+    <p class="hero-text">Командний воксельний шутер у браузері. Обирай свій клас, будуй укриття, руйнуй блоки та грай онлайн.</p>
+    <div class="hero-actions">
+      <button class="button primary play-button" id="playButton"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M7 4v16l13-8z"/></svg> Грати</button>
+      <a class="button secondary" href="#about">Про гру</a>
+    </div>
+    <div class="hero-meta"><span class="age-mark">16+</span> <span>ПК · Браузер · Онлайн</span><span class="dev-label">Гра в розробці</span></div>
+  </div>
+  <div class="hero-bottom"> <a href="#about" aria-label="Дізнатися більше"> ↓ </a> </div>
+</section>
+<section id="profile" class="section profile-section" hidden>
+  <div class="section-heading"><p class="eyebrow">KUBUMIX ID</p><h2>Мій профіль</h2></div>
+  <div class="profile-card">
+    <div class="identity"><img id="profileAvatar" src="assets/game-head.webp" alt="Аватар профілю"><div><h3 id="profileNickname"></h3><p id="profileId"></p><p class="muted" id="profileLevel"></p></div></div>
+    <div class="clan-box"><img id="clanEmblem" alt="" hidden><div><small>Клан</small><b id="clanName">Не в клані</b><p id="clanLevel" class="muted"></p></div></div>
+    <div class="profile-actions"><button class="button primary" id="profilePlay">Грати</button><button class="button secondary" id="logout">Вийти</button></div>
+  </div>
+</section>
+<section id="about" class="section about">
+  <div class="section-heading"><p class="eyebrow">Твій бій. Твій світ.</p><h2>Не просто стріляй. Змінюй світ.</h2></div>
+  <div class="features">
+    <article><span class="feature-icon">01</span><h3>Командні бої</h3><p>Вибери клас і грай разом із командою.</p></article>
+    <article><span class="feature-icon">02</span><h3>Воксельний світ</h3><p>Будуй та руйнуй блоки, змінюючи карту під час матчу.</p></article>
+    <article><span class="feature-icon">03</span><h3>Власний KUBUMIX ID</h3><p>Один акаунт для профілю, прогресу, спорядження та клану.</p></article>
+  </div>
+</section>
+<section id="maps" class="section maps">
+  <div class="section-heading"><p class="eyebrow">Світ KUBUMIX</p><h2>Відкривай нові локації</h2></div>
+  <div class="map-grid">
+    <figure><img src="assets/maps/mansion.webp" alt="Маєток" loading="lazy"><figcaption>Маєток</figcaption></figure>
+    <figure><img src="assets/maps/flooded-archipelago.webp" alt="Затоплений архіпелаг" loading="lazy"><figcaption>Затоплений архіпелаг</figcaption></figure>
+    <figure><img src="assets/maps/autumn-forest.webp" alt="Осінній ліс" loading="lazy"><figcaption>Осінній ліс</figcaption></figure>
+  </div>
+  <div class="section-action"><button class="button primary" id="mapsPlay">Грати зараз</button></div>
+</section>
+</main>
+<footer class="footer"><a href="#home" class="brand"><img src="assets/game-head.webp" width="30" height="30" alt=""><span>KUBU<strong>MIX</strong></span></a><span>© KUBUMIX. Mykola Kolisnyk.</span><div><button class="text-button" id="termsLink">Умови</button><button class="text-button" id="privacyLink">Конфіденційність</button></div></footer>
+<dialog id="authDialog" class="auth-dialog" aria-labelledby="authTitle">
+  <button class="close" id="closeAuth" type="button" aria-label="Закрити">×</button>
+  <img class="auth-logo" src="assets/game-head.webp" alt="">
+  <div class="auth-tabs"><button id="loginTab" type="button">Вхід</button><button id="registerTab" type="button">Реєстрація</button></div>
+  <h2 id="authTitle">Вхід до KUBUMIX</h2>
+  <p class="muted" id="authSubtitle">Увійди до свого акаунта, щоб грати.</p>
+  <form id="authForm">
+    <label>Email<input id="email" type="email" name="email" autocomplete="email" required maxlength="254" placeholder="name@example.com"></label>
+    <label>Пароль<div class="password-field"><input id="password" type="password" name="password" autocomplete="current-password" required><button class="password-toggle" type="button" data-password="password" aria-label="Показати пароль">Показати</button></div></label>
+    <div id="registerFields" hidden>
+      <label>Повторення пароля<div class="password-field"><input id="repeatPassword" type="password" autocomplete="new-password"><button class="password-toggle" type="button" data-password="repeatPassword" aria-label="Показати повторення пароля">Показати</button></div></label>
+      <label>Рік народження<select id="birthYear"><option value="">Обери рік</option></select></label>
+      <label id="ageConfirmRow" class="check" hidden><input type="checkbox" id="ageConfirm"><span>Мені вже виповнилося 16 років.</span></label>
+      <label class="check"><input type="checkbox" id="termsAccepted"><span>Приймаю умови користування та політику конфіденційності.</span></label>
+    </div>
+    <button type="submit" class="button primary auth-submit" id="authSubmit">Увійти</button>
+    <button type="button" class="text-button forgot" id="forgotPassword">Забув пароль?</button>
+    <p class="auth-message" id="authMessage" aria-live="polite" role="status"></p>
+  </form>
+</dialog>
+<dialog id="documentDialog" class="auth-dialog document-dialog"><button class="close" id="closeDocument" type="button" aria-label="Закрити">×</button><h2 id="documentTitle"></h2><div id="documentBody"></div></dialog>
+<noscript>Для доступу до сайту і гри потрібен JavaScript.</noscript>
+</body>
+</html>

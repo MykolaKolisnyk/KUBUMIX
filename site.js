@@ -1,0 +1,127 @@
+'use strict';
+(() => {
+  const $=id=>document.getElementById(id);
+  const API='https://vcfemeccohqyowkxrajv.supabase.co/functions/v1/account';
+  const RANKING=API.replace(/account$/,'ranking');
+  const SESSION_KEY='kubumix.site.session';
+  const MIN_AGE=16, nowYear=new Date().getUTCFullYear();
+  const TOKEN=/^[A-Za-z0-9_-]{43}$/;
+  const validImage=(s)=>typeof s==='string' && s.length<=160000 && /^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(s);
+  const emblems=new Set(['wolf','eagle','bear','fox','skull','lightning','mountain','fortress','dragon','eye','helmet','shovels']);
+  let token='', profile=null, mode='login', playAfterAuth=false, loading=false, docCache=null;
+  try {const cached=sessionStorage.getItem(SESSION_KEY);if(TOKEN.test(cached||''))token=cached}catch{}
+  const storeSession=(value)=>{token=TOKEN.test(value||'')?value:'';try{if(token)sessionStorage.setItem(SESSION_KEY,token);else sessionStorage.removeItem(SESSION_KEY)}catch{}};
+  const yearSelect=$('birthYear');
+  for(let y=nowYear;y>=1900;y--){const opt=document.createElement('option');opt.value=String(y);opt.textContent=String(y);yearSelect.append(opt)}
+  const checkedAge=()=>{const y=Number(yearSelect.value), age=nowYear-y;return Number.isInteger(y)&&y>=1900&&y<=nowYear&&(age>MIN_AGE||(age===MIN_AGE&&$('ageConfirm').checked))};
+  yearSelect.addEventListener('change',()=>{const selected=Number(yearSelect.value);$('ageConfirmRow').hidden=selected!==nowYear-MIN_AGE;$('ageConfirm').checked=false;const underage=!!yearSelect.value&&nowYear-selected<MIN_AGE;$('authSubmit').disabled=underage||loading;message(underage?'KUBUMIX доступний з 16 років':'',underage)});
+  const message=(text,error=false)=>{$('authMessage').textContent=text;$('authMessage').classList.toggle('error',error)};
+  const errorText=(code)=>({invalid_credentials:'Неправильний email або пароль.',invalid_email:'Введи дійсний email.',email_not_confirmed:'Підтвердь email через лист і увійди.',account_exists:'З цим email уже є акаунт. Спробуй увійти.',underage:'KUBUMIX доступний з 16 років.',weak_password:'Пароль має містити щонайменше 12 символів.',rate_limited:'Забагато спроб. Спробуй трохи пізніше.',blocked:'Доступ до акаунта обмежено.',unavailable:'Сервіс авторизації тимчасово недоступний. Спробуй пізніше.'}[code]||'Не вдалося завершити дію. Спробуй пізніше.');
+  async function request(path,body={},auth='',root=API){
+    const headers={'Content-Type':'application/json'};if(auth)headers.Authorization='Bearer '+auth;
+    let res,data;
+    try{res=await fetch(root+path,{method:'POST',headers,body:JSON.stringify(body),cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(18000)});data=await res.json()}catch{throw Object.assign(new Error('unavailable'),{code:'unavailable'})}
+    if(!res.ok||data?.error)throw Object.assign(new Error(data?.error||'unavailable'),{code:data?.error||'unavailable',status:res.status});
+    return data;
+  }
+  function setMode(next){
+    mode=next;
+    const reg=next==='register';
+    $('loginTab').classList.toggle('active',!reg);$('registerTab').classList.toggle('active',reg);
+    $('loginTab').setAttribute('aria-pressed',String(!reg));$('registerTab').setAttribute('aria-pressed',String(reg));
+    $('authTitle').textContent=reg?'Реєстрація KUBUMIX':'Вхід до KUBUMIX';
+    $('authSubtitle').textContent=reg?'Створи власний KUBUMIX ID. Доступ із 16 років.':'Увійди до свого акаунта, щоб грати.';
+    $('registerFields').hidden=!reg;$('forgotPassword').hidden=reg;
+    $('password').autocomplete=reg?'new-password':'current-password';
+    $('password').minLength=reg?12:1;
+    $('repeatPassword').required=reg;yearSelect.required=reg;$('termsAccepted').required=reg;
+    $('authSubmit').textContent=reg?'Зареєструватися':'Увійти';$('authSubmit').disabled=loading||(reg&&!!yearSelect.value&&nowYear-Number(yearSelect.value)<MIN_AGE);
+    $('repeatPassword').value='';$('password').value='';$('ageConfirm').checked=false;
+    message('');
+  }
+  function openAuth(next='login',forPlay=false){
+    playAfterAuth=forPlay;setMode(next);
+    if(!$('authDialog').open)$('authDialog').showModal();
+    $('email').focus();
+  }
+  document.querySelectorAll('[data-auth]').forEach(b=>b.addEventListener('click',()=>openAuth(b.dataset.auth)));
+  $('loginTab').addEventListener('click',()=>setMode('login'));$('registerTab').addEventListener('click',()=>setMode('register'));
+  $('closeAuth').addEventListener('click',()=>$('authDialog').close());$('authDialog').addEventListener('close',()=>{$('password').value='';$('repeatPassword').value='';message('')});
+  document.querySelectorAll('[data-password]').forEach(b=>b.addEventListener('click',()=>{const input=$(b.dataset.password),show=input.type==='password';input.type=show?'text':'password';b.textContent=show?'Сховати':'Показати';b.setAttribute('aria-label',b.textContent+' пароль')}));
+  function avatar(id,src){$(id).src=validImage(src)?src:'assets/game-head.webp'}
+  function paintSession(value){
+    if(!value?.profile||!Number.isSafeInteger(Number(value.profile.playerId))||Number(value.profile.playerId)<1){profile=null;return false}
+    const p=value.profile,save=value.save||{};
+    const id=String(p.playerId);
+    profile={id,nickname:typeof save.nickname==='string'&&save.nickname.trim()?save.nickname:typeof p.nickname==='string'&&p.nickname.trim()?p.nickname:'PLAYER_'+id,avatar:save.avatar||p.avatarUrl||'',level:Number.isSafeInteger(Number(p.level))&&Number(p.level)>0?Number(p.level):null};
+    $('accountActions').hidden=true;$('accountChip').hidden=false;$('profile').hidden=false;
+    $('headerNickname').textContent=profile.nickname;$('headerId').textContent='ID: '+id;
+    $('profileNickname').textContent=profile.nickname;$('profileId').textContent='KUBUMIX ID: '+id;
+    $('profileLevel').textContent=profile.level?'Рівень '+profile.level:'Рівень —';
+    avatar('headerAvatar',profile.avatar);avatar('profileAvatar',profile.avatar);
+    $('clanName').textContent='Завантаження…';$('clanLevel').textContent='';$('clanEmblem').hidden=true;
+    refreshClan(token,id);return true;
+  }
+  async function refreshClan(session,id){
+    try{
+      const data=await request('/api/clans',{action:'mine'},session,RANKING);
+      if(session!==token||profile?.id!==id)return;
+      if(Number.isSafeInteger(Number(data.playerLevel))&&Number(data.playerLevel)>0)$('profileLevel').textContent='Рівень '+data.playerLevel;
+      const c=data.clan;if(!c){$('clanName').textContent='Не в клані';return}
+      $('clanName').textContent=String(c.name||'')+(c.tag?' ['+c.tag+']':'');
+      $('clanLevel').textContent=Number.isInteger(c.level)?'Рівень клану '+c.level:'';
+      $('clanEmblem').src=emblems.has(c.emblem)?'assets/clans/'+c.emblem+'.webp':validImage(c.emblem)?c.emblem:'assets/clans/wolf.webp';
+      $('clanEmblem').hidden=false;
+    }catch{if(session===token&&profile?.id===id)$('clanName').textContent='Дані клану недоступні'}
+  }
+  function signedOut(){profile=null;storeSession('');$('accountActions').hidden=false;$('accountChip').hidden=true;$('profile').hidden=true}
+  async function restoreSession(){
+    if(!token)return false;
+    try{const value=await request('/api/session',{},token);if(!paintSession(value)){signedOut();return false}return true}catch(e){if(e.status===401||e.status===403)signedOut();return false}
+  }
+  async function play(){
+    if(!token){openAuth('login',true);return}
+    const valid=await restoreSession();
+    if(valid){location.href=new URL('play/',location.href).href}
+    else if(!token)openAuth('login',true);
+    else {openAuth('login',true);message('Не вдалося перевірити сесію. Увійди знову.',true)}
+  }
+  for(const id of ['playButton','profilePlay','mapsPlay'])$(id).addEventListener('click',play);
+  $('accountChip').addEventListener('click',()=>{$('profile').scrollIntoView({behavior:'smooth'})});
+  $('logout').addEventListener('click',async()=>{
+    if(loading)return;loading=true;
+    try{if(token)await request('/api/signout',{},token)}catch{}finally{signedOut();loading=false;location.hash='home'}
+  });
+  $('authForm').addEventListener('submit',async e=>{
+    e.preventDefault();if(loading)return;
+    const email=$('email').value.trim(),pass=$('password').value,reg=mode==='register';
+    if(reg){
+      if(pass.length<12){message('Пароль має містити щонайменше 12 символів.',true);return}
+      if(pass!==$('repeatPassword').value){message('Паролі не збігаються.',true);return}
+      if(!checkedAge()){message('KUBUMIX доступний з 16 років.',true);return}
+      if(!$('termsAccepted').checked){message('Потрібно прийняти умови користування.',true);return}
+    }
+    loading=true;$('authSubmit').disabled=true;message(reg?'Створюємо акаунт…':'Перевіряємо акаунт…');
+    try{
+      const value=await request(reg?'/api/site/register':'/api/site/login',reg?{email,password:pass,birthYear:Number(yearSelect.value),ageConfirmed:checkedAge(),termsAccepted:true}:{email,password:pass});
+      if(value.pendingConfirmation){setMode('login');message('Перевір email і підтвердь реєстрацію. Після цього увійди.');return}
+      if(!TOKEN.test(value.token||'')||!value.profile)throw new Error('unavailable');
+      storeSession(value.token);if(!paintSession(value)){signedOut();throw new Error('unavailable')}
+      $('authDialog').close();if(playAfterAuth)await play();else $('profile').scrollIntoView({behavior:'smooth'});
+    }catch(e){message(errorText(e.code||e.message),true)}
+    finally{loading=false;$('authSubmit').disabled=false;$('password').value='';$('repeatPassword').value=''}
+  });
+  $('forgotPassword').addEventListener('click',async()=>{
+    if(loading)return;const input=$('email');if(!input.value||!input.checkValidity()){message('Введи email для відновлення пароля.',true);input.focus();return}
+    loading=true;try{await request('/api/site/recover',{email:input.value.trim()});message('Якщо акаунт існує, інструкцію надіслано на email.')}catch(e){message(errorText(e.code),true)}finally{loading=false}
+  });
+  async function showDocument(id){
+    try{if(!docCache){const r=await fetch('assets/documents.json');if(!r.ok)throw Error('documents');docCache=await r.json()}const d=docCache.find(x=>x.id===id);if(!d)throw Error('documents');
+      $('documentTitle').textContent=d.title;$('documentBody').replaceChildren();
+      for(const s of d.sections){const title=document.createElement('h3'),p=document.createElement('p');title.textContent=s.title;p.textContent=s.body;$('documentBody').append(title,p)}
+    }catch{$('documentTitle').textContent='Документи';$('documentBody').textContent='Не вдалося завантажити документ.'}
+    $('documentDialog').showModal();
+  }
+  $('termsLink').addEventListener('click',()=>showDocument('terms'));$('privacyLink').addEventListener('click',()=>showDocument('privacy'));$('closeDocument').addEventListener('click',()=>$('documentDialog').close());
+  restoreSession();
+})();
