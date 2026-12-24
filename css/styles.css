@@ -214,9 +214,9 @@
 @media(max-width:550px){.header-actions .button-account-chip{height:34px;min-height:34px;max-width:132px;padding:2px 6px;gap:5px}.header-actions .image-account-chip-avatar{width:25px;height:25px}.text-header-nickname{font-size:10px}.text-header-clan{font-size:8px}.icon-account-chevron{width:10px;height:10px}}
 
 /* The game is a centered native modal; its close control is above, never on the game canvas. */
-.dialog-base.dialog-game{width:min(1600px,calc(100vw - 44px),calc((100dvh - 104px)*16/9));height:auto;max-height:none;max-width:none;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible;padding:0}
-.game-window{display:flex;flex-direction:column;gap:5px;min-width:0}
-.game-toolbar{min-height:34px;display:flex;align-items:center;justify-content:flex-end;gap:12px}
+.dialog-base.dialog-game{width:min(1600px,calc(100vw - 44px),calc((100dvh - 140px)*16/9));height:fit-content;inset:0;margin:auto;max-height:none;max-width:none;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible;padding:0}
+.game-window{position:relative;display:block;min-width:0}
+.game-toolbar{position:absolute;left:0;right:0;bottom:calc(100% + 6px);height:34px;min-height:34px;display:flex;align-items:center;justify-content:flex-end;gap:12px}
 .game-toolbar .button-close-game{position:static;inset:auto;flex:none;width:34px;height:34px;background:#15212dbb;border:1px solid #314254;border-radius:8px;color:#c2cedc}
 .game-toolbar .button-close-game:hover{background:#ffffff12;color:#fff}
 .text-game-close-notice{font-size:12px;line-height:1.4;color:#d8e3ee;text-align:right;margin:0;min-width:0}
@@ -225,7 +225,7 @@
 .game-initial-loading{position:absolute;inset:0;z-index:2;display:grid;place-items:center;background:#0b131d}
 .game-initial-loading .auth-feedback-spinner{width:clamp(68px,10dvh,120px);height:clamp(68px,10dvh,120px)}
 .game-initial-loading[hidden]{display:none}
-@media(max-width:600px){.dialog-base.dialog-game{width:min(calc(100vw - 20px),calc((100dvh - 70px)*16/9))}.game-stage{border-radius:7px}.game-toolbar .button-close-game{width:30px;height:30px}.text-game-close-notice{font-size:10px}}
+@media(max-width:600px){.dialog-base.dialog-game{width:min(calc(100vw - 20px),calc((100dvh - 104px)*16/9))}.game-stage{border-radius:7px}.game-toolbar .button-close-game{width:30px;height:30px}.text-game-close-notice{font-size:10px}}
 
 /* Centered account identity in the dropdown; compact header remains unchanged. */
 .header-menu-identity{display:grid;justify-items:center;gap:4px;text-align:center;padding:4px 4px 11px;min-width:0}
@@ -241,5 +241,5 @@
 .game-toolbar .button-close-game:hover{background:#ffffff12;color:#fff}
 @media(max-width:600px){.game-toolbar .button-close-game{width:34px;height:30px}.game-toolbar .button-close-game .icon{width:20px;height:20px}}
 
-@media(max-height:600px) and (min-width:601px){.dialog-base.dialog-game{width:min(calc(100vw - 32px),calc((100dvh - 76px)*16/9))}}
+@media(max-height:600px) and (min-width:601px){.dialog-base.dialog-game{width:min(calc(100vw - 32px),calc((100dvh - 104px)*16/9))}}
 .game-frame:focus{outline:none}
