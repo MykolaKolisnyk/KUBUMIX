@@ -1,102 +1,102 @@
 <!doctype html>
-<html lang="uk">
+<html lang="en" class="site-root">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="KUBUMIX — командний воксельний онлайн-шутер у браузері.">
+<meta name="description" content="KUBUMIX — a team-based voxel shooter in your browser." data-i18n-content="description">
 <meta name="theme-color" content="#111c26">
 <title>KUBUMIX</title>
 <link rel="icon" href="assets/game-head.webp">
 <link rel="preload" as="image" href="assets/game-background.webp">
 <link rel="preload" as="font" type="font/woff2" href="play/game/assets/fonts/sciencegothic-variable.woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261224-7">
-<script src="site.js?v=20261224-7" defer></script>
-</head>
-<body>
-<header class="topbar">
-  <a href="#home" class="brand brand-logo" aria-label="KUBUMIX Головна"><img src="assets/game-logo.webp" alt="KUBUMIX" width="112" height="56"></a>
-  <nav aria-label="Навігація"><a href="#home">Головна</a><a href="#about">Про гру</a><a href="#news">Новини</a><a href="#support">Підтримка</a><button type="button" data-document="terms">Документи</button></nav>
-  <div class="account-actions" id="accountActions">
-    <button class="button secondary" data-auth="login">Увійти</button><button class="button primary" data-auth="register">Реєстрація</button>
+<link rel="stylesheet" href="styles.css?v=20261224-8">
+<script src="assets/site-i18n.js?v=20261224-8" defer></script><script src="site.js?v=20261224-8" defer></script>
+<script src="play/game/eventsheets/shared/interface/icons.js?v=2.0.769-site-documents" defer></script><script src="site-select.js?v=20261224-8" defer></script></head>
+<body class="site-body">
+<header class="topbar site-header">
+  <a href="#home" class="brand brand-logo ui-link" aria-label="KUBUMIX home" data-i18n-aria-label="homeLabel"><img src="assets/game-logo.webp" alt="KUBUMIX" width="112" height="56" class="ui-img header-logo"></a>
+  <nav aria-label="Navigation" data-i18n-aria-label="navigation" class="ui-nav header-nav"><a href="#home" data-i18n="home" class="ui-link header-link">Home</a><a href="#about" data-i18n="about" class="ui-link header-link">About the game</a><a href="#news" data-i18n="news" class="ui-link header-link">News</a><a href="#support" data-i18n="support" class="ui-link header-link">Support</a><button type="button" data-document="terms" data-i18n="documents" class="ui-button header-link header-document-link">Documents</button></nav>
+  <div class="site-language ui-div"><label class="sr-only ui-label" for="siteLanguage" data-i18n="language">Language</label><select id="siteLanguage" data-i18n-aria-label="language" aria-label="Language" class="ui-select site-language"><option value="en" selected class="ui-option select-option">English</option><option value="uk" class="ui-option select-option">Українська</option><option value="cs" class="ui-option select-option">Čeština</option><option value="de" class="ui-option select-option">Deutsch</option><option value="es" class="ui-option select-option">Español</option><option value="fr" class="ui-option select-option">Français</option><option value="id" class="ui-option select-option">Bahasa Indonesia</option><option value="it" class="ui-option select-option">Italiano</option><option value="pl" class="ui-option select-option">Polski</option><option value="pt-BR" class="ui-option select-option">Português (Brasil)</option><option value="ro" class="ui-option select-option">Română</option><option value="tr" class="ui-option select-option">Türkçe</option></select></div><div class="account-actions ui-div" id="accountActions">
+    <button class="button secondary ui-button header-account-action header-login" data-auth="login" data-i18n="signIn">Sign in</button><button class="button primary ui-button header-account-action header-register" data-auth="register" data-i18n="register">Register</button>
   </div>
-  <button class="account-chip" id="accountChip" type="button" hidden aria-label="Мій профіль"><img id="headerAvatar" src="assets/game-head.webp" alt=""><span><b id="headerNickname"></b><small id="headerId"></small></span></button>
+  <button class="account-chip ui-button" id="accountChip" type="button" hidden aria-label="My profile" data-i18n-aria-label="myProfile"><img id="headerAvatar" src="assets/game-head.webp" alt="" class="ui-img header-avatar account-chip-avatar"><span class="ui-span account-chip-copy"><b id="headerNickname" class="ui-b header-nickname"></b><small id="headerId" class="ui-small header-id"></small></span></button>
 </header>
-<main>
-<section id="home" class="hero">
-  <div class="hero-content">
-    <h1>Кожен блок<br>Кожен бій<br><span>Ваша історія</span></h1>
-    <p class="hero-text">Командний воксельний шутер у браузері. Обирайте свій клас, будуйте укриття, руйнуйте блоки та грайте онлайн.</p>
-    <div class="hero-actions">
-      <button class="button primary play-button" id="playButton"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M7 4v16l13-8z"/></svg> Грати</button>
-      <a class="button secondary" href="#about">Про гру</a>
+<main class="site-main">
+<section id="home" class="hero ui-section home">
+  <div class="hero-content ui-div">
+    <h1 class="ui-h1 hero-title"><b data-i18n="hero1" class="hero-line ui-b label-hero1">Every block</b><br class="ui-break hero-title-break"><b data-i18n="hero2" class="hero-line ui-b label-hero2">Every battle</b><br class="ui-break hero-title-break"><span data-i18n="hero3" class="ui-span label-hero3 hero-title-accent">Your story</span></h1>
+    <p class="hero-text ui-p" data-i18n="heroText">A team-based voxel shooter in your browser. Choose your class, build cover, destroy blocks and play online.</p>
+    <div class="hero-actions ui-div">
+      <button class="button primary play-button ui-button" id="playButton"><svg viewbox="0 0 24 24" width="22" height="22" aria-hidden="true" class="ui-svg ui-icon"><path fill="currentColor" d="M7 4v16l13-8z" class="icon-path icon-shape"></path></svg><span data-i18n="play" class="ui-span label-play">Play</span></button>
+      <a class="button secondary ui-link" href="#about" data-i18n="about">About the game</a>
     </div>
-    <div class="hero-meta"><span class="age-mark">16+</span><span>ПК</span><span>Браузер</span><span>Онлайн</span></div>
+    <div class="hero-meta ui-div"><span class="age-mark ui-span hero-meta-item">16+</span><span data-i18n="pc" class="ui-span label-pc hero-meta-item">PC</span><span data-i18n="browser" class="ui-span label-browser hero-meta-item">Browser</span><span data-i18n="online" class="ui-span label-online hero-meta-item">Online</span></div>
   </div>
-  <div class="hero-bottom"><a href="#about" aria-label="Дізнатися більше"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 9 6 6 6-6"/></svg></a></div>
+  <div class="hero-bottom ui-div"><a href="#about" aria-label="Learn more" data-i18n-aria-label="learnMore" class="ui-link hero-scroll-link"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" class="ui-svg ui-icon"><path d="m6 9 6 6 6-6" class="icon-path icon-shape"></path></svg></a></div>
 </section>
-<section id="profile" class="section profile-section" hidden>
-  <div class="section-heading"><h2>Мій профіль</h2></div>
-  <div class="profile-card">
-    <div class="identity"><img id="profileAvatar" src="assets/game-head.webp" alt="Аватар профілю"><div><h3 id="profileNickname"></h3><p id="profileId"></p><p class="muted" id="profileLevel"></p></div></div>
-    <div class="clan-box"><img id="clanEmblem" alt="" hidden><div><small>Клан</small><b id="clanName">Не в клані</b><p id="clanLevel" class="muted"></p></div></div>
-    <div class="profile-actions"><button class="button primary" id="profilePlay">Грати</button><button class="button secondary" id="logout">Вийти</button></div>
-  </div>
-</section>
-<section id="about" class="section about">
-  <div class="section-heading"><h2>Про гру</h2></div>
-  <div class="features feature-cards">
-    <article><div class="feature-card-top"><span>01</span><b>Будівництво та руйнування</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5zm0 20V12m9-5-9 5-9-5"/></svg></div><div class="feature-card-copy"><h3>Змінюйте поле бою</h3><p>Будуйте укриття, руйнуйте блоки й використовуйте можливості воксельного світу під час матчу.</p></div></article>
-    <article><div class="feature-card-top"><span>02</span><b>Зброя та спорядження</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="7"/><path d="M12 2v6m0 8v6M2 12h6m8 0h6"/></svg></div><div class="feature-card-copy"><h3>Знайдіть свій стиль</h3><p>Обирайте клас, зброю, спорядження та зовнішній вигляд персонажа.</p></div></article>
-    <article><div class="feature-card-top"><span>03</span><b>Команди та режими</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm8 0a3 3 0 1 0 0-6M2 20v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3m2-7h2a4 4 0 0 1 4 4v3"/></svg></div><div class="feature-card-copy"><h3>Грайте разом</h3><p>Приєднуйтеся до командних боїв, обирайте роль, створюйте клан і грайте з друзями.</p></div></article>
+<section id="profile" class="section profile-section ui-section profile" hidden>
+  <div class="section-heading ui-div"><h2 data-i18n="myProfile" class="ui-h2 section-title">My profile</h2></div>
+  <div class="profile-card ui-div">
+    <div class="identity ui-div"><img id="profileAvatar" src="assets/game-head.webp" alt="Profile avatar" data-i18n-alt="avatarAlt" class="ui-img profile-avatar identity-avatar"><div class="ui-div identity-copy"><h3 id="profileNickname" class="ui-h3 profile-nickname"></h3><p id="profileId" class="ui-p profile-id"></p><p class="muted ui-p profile-level" id="profileLevel"></p></div></div>
+    <div class="clan-box ui-div"><img id="clanEmblem" alt="" hidden class="ui-img clan-emblem"><div class="ui-div clan-copy"><small data-i18n="clan" class="ui-small label-clan clan-label">Clan</small><b id="clanName" class="ui-b clan-name">No clan</b><p id="clanLevel" class="muted ui-p clan-level"></p></div></div>
+    <div class="profile-actions ui-div"><button class="button primary ui-button profile-play" id="profilePlay" data-i18n="play">Play</button><button class="button secondary ui-button logout" id="logout" data-i18n="signOut">Sign out</button></div>
   </div>
 </section>
-<section id="news" class="section news-section">
-  <div class="section-heading"><h2>Новини</h2></div>
-  <div id="newsList" class="news-list" aria-live="polite"><p class="news-empty">Завантаження новин…</p></div>
-  <nav id="newsPagination" class="news-pagination" aria-label="Сторінки новин" hidden></nav>
+<section id="about" class="section about ui-section">
+  <div class="section-heading ui-div"><h2 data-i18n="about" class="ui-h2 section-title">About the game</h2></div>
+  <div class="features feature-cards ui-div">
+    <article class="ui-article feature-card"><div class="feature-card-top ui-div"><span class="ui-span feature-card-number">01</span><b data-i18n="buildLabel" class="ui-b label-build-label feature-card-label">Building and destruction</b><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true" class="ui-svg feature-card-icon ui-icon"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5zm0 20V12m9-5-9 5-9-5" class="icon-path icon-shape"></path></svg></div><div class="feature-card-copy ui-div"><h3 data-i18n="buildTitle" class="ui-h3 feature-title">Shape the battlefield</h3><p data-i18n="buildDesc" class="ui-p feature-description">Build cover, destroy blocks and use the voxel world to your advantage during a match.</p></div></article>
+    <article class="ui-article feature-card"><div class="feature-card-top ui-div"><span class="ui-span feature-card-number">02</span><b data-i18n="weaponsLabel" class="ui-b label-weapons-label feature-card-label">Weapons and equipment</b><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" class="ui-svg feature-card-icon ui-icon"><circle cx="12" cy="12" r="7" class="icon-circle icon-shape"></circle><path d="M12 2v6m0 8v6M2 12h6m8 0h6" class="icon-path icon-shape"></path></svg></div><div class="feature-card-copy ui-div"><h3 data-i18n="weaponsTitle" class="ui-h3 feature-title">Find your style</h3><p data-i18n="weaponsDesc" class="ui-p feature-description">Choose your class, weapons, equipment and character appearance.</p></div></article>
+    <article class="ui-article feature-card"><div class="feature-card-top ui-div"><span class="ui-span feature-card-number">03</span><b data-i18n="teamsLabel" class="ui-b label-teams-label feature-card-label">Teams and modes</b><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" class="ui-svg feature-card-icon ui-icon"><path d="M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm8 0a3 3 0 1 0 0-6M2 20v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3m2-7h2a4 4 0 0 1 4 4v3" class="icon-path icon-shape"></path></svg></div><div class="feature-card-copy ui-div"><h3 data-i18n="teamsTitle" class="ui-h3 feature-title">Play together</h3><p data-i18n="teamsDesc" class="ui-p feature-description">Join team battles, choose a role, create a clan and play with friends.</p></div></article>
+  </div>
 </section>
-<section id="support" class="section support-section">
-  <div class="support-intro"><h2>Є запитання?<br>Напишіть мені.</h2><p>Щось не працює, є ідея або потрібна допомога з акаунтом? Розкажіть, що сталося. Якщо питання стосується гри, вкажіть свій KUBUMIX ID.</p>
-    <a class="support-email" href="mailto:kubumix.support@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" width="26" height="26"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span><small>Або безпосередньо на пошту</small><b>kubumix.support@gmail.com</b></span></a><p class="support-safety">Не надсилайте паролі, коди підтвердження або банківські дані.</p></div>
-  <form id="supportForm" class="support-form">
-    <div class="support-fields"><label>Ваш email<input id="supportEmail" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="name@example.com"></label><label>Ім’я або нік (необов’язково)<input id="supportName" name="name" maxlength="80" autocomplete="nickname" placeholder="Ваш нік"></label></div>
-    <label>Тема звернення<select id="supportTopic" name="topic" required><option value="technical">Технічна проблема</option><option value="account">Питання щодо акаунта</option><option value="payment">Платежі</option><option value="suggestion">Пропозиція</option><option value="other">Інше</option></select></label>
-    <label>Повідомлення<textarea id="supportMessage" name="message" required minlength="20" maxlength="5000" rows="6" placeholder="Опишіть своє звернення…"></textarea></label><div class="support-meta"><small>Від 20 до 5000 символів.</small><small id="supportCounter">0 / 5000</small></div>
-    <div class="honeypot" aria-hidden="true"><label>Сайт<input id="supportWebsite" name="website" tabindex="-1" autocomplete="off"></label></div>
-    <div class="support-consent"><input id="supportConsent" type="checkbox" required><span><label for="supportConsent">Погоджуюсь на обробку вказаних даних для відповіді на моє звернення.</label> <button class="document-inline" type="button" data-document="privacy">Конфіденційність</button></span></div>
-    <button type="submit" id="supportSubmit" class="button primary"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 10 18-7-7 18-3-8-8-3zm8 3 10-10"/></svg> Надіслати повідомлення</button>
-    <p class="support-status" id="supportStatus" role="status" aria-live="polite"></p>
+<section id="news" class="section news-section ui-section news">
+  <div class="section-heading ui-div"><h2 data-i18n="news" class="ui-h2 section-title">News</h2></div>
+  <div id="newsList" class="news-list ui-div" aria-live="polite"><p class="news-empty ui-p" data-i18n="newsLoading">Loading news…</p></div>
+  <nav id="newsPagination" class="news-pagination ui-nav" aria-label="News pages" hidden data-i18n-aria-label="newsPages"></nav>
+</section>
+<section id="support" class="section support-section ui-section support">
+  <div class="support-intro ui-div"><h2 class="ui-h2 section-title support-title"><span data-i18n="supportQ" class="ui-span label-support-q support-title-line">Have a question?</span><br class="ui-break"><span data-i18n="supportMe" class="ui-span label-support-me support-title-line">Write to me.</span></h2><p data-i18n="supportDesc" class="ui-p support-description">Is something not working, do you have an idea or need help with your account? Tell me what happened. For questions about the game, include your KUBUMIX ID.</p>
+    <a class="support-email ui-link" href="mailto:kubumix.support@gmail.com"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" width="26" height="26" aria-hidden="true" class="ui-svg ui-icon"><rect x="3" y="5" width="18" height="14" rx="2" class="icon-rect icon-shape"></rect><path d="m3 7 9 6 9-6" class="icon-path icon-shape"></path></svg><span class="ui-span support-email-copy"><small data-i18n="supportMail" class="ui-small label-support-mail support-email-caption">Or email me directly</small><b class="ui-b support-email-address">kubumix.support@gmail.com</b></span></a><p class="support-safety ui-p" data-i18n="supportSafety">Do not send passwords, verification codes or bank details.</p></div>
+  <form id="supportForm" class="support-form ui-form">
+    <div class="support-fields ui-div"><label class="ui-label support-label"><span data-i18n="yourEmail" class="ui-span label-your-email">Your email</span><input id="supportEmail" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="name@example.com" class="ui-input support-email support-input"></label><label class="ui-label support-label"><span data-i18n="nicknameOptional" class="ui-span label-nickname-optional">Name or nickname (optional)</span><input id="supportName" name="name" maxlength="80" autocomplete="nickname" placeholder="Your nickname" data-i18n-placeholder="nicknamePlaceholder" class="ui-input support-name support-input"></label></div>
+    <label class="ui-label support-label"><span data-i18n="topic" class="ui-span label-topic">Subject</span><select id="supportTopic" name="topic" required class="ui-select support-topic support-select"><option value="technical" data-i18n="topicTechnical" class="ui-option select-option">Technical issue</option><option value="account" data-i18n="topicAccount" class="ui-option select-option">Account question</option><option value="payment" data-i18n="topicPayment" class="ui-option select-option">Payments</option><option value="suggestion" data-i18n="topicSuggestion" class="ui-option select-option">Suggestion</option><option value="other" data-i18n="topicOther" class="ui-option select-option">Other</option></select></label>
+    <label class="ui-label support-label"><span data-i18n="message" class="ui-span label-message">Message</span><textarea id="supportMessage" name="message" required minlength="20" maxlength="5000" rows="6" placeholder="Describe your request…" data-i18n-placeholder="messagePlaceholder" class="ui-textarea support-message support-textarea"></textarea></label><div class="support-meta ui-div"><small data-i18n="messageLength" class="ui-small label-message-length support-meta-text">20–5,000 characters.</small><small id="supportCounter" class="ui-small support-counter support-meta-text">0 / 5000</small></div>
+    <div class="honeypot ui-div" aria-hidden="true"><label class="ui-label support-label"><span data-i18n="website" class="ui-span label-website">Website</span><input id="supportWebsite" name="website" tabindex="-1" autocomplete="off" class="ui-input support-website support-input"></label></div>
+    <div class="support-consent ui-div"><input id="supportConsent" type="checkbox" required class="ui-input support-consent support-check-input"><span class="ui-span support-consent-copy"><label for="supportConsent" data-i18n="supportConsent" class="ui-label support-label support-consent-label">I consent to the processing of the information provided to respond to my request.</label> <button class="document-inline ui-button" type="button" data-document="privacy" data-i18n="privacy">Privacy</button></span></div>
+    <button type="submit" id="supportSubmit" class="button primary ui-button support-submit"><svg viewbox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" class="ui-svg ui-icon"><path d="m3 10 18-7-7 18-3-8-8-3zm8 3 10-10" class="icon-path icon-shape"></path></svg><span data-i18n="sendMessage" class="ui-span label-send-message">Send message</span></button>
+    <p class="support-status ui-p" id="supportStatus" role="status" aria-live="polite"></p>
   </form>
 </section>
 </main>
-<footer class="footer"><span>© KUBUMIX. Микола Колісник.</span><div class="footer-links"><a href="#news">Новини</a><a href="#support">Підтримка</a><button class="text-button" type="button" data-document="terms">Документи</button></div></footer>
-<dialog id="authDialog" class="auth-dialog" aria-labelledby="authTitle"><div class="auth-shell"><aside class="auth-art" aria-hidden="true"><div class="auth-art-inner"><img src="assets/game-logo.webp" alt="" class="auth-art-logo"><div><h2>Ваша історія<br>починається тут.</h2><p>Один акаунт. Ваш прогрес, команда та світ KUBUMIX.</p></div></div></aside><div class="auth-panel">
-  <button class="close" id="closeAuth" type="button" aria-label="Закрити"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
-  <img class="mobile-auth-logo" src="assets/game-logo.webp" alt="KUBUMIX" width="100" height="50">
-  <div class="auth-tabs" id="authTabs" aria-label="Тип авторизації"><button id="loginTab" type="button">Вхід</button><button id="registerTab" type="button">Реєстрація</button></div>
-  <h2 id="authTitle">Вхід до KUBUMIX</h2>
-  <p class="muted" id="authSubtitle">Увійдіть до свого акаунта, щоб грати.</p>
-  <form id="authForm">
-    <label id="emailRow">Email<input id="email" type="email" name="email" autocomplete="email" required maxlength="254" placeholder="name@example.com"></label>
-    <label>Пароль<div class="password-field"><input id="password" type="password" name="password" autocomplete="current-password" maxlength="128" required placeholder="Введіть пароль"><button class="password-toggle" type="button" data-password="password" aria-label="Показати пароль"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/><path class="eye-slash" d="m4 4 16 16"/></svg></button></div></label>
-    <div id="registerFields" hidden>
-      <label id="repeatRow">Повторення пароля<div class="password-field"><input id="repeatPassword" type="password" autocomplete="new-password" maxlength="128" placeholder="Повторіть пароль"><button class="password-toggle" type="button" data-password="repeatPassword" aria-label="Показати повторення пароля"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/><path class="eye-slash" d="m4 4 16 16"/></svg></button></div></label>
-      <label id="birthYearRow">Рік народження<select id="birthYear"><option value="">Оберіть рік</option></select></label>
-      <label id="ageConfirmRow" class="check" hidden><input type="checkbox" id="ageConfirm"><span>Мені вже виповнилося 16 років.</span></label>
+<footer class="footer site-footer"><span data-i18n="copyright" class="ui-span label-copyright footer-copyright">© KUBUMIX. Mykola Kolisnyk.</span><div class="footer-links ui-div"><a href="#news" data-i18n="news" class="ui-link footer-link">News</a><a href="#support" data-i18n="support" class="ui-link footer-link">Support</a><button class="text-button ui-button footer-link" type="button" data-document="terms" data-i18n="documents">Documents</button></div></footer>
+<dialog id="authDialog" class="auth-dialog ui-dialog" aria-labelledby="authTitle"><div class="auth-shell ui-div"><aside class="auth-art ui-aside" aria-hidden="true"><div class="auth-art-inner ui-div"><img src="assets/game-logo.webp" alt="" class="auth-art-logo ui-img"><div class="ui-div auth-art-copy"><h2 class="ui-h2 auth-art-title"><span data-i18n="authArt1" class="ui-span label-auth-art1 auth-art-title-line">Your story</span><br class="ui-break"><span data-i18n="authArt2" class="ui-span label-auth-art2 auth-art-title-line">begins here.</span></h2><p data-i18n="authArtDesc" class="ui-p auth-art-text">One account. Your progress, team and the world of KUBUMIX.</p></div></div></aside><div class="auth-panel ui-div">
+  <button class="close ui-button close-auth" id="closeAuth" type="button" aria-label="Close" data-i18n-aria-label="close"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" class="ui-svg ui-icon"><path d="m6 6 12 12M18 6 6 18" class="icon-path icon-shape"></path></svg></button>
+  <img class="mobile-auth-logo ui-img" src="assets/game-logo.webp" alt="KUBUMIX" width="100" height="50">
+  <div class="auth-tabs ui-div" id="authTabs" aria-label="Sign-in method" data-i18n-aria-label="authType"><button id="loginTab" type="button" data-i18n="loginTab" class="ui-button login-tab auth-tab">Sign in</button><button id="registerTab" type="button" data-i18n="register" class="ui-button register-tab auth-tab">Register</button></div>
+  <h2 id="authTitle" class="ui-h2 auth-title">Welcome back!</h2>
+  <p class="muted ui-p auth-subtitle" id="authSubtitle">Sign in to your KUBUMIX ID.</p>
+  <form id="authForm" class="ui-form auth-form">
+    <label id="emailRow" class="ui-label email-row auth-field-label"><span data-i18n="email" class="ui-span label-email auth-field-caption">Email</span><input id="email" type="email" name="email" autocomplete="email" required maxlength="254" placeholder="name@example.com" class="ui-input email auth-input"></label>
+    <label class="ui-label auth-field-label"><span data-i18n="password" class="ui-span label-password auth-field-caption">Password</span><div class="password-field ui-div"><input id="password" type="password" name="password" autocomplete="current-password" maxlength="128" required placeholder="Enter your password" data-i18n-placeholder="passwordPlaceholder" class="ui-input password auth-input"><button class="password-toggle ui-button" type="button" data-password="password" aria-label="Show password"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="ui-svg ui-icon"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z" class="icon-path icon-shape"></path><circle cx="12" cy="12" r="2.5" class="icon-circle icon-shape"></circle><path class="eye-slash icon-path icon-shape" d="m4 4 16 16"></path></svg></button></div></label>
+    <div id="registerFields" hidden class="ui-div register-fields">
+      <label id="repeatRow" class="ui-label repeat-row auth-field-label"><span data-i18n="repeatPassword" class="ui-span label-repeat-password auth-field-caption">Confirm password</span><div class="password-field ui-div"><input id="repeatPassword" type="password" autocomplete="new-password" maxlength="128" placeholder="Re-enter your password" data-i18n-placeholder="repeatPlaceholder" class="ui-input repeat-password auth-input"><button class="password-toggle ui-button" type="button" data-password="repeatPassword" aria-label="Show password"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="ui-svg ui-icon"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z" class="icon-path icon-shape"></path><circle cx="12" cy="12" r="2.5" class="icon-circle icon-shape"></circle><path class="eye-slash icon-path icon-shape" d="m4 4 16 16"></path></svg></button></div></label>
+      <label id="birthYearRow" class="ui-label birth-year-row auth-field-label"><span data-i18n="birthYear" class="ui-span label-birth-year auth-field-caption">Year of birth</span><select id="birthYear" class="ui-select birth-year auth-select"><option value="" data-i18n="chooseYear" class="ui-option select-option">Select a year</option></select></label>
+      <label id="ageConfirmRow" class="check ui-label age-confirm-row auth-field-label" hidden><input type="checkbox" id="ageConfirm" class="ui-input age-confirm auth-check-input"><span data-i18n="ageConfirm" class="ui-span label-age-confirm auth-field-caption">I am already 16 years old.</span></label>
 
-      <div class="registration-accept" id="termsRow"><input type="checkbox" id="termsAccepted"><span><label for="termsAccepted">Я прочитав(-ла) та приймаю</label> <button type="button" class="document-inline" data-document="terms">документи KUBUMIX</button>.</span></div>
+      <div class="registration-accept ui-div terms-row" id="termsRow"><input type="checkbox" id="termsAccepted" class="ui-input terms-accepted auth-check-input"><span class="ui-span registration-accept-copy"><label for="termsAccepted" data-i18n="acceptTerms" class="ui-label auth-field-label registration-accept-label">I have read and accept the</label> <button type="button" class="document-inline ui-button" data-document="terms" data-i18n="acceptDocs">KUBUMIX documents</button>.</span></div>
     </div>
-    <button type="submit" class="button primary auth-submit" id="authSubmit">Увійти</button>
+    <button type="submit" class="button primary auth-submit ui-button" id="authSubmit">Sign in</button>
     
-    <button type="button" class="text-button forgot" id="forgotPassword">Забули пароль?</button>
-    <p class="auth-message" id="authMessage" aria-live="polite" role="status"></p>
+    <button type="button" class="text-button forgot ui-button forgot-password" id="forgotPassword" data-i18n="forgotPassword">Forgot your password?</button>
+    <p class="auth-message ui-p" id="authMessage" aria-live="polite" role="status"></p>
   </form>
 </div></div></dialog>
-<dialog id="documentDialog" class="auth-dialog document-dialog" aria-labelledby="documentsHeading">
-  <div class="documents-header"><div><h2 id="documentsHeading">Документи</h2></div><label for="documentLanguage" class="document-language">Мова<select id="documentLanguage"><option value="uk">Українська</option><option value="en">English</option><option value="cs">Čeština</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="id">Bahasa Indonesia</option><option value="it">Italiano</option><option value="pl">Polski</option><option value="pt-BR">Português</option><option value="ro">Română</option><option value="tr">Türkçe</option></select></label><button class="close" id="closeDocument" type="button" aria-label="Закрити">×</button></div>
-  <div class="documents-layout"><nav id="documentNav" aria-label="Документи KUBUMIX"></nav><article id="documentContent"><h3 id="documentTitle"></h3><p id="documentLead" class="muted"></p><div id="documentBody"></div></article></div>
+<dialog id="documentDialog" class="auth-dialog document-dialog ui-dialog" aria-labelledby="documentsHeading">
+  <div class="documents-header ui-div"><div class="ui-div documents-heading-group"><h2 id="documentsHeading" data-i18n="documents" class="ui-h2 documents-heading">Documents</h2></div><label for="documentLanguage" class="document-language ui-label document-language-label"><span data-i18n="language" class="ui-span label-language">Language</span><select id="documentLanguage" data-i18n-aria-label="language" aria-label="Language" class="ui-select document-language document-language-select"><option value="uk" class="ui-option select-option">Українська</option><option value="en" selected class="ui-option select-option">English</option><option value="cs" class="ui-option select-option">Čeština</option><option value="de" class="ui-option select-option">Deutsch</option><option value="es" class="ui-option select-option">Español</option><option value="fr" class="ui-option select-option">Français</option><option value="id" class="ui-option select-option">Bahasa Indonesia</option><option value="it" class="ui-option select-option">Italiano</option><option value="pl" class="ui-option select-option">Polski</option><option value="pt-BR" class="ui-option select-option">Português (Brasil)</option><option value="ro" class="ui-option select-option">Română</option><option value="tr" class="ui-option select-option">Türkçe</option></select></label><button class="close ui-button close-document" id="closeDocument" type="button" aria-label="Close" data-i18n-aria-label="close">×</button></div>
+  <div class="documents-layout ui-div"><nav id="documentNav" aria-label="KUBUMIX documents" data-i18n-aria-label="documentsNav" class="ui-nav document-nav"></nav><article id="documentContent" class="ui-article document-content"><h3 id="documentTitle" class="ui-h3 document-title"></h3><p id="documentLead" class="muted ui-p document-lead"></p><div id="documentBody" class="ui-div document-body"></div></article></div>
 </dialog>
-<dialog id="newsDialog" class="auth-dialog news-dialog" aria-labelledby="newsTitle"><button class="close" id="closeNews" type="button" aria-label="Закрити">×</button><time id="newsDate"></time><h2 id="newsTitle"></h2><div id="newsBody" class="news-dialog-body"></div></dialog>
-<noscript>Для доступу до сайту і гри потрібен JavaScript.</noscript>
+<dialog id="newsDialog" class="auth-dialog news-dialog ui-dialog" aria-labelledby="newsTitle"><button class="close ui-button close-news" id="closeNews" type="button" aria-label="Close" data-i18n-aria-label="close">×</button><time id="newsDate" class="ui-time news-date"></time><h2 id="newsTitle" class="ui-h2 news-title"></h2><div id="newsBody" class="news-dialog-body ui-div news-body"></div></dialog>
+<noscript data-i18n="noScript" class="site-noscript">JavaScript is required to access the website and game.</noscript>
 </body>
 </html>

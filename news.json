@@ -2,9 +2,71 @@
   {
     "id": "kubumix-new-chapter",
     "date": "2026-12-24",
-    "title": "KUBUMIX: новий етап розвитку",
-    "summary": "KUBUMIX переходить на власний сайт. Це новий етап розвитку вже створеної гри.",
-    "body": "KUBUMIX народилася з мого бажання поєднати командні битви зі світом із блоків, який гравці можуть змінювати просто під час матчу.\n\nЯ продовжую вдосконалювати гру: покращую ігрові механіки, карти, графіку та мережеву взаємодію. Для мене важливі Ваші відгуки, адже вони допомагають знаходити недоліки й визначати напрям подальшого розвитку.\n\nВідтепер власний сайт KUBUMIX стане основним місцем для гри, новин і зворотного зв’язку. Тут я публікуватиму інформацію про оновлення, зміни та нові можливості. Дякую всім, хто підтримує проєкт. До зустрічі на полі бою!",
+    "title": "KUBUMIX: a new stage of development",
+    "summary": "KUBUMIX is a team-based voxel shooter that I continue to develop and improve.",
+    "body": "KUBUMIX was born from my desire to combine team battles with a world made of blocks that players can reshape during a match.\n\nI continue to refine the game, improving gameplay mechanics, maps, graphics and multiplayer connectivity. Your feedback matters to me, because it helps me identify shortcomings and decide where to take the game next.\n\nThere is still a great deal of work ahead. I continue developing the game step by step.",
+    "translations": {
+      "en": {
+        "title": "KUBUMIX: a new stage of development",
+        "summary": "KUBUMIX is a team-based voxel shooter that I continue to develop and improve.",
+        "body": "KUBUMIX was born from my desire to combine team battles with a world made of blocks that players can reshape during a match.\n\nI continue to refine the game, improving gameplay mechanics, maps, graphics and multiplayer connectivity. Your feedback matters to me, because it helps me identify shortcomings and decide where to take the game next.\n\nThere is still a great deal of work ahead. I continue developing the game step by step."
+      },
+      "uk": {
+        "title": "KUBUMIX: новий етап розвитку",
+        "summary": "KUBUMIX — командний воксельний шутер, який я продовжую розвивати і вдосконалювати.",
+        "body": "KUBUMIX народилася з мого бажання поєднати командні битви зі світом із блоків, який гравці можуть змінювати просто під час матчу.\n\nЯ продовжую вдосконалювати гру: покращую ігрові механіки, карти, графіку та мережеву взаємодію. Для мене важливі Ваші відгуки, адже вони допомагають знаходити недоліки й визначати напрям подальшого розвитку.\n\nПопереду ще багато роботи над грою. Я продовжую її розвиток крок за кроком."
+      },
+      "cs": {
+        "title": "KUBUMIX: nová etapa vývoje",
+        "summary": "KUBUMIX je týmová voxelová střílečka, kterou nadále vyvíjím a zdokonaluji.",
+        "body": "KUBUMIX vznikl z mého přání spojit týmové bitvy se světem z bloků, který mohou hráči měnit přímo během zápasu.\n\nHru nadále zdokonaluji: vylepšuji herní mechanismy, mapy, grafiku i síťovou komunikaci. Vaše zpětná vazba je pro mě důležitá, protože mi pomáhá odhalovat nedostatky a určovat směr dalšího vývoje.\n\nNa hře mě čeká ještě mnoho práce. V jejím vývoji pokračuji krok za krokem."
+      },
+      "de": {
+        "title": "KUBUMIX: eine neue Entwicklungsphase",
+        "summary": "KUBUMIX ist ein teambasierter Voxel-Shooter, den ich weiterhin entwickle und verbessere.",
+        "body": "KUBUMIX entstand aus meinem Wunsch, Teamkämpfe mit einer Welt aus Blöcken zu verbinden, die Spieler mitten im Spiel verändern können.\n\nIch entwickle das Spiel weiter und verbessere die Spielmechanik, Karten, Grafik und Netzwerkfunktionen. Ihr Feedback ist mir wichtig, denn es hilft mir, Schwachstellen zu erkennen und die weitere Entwicklung auszurichten.\n\nEs liegt noch viel Arbeit am Spiel vor mir. Ich entwickle es Schritt für Schritt weiter."
+      },
+      "es": {
+        "title": "KUBUMIX: una nueva etapa de desarrollo",
+        "summary": "KUBUMIX es un juego de disparos vóxel por equipos que sigo desarrollando y mejorando.",
+        "body": "KUBUMIX nació de mi deseo de combinar batallas por equipos con un mundo de bloques que los jugadores pueden transformar durante la partida.\n\nSigo perfeccionando el juego: mejoro las mecánicas, los mapas, los gráficos y la conectividad multijugador. Sus comentarios son importantes para mí, porque me ayudan a detectar deficiencias y a determinar el rumbo del desarrollo.\n\nQueda mucho trabajo por hacer en el juego. Continúo su desarrollo paso a paso."
+      },
+      "fr": {
+        "title": "KUBUMIX : une nouvelle étape du développement",
+        "summary": "KUBUMIX est un jeu de tir voxel en équipe que je continue à développer et à perfectionner.",
+        "body": "KUBUMIX est né de mon désir d'associer des combats en équipe à un monde de blocs que les joueurs peuvent modifier directement pendant une partie.\n\nJe continue à perfectionner le jeu, en améliorant les mécaniques, les cartes, les graphismes et la connectivité multijoueur. Vos retours sont importants pour moi, car ils m'aident à repérer les points faibles et à déterminer la direction du développement.\n\nIl reste encore beaucoup de travail sur le jeu. Je poursuis son développement étape par étape."
+      },
+      "id": {
+        "title": "KUBUMIX: tahap baru pengembangan",
+        "summary": "KUBUMIX adalah gim tembak-menembak voxel berbasis tim yang terus saya kembangkan dan sempurnakan.",
+        "body": "KUBUMIX lahir dari keinginan saya untuk memadukan pertempuran tim dengan dunia balok yang dapat diubah oleh pemain secara langsung selama pertandingan.\n\nSaya terus menyempurnakan gim ini, memperbaiki mekanisme permainan, peta, grafis, dan konektivitas multipemain. Masukan Anda penting bagi saya karena membantu menemukan kekurangan dan menentukan arah pengembangan berikutnya.\n\nMasih banyak pekerjaan yang harus dilakukan pada gim ini. Saya melanjutkan pengembangannya selangkah demi selangkah."
+      },
+      "it": {
+        "title": "KUBUMIX: una nuova fase di sviluppo",
+        "summary": "KUBUMIX è uno sparatutto voxel a squadre che continuo a sviluppare e perfezionare.",
+        "body": "KUBUMIX è nato dal mio desiderio di unire le battaglie a squadre a un mondo di blocchi che i giocatori possono modificare direttamente durante le partite.\n\nContinuo a perfezionare il gioco, migliorando le meccaniche, le mappe, la grafica e la connettività multigiocatore. Il Suo riscontro è importante per me, perché mi aiuta a individuare le carenze e a definire la direzione dello sviluppo futuro.\n\nC'è ancora molto lavoro da fare sul gioco. Continuo a svilupparlo passo dopo passo."
+      },
+      "pl": {
+        "title": "KUBUMIX: nowy etap rozwoju",
+        "summary": "KUBUMIX to drużynowa strzelanka wokselowa, którą nadal rozwijam i udoskonalam.",
+        "body": "KUBUMIX powstał z mojego pragnienia połączenia bitew drużynowych ze światem z bloków, który gracze mogą zmieniać bezpośrednio w trakcie meczu.\n\nNadal udoskonalam grę: poprawiam mechaniki, mapy, grafikę i połączenia sieciowe. Opinie graczy są dla mnie ważne, ponieważ pomagają mi znajdować niedociągnięcia i wyznaczać kierunek dalszego rozwoju.\n\nPrzede mną jeszcze wiele pracy nad grą. Kontynuuję jej rozwój krok po kroku."
+      },
+      "pt-BR": {
+        "title": "KUBUMIX: uma nova etapa de desenvolvimento",
+        "summary": "KUBUMIX é um jogo de tiro voxel em equipe que continuo desenvolvendo e aperfeiçoando.",
+        "body": "KUBUMIX nasceu do meu desejo de combinar batalhas em equipe com um mundo de blocos que os jogadores podem transformar durante a partida.\n\nContinuo aperfeiçoando o jogo: melhorando as mecânicas, os mapas, os gráficos e a conectividade multijogador. Seu feedback é importante para mim, pois me ajuda a identificar problemas e definir o rumo do desenvolvimento.\n\nAinda há muito trabalho pela frente. Continuo desenvolvendo o jogo passo a passo."
+      },
+      "ro": {
+        "title": "KUBUMIX: o nouă etapă de dezvoltare",
+        "summary": "KUBUMIX este un shooter voxel pe echipe pe care continui să îl dezvolt și să îl perfecționez.",
+        "body": "KUBUMIX s-a născut din dorința mea de a combina luptele pe echipe cu o lume alcătuită din blocuri, pe care jucătorii o pot modifica chiar în timpul meciului.\n\nContinui să perfecționez jocul, îmbunătățind mecanicile, hărțile, grafica și conectivitatea multiplayer. Opiniile dumneavoastră sunt importante pentru mine, deoarece mă ajută să identific neajunsurile și să stabilesc direcția dezvoltării ulterioare.\n\nMai este mult de lucru la joc. Continui dezvoltarea lui pas cu pas."
+      },
+      "tr": {
+        "title": "KUBUMIX: geliştirmede yeni bir aşama",
+        "summary": "KUBUMIX, geliştirmeye ve iyileştirmeye devam ettiğim takım tabanlı bir voksel nişancı oyunudur.",
+        "body": "KUBUMIX, takım savaşlarını oyuncuların maç sırasında değiştirebildiği bloklardan oluşan bir dünyayla birleştirme isteğimden doğdu.\n\nOyunu geliştirmeye devam ediyorum: oyun mekaniklerini, haritaları, grafikleri ve çok oyunculu ağ bağlantılarını iyileştiriyorum. Geri bildiriminiz benim için önemli, çünkü eksikleri belirlememe ve gelecekteki geliştirmelerin yönünü seçmeme yardımcı oluyor.\n\nOyunda daha yapılacak çok iş var. Oyunu adım adım geliştirmeyi sürdürüyorum."
+      }
+    },
     "published": true
   }
 ]
