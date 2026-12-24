@@ -41,3 +41,5 @@
 ```
 
 Текст не містить HTML. Не додавайте приватні дані або паролі.
+
+Likes and comments are stored separately in Supabase and are automatically linked to each published article by its `id`. Keep article IDs stable when editing a published article. No additional database changes are needed for a new news post.
