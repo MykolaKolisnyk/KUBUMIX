@@ -369,28 +369,32 @@
     const key = /^px/i.test(id)?'side/' + id.toLowerCase(): 'gun/' + id.toUpperCase();
     return firearmAssemblies.get(key)?.edited === true;
   };
-  async function loadFirearmAssemblies() {
+  async function loadFirearmAssemblies(done) {
     const entries = Object.entries(modelResourcePaths.weapons).filter(([id]) => !id.startsWith('px'));
-    const done = createAssetLoadingPhase('firearm assemblies', entries.length + 1, .58, .99);
-    await loadAssetBatch(entries,6,async ([id,motionPath])=>{
+    const primaries = loadAssetBatch(entries,6,async ([id,motionPath])=>{
       const type=id.toUpperCase(), key='gun/'+type+'/0';
       if(!models.has(key)){done(key);return;}
       const path=motionPath.replace(/motion\.glb$/, 'model.glb');
       registerFirearmAssembly(key,await loadEquipment(key,path,true));
       done(path);
     });
-    // Одинадцять редагованих пістолетів мають спільний GLB, щоб не перевищувати ліміт файлів хостингу.
-    const path = 'weapons/pistols/sidearms.glb', buffer = await fetchModelData(modelResourceURL(path));
-    for (const [id] of Object.entries(modelResourcePaths.weapons).filter(([id]) => id.startsWith('px'))) {
-      const key = 'side/' + id + '/0';
-      if (models.has(key)) registerFirearmAssembly(key, await loadEquipment(key, path, true, 'Sidearm_' + id, buffer));
-    }
-    stats.equipmentFiles++;
-    done(path);
+    // Великий спільний пакет пістолетів завантажуємо паралельно, а не після всіх основних моделей.
+    const sidearms = (async()=>{
+      const path = 'weapons/pistols/sidearms.glb', buffer = await fetchModelData(modelResourceURL(path));
+      for (const [id] of Object.entries(modelResourcePaths.weapons).filter(([id]) => id.startsWith('px'))) {
+        const key = 'side/' + id + '/0';
+        if (models.has(key)) registerFirearmAssembly(key, await loadEquipment(key, path, true, 'Sidearm_' + id, buffer));
+      }
+      stats.equipmentFiles++;
+      done(path);
+    })();
+    const results=await Promise.allSettled([primaries,sidearms]);
+    const failure=results.find(result=>result.status==='rejected');
+    if(failure)throw failure.reason;
   }
   // GLB містить повні декоративні варіанти, включно з кольором,
   // трансформаціями та ігровими мітками. Корені можна редагувати в Blender.
-  async function loadSniperSightAssets(){
+  async function loadSniperSightAssets(done){
     const path='weapons/optics/optics.glb';
     const buffer=await fetchModelData(modelResourceURL(path));
     const glb=openGLB(buffer,'Visual optics').json;
@@ -408,6 +412,7 @@
     }
     if(expected.size)throw Error('Missing visual optic assets: '+[...expected].join(', '));
     stats.equipmentFiles++;
+    done(path);
   }
   function assembledFirearm(key, source) {
     const a = firearmAssemblies.get(key.split('/').slice(0, 2).join('/'));
@@ -495,15 +500,20 @@
     install(catalog);
     const blockKinds = ['team', 'ammo', 'health', 'armor', 'sideammo', 'blocks'];
     const equipmentCount = new Set(Object.values(equipmentPaths).filter(path => !battleEquipmentPath(path))).size;
-    const equipmentDone = createAssetLoadingPhase('equipment and blocks', equipmentCount + blockKinds.length, .22, .58);
-    const equipmentResults = await Promise.allSettled([loadEquipmentFiles(false, equipmentDone), ...blockKinds.map(async kind => {
-      await loadBlock(kind);
-      equipmentDone('block/' + kind);
-    })]);
+    const assemblyCount = Object.keys(modelResourcePaths.weapons).filter(id=>!id.startsWith('px')).length + 1;
+    const done = createAssetLoadingPhase('equipment and models', equipmentCount + blockKinds.length + assemblyCount + 1, .22, .99);
+    // Усі чотири бібліотеки незалежні після перевірки каталогу.
+    // Спільна HTTP-черга обмежує кількість активних запитів, а прогрес
+    // відповідає завершеним ресурсам незалежно від порядку надходження.
+    const equipmentResults = await Promise.allSettled([
+      loadFirearmAssemblies(done), loadSniperSightAssets(done),
+      loadEquipmentFiles(false, done), ...blockKinds.map(async kind => {
+        await loadBlock(kind);
+        done('block/' + kind);
+      })
+    ]);
     const equipmentFailure=equipmentResults.find(result=>result.status==='rejected');
     if(equipmentFailure)throw equipmentFailure.reason;
-    await loadFirearmAssemblies();
-    await loadSniperSightAssets();
     // Зберігаємо спільні посилання на прев'ю інвентарю.
     if (typeof equipMeshes !== 'undefined')
       for (const kind of Object.keys(equipMeshes)) {

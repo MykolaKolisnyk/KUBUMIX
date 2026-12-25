@@ -84,8 +84,31 @@ function gltfAccessorLayout(g,d,base,index) {
   }
   return {a,shape,pos};
 }
+const gltfNativeLittleEndian = new Uint16Array(Uint8Array.of(1,0).buffer)[0] === 1;
 function readGLBAccessor(g,d,base,index,normalized=true) {
   const {a,shape,pos}=gltfAccessorLayout(g,d,base,index), {c,count,offsets}=shape;
+  // Щільні скалярні та векторні accessor-и: використовуємо перевірений
+  // typed view без окремого виклику DataView для кожної компоненти.
+  // Нормалізація, sparse, міжрядковий stride та матриці лишаються
+  // на універсальному шляху; результат, як і раніше, незалежні масиви.
+  if (gltfNativeLittleEndian && pos && !a.sparse &&
+      (!normalized || !a.normalized || c.float) &&
+      pos.stride === shape.elementBytes && shape.elementBytes === count*c.width &&
+      (a.type === 'SCALAR' || a.type === 'VEC2' || a.type === 'VEC3' || a.type === 'VEC4') &&
+      (d.byteOffset+pos.start)%c.width === 0) {
+    const source = new c.type(d.buffer,d.byteOffset+pos.start,a.count*count);
+    if (count === 1) return Array.from(source);
+    const out = new Array(a.count);
+    if (count === 2) {
+      for (let i=0,j=0;i<out.length;i++,j+=2) out[i]=[source[j],source[j+1]];
+    } else if (count === 3) {
+      for (let i=0,j=0;i<out.length;i++,j+=3) out[i]=[source[j],source[j+1],source[j+2]];
+    } else {
+      for (let i=0,j=0;i<out.length;i++,j+=4) out[i]=[source[j],source[j+1],source[j+2],source[j+3]];
+    }
+    return out;
+  }
+
   const norm = value => normalized && a.normalized && !c.float ?
     (c.signed?Math.max(-1,value/c.max):value/c.max) : value;
   const get = (at) => norm(d[c.read](at,true));

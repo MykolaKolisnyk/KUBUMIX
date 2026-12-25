@@ -145,37 +145,43 @@ function loadBlenderQuadLibrary(buffer, metadata = null, parsed = null) {
     const tones = JSON.parse(mesh.extras?.kubuQuadTones || 'null');
     if (!Array.isArray(normals) || !normals.length || tones?.length !== normals.length || out.has(mesh.name))
       throw Error('Invalid quad metadata ' + mesh.name);
-    const corners = new Array(normals.length * 4), triangles = new Set();
+    const corners = new Array(normals.length * 4), triangles = new Uint8Array(normals.length);
     for (const p of mesh.primitives) {
       if ((p.mode ?? 4) !== 4 || p.attributes.TEXCOORD_0 === undefined || p.indices === undefined)
         throw Error('Invalid indexed primitive ' + mesh.name);
       const vertices = access(p.attributes.POSITION), uv = access(p.attributes.TEXCOORD_0), indices = access(p.indices);
       if (uv.length !== vertices.length || indices.length % 3) throw Error('Invalid corner count');
-      const ids = uv.map(([u]) => Math.round(u * 4096 - .5));
+      const ids = new Int32Array(uv.length);
       for (let i = 0;i < ids.length;i++) {
-        const k = ids[i], v = vertices[i];
-        if (k < 0 || k >= corners.length || Math.abs(uv[i][0] * 4096 - .5 - k) > 1e-5 || !v.every(Number.isFinite))
+        const u = uv[i][0]*4096-.5, k=Math.round(u), v=vertices[i];
+        if (!Number.isFinite(k) || k < 0 || k >= corners.length || Math.abs(u-k)>1e-5 || !v.every(Number.isFinite))
           throw Error('Invalid model corner ' + mesh.name);
         if (corners[k] && corners[k].some((x, j) => x !== v[j])) throw Error('Conflicting model corner');
         corners[k] = v;
+        ids[i] = k;
       }
       for (let i = 0;i < indices.length;i += 3) {
-        const q = indices.slice(i, i + 3).map(k => ids[k]);
-        if (q.some(k => k === undefined) || new Set(q).size !== 3 || !q.every(k => Math.floor(k / 4) === Math.floor(q[0] / 4)))
+        const a = ids[indices[i]], b = ids[indices[i+1]], c = ids[indices[i+2]];
+        if (a === undefined || b === undefined || c === undefined || a === b || a === c || b === c ||
+            Math.floor(a/4) !== Math.floor(b/4) || Math.floor(a/4) !== Math.floor(c/4))
           throw Error('Invalid quad triangle');
-        triangles.add(q.sort((a, b) => a - b).join(','));
+        // Для кожного чотирикутника допустимі рівно дві authored грані.
+        // Бітова мітка замінює сортування, Set та рядки на кожному трикутнику.
+        const mask = (1 << (a%4)) | (1 << (b%4)) | (1 << (c%4)), quad = Math.floor(a/4);
+        if (mask === 7) triangles[quad] |= 1;
+        else if (mask === 13) triangles[quad] |= 2;
+        else throw Error('Unexpected primitive triangles');
       }
     }
     const faces = normals.map((n, i) => {
       const a = i * 4, pts = corners.slice(a, a + 4), tone = tones[i];
       if (!Array.isArray(n) || n.length !== 3 || !n.every(Number.isFinite) ||
         !Array.isArray(pts) || pts.length !== 4 || [0, 1, 2, 3].some(k => !pts[k]) ||
-        !triangles.has([a, a + 1, a + 2].join(',')) || !triangles.has([a, a + 2, a + 3].join(',')) ||
+        triangles[i] !== 3 ||
         !(Number.isFinite(tone) || (Array.isArray(tone) && tone.length === 3 && tone.every(Number.isFinite))))
         throw Error('Invalid authored quad ' + mesh.name);
       return [n, pts, tone, undefined, undefined];
     });
-    if (triangles.size !== normals.length * 2) throw Error('Unexpected primitive triangles');
     out.set(mesh.name, faces);
   }
   return out;
