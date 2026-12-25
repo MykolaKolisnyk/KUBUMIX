@@ -17,7 +17,7 @@ class WebGPUGameFrame {
     if(this.frame)throw new Error("Previous game frame was not submitted");
     const r=this.renderer;
     try {
-      r.beginFrame();
+      r.beginFrame({peripheralMotionBlur:frame.peripheralMotionBlur});
       this.frame=frame;this.scene={...frame.scene,shadowOn:frame.shadow?1:0};
       this.flat=0;this.transparent=false;this.firstPerson=false;
       // Використовуємо той самий потік геометрії персонажа для тіней і світу.

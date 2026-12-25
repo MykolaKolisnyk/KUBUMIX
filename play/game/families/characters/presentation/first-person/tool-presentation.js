@@ -9,6 +9,14 @@ function toolViewEmitter(strength = .65, observed = false) {
   const shift = observed ? [0, 0, 0] : heldTurnOffset(strength);
   return (p, a, s, c, k) => emitMeshPrimitives(view.data, vadd(p, shift), a, s, c, k);
 }
+// Blend the carry pose out during an active tool animation, then restore it.
+function toolSprintCarry(age = Infinity, duration = 0, motion = motionViewmodelMotion) {
+  const amount = clamp(motion?.sprint || 0, 0, 1);
+  const action = age >= 0 && age < duration
+    ? smoothEquipPose(Math.min(1, age / 45, (duration - age) / 70))
+    : 0;
+  return amount * (1 - action);
+}
 function drawMine() {
   if (slot !== 8 || !player || player.dead || throwAction || !isMine(selectedSpecialKind)) return false;
   viewTool();
@@ -20,8 +28,9 @@ function drawMine() {
     sw = smoothEquipPose(Number(weaponSwap) || 0);
   const m = motionViewmodelMotion,
     blend = a?.placed ? 0.25 : 1,
-    r = 0.14 + p.tilt + (m.pitch || 0) * 0.45 + (m.breath || 0) * 0.65,
-    roll = -0.1 + (m.tilt || 0) * 0.5,
+    sprint = toolSprintCarry(age,650),
+    r = 0.14 + p.tilt + (m.pitch || 0) * 0.45 + (m.breath || 0) * 0.65 + .2 * sprint,
+    roll = -0.1 + (m.tilt || 0) * 0.5 - .08 * sprint,
     f = [0, Math.sin(r), -Math.cos(r)],
     u = [0, Math.cos(r), Math.sin(r)],
     side = [1, 0, 0],
@@ -31,9 +40,9 @@ function drawMine() {
       vadd(vmul(side, Math.cos(roll)), vmul(u, -Math.sin(roll)))
     ],
     origin = [
-      p.x - 0.035 + (m.handX || 0) * 0.85 * blend,
-      p.y - sw * 0.22 - 0.025 + (m.handY || 0) * 0.9 * blend,
-      p.z - 0.18 + (m.handZ || 0) * 0.8 * blend
+      p.x - 0.035 + (m.handX || 0) * 0.85 * blend + .045 * sprint,
+      p.y - sw * 0.22 - 0.025 + (m.handY || 0) * 0.9 * blend - .07 * sprint,
+      p.z - 0.18 + (m.handZ || 0) * 0.8 * blend + .13 * sprint
     ];
   const pt = (x, y, z) => origin.map((v, i) => v + sc * (A[0][i] * x + A[1][i] * y + A[2][i] * z));
   const emit = toolViewEmitter(.65 * blend),
@@ -86,6 +95,7 @@ function drawHeavy() {
   const shot = player.heavyShot71,
     age = shot && shot.life === player.spawn && shot.kind === kind ? performance.now() - shot.at : Infinity,
     h = toolMotion.heavy(age, kind),
+    sprint = toolSprintCarry(age,h.duration),
     pitch =
       (kind === 'lx80'
         ? (launcherPitch(kind, heavyAction?.pitch ?? player.pitch ?? 0) - (player.pitch || 0)) *
@@ -95,8 +105,8 @@ function drawHeavy() {
           : 0) +
       h.pitch +
       (m.pitch || 0) * 0.22 +
-      sw * 0.27,
-    roll = h.roll + (m.tilt || 0) * 0.45;
+      sw * 0.27 + .24 * sprint,
+    roll = h.roll + (m.tilt || 0) * 0.45 - .12 * sprint;
   const A = firearmViewAxes(-0.065 + Math.sin(phase) * 0.018 * walk, pitch, roll),
     [f, u, side] = A,
     sc = (kind === 'lx60' ? 0.44 : kind === 'lx80' ? 0.43 : 0.47) * 1.15 * 1.07;
@@ -111,9 +121,9 @@ function drawHeavy() {
   const shared = [(m.handX * .68 + Math.sin(phase) * walk * .025) * (1 - ads) + turn[0],
     m.handY * .72 * (1 - ads) + turn[1], m.handZ * .65 * (1 - ads)];
   const origin = [
-    0.3 * (1 - ads),
-    -0.39 - 0.06 * kneel + h.lift - sw * 0.24 - load * 0.34 + ads * 0.02,
-    -1.14 + h.back + sw * 0.08 + load * 0.12 + ads * 0.2
+    0.3 * (1 - ads) + .035 * sprint,
+    -0.39 - 0.06 * kneel + h.lift - sw * 0.24 - load * 0.34 + ads * 0.02 - .065 * sprint,
+    -1.14 + h.back + sw * 0.08 + load * 0.12 + ads * 0.2 + .09 * sprint
   ];
   const pt = (x, y, z) => origin.map((v, i) => v + sc * (A[0][i] * x + A[1][i] * y + A[2][i] * z));
   const emit = (p, a, s, c, k) =>
@@ -200,11 +210,13 @@ function drawKnife() {
   if (slot !== 4 || !player || player.dead || throwAction) return false;
   if (knifeChoice === 'bx06') return drawShovel(true);
   viewTool();
-  const p = toolMotion.knife(performance.now() - knifeAt, knifeChoice),
+  const age = performance.now() - knifeAt,
+    sprint = toolSprintCarry(age,300),
+    p = toolMotion.knife(age, knifeChoice),
     idle = toolMotion.knife(Infinity, knifeChoice),
     phase = firstPersonMotionState.phase || 0,
     sw = typeof weaponSwap === 'number' ? smoothEquipPose(weaponSwap) : 0;
-  const yaw = p.yaw, pitch = p.pitch, roll = p.roll;
+  const yaw = p.yaw - .13 * sprint, pitch = p.pitch - .42 * sprint, roll = p.roll - .16 * sprint;
   const f = [Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), -Math.cos(yaw) * Math.cos(pitch)],
     side = [Math.cos(yaw), 0, Math.sin(yaw)],
     up = vnorm(vcross(side, f)),
@@ -220,13 +232,13 @@ function drawKnife() {
         ? [handle.x + handle.w * 0.44, handle.y + handle.h * 0.5, handle.z + handle.d * 0.5]
         : contacts.right;
   const hand = [
-    0.12 + p.x * 0.93 + motionViewmodelMotion.handX * 0.48 + Math.sin(phase) * 0.014 * firstPersonMotionState.walk,
+    0.12 + p.x * 0.93 + motionViewmodelMotion.handX * 0.48 + Math.sin(phase) * 0.014 * firstPersonMotionState.walk + .035 * sprint,
     p.y -
       0.045 +
       motionViewmodelMotion.handY * 0.62 -
       sw * 0.18 +
-      Math.sin(phase * 2) * 0.012 * firstPersonMotionState.walk,
-    p.z - 0.12 + motionViewmodelMotion.handZ * 0.52
+      Math.sin(phase * 2) * 0.012 * firstPersonMotionState.walk - .06 * sprint,
+    p.z - 0.12 + motionViewmodelMotion.handZ * 0.52 + .19 * sprint
   ];
   const origin = hand.map((v, i) => v - sc * grip.reduce((n, q, j) => n + q * A[j][i], 0));
   const pt = (x, y, z) => origin.map((v, i) => v + sc * (A[0][i] * x + A[1][i] * y + A[2][i] * z));
@@ -237,9 +249,9 @@ function drawKnife() {
 
   const strike = clamp((idle.x - p.x) * 1.6, -0.25, 1),
     left = [
-      -0.55 - strike * 0.035 + motionViewmodelMotion.handX * 0.25,
-      -0.53 + strike * 0.055 + Math.sin(phase - 1) * 0.012 * firstPersonMotionState.walk - sw * 0.13,
-      -0.84 - strike * 0.045 + motionViewmodelMotion.handZ * 0.25
+      -0.55 - strike * 0.035 + motionViewmodelMotion.handX * 0.25 + .06 * sprint,
+      -0.53 + strike * 0.055 + Math.sin(phase - 1) * 0.012 * firstPersonMotionState.walk - sw * 0.13 - .035 * sprint,
+      -0.84 - strike * 0.045 + motionViewmodelMotion.handZ * 0.25 + .13 * sprint
     ];
   // Незайнята кисть не обертається разом із ножем.
   fpArm([-0.51, -0.84, -0.2], left, [[0,0,-1],[0,1,0],[1,0,0]], 'meleeFree', false, P, emit);
@@ -252,27 +264,26 @@ function drawShovel(melee = false, actor = player, observedMotion = null) {
   // Відображає лопату як локального гравця, так і бійця в камері спостереження.
   if (!actor || actor.dead || (!observedMotion && (slot !== (melee ? 4 : 7) || throwAction))) return false;
   const movement = observedMotion
-    ? { handX: 0, handY: -(observedMotion.land || 0) * 0.35, handZ: 0 }
+    ? { handX: 0, handY: -(observedMotion.land || 0) * 0.35, handZ: 0, sprint: observedMotion.sprint }
     : motionViewmodelMotion;
   viewTool();
-  const p = toolMotion.shovel(
-      performance.now() -
-        (observedMotion ? ((melee ? actor.knifeSwing : actor.digSwing) ?? -Infinity) : knifeAt)
-    ),
+  const age = performance.now() - (observedMotion ? ((melee ? actor.knifeSwing : actor.digSwing) ?? -Infinity) : knifeAt),
+    sprint = toolSprintCarry(age,toolMotion.shovelDuration,movement),
+    p = toolMotion.shovel(age),
     phase = (observedMotion?.phase ?? firstPersonMotionState.phase) || 0,
     bob = Math.sin(phase * 2) * 0.009 * (observedMotion?.blend ?? firstPersonMotionState.walk),
     sw = observedMotion ? 0 : typeof weaponSwap === 'number' ? smoothEquipPose(weaponSwap) : 0;
   const idle = toolMotion.shovel(Infinity),
-    tilt = 0.23 + (p.tilt - idle.tilt) * 0.95,
-    A0 = vnorm([-0.26 + (p.lean - idle.lean) * 0.45, Math.cos(tilt), -Math.sin(tilt)]),
+    tilt = 0.23 + (p.tilt - idle.tilt) * 0.95 + .38 * sprint,
+    A0 = vnorm([-0.26 + (p.lean - idle.lean) * 0.45 - .38 * sprint, Math.cos(tilt), -Math.sin(tilt)]),
     A2 = vnorm(vsub([1, 0, 0], vmul(A0, A0[0]))),
     A1 = vnorm(vcross(A2, A0)),
     A = [A0,A1,A2],
     scale = toolMotion.shovelScale * 1.15 * 1.07;
   const hand = [
-    p.x + 0.025 + movement.handX * 0.55,
-    p.y - 0.11 + bob + movement.handY * 0.55 - sw * 0.25,
-    p.z + 0.40 + movement.handZ * 0.45
+    p.x + 0.025 + movement.handX * 0.55 + .035 * sprint,
+    p.y - 0.11 + bob + movement.handY * 0.55 - sw * 0.25 - .07 * sprint,
+    p.z + 0.40 + movement.handZ * 0.45 + .115 * sprint
   ];
   const model = gearModel(7);
   const q = shovelViewContacts(model);
@@ -318,18 +329,20 @@ function drawBlock() {
   const emit = toolViewEmitter(),
     P = firstPersonPalette(player, classDef.gun);
   {
-    const p = toolMotion.block(performance.now() - blockAt),
+    const age = performance.now() - blockAt,
+      sprint = toolSprintCarry(age,240),
+      p = toolMotion.block(age),
       sc = 0.43,
-      angle = p.tilt + motionViewmodelMotion.pitch * 0.23,
+      angle = p.tilt + motionViewmodelMotion.pitch * 0.23 + .18 * sprint,
       A = [
         [0, Math.sin(angle), -Math.cos(angle)],
         [0, Math.cos(angle), Math.sin(angle)],
         [1, 0, 0]
       ];
     const origin = [
-      p.x + motionViewmodelMotion.handX * 0.34 + Math.sin(phase) * 0.005 * firstPersonMotionState.walk,
-      p.y + motionViewmodelMotion.handY * 0.45 - sw * 0.21,
-      p.z + motionViewmodelMotion.handZ * 0.32
+      p.x + motionViewmodelMotion.handX * 0.34 + Math.sin(phase) * 0.005 * firstPersonMotionState.walk + .035 * sprint,
+      p.y + motionViewmodelMotion.handY * 0.45 - sw * 0.21 - .065 * sprint,
+      p.z + motionViewmodelMotion.handZ * 0.32 + .12 * sprint
     ];
     const pt = (x, y, z) => origin.map((v, i) => v + sc * (A[0][i] * x + A[1][i] * y + A[2][i] * z));
     for (const m of blockEquipmentMesh(selectedSupply(), player.team))

@@ -2,10 +2,8 @@
 
 'use strict';
 (() => {
-  const overlay = document.createElement('div');
-  overlay.id = 'sprintBlur';
-  overlay.setAttribute('aria-hidden', 'true');
-  document.body.insertBefore(overlay, $('hud'));
+  window.sprintPeripheralBlurStrength = 0;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let enabled = true, check = null;
   try {
     enabled = accountStore.getItem('sprint_blur') !== 'off';
@@ -32,10 +30,7 @@
     x = 0,
     z = 0;
   function reset() {
-    if (intensity || overlay.classList.contains('activeSprintEffect')) {
-      overlay.style.opacity = '0';
-      overlay.classList.remove('activeSprintEffect');
-    }
+    window.sprintPeripheralBlurStrength = 0;
     intensity = 0;
     lastPlayer = null;
   }
@@ -51,6 +46,7 @@
     const p = player;
     if (
       !enabled ||
+      reducedMotion.matches ||
       document.hidden ||
       state !== 'play' ||
       !p ||
@@ -81,13 +77,7 @@
         ? Math.min(1, Math.pow(validSpeed / 7, 2))
         : 0;
     intensity += (target - intensity) * (1 - Math.exp(-dt * (target > intensity ? 7 : 11)));
-    if (intensity < 0.012) {
-      overlay.style.opacity = '0';
-      overlay.classList.remove('activeSprintEffect');
-    } else {
-      overlay.classList.add('activeSprintEffect');
-      overlay.style.opacity = String(Math.min(0.9, intensity * 0.9));
-    }
+    window.sprintPeripheralBlurStrength = intensity < 0.012 ? 0 : Math.min(1, intensity);
   }
   // Run once per rendered frame, after movement simulation, including pause/menu resets.
   window.tickSprintPeripheralBlur = tick;

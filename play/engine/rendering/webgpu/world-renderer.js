@@ -28,7 +28,7 @@ async function createWebGPUWorld(canvas, options = {}) {
     // Незалежні шейдери завантажуємо одночасно. Чекаємо завершення всіх задач
     // навіть при помилці, щоб не знищити пристрій під час компіляції іншої задачі.
     const modules = Object.fromEntries(await settleGraphicsTasks(
-      ["world", "shadow", "mipmap", "environment"].map(name => async () => {
+      ["world", "shadow", "mipmap", "environment", "peripheral-motion"].map(name => async () => {
         const module = device.createShaderModule({label:name, code:await readSource(name + "-shader.wgsl")});
         if (module.getCompilationInfo) {
           const info = await module.getCompilationInfo();
@@ -118,6 +118,13 @@ class WebGPUWorldRenderer {
       fragment:{module:modules.mipmap,entryPoint:"mipFragment",targets:[{format:"rgba8unorm"}]},
       primitive:{topology:"triangle-list"}
     });
+    this.peripheralMotionPipeline=await d.createRenderPipelineAsync({label:"peripheral-motion",layout:"auto",
+      vertex:{module:modules["peripheral-motion"],entryPoint:"peripheralVertex"},
+      fragment:{module:modules["peripheral-motion"],entryPoint:"peripheralFragment",targets:[{format:this.format}]},
+      primitive:{topology:"triangle-list"}
+    });
+    this.peripheralMotionSampler=d.createSampler({minFilter:"linear",magFilter:"linear",addressModeU:"clamp-to-edge",addressModeV:"clamp-to-edge"});
+    this.peripheralMotionUniform=d.createBuffer({size:16,usage:GPUBufferUsage.UNIFORM|GPUBufferUsage.COPY_DST});
     this.surfaceSampler=d.createSampler({minFilter:"linear",magFilter:"nearest",mipmapFilter:"linear",addressModeU:"repeat",addressModeV:"repeat"});
     // Анізотропна фільтрація зберігає чіткість похилих і віддалених блоків.
     this.detailSamplers=[this.surfaceSampler,...[8,16].map(maxAnisotropy=>d.createSampler({
@@ -356,7 +363,7 @@ class WebGPUWorldRenderer {
   uniformGroup(scene) {return this.uniforms.allocate(scene);}
   get pages(){return this.uniforms.pages;}
   get uniformStride(){return this.uniforms.stride;}
-  beginFrame() {
+  beginFrame({peripheralMotionBlur=0}={}) {
     this.assertIdle();const d=this.device;
     const width=this.canvas.width,height=this.canvas.height;
     if(width<1||height<1)throw new RangeError("Empty canvas");
@@ -366,8 +373,39 @@ class WebGPUWorldRenderer {
       this.worldDepthTextureView=this.depthTexture.createView();
       this.width=width;this.height=height;
     }
-    this.frameView=this.context.getCurrentTexture().createView();
+    const destination=this.context.getCurrentTexture().createView();
+    this.peripheralMotionStrength=Number.isFinite(peripheralMotionBlur)?Math.max(0,Math.min(1,peripheralMotionBlur)):0;
+    // The regular path renders directly to the canvas; no extra pass or color texture until needed.
+    this.frameDestination=null;
+    if(this.peripheralMotionStrength>.012){
+      this.ensurePeripheralMotionTarget(width,height);
+      this.frameView=this.peripheralMotionTarget.view;this.frameDestination=destination;
+    }else this.frameView=destination;
     this.encoder=d.createCommandEncoder();this.meshUploadWrites=0;this.meshUploadBytes=0;this.worldDrawCalls=0;this.shadowDrawCalls=0;this.worldVertices=0;this.shadowVertices=0;this.framePipelineChanges=0;this.frameBindGroupChanges=0;this.frameVertexBindingChanges=0;this.uniforms.begin();this.frameSerial++;this.streamUsed=0;this.worldStarted=false;this.terrainShadowStarted=false;this.actorShadowStarted=false;this.worldDrawn=false;this.environment.beginFrame();
+  }
+  ensurePeripheralMotionTarget(width,height){
+    const previous=this.peripheralMotionTarget;
+    if(previous?.width===width&&previous.height===height)return;
+    const texture=this.device.createTexture({label:"peripheral-motion-scene",size:[width,height],format:this.format,
+      usage:GPUTextureUsage.RENDER_ATTACHMENT|GPUTextureUsage.TEXTURE_BINDING});
+    try{
+      const view=texture.createView(),group=this.device.createBindGroup({layout:this.peripheralMotionPipeline.getBindGroupLayout(0),entries:[
+        {binding:0,resource:view},{binding:1,resource:this.peripheralMotionSampler},{binding:2,resource:{buffer:this.peripheralMotionUniform}}
+      ]});
+      this.peripheralMotionTarget={width,height,texture,view,group};
+      previous?.texture.destroy();
+    }catch(error){texture.destroy();throw error;}
+  }
+  resolvePeripheralMotion(){
+    if(!this.frameDestination||!this.worldStarted)return;
+    this.device.queue.writeBuffer(this.peripheralMotionUniform,0,new Float32Array([this.peripheralMotionStrength,0,0,0]));
+    const pass=this.encoder.beginRenderPass({label:"peripheral-motion",colorAttachments:[{
+      view:this.frameDestination,loadOp:"clear",storeOp:"store",clearValue:[0,0,0,1]
+    }]});
+    pass.setPipeline(this.peripheralMotionPipeline);pass.setBindGroup(0,this.peripheralMotionTarget.group);pass.draw(3);pass.end();
+  }
+  releasePeripheralMotionTarget(){
+    this.peripheralMotionTarget?.texture.destroy();this.peripheralMotionTarget=null;
   }
   resetCachedPassBindings() {
     this.cachedPassPipeline=null;this.cachedPassBindGroups.length=0;
@@ -513,9 +551,10 @@ class WebGPUWorldRenderer {
   }
   endFrame() {
     this.assertFrame();this.endPass();
+    this.resolvePeripheralMotion();
     const world=this.uniforms.flush(),environment=this.environment.flushUniforms();
     this.device.queue.submit([this.encoder.finish()]);
-    this.encoder=null;this.frameView=null;
+    this.encoder=null;this.frameView=null;this.frameDestination=null;
     // Після submit жоден слот цього кадру не буде перезаписаний. Залишаємо піковий
     // попит за останні 600 успішних кадрів, а зайві хвостові буфери звільняємо.
     this.peakStreamMeshCount=Math.max(this.peakStreamMeshCount,this.streamUsed);
@@ -536,7 +575,7 @@ class WebGPUWorldRenderer {
     // Відкидаємо невідправлений буфер команд. Уже видані записи в невикористані потокові буфери безпечні та передують наступному кадру.
     const invalidShadow=this.terrainShadowStarted||this.actorShadowStarted;
     try{this.endPass();}finally{
-      this.encoder=null;this.frameView=null;
+      this.encoder=null;this.frameView=null;this.frameDestination=null;
       if(invalidShadow){this.shadowReady=false;this.terrainShadowReady=false;}
     }
   }
@@ -547,6 +586,7 @@ class WebGPUWorldRenderer {
     for(const mesh of this.streamMeshes)this.freeMesh(mesh);
     this.streamMeshes.length=0;this.streamUsed=0;this.peakStreamMeshCount=0;this.meshTrimFrameCount=0;
     this.uniforms.destroy();this.environment.releaseTransientBattleResources();
+    this.releasePeripheralMotionTarget();
     this.depthTexture?.destroy();this.depthTexture=null;this.worldDepthTextureView=null;
     if(this.shadowDepth){
       const old=[this.shadowTexture,this.actorShadowTexture,this.shadowDepth];
@@ -564,6 +604,7 @@ class WebGPUWorldRenderer {
   destroy() {
     if(this.destroyed)return;
     this.destroyed=true;this.endPass();this.encoder=null;
+    this.releasePeripheralMotionTarget();this.peripheralMotionUniform?.destroy();
     for(const mesh of this.meshes){for(const buffer of mesh.buffers)buffer.destroy();mesh.shadow?.destroy();}
     this.uniforms?.destroy();
     this.meshes.clear();this.streamMeshes.length=0;this.environment?.destroy();

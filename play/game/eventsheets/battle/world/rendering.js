@@ -163,6 +163,7 @@ function drawWorld(eye, yaw, pitch, zoom, roll = 0) {
   battleViewProjection=vp;battleEye=eye;
   const shadow=prepareWorldMeshes(eye,yaw,pitch,zoom,roll);
   const frame=nativeGameFrame.sceneSource.prepare(eye,yaw,pitch,zoom,roll,shadow,vp);
+  frame.peripheralMotionBlur=state === "play" ? (window.sprintPeripheralBlurStrength || 0) : 0;
   nativeGameFrame.begin(frame,dynamic);
   draw(terrain);
   draw(dynamic);

@@ -356,7 +356,7 @@ update = function (dt) {
   const wall = weaponWall(p, weaponReach(slot));
   m.wall = smooth(m.wall || 0, wall.amount, wall.amount > m.wall ? 22 : 24);
   m.wallSide = smooth(m.wallSide || 0, wall.side, 12);
-  const tactical = !swimming && slot <= 2 && firstPersonMotionState.speed > 1.35 && isLocalPlayerSprinting() && reload <= 0 && crouch < 0.05;
+  const tactical = !swimming && firstPersonMotionState.speed > 1.35 && isLocalPlayerSprinting() && reload <= 0 && crouch < 0.05 && (slot <= 2 || p.sprint104);
   m.sprint = smooth(m.sprint || 0, Number(tactical), tactical ? 12 : 13);
   m.ground = ground;
   m.swimming = swimming;

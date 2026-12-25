@@ -884,25 +884,6 @@
   }
 }
 
-#sprintBlur {
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  opacity: 0;
-  visibility: hidden;
-  /* Preserve the center and all HUD layers; fade only the peripheral scene. */
-  background: transparent;
-  mask-image: radial-gradient(ellipse closest-side at center, transparent 52%, #0003 73%, #000 100%);
-  -webkit-mask-image: radial-gradient(ellipse closest-side at center, transparent 52%, #0003 73%, #000 100%);
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
-}
-
-#sprintBlur.activeSprintEffect {
-  visibility: visible;
-}
-
 .advanced {
   font-size: var(--type-compact);
   color: var(--ui-text-secondary);
@@ -924,12 +905,6 @@
 
 .blurSettings input {
   accent-color: var(--ui-blue);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #sprintBlur {
-    display: none;
-  }
 }
 
 #page-shop,

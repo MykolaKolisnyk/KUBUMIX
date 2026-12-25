@@ -638,7 +638,7 @@ function drawWeaponPose(observed, player, slot, classDef, ownedEquipmentState) {
       (slot <= 2 ? 0 : rp.dip * 0.13) -
       sw * 0.2 -
       0.075 * sprint,
-    z = (slot === 2 ? -0.86 : -0.98);
+    z = (slot === 2 ? -0.86 : -0.98) + (slot > 2 && !observed ? .10 * sprint : 0);
   if (slot === 3) {
     sc = 0.4;
     x = 0.12 + Math.sin(gait.phase) * 0.008 * gait.walk;
@@ -925,7 +925,7 @@ function drawWeaponPose(observed, player, slot, classDef, ownedEquipmentState) {
     );
     fpArm(
       [-0.48, -0.69, -0.24],
-      [-0.43, -0.6, -0.67],
+      [-0.43 + .04 * sprint, -0.6 - .035 * sprint, -0.67 + .12 * sprint],
       [
         [0, 0, -1],
         [0, 1, 0],
