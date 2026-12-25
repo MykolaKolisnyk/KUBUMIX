@@ -891,22 +891,16 @@
   pointer-events: none;
   opacity: 0;
   visibility: hidden;
-  background: radial-gradient(ellipse at center, transparent 38%, rgba(var(--ui-surface-panel-rgb), 0.0627) 66%, rgba(var(--ui-surface-panel-rgb), 0.1961) 100%);
-  mask-image: radial-gradient(ellipse at center, transparent 42%, #0002 59%, #000 100%);
-  -webkit-mask-image: radial-gradient(ellipse at center, transparent 42%, #0002 59%, #000 100%);
-  backdrop-filter: blur(3px);
-  -webkit-backdrop-filter: blur(3px);
+  /* Preserve the center and all HUD layers; fade only the peripheral scene. */
+  background: transparent;
+  mask-image: radial-gradient(ellipse closest-side at center, transparent 52%, #0003 73%, #000 100%);
+  -webkit-mask-image: radial-gradient(ellipse closest-side at center, transparent 52%, #0003 73%, #000 100%);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
 }
 
 #sprintBlur.activeSprintEffect {
   visibility: visible;
-}
-
-#sprintBlur:after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse at center, transparent 58%, rgba(var(--ui-surface-deep-rgb), 0.1412) 100%);
 }
 
 .advanced {

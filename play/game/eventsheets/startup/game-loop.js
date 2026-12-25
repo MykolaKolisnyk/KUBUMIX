@@ -108,6 +108,7 @@ function frame(now) {
       update(Math.min(dt, 0.05));
       if (state === 'spectate') updateBodies(dt);
     }
+    window.tickSprintPeripheralBlur?.(dt);
     if (document.hidden) {
       scheduleGameFrame();
       return;

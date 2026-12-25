@@ -6,7 +6,7 @@
   overlay.id = 'sprintBlur';
   overlay.setAttribute('aria-hidden', 'true');
   document.body.insertBefore(overlay, $('hud'));
-  let enabled = true;
+  let enabled = true, check = null;
   try {
     enabled = accountStore.getItem('sprint_blur') !== 'off';
   } catch {}
@@ -14,7 +14,7 @@
   if (pane) {
     let label = document.createElement('label');
     label.className = 'blurSettings';
-    let check = uiElement('input', 'ui-sprintEffect-check-input');
+    check = uiElement('input', 'ui-sprintEffect-check-input');
     check.type = 'checkbox';
     check.checked = enabled;
     label.append(check, document.createTextNode("SPRINT PERIPHERAL BLUR"));
@@ -32,13 +32,23 @@
     x = 0,
     z = 0;
   function reset() {
+    if (intensity || overlay.classList.contains('activeSprintEffect')) {
+      overlay.style.opacity = '0';
+      overlay.classList.remove('activeSprintEffect');
+    }
     intensity = 0;
-    overlay.style.opacity = '0';
-    overlay.classList.remove('activeSprintEffect');
     lastPlayer = null;
   }
   function tick(dt) {
-    let p = player;
+    // Account hydration can arrive after this control is created.
+    try {
+      const saved = accountStore.getItem('sprint_blur') !== 'off';
+      if (saved !== enabled) {
+        enabled = saved;
+        if (check) check.checked = enabled;
+      }
+    } catch {}
+    const p = player;
     if (
       !enabled ||
       document.hidden ||
@@ -52,46 +62,35 @@
       return;
     }
     if (lastPlayer !== p) {
+      reset();
       lastPlayer = p;
       x = p.x;
       z = p.z;
-      intensity = 0;
-      overlay.style.opacity = '0';
-      overlay.classList.remove('activeSprintEffect');
       return;
     }
-    let speed = Math.hypot(p.x - x, p.z - z) / Math.max(dt, 0.001);
+    if (!(dt > 0)) return;
+    const speed = Math.hypot(p.x - x, p.z - z) / dt;
     x = p.x;
     z = p.z;
-    const heldSpeed = classMovementFor(p).heldSpeed(
-      slot,
-      (classes[equipped] || classes.kx12).speed,
-      ownedEquipmentState.side,
-      selectedSpecialKind
-    );
-    let sprint =
-      !!p.sprint104 &&
-      !(keys.ControlLeft || keys.ControlRight) &&
-      !aim &&
-      (p.crouchAmount || 0) < 0.08 &&
-      (keys.KeyW || keys.KeyS || keys.KeyA || keys.KeyD) &&
-      speed > heldSpeed * 0.8 &&
-      speed < heldSpeed * 3;
-    let target = sprint ? 1 : 0;
-    intensity += (target - intensity) * (1 - Math.exp(-dt * (sprint ? 6 : 11)));
+    // Respect mapped controls and actual simulated sprint, not just a held Shift.
+    // Absolute displacement gives slower equipment and blocked movement less blur.
+    const motion = localMotionControls(),
+      sprint = !!p.sprint104 && motion.run && !motion.crouch && !aim,
+      validSpeed = Number.isFinite(speed) && speed < 14 ? speed : 0,
+      target = sprint && validSpeed > 0.08
+        ? Math.min(1, Math.pow(validSpeed / 7, 2))
+        : 0;
+    intensity += (target - intensity) * (1 - Math.exp(-dt * (target > intensity ? 7 : 11)));
     if (intensity < 0.012) {
       overlay.style.opacity = '0';
       overlay.classList.remove('activeSprintEffect');
     } else {
       overlay.classList.add('activeSprintEffect');
-      overlay.style.opacity = String(Math.min(0.86, intensity * 0.86));
+      overlay.style.opacity = String(Math.min(0.9, intensity * 0.9));
     }
   }
-  const base = update;
-  update = function (dt) {
-    base(dt);
-    tick(dt);
-  };
+  // Run once per rendered frame, after movement simulation, including pause/menu resets.
+  window.tickSprintPeripheralBlur = tick;
   window.addEventListener('blur', reset);
   document.addEventListener('pointerlockchange', () => {
     if (!isMovementInputFocused()) reset();
