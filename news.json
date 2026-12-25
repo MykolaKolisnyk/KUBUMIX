@@ -69,10 +69,10 @@
     },
     "published": true,
     "category": "announcement",
-    "cover": "assets/news/new-chapter-cover.webp",
+    "cover": "assets/news/chapter_cover.webp",
     "images": [
-      "assets/news/new-chapter-gameplay.webp",
-      "assets/news/new-chapter-map-flooded-archipelago.webp"
+      "assets/news/map_autumn-forest.webp",
+      "assets/news/map_polar.webp"
     ],
     "thumbnail": "assets/news/new-chapter-thumbnail.webp"
   }
