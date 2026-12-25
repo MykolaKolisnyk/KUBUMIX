@@ -32,11 +32,13 @@ function fallEvent(e) {
     const sprays = captureFallingSprays(collectionSprays, e.cells);
     for (const [x, y, z] of e.cells) setTeamScoreboard(x, y, z, 0);
     remoteFalls.set(e.id, { cells: e.cells, drop: 0, v: 0, sprays });
+    queueTerrainTransition(e.cells);
   } else if (e.type === 'fallLand') {
     const g = remoteFalls.get(e.id);
     remoteFalls.delete(e.id);
     for (const [x, y, z, t] of e.placed) setTeamScoreboard(x, y, z, t);
     if (g) landFallingSprays(collectionSprays, g.sprays, e.placed, e.drop);
+    queueTerrainTransition(e.placed);
   }
   dirty = true;
 }
@@ -101,10 +103,14 @@ update = function (dt) {
           [player, ...bots],
           (e, g) => {
             if (e.type === 'fallStart') {
+              queueTerrainTransition(e.cells);
               g.sprays = captureFallingSprays(collectionSprays, g.cells);
               for(const [x,y,z] of g.cells)queueWaterCell(localWaterFlow,x,y,z,N,H);
             }
-            else landFallingSprays(collectionSprays, g.sprays, e.placed, e.drop);
+            else {
+              queueTerrainTransition(e.placed);
+              landFallingSprays(collectionSprays, g.sprays, e.placed, e.drop);
+            }
           },
           () => voxelMutation,
           originalTerrainAt

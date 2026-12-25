@@ -1852,9 +1852,12 @@ body.matchTransition #board {
   margin: 0;
   padding: 0;
 }
+#teamUI .loadoutDeploymentMenu .slotsDeploymentMenu > .armorSlotMatchmakingMenu {
+  grid-template-columns: minmax(0, 1fr);
+}
 #teamUI .loadoutDeploymentMenu .armorSlotMatchmakingMenu > strong {
-  grid-column: 2;
-  text-align: left;
+  grid-column: 1/-1;
+  text-align: center;
 }
 
 #teamUI .loadoutDeploymentMenu :is(.deploySection, .attachmentCaption) {

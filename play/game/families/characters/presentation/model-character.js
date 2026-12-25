@@ -13,7 +13,8 @@
     packPromises = new Map(),
     queue = [],
     assetShapes = new Set();
-  let active = 0, lobbyTask = null;
+  let active = 0;
+  const lobbyTasks = new Map();
   const stats = {
     packs: 0,
     meshes: 0,
@@ -311,20 +312,24 @@
     stats.fallbackUses++;
     return headAssetGroups.get('0:' + Number(zombie) + ':' + Number(detail) + ':none:0') || [];
   };
-  // На старті меню готуємо спільний каталог усіх персонажів; у бою повторних запитів немає.
-  window.ensureLobbyCharacterModels = () => {
-    if (!lobbyTask) {
-      // Реєстр ресурсів — єдине джерело переліку. Не чекаємо магічної
-      // кількості 52, якщо автор додав або прибрав пакет.
-      const keys = Object.keys(modelResourcePaths.characters);
-      lobbyTask = Promise.allSettled(keys.map(key => waitForPack(key,false))).then(results => {
+  // Гість бачить стандартні класи, а не платні косметичні комплекти.
+  // Зареєстрований гравець отримує весь каталог у меню, як і раніше.
+  // Перед боєм незалежно від типу акаунта обов'язково чекаємо усі пакети.
+  window.ensureLobbyCharacterModels = (guestOnly = false) => {
+    const scope = guestOnly ? 'guest' : 'all';
+    if (!lobbyTasks.has(scope)) {
+      const keys = guestOnly
+        ? ['standard-uniform', ...characterHeadPacks.slice(0, 5)]
+        : Object.keys(modelResourcePaths.characters);
+      const task = Promise.allSettled(keys.map(key => waitForPack(key,false))).then(results => {
         const failure = results.find(result => result.status === 'rejected');
         if (failure) throw failure.reason;
-      }).catch(error => { lobbyTask = null; throw error; });
-      window.characterModelReady = lobbyTask;
-      void lobbyTask.catch(() => {});
+      }).catch(error => { lobbyTasks.delete(scope); throw error; });
+      lobbyTasks.set(scope, task);
+      void task.catch(() => {});
     }
-    return lobbyTask;
+    window.characterModelReady = lobbyTasks.get(scope);
+    return window.characterModelReady;
   };
 })();
 

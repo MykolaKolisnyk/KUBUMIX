@@ -6,8 +6,8 @@ function uiElement(tag, role) {
   return node;
 }
 const GAME_VERSION = '2.0.713'; // Сумісний реліз клієнта й сервера; формат пакетів 184.
-const GAME_PUBLIC_VERSION = '2.0.802';
-const GAME_BUILD_VERSION = '2.0.802-falling-light'; // Ключ кешу клієнтської збірки, незалежний від мережевого контракту.
+const GAME_PUBLIC_VERSION = '2.0.803';
+const GAME_BUILD_VERSION = '2.0.803-guest-menu'; // Ключ кешу клієнтської збірки, незалежний від мережевого контракту.
 function gameCanvasFont(weight, size) {
   return weight + ' ' + size + 'px "Science Gothic", sans-serif';
 }

@@ -193,13 +193,13 @@
     const top=node('div','news-article-topbar');
     const close=node('button','button-control button-close news-article-close');close.type='button';close.append(svg('M6 6 18 18M18 6 6 18'));close.addEventListener('click',()=>d.close());top.append(close);
     const article=node('article','news-article-content');article.id='newsArticleContent';
-    d.append(top,article);document.body.append(d);
+    const scroll=node('div','news-article-scroll');scroll.append(top,article);d.append(scroll);document.body.append(d);
     let pointerOutside=false;
     const outside=event=>{const r=d.getBoundingClientRect();return event.target===d&&(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)};
     d.addEventListener('pointerdown',event=>{pointerOutside=outside(event)});
     d.addEventListener('pointerup',event=>{if(pointerOutside&&outside(event))d.close();pointerOutside=false});
     d.addEventListener('close',()=>{activeId='';discussionRefresh=null;article.replaceChildren();if(center&&!ignoreHistory)setArticleUrl('',false);ignoreHistory=false;syncNewsMetadata();if(lastTrigger?.isConnected)lastTrigger.focus({preventScroll:true});else list.querySelector('a')?.focus({preventScroll:true});lastTrigger=null});
-    return {d,article,close};
+    return {d,article,close,scroll};
   }
   function setArticleUrl(id,push=false){
     window.KUBUMIXRoute.setArticle(id,push);
@@ -207,7 +207,7 @@
   function openArticle(id,push=false,updateHistory=true){
     const item=entries.find(x=>x.id===id);if(!item)return false;
     if(!dialog)dialog=makeDialog();
-    const {d,article,close}=dialog;
+    const {d,article,close,scroll}=dialog;
     const data=copy(item);activeId=id;
     close.setAttribute('aria-label',t('newsCloseArticle'));close.title=t('newsCloseArticle');
     article.replaceChildren();article.append(cover(item,'news-article-cover'));
@@ -218,7 +218,7 @@
     if(photos.length){const gallery=node('div','news-article-gallery');for(const path of photos){const photo=image(path,'news-article-photo',t('newsPhoto'));photo.addEventListener('error',()=>photo.remove(),{once:true});gallery.append(photo)}content.append(gallery)}
     content.append(discussion(item));article.append(content);
     if(!d.open){d.showModal();close.focus({preventScroll:true});}
-    d.scrollTop=0;
+    scroll.scrollTop=0;
     if(center&&updateHistory)setArticleUrl(id,push);
     syncNewsMetadata();
     return true;

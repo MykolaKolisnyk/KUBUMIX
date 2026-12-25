@@ -169,7 +169,7 @@
 .field-registration-nickname[aria-invalid=true]{border-color:#bc635b}
 .select-list-option{transition:none}
 @media(hover:hover){.select-list-option:not([aria-disabled=true]):hover{background:#283d51;color:#fff}.select-list-option[aria-selected=true]:not([aria-disabled=true]):hover{background:#226fce;color:#fff}}
-@supports selector(::-webkit-scrollbar){:where(.site-root,.site-root *)::-webkit-scrollbar-track:vertical{margin:4px 0}:where(.site-root,.site-root *)::-webkit-scrollbar-track:horizontal{margin:0 4px}.select-menu::-webkit-scrollbar-track:vertical,.field-support-textarea::-webkit-scrollbar-track:vertical{margin:7px 0}.dialog-base::-webkit-scrollbar-track:vertical,.auth-panel-content::-webkit-scrollbar-track:vertical{margin:0}.dialog-base::-webkit-scrollbar-track:horizontal{margin:0}}
+@supports selector(::-webkit-scrollbar){:where(.site-root,.site-root *)::-webkit-scrollbar-track:vertical{margin:4px 0}:where(.site-root,.site-root *)::-webkit-scrollbar-track:horizontal{margin:0 4px}.select-menu::-webkit-scrollbar-track:vertical,.field-support-textarea::-webkit-scrollbar-track:vertical{margin:7px 0}.dialog-base::-webkit-scrollbar-track:vertical,.auth-panel-content::-webkit-scrollbar-track:vertical,.news-article-scroll::-webkit-scrollbar-track:vertical{margin:0}.dialog-base::-webkit-scrollbar-track:horizontal{margin:0}}
 
 .dialog-base .label-remember-me{margin-top:12px;color:#aebdd0;font-size:12px}
 
@@ -339,15 +339,25 @@ textarea{resize:none}
 .dialog-auth .button-close-auth{top:12px;right:12px;width:34px;height:34px;min-width:34px;min-height:34px;padding:0;display:grid;place-items:center}
 .dialog-auth .auth-panel-content{height:100%;min-height:0;padding-top:52px}
 @supports selector(::-webkit-scrollbar){
- .dialog-base::-webkit-scrollbar,.auth-panel-content::-webkit-scrollbar{background:transparent;border-radius:99px}
- .dialog-base::-webkit-scrollbar-track,.auth-panel-content::-webkit-scrollbar-track{margin:0;border-radius:99px}
- .dialog-base::-webkit-scrollbar-track-piece,.auth-panel-content::-webkit-scrollbar-track-piece{border-radius:99px}
- .dialog-base::-webkit-scrollbar-track:vertical,.auth-panel-content::-webkit-scrollbar-track:vertical{margin:0;border-radius:99px}
- .dialog-base::-webkit-scrollbar-track:horizontal,.auth-panel-content::-webkit-scrollbar-track:horizontal{margin:0;border-radius:99px}
- .dialog-base::-webkit-scrollbar-thumb,.auth-panel-content::-webkit-scrollbar-thumb{border:1px solid transparent;background-clip:padding-box;border-radius:99px}
+ .dialog-base::-webkit-scrollbar,.auth-panel-content::-webkit-scrollbar,.news-article-scroll::-webkit-scrollbar{background:transparent;border-radius:99px}
+ .dialog-base::-webkit-scrollbar-track,.auth-panel-content::-webkit-scrollbar-track,.news-article-scroll::-webkit-scrollbar-track{margin:0;border-radius:99px}
+ .dialog-base::-webkit-scrollbar-track-piece,.auth-panel-content::-webkit-scrollbar-track-piece,.news-article-scroll::-webkit-scrollbar-track-piece{border-radius:99px}
+ .dialog-base::-webkit-scrollbar-track:vertical,.auth-panel-content::-webkit-scrollbar-track:vertical,.news-article-scroll::-webkit-scrollbar-track:vertical{margin:0;border-radius:99px}
+ .dialog-base::-webkit-scrollbar-track:horizontal,.auth-panel-content::-webkit-scrollbar-track:horizontal,.news-article-scroll::-webkit-scrollbar-track:horizontal{margin:0;border-radius:99px}
+ .dialog-base::-webkit-scrollbar-thumb,.auth-panel-content::-webkit-scrollbar-thumb,.news-article-scroll::-webkit-scrollbar-thumb{border:1px solid transparent;background-clip:padding-box;border-radius:99px}
 }
 
 .site-root:not([data-keyboard-nav]) :is(button,[role="button"],a.button,.button-control):focus-visible{outline:none}
 .site-root:not([data-keyboard-nav]) .button-select-trigger:focus-visible:not([aria-expanded="true"]){box-shadow:none;outline:none;border-color:var(--line)}
 
 @media(min-width:1301px){.topbar:not(.header-wrapped) .header-actions{gap:13px}.topbar:not(.header-wrapped) .header-actions .button-header-account,.topbar:not(.header-wrapped) .header-actions .button-select-trigger,.topbar:not(.header-wrapped) .header-actions .button-account-chip{height:44px;min-height:44px}.topbar:not(.header-wrapped) .header-actions .button-header-account{font-size:14px;padding-inline:16px}.topbar:not(.header-wrapped) .header-actions .image-account-chip-avatar{width:33px;height:33px}.topbar:not(.header-wrapped) .header-actions .button-account-chip{padding-inline:9px;gap:8px}}
+
+.topbar .header-nav .link-header::after{content:"";position:absolute;left:5px;right:5px;bottom:11px;height:2px;background:var(--orange);border-radius:1px;transform:scaleX(0);transform-origin:center;opacity:0;pointer-events:none;transition:transform .28s var(--ease),opacity .2s ease}
+@media(hover:hover){.topbar .header-nav .link-header:hover::after{transform:scaleX(1);opacity:1}}
+@media(max-width:1300px){.topbar .header-nav .link-header::after{bottom:6px}}
+.topbar.header-wrapped .header-nav .link-header::after{bottom:6px}
+@media(prefers-reduced-motion:reduce){.topbar .header-nav .link-header::after{transition:none}}
+
+.dialog-auth .auth-shell{border-radius:21px;clip-path:inset(0 round 21px)}
+@media(max-width:740px){.dialog-auth .auth-shell{border-radius:17px;clip-path:inset(0 round 17px)}}
+.dialog-captcha,.dialog-auth-feedback:not([data-kind=loading]){clip-path:inset(0 round 15px)}

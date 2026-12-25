@@ -86,7 +86,7 @@ async function launchGame() {
       ['gear', () => requireStartup('CLASS_GEAR', window.classGearModelReady)],
       ['animations', () => requireStartup('POSE_LIBRARY', window.modelPoseReady)],
       ['menu', () => requireStartup('MENU_MODULES', window.gameModules.prepareMainMenuModules())],
-      ['characters', () => requireStartup('MENU_CHARACTERS', window.ensureLobbyCharacterModels())]
+      ['characters', () => requireStartup('MENU_CHARACTERS', window.ensureLobbyCharacterModels(window.accountService?.isGuest === true))]
     ], 65, 78, setLoadingProgress);
     if (window.startupError) return;
     window.startupStageName = 'RENDERER';

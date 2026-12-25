@@ -125,8 +125,11 @@ async function startupAssets() {
   const menuImages = preloadMenuImages();
   menuImages.catch(() => {});
   const menuData = optionalStartupTask(() => Promise.allSettled([
-    shopEconomy.refresh(), window.preloadPlayerLeaderboard?.(), window.preloadClanList?.(),
-    window.preloadClanLeaderboard?.(), window.refreshGiftAlerts?.()
+    shopEconomy.refresh(),
+    ...(window.accountService?.isGuest === true ? [] : [
+      window.preloadPlayerLeaderboard?.(), window.preloadClanList?.(),
+      window.preloadClanLeaderboard?.(), window.refreshGiftAlerts?.()
+    ])
   ]), 6500);
   const fontReady = document.fonts
     ? optionalStartupTask(() => Promise.all([

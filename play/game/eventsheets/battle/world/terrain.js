@@ -14,6 +14,7 @@ const terrainBakeState = {
   rebuilt: 0,
   top: 0,
   pending: new Set(),
+  immediate: new Set(),
   changes: new Map(),
   quality: null,
   sunDirection: null,
@@ -43,6 +44,18 @@ set = function (x, y, z, t) {
   }
   return out;
 };
+
+// Перед переходом зі статичної геометрії в рухому (і назад)
+// усі секції, що містять змінені блоки або їхні сусідні грані,
+// мають встановитися в тому самому кадрі. Тіньові залежності
+// далі оновлює звичайна бюджетована черга.
+function queueTerrainTransition(cells) {
+  if (terrainBakeState.world !== blocks) return;
+  const cols = Math.ceil(N / 8), {immediate,pending} = terrainBakeState;
+  for (const [x,y,z] of cells) if (inside(x,y,z)) markTerrainRect(immediate,N,cols,x,z,2);
+  for (const key of immediate) pending.add(key);
+  if (immediate.size) dirty = true;
+}
 
 // Єдиний шлях звільнення секцій для зміни карти та виходу з матчу.
 function clearTerrainSections(){
@@ -117,6 +130,7 @@ function rebuild() {
   if (reset) {
     if (typeof radarInvalidate === 'function') radarInvalidate();
     clearTerrainSections();
+    if (terrainBakeState.world !== blocks) terrainBakeState.immediate.clear();
     changed.clear();
     for (let i = 0; i < cols * cols; i++) changed.add(i);
     let top = blocks.length - 1;
@@ -148,6 +162,10 @@ function rebuild() {
     !!player && (state === 'play' || state === 'chat') &&
     !legacyTree && (!shadows || !!terrainSunOffsets());
   // Позначаємо залежні секції до прийняття застарілих результатів Worker.
+  const immediate = terrainBakeState.immediate;
+  // Worker міг отримати знімок до відриву/приземлення. Його результат
+  // не може перезаписати вже актуальну секцію. Незалежна робота лишається.
+  if (terrainJob && immediate.has(terrainJob.k)) cancelTerrainWorker(true);
   if (terrainWorkerExpired()) failTerrainWorker();
   if (!workerAllowed && terrainWorkerBusy()) cancelTerrainWorker(true);
   const completed = workerAllowed ? takeTerrainWorker(changed) : null;
@@ -156,16 +174,18 @@ function rebuild() {
     rebuilt++;
   }
   // Під час звичайного завдання немає синхронної роботи. Зіткнення й читання вокселів використовують реальний світ; тільки рендер очікує новий буфер.
-  if (workerAllowed && terrainWorkerBusy() && rebuilt === 0) {
+  if (workerAllowed && terrainWorkerBusy() && rebuilt === 0 && immediate.size === 0) {
     dirty = true;
     return;
   }
   // Вибираємо пріоритети лише після прийняття або повернення завдання.
   // Поки Worker рахує секцію, головний потік не сортує чергу і не
   // створює контекст освітлення. Повернена після помилки секція вже тут.
-  const batch = changed.size === 0 ? [] : budgeted && player
+  const urgent = [...immediate].filter(key=>changed.has(key));
+  const ordinary = changed.size === 0 ? [] : budgeted && player
     ? nearestTerrainSections(changed, cols, player, loadingBudget ? 16 : 2)
     : [...changed];
+  const batch = [...urgent, ...ordinary.filter(key=>!immediate.has(key))];
   let context = null;
   function synchronousContext() {
     if (context) return context;
@@ -194,8 +214,10 @@ function rebuild() {
   }
   for (let k of batch) {
     if (!changed.has(k)) continue; // Завершені або скасовані завдання можуть змінити множину очікування.
+    const urgent = immediate.has(k);
+    if (!urgent && workerAllowed && terrainWorkerBusy()) break;
     if (
-      budgeted &&
+      !urgent && budgeted &&
       rebuilt > 0 &&
       (rebuilt >= (loadingBudget ? 16 : 2) || performance.now() - begin > (loadingBudget ? 18 : 4))
     )
@@ -206,12 +228,15 @@ function rebuild() {
     const tops = terrainBakeState.sectionColumnTopHeights;
     if (terrainBakeState.dirtySectionColumnTops.delete(k)) tops[k] = sectionTop(blocks, N, sx, sz, tops[k]);
     const localTop = tops[k];
-    if (workerAllowed && nativeGameGeometry.sections.has(k) &&
+    if (!urgent && workerAllowed && nativeGameGeometry.sections.has(k) &&
         enqueueTerrainWorker(k, sx, sz, localTop, shadows, quality)) break;
     rebuilt++;
     const result = generateTerrainSection(synchronousContext(), sx, sz, localTop);
     installTerrainSection(k, result, sx, sz, shadows);
-
+    if (urgent) {
+      immediate.delete(k);
+      terrainForceSync.delete(k);
+    }
   }
   if (!rebuilt && !reset) {
     dirty = changed.size > 0 || terrainWorkerBusy();
