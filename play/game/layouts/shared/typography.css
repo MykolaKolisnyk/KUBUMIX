@@ -57,11 +57,12 @@
   --ui-price-rgb: 255, 159, 16;
   --section-divider: var(--ui-line);
   --section-divider-width: 1px;
-  /* Єдина компактна прокрутка: нейтральна у спокої, синя при наведенні та русі. */
+  /* Сіра прокрутка в спокої, темно-помаранчева при наведенні, помаранчева при русі. */
   --scrollbar-size: 8px;
-  --scrollbar-track: #182630;
-  --scrollbar-thumb: #758591;
-  --scrollbar-active: var(--ui-blue);
+  --scrollbar-track: #25292d;
+  --scrollbar-thumb: #676b70;
+  --scrollbar-hover: #b9690b;
+  --scrollbar-active: var(--ui-orange);
   --game-font: "Science Gothic", sans-serif;
   --match-table-width: min(94vw, clamp(880px, 70vw, 1320px));
   --match-table-font: clamp(11px, calc(10px + .18vw), 13px);
@@ -348,7 +349,7 @@ button :where(strong, b) {
 @property --scrollbar-current {
   syntax: '<color>';
   inherits: true;
-  initial-value: #758591;
+  initial-value: #676b70;
 }
 * {
   --scrollbar-current: var(--scrollbar-thumb);
@@ -376,7 +377,7 @@ button :where(strong, b) {
   *::-webkit-scrollbar-thumb {
     background-color: var(--scrollbar-current);
     border: 1px solid var(--scrollbar-track);
-    border-radius: 2px;
+    border-radius: 99px;
     min-height: 24px;
     min-width: 24px;
     transition: background-color 170ms ease-out;
@@ -385,7 +386,7 @@ button :where(strong, b) {
     *::-webkit-scrollbar-thumb { transition: none; }
   }
   *:where(:not(.uiScrollActive))::-webkit-scrollbar-thumb:hover {
-    background-color: var(--scrollbar-active);
+    background-color: var(--scrollbar-hover);
   }
   *::-webkit-scrollbar-thumb:active {
     background-color: var(--scrollbar-active);

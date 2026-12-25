@@ -303,8 +303,8 @@ function paintWatch() {
     respawnButton.disabled = false;
     respawnButton.textContent = tr('BACK TO LOADOUT', 'ДО СПОРЯДЖЕННЯ');
     watchHint.textContent =
-      tr("SPACE / ", "ПРОБІЛ / ") +
-      [cfg.spectatorPrev, cfg.spectatorNext].map((k) => k.replace(/^Key|^Digit/g, '')).join(' / ') +
+      controlLabel('fixed', 'Space', gameLanguage === 'uk') + '/' +
+      ['spectatorPrev', 'spectatorNext'].map(k => controlLabel('spectator', k, gameLanguage === 'uk')).join('/') +
       tr(" — SWITCH PLAYER, ESC — RETURN", " — ЗМІНИТИ ГРАВЦЯ, ESC — ПОВЕРНУТИСЯ");
     return;
   }
@@ -325,9 +325,9 @@ function paintWatch() {
         "НА ЦЬОМУ СЕРВЕРІ АВТОМАТИЧНЕ ВІДРОДЖЕННЯ ПІД ЧАС РОЗМИНКИ"
       )
     : limited
-      ? [cfg.deathPrev, cfg.deathNext].map((k) => k.replace(/^Key|^Digit/g, '')).join(' / ') +
+      ? ['deathPrev', 'deathNext'].map(k => controlLabel('spectator', k, gameLanguage === 'uk')).join('/') +
         tr(" — SWITCH PLAYER", " — ЗМІНИТИ ГРАВЦЯ")
-      : tr("SPACE / ENTER OR CLICK THE BUTTON", "ПРОБІЛ / ENTER АБО НАТИСНІТЬ КНОПКУ");
+      : (window.translateUiText?.(tr("SPACE / ENTER OR CLICK THE BUTTON", "ПРОБІЛ / ENTER АБО НАТИСНІТЬ КНОПКУ")) ?? tr("SPACE / ENTER OR CLICK THE BUTTON", "ПРОБІЛ / ENTER АБО НАТИСНІТЬ КНОПКУ")).replace(/\s*\/\s*/g, '/');
 }
 const hudCombatModels = updateHUD;
 let hudAt = 0;

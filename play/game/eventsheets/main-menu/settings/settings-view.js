@@ -764,7 +764,9 @@ function createMenuSettings({ root, tr, el, btn, openDropdown, ui, q, nav, optio
         for (const [kind, id, en, uk] of actions) {
           const label = tr(en, uk);
           if (kind === 'fixed') {
-            row(label, el('kbd', '', controlLabel(kind, id, gameLanguage === 'uk')));
+            const key = el('kbd', '', controlLabel(kind, id, gameLanguage === 'uk'));
+            key.dataset.noTranslate = '';
+            row(label, key);
             continue;
           }
           const b = btn(
@@ -772,6 +774,7 @@ function createMenuSettings({ root, tr, el, btn, openDropdown, ui, q, nav, optio
             () => openControlCapture(kind, id, label, b, rows),
             'settingsKey'
           );
+          b.dataset.noTranslate = '';
           row(label, b);
         }
       }

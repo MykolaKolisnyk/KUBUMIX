@@ -58,7 +58,7 @@ function renderLoadGuide(uk) {
       cap.append(mouse);
       cap.setAttribute('aria-label', uk ? keyText : (window.translateUiText?.(keyText) ?? keyText));
     } else {
-      cap.textContent = id === 'Escape / ~' ? 'ESC / ~' : keyText;
+      cap.textContent = id === 'Escape / ~' ? 'ESC/~' : keyText;
       if (keyText.length > 5) cap.classList.add('loadingGuideWideKey');
     }
     const short = shortened[id];

@@ -111,34 +111,26 @@ function saveKeys() {
     accountStore.setItem('settings', JSON.stringify(cfg));
   } catch {}
 }
+// Display labels only: never modify stored physical keyboard codes.
 function controlLabel(kind, id, uk) {
-  const v =
-    kind === 'key'
-      ? keyboardBindings[id]
-      : kind === 'spectator'
-        ? cfg[id]
-        : kind === 'mouse'
-          ? mouseButtonBindings[id]
-          : id;
-  if (kind === 'mouse') return (uk ? ['ЛКМ', 'СКМ', 'ПКМ'] : ['LMB', 'MMB', 'RMB'])[v];
-  if (v === '@LOOK') return uk ? 'Миша' : 'Mouse';
-  return (
-    {
-      ShiftLeft: 'L Shift',
-      ShiftRight: 'R Shift',
-      ControlLeft: 'L Ctrl',
-      ControlRight: 'R Ctrl',
-      AltLeft: 'L Alt',
-      AltRight: 'R Alt',
-      ArrowUp: '↑',
-      ArrowDown: '↓',
-      ArrowLeft: '←',
-      ArrowRight: '→'
-    }[v] ||
-    String(v)
-      .replace(/^Key|^Digit/, '')
-      .replace(/^Numpad/, 'Num ')
-  );
+  const v = kind === 'key' ? keyboardBindings[id]
+    : kind === 'spectator' ? cfg[id]
+      : kind === 'mouse' ? mouseButtonBindings[id] : id;
+  const locale = uk ? 'uk' : (typeof gameLanguage === 'string' ? gameLanguage : 'en');
+  if (kind === 'mouse') return (locale === 'uk' ? ['ЛКМ','СКМ','ПКМ'] : ['LMB','MMB','RMB'])[v] || '';
+  const space = {en:'SPACE',uk:'ПРОБІЛ',cs:'MEZERNÍK',de:'LEERTASTE',es:'ESPACIO',fr:'ESPACE',id:'SPASI',it:'SPAZIO',pl:'SPACJA','pt-BR':'ESPAÇO',ro:'SPAȚIU',tr:'BOŞLUK'};
+  const mouse = {en:'MOUSE',uk:'МИША',cs:'MYŠ',de:'MAUS',es:'RATÓN',fr:'SOURIS',id:'MOUSE',it:'MOUSE',pl:'MYSZ','pt-BR':'MOUSE',ro:'MOUSE',tr:'FARE'};
+  if (v === '@LOOK') return mouse[locale] || mouse.en;
+  const display = {
+    Space: space[locale] || space.en,
+    ShiftLeft:'L SHIFT', ShiftRight:'R SHIFT',
+    ControlLeft:'L CTRL', ControlRight:'R CTRL',
+    AltLeft:'L ALT', AltRight:'R ALT',
+    ArrowUp:'↑', ArrowDown:'↓', ArrowLeft:'←', ArrowRight:'→'
+  };
+  return String(v ?? '').split(/\s*\/\s*/).map(code =>
+    display[code] || code.replace(/^Key|^Digit/, '').replace(/^Numpad/, 'NUM ').toUpperCase()
+  ).join('/');
 }
 window.getFullscreenBinding = () => keyboardBindings.F9;
 function resolveMappedKey(raw) {

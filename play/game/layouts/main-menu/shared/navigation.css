@@ -171,7 +171,7 @@
 }
 
 /* Навігаційні елементи і переходи між розділами меню. */
-/* Основна навігація: суцільна смуга з одним нижнім розділювачем. */
+/* Основна навігація: суцільна смуга без горизонтального шва. */
 #mainMenu .mainMenuFrame {
   --menu-nav-columns: repeat(5, minmax(0, 1fr));
   --menu-settings-columns: repeat(5, minmax(0, 1fr));
@@ -205,7 +205,7 @@
   /* Підкладка такого самого кольору не залишає темних щілин при дробовому масштабі. */
   background: linear-gradient(var(--ui-button-top), var(--ui-button-bottom));
   border: 0;
-  border-bottom: var(--section-divider-width) solid var(--section-divider);
+  border-bottom: 0;
   border-radius: 0;
   box-shadow: none;
   overflow: hidden;
@@ -688,7 +688,7 @@
   --secondary-tabs-button-height: var(--menu-secondary-height);
   background: linear-gradient(var(--ui-button-top), var(--ui-button-bottom)) !important;
   border: 0 !important;
-  border-bottom: var(--section-divider-width) solid var(--section-divider) !important;
+  border-bottom: 0 !important;
   padding: 0 !important;
   gap: 0 !important;
 }

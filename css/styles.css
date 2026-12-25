@@ -341,7 +341,13 @@ textarea{resize:none}
 .site-toast-close{align-self:start;justify-self:end;margin-top:-2px;margin-right:0}
 .dialog-auth .button-close-auth{top:12px;right:12px;width:34px;height:34px;min-width:34px;min-height:34px;padding:0;display:grid;place-items:center}
 .dialog-auth .auth-panel-content{height:100%;min-height:0;padding-top:52px}
-@supports selector(::-webkit-scrollbar){.dialog-base::-webkit-scrollbar-track,.auth-panel-content::-webkit-scrollbar-track,.dialog-base::-webkit-scrollbar-track:vertical,.auth-panel-content::-webkit-scrollbar-track:vertical{margin:0;border-radius:99px}.dialog-base::-webkit-scrollbar-thumb,.auth-panel-content::-webkit-scrollbar-thumb{border-radius:99px}}
+/* Native scrollbars stay just inside the curved borders of website modals. */
+@supports selector(::-webkit-scrollbar){
+ .dialog-base::-webkit-scrollbar-track,.auth-panel-content::-webkit-scrollbar-track{margin:0;border-radius:99px}
+ .dialog-base::-webkit-scrollbar-track:vertical,.auth-panel-content::-webkit-scrollbar-track:vertical{margin:8px 0;border-radius:99px}
+ .dialog-base::-webkit-scrollbar-track:horizontal,.auth-panel-content::-webkit-scrollbar-track:horizontal{margin:0 8px;border-radius:99px}
+ .dialog-base::-webkit-scrollbar-thumb,.auth-panel-content::-webkit-scrollbar-thumb{border:1px solid transparent;background-clip:padding-box;border-radius:99px}
+}
 
 /* Pointer-opened controls do not inherit a keyboard-focus outline. */
 .site-root:not([data-keyboard-nav]) :is(button,[role="button"],a.button,.button-control):focus-visible{outline:none}
