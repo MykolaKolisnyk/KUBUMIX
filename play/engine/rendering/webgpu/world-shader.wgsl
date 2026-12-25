@@ -164,15 +164,17 @@ fn terrainTextureWeight(terrain: f32, quality: f32, dist: f32) -> f32 {
   var id=floor(v.material+.5);
   let worldUV=select(vec2f(select(v.p.x,v.p.z,abs(n.x)>.9),v.p.y),v.p.xz,abs(n.y)>.9);
   var uv=worldUV;
-  let terrain=step(.5,u.scene.w);
-  let localMat=step(.5,v.localUV.z)*(1.0-terrain);
-  let customTerrain=terrain*step(32.0,id);
+  let staticTerrain=step(.5,u.scene.w);
+  let localMat=step(.5,v.localUV.z)*(1.0-staticTerrain);
+  let customTerrain=staticTerrain*step(32.0,id);
   if(customTerrain>.5){
     id=modulo(id,32.0);
     let cell=vec3f(fract(worldUV),1.0);
     uv=vec2f(dot(v.localUV,cell),dot(v.terrainUV,cell));
   }
   let fallingMat=localMat*step(32.5,v.localUV.z);
+  // Падаючі вокселі лишаються рельєфом: той самий матеріал, світло і самозатінення.
+  let terrain=max(staticTerrain,fallingMat);
   let actorMat=localMat*(1.0-fallingMat);
   var sleeve=0.0; var fabricUV=vec2f(0.0);
   if(localMat>.5){
@@ -286,7 +288,7 @@ fn terrainTextureWeight(terrain: f32, quality: f32, dist: f32) -> f32 {
   let groundBounce=mix(vec3f(.075,.072,.060),vec3f(.085,.095,.11),winter);
   let lit=ambient+sunlight*direct+mix(groundBounce,skyBounce,sky);
   var col=v.color*lit;
-  col*=mix(1.0,.94+.08*sky,localMat*ultra);
+  col*=mix(1.0,.94+.08*sky,actorMat*ultra);
   let teamPanel=terrain*flag(abs(id-12.0)<.2);
   var materialContrast=mix(1.13,1.82,max(terrain,localMat*flag(abs(id-12.0)<.2)));
   materialContrast=mix(materialContrast,2.55,teamPanel);

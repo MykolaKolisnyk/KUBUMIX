@@ -120,7 +120,7 @@ update = function (dt) {
 };
 
 function fallingVisual(g) {
-  if (g.visual251?.map === mapIndex && g.visual251.catalog === networkCatalogWorld) return g.visual251.cells;
+  if (g.visual?.map === mapIndex && g.visual.catalog === networkCatalogWorld) return g.visual.cells;
   const key = (x, y, z) => x + N * (z + N * y),
     occupied = new Map(g.cells.map(([x, y, z, t]) => [key(x, y, z), t]));
   const cells = [];
@@ -153,24 +153,102 @@ function fallingVisual(g) {
     const faceKeys = row?.hasFaceMaterials ? row.faceKeys : null;
     const faceColors = colorRow?.hasFaceColors
       ? Array.from({length: 6}, (_, f) => terrainBlockColor(t, y, colorId, f)) : null;
-    cells.push({ x, y, z, mask, tile, faceKeys, faceColors, color: terrainFxColor(t, y) });
+    cells.push({ x, y, z, t, id, colorId, mask, tile, faceKeys, faceColors, color: terrainFxColor(t, y) });
   }
-  g.visual251 = { map: mapIndex, catalog: networkCatalogWorld, cells };
+  g.visual = { map: mapIndex, catalog: networkCatalogWorld, cells, occupied, key, lighting: null };
   return cells;
+}
+// Освітлення групи однакове з нерухомим рельєфом, включно з AO
+// сусідніх вокселів. Кеш двох сусідніх висот і плавна інтерполяція
+// не дають стрибка яскравості при русі між клітинками.
+function fallingLightingContexts(g) {
+  const visual = g.visual, sun = worldSunDirection.join(','), shadows = cfg.shadowQuality > 0,
+    quality = cfg.quality, revision = voxelMutation;
+  let cache = visual.lighting;
+  if (!cache || cache.revision !== revision || cache.sun !== sun ||
+      cache.shadows !== shadows || cache.quality !== quality) {
+    cache = visual.lighting = { revision, sun, shadows, quality, levels: new Map() };
+  }
+  const low = Math.floor(g.drop), high = Math.ceil(g.drop);
+  for (const shift of cache.levels.keys()) if (shift !== low && shift !== high) cache.levels.delete(shift);
+  const legacy = netActive && !networkCatalogWorld ? legacyBlockTables[mapIndex] : null;
+  const path = shadows ? terrainSunOffsets() : null;
+  function context(shift) {
+    let entry = cache.levels.get(shift);
+    if (entry) return entry;
+    // Рухомий компонент віртуально присутній на поточній висоті.
+    // Самозатінення та контакт з іншою геометрією обчислюються разом.
+    const sample = (x, y, z) => {
+      const originalY = y + shift;
+      return inside(x, originalY, z)
+        ? visual.occupied.get(visual.key(x, originalY, z)) || get(x, y, z)
+        : get(x, y, z);
+    };
+    const sunCache = new Map();
+    const sunlight = (x, y, z) => {
+      if (!shadows) return 1;
+      const key = x + 2 + 512 * (z + 2) + 262144 * (y + 2);
+      if (sunCache.has(key)) return sunCache.get(key);
+      let occluded = false;
+      if (path) {
+        for (let i = 0; i < path.length; i += 3) {
+          if (terrainSunOpaque(sample(x + path[i], y + path[i+1], z + path[i+2]), legacy)) {
+            occluded = true;
+            break;
+          }
+        }
+      } else occluded = voxelRay(sample, x + .5, y + .5, z + .5, ...worldSunDirection, 23).a !== undefined;
+      const value = occluded ? (y < TERRAIN_SURFACE_HEIGHT ? .76 : .69) : 1;
+      sunCache.set(key, value);
+      return value;
+    };
+    entry = { shift, sample, sunlight, quality, colors: new WeakMap() };
+    cache.levels.set(shift, entry);
+    return entry;
+  }
+  return { low: context(low), high: context(high), blend: g.drop - low };
+}
+function fallingVertexLight(cell, context) {
+  const cached = context.colors.get(cell);
+  if (cached) return cached;
+  const {x,z,t,id,colorId,mask} = cell, y = cell.y - context.shift;
+  const colors = new Float32Array(72), base = terrainBlockColor(t, y, colorId),
+    shade = .98 + .045 * ((x * 13 + z * 7 + y * 11) % 17) / 16;
+  for (let f = 0; f < 6; f++) {
+    if (!mask[f]) continue;
+    const [n,pts] = faces[f], faceIndex = blockFaceIndex(...n),
+      sun = id === 46 ? 1 : context.sunlight(x+n[0], y+n[1], z+n[2]),
+      factor = shade * sun,
+      faceColor = cell.faceColors ? terrainBlockColor(t, y, colorId, faceIndex) : base,
+      color = id === 46 ? faceColor.map(v=>Math.min(1,.25+v)) :
+        [terrainClamp(faceColor[0]*factor+(sun<1?.012:0),0,1),
+         terrainClamp(faceColor[1]*factor+(sun<1?.022:0),0,1),
+         terrainClamp(faceColor[2]*factor+(sun<1?.041:0),0,1)],
+      ao = context.quality > 0 ? terrainFaceAO(x,y,z,n,pts,context.sample) : null;
+    for (let i=0;i<4;i++) {
+      const at=faceIndex*12+i*3, light=ao ? ao[i] : 1;
+      colors[at]=color[0]*light;colors[at+1]=color[1]*light;colors[at+2]=color[2]*light;
+    }
+  }
+  context.colors.set(cell, colors);
+  return colors;
 }
 const uploadBasePhysicalGameplay = upload;
 upload = function (m) {
   if (m === dynamic && (state === 'play' || (netActive && state === 'chat')) && player) {
     const px = player.x,
       pz = player.z;
-    for (const g of netActive ? remoteFalls.values() : localStructure.groups)
-      for (const c of fallingVisual(g)) {
+    for (const g of netActive ? remoteFalls.values() : localStructure.groups) {
+      const cells = fallingVisual(g), light = fallingLightingContexts(g);
+      for (const c of cells) {
         if ((px - c.x) ** 2 + (pz - c.z) ** 2 >= 2704) continue;
         const y = c.y - g.drop,
           begin = m.data.length;
         box(m, c.x, y, c.z, 1, 1, 1, c.color, c.mask);
-        fallingSurface(m.data, begin, c.x, y, c.z, c.tile, c.faceKeys, c.faceColors);
+        const low = fallingVertexLight(c, light.low), high = light.blend ? fallingVertexLight(c, light.high) : low;
+        fallingSurface(m.data, begin, c.x, y, c.z, c.tile, c.faceKeys, c.faceColors, low, high, light.blend);
       }
+    }
   }
   return uploadBasePhysicalGameplay(m);
 };

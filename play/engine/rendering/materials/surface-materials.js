@@ -236,14 +236,12 @@ function appendMaterialMesh(data, cached) {
   for (let i = 0; i < vertices.length; i++) data.push(vertices[i]);
   appendMaterialUV(data, start, cached.uv);
 }
-function fallingSurface(data, begin, x, y, z, tile, faceKeys = null, faceColors = null) {
+function fallingSurface(data, begin, x, y, z, tile, faceKeys = null, faceColors = null, lightLow = null, lightHigh = lightLow, blend = 0) {
   if (begin === data.length) return;
-  // Навіть без фактур (або в CPU-режимі) зберігаємо різні RGB граней.
-  const textured = cfg.textures !== false;
-  if (!textured && !faceColors) return;
+  // Позначка матеріалу потрібна для освітлення рельєфу навіть без текстур.
   const need = data.length / 3;
-  let rec = textured ? localRecords.get(data) : null;
-  if (textured && !rec) {
+  let rec = localRecords.get(data);
+  if (!rec) {
     rec = { buf: new Float32Array(2 ** Math.ceil(Math.log2(Math.max(need, 1024)))), used: 0 };
     localRecords.set(data, rec);
   }
@@ -255,12 +253,18 @@ function fallingSurface(data, begin, x, y, z, tile, faceKeys = null, faceColors 
   let j = begin / 3;
   for (let i = begin; i < data.length; i += 54) {
     const nx = data[i + 3], ny = data[i + 4], nz = data[i + 5];
-    const f = faceKeys || faceColors ? blockFaceIndex(nx, ny, nz) : -1;
+    const f = blockFaceIndex(nx, ny, nz);
     const key = faceKeys ? faceKeys[f] : tile;
     const uv = rec && key >= 32 ? terrainUVTransform(key) : null;
     const color = faceColors?.[f];
-    for (let k = i; k < i + 54; k += 9) {
-      if (color) {
+    for (let k = i, vertex = 0; k < i + 54; k += 9, vertex++) {
+      if (lightLow) {
+        const corner = terrainQuadIndices[vertex], at = f * 12 + corner * 3;
+        for (let channel = 0; channel < 3; channel++) {
+          const start = lightLow[at + channel];
+          data[k + 6 + channel] = start + (lightHigh[at + channel] - start) * blend;
+        }
+      } else if (color) {
         data[k + 6] = color[0]; data[k + 7] = color[1]; data[k + 8] = color[2];
       }
       if (!rec) continue;
