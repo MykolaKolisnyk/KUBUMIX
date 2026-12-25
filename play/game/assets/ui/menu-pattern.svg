@@ -4,7 +4,7 @@
     <g id="crosshair"><path fill-rule="evenodd" d="M32 5a27 27 0 1 1 0 54 27 27 0 0 1 0-54Zm0 8a19 19 0 1 0 0 38 19 19 0 0 0 0-38Z"/><rect x="28" y="0" width="8" height="23" rx="3"/><rect x="28" y="41" width="8" height="23" rx="3"/><rect x="0" y="28" width="23" height="8" rx="3"/><rect x="41" y="28" width="23" height="8" rx="3"/><circle cx="32" cy="32" r="5"/></g>
     <g id="medkit"><path fill-rule="evenodd" d="M21 6h22a5 5 0 0 1 5 5v6h6a8 8 0 0 1 8 8v25a8 8 0 0 1-8 8H10a8 8 0 0 1-8-8V25a8 8 0 0 1 8-8h6v-6a5 5 0 0 1 5-5Zm2 7v4h18v-4Zm4 12v9h-9v10h9v9h10v-9h9V34h-9v-9Z"/></g>
     <g id="helmet"><path fill-rule="evenodd" d="M32 5C17 5 8 15 6 27L3 32v11c0 3 2 5 5 5h8l6 7h20l6-7h8a5 5 0 0 0 5-5V32l-3-5C56 15 47 5 32 5ZM12 29l5-3h30l5 3v9H12Zm10 15h20l-4 4H26Z"/></g>
-    <g id="cube"><path d="M32 4 58 18 32 33 6 18Z" stroke="#a6b5c7" stroke-width="2" stroke-linejoin="round"/><path d="M5 23 29 37v24L5 47Z" stroke="#a6b5c7" stroke-width="2" stroke-linejoin="round"/><path d="M35 37 59 23v24L35 61Z" stroke="#a6b5c7" stroke-width="2" stroke-linejoin="round"/></g>
+    <g id="cube"><path d="M32 4 58 18 32 33 6 18Z" stroke="#d0d0d0" stroke-width="2" stroke-linejoin="round"/><path d="M5 23 29 37v24L5 47Z" stroke="#d0d0d0" stroke-width="2" stroke-linejoin="round"/><path d="M35 37 59 23v24L35 61Z" stroke="#d0d0d0" stroke-width="2" stroke-linejoin="round"/></g>
     <g id="star"><path d="M29 5q3-5 6 0l7 14 16 3q6 1 2 5L48 39l3 17q1 6-4 3l-15-8-15 8q-5 3-4-3l3-17L4 27q-4-4 2-5l16-3Z"/></g>
     <g id="blaster"><path d="M5 19h9l6 5h7v-5q0-3 3-3h13l5 5h12q3 0 3 3v4q0 3-3 3H46l-4 5h-7l5 12q1 3-2 3h-7q-2 0-3-2l-7-13h-5l-6 7H4q-3 0-3-3V22q0-3 4-3Z"/><rect x="32" y="10" width="11" height="5" rx="2"/></g>
     <g id="pistol"><path fill-rule="evenodd" d="M8 12h48q5 0 5 5v9q0 5-5 5H32l-4 9-7 19H8q-5 0-3-5l8-23H8q-5 0-5-5v-9q0-5 5-5Zm23 19-3 6h8q4 0 5-6Z"/></g>
@@ -35,7 +35,7 @@
       <use href="#medkit" transform="translate(543 895) rotate(-12) scale(1.304) translate(-32 -32)"/>
     </g>
   </defs>
-  <g fill="#a6b5c7">
+  <g fill="#d0d0d0">
     <use href="#scatter" transform="translate(-960 -960)"/>
     <use href="#scatter" transform="translate(-960 0)"/>
     <use href="#scatter" transform="translate(-960 960)"/>

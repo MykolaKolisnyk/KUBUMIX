@@ -609,20 +609,20 @@ html[data-session-start] #accountGate {
 /* Фірмова сцена: один повторюваний SVG на композитному шарі, плавний діагональний рух праворуч угору. */
 .loadingWallpaperScene[data-wallpaper-kind="pattern"] {
   opacity: 1;
-  background: radial-gradient(ellipse at 50% 38%, #374755 0, #303b46 30%, #292e34 64%, #202429 100%);
+  background: radial-gradient(ellipse at 50% 38%, #242424 0, #202020 30%, #1b1b1b 64%, #151515 100%);
 }
 .loadingWallpaperScene[data-wallpaper-kind="pattern"]::after {
   content: "";
   position: absolute;
   inset: 0 0 -960px -960px;
-  background: url("../../assets/ui/menu-pattern.svg?v=20261225-810") repeat 0 0 / 960px 960px;
-  opacity: .145;
+  background: url("../../assets/ui/menu-pattern.svg?v=20261225-812") repeat 0 0 / 960px 960px;
+  opacity: .067;
   will-change: transform;
   animation: menuPatternRise 120s linear infinite;
 }
 @keyframes menuPatternRise { to { transform: translate3d(960px,-960px,0); } }
 :is(#bootScreen, #accountGate) > .loadingWallpaperScene[data-wallpaper-kind="pattern"]::before {
-  background: radial-gradient(ellipse at 50% 45%, transparent 26%, #1118202a 100%);
+  background: radial-gradient(ellipse at 50% 45%, transparent 26%, #0c0c0c20 100%);
 }
 html[data-wallpaper-effects-off] .loadingWallpaperScene[data-wallpaper-kind="pattern"]::after,
 .loadingWallpaperScene[data-wallpaper-static][data-wallpaper-kind="pattern"]::after { animation: none; will-change: auto; }
