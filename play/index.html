@@ -7,7 +7,7 @@
     <script src="../js/device.js?v=20261224-48"></script>
     <script>if(window.KUBUMIXDevice?.mobile()){const target=new URL("../",location.href);target.searchParams.set("pcOnly","1");try{window.top.location.replace(target.href)}catch{location.replace(target.href)}}</script>
     <script src="../js/session.js?v=20261224-44"></script>
-    <script src="game/eventsheets/authorization/site-session.js?v=20261225-guest"></script>
+    <script src="game/eventsheets/authorization/site-session.js?v=20261225-site-startup"></script>
     <!-- Критичний перший кадр: працює ще до завантаження зовнішніх CSS та JS. -->
     <style>
       /* Перший шар: важливі правила єдиної типографіки переважають стилі компонентів. */
@@ -21,6 +21,7 @@
         visibility: hidden;
         pointer-events: none;
       }
+      #accountGate[hidden] { display: none !important; }
       #bootScreen[data-initial-load] {
         position: fixed;
         inset: 0;
@@ -57,9 +58,9 @@
     <link rel="preload" as="image" href="game/assets/ui/game-logo.webp?v=2.0.770-no-inbox" fetchpriority="high" />
     <link rel="preload" as="image" href="game/assets/ui/game-background.webp?v=2.0.770-no-inbox" fetchpriority="auto" />
 
-    <script src="game/eventsheets/startup/startup-hooks.js?v=2.0.770-no-inbox" data-stage="session"></script>
+    <script src="game/eventsheets/startup/startup-hooks.js?v=20261225-site-startup" data-stage="session"></script>
     <script src="engine/core/startup/desktop-viewport.js?v=2.0.770-no-inbox"></script>
-    <script src="game/eventsheets/startup/browser-shell.js?v=20261225-natural-sprint"></script>
+    <script src="game/eventsheets/startup/browser-shell.js?v=20261225-788"></script>
     <script src="game/eventsheets/shared/interface/icons.js?v=20261224-55"></script>
     <script src="game/eventsheets/loading/loading-progress.js?v=20261224-58"></script>
     <script src="engine/ui/ui-motion.js?v=20261225-resize"></script>
@@ -150,6 +151,7 @@
     </div>
     <section
       id="accountGate"
+      hidden
       role="dialog"
       aria-modal="true"
       aria-labelledby="accountTitle"
@@ -183,7 +185,7 @@
         </div>
       </div>
     </section>
-    <script src="game/eventsheets/startup/startup-hooks.js?v=2.0.770-no-inbox" data-stage="intro"></script>
+    <script src="game/eventsheets/startup/startup-hooks.js?v=20261225-site-startup" data-stage="intro"></script>
     <canvas id="scene" tabindex="-1" class="ui-scene"></canvas>
     <div id="grain" class="ui-grain"></div>
     <div id="menu" class="overlay menuHiddenDuringStartup">
@@ -648,7 +650,7 @@
     ></script>
     <script type="application/json" data-game-module="engine/rendering/materials/material-atlas.js?v=2.0.770-no-inbox"></script>
     <script type="application/json" data-game-module="game/eventsheets/battle/world/meshes.js?v=2.0.770-no-inbox"></script>
-    <script type="application/json" data-game-module="engine/rendering/core/camera.js?v=2.0.770-no-inbox"></script>
+    <script type="application/json" data-game-module="engine/rendering/core/camera.js?v=20261225-render-distance"></script>
     
     
     
@@ -667,7 +669,7 @@
     <script type="application/json" data-game-module="game/eventsheets/battle/match/match-config.js?v=2.0.770-no-inbox"></script>
     <script type="application/json" data-game-module="game/families/characters/player-physics.js?v=2.0.770-no-inbox"></script>
     
-    <script type="application/json" data-game-module="game/eventsheets/main-menu/settings/settings-state.js?v=20261224-48"></script>
+    <script type="application/json" data-game-module="game/eventsheets/main-menu/settings/settings-state.js?v=20261225-render-distance"></script>
     <script type="application/json" data-game-module="game/eventsheets/battle/match/match-lifecycle.js?v=2.0.770-no-inbox"></script>
     <script type="application/json" data-game-module="game/eventsheets/battle/hud/battle-notices.js?v=2.0.770-no-inbox"></script>
     
@@ -699,7 +701,7 @@
     
     
     
-    <script type="application/json" data-game-module="game/eventsheets/battle/world/rendering.js?v=20261225-natural-sprint"></script>
+    <script type="application/json" data-game-module="game/eventsheets/battle/world/rendering.js?v=20261225-render-distance"></script>
     <script type="application/json" data-game-module="engine/rendering/materials/material-swatches.js?v=2.0.770-no-inbox"></script>
     <script type="application/json" data-game-module="engine/rendering/optimization/render-resolution.js?v=2.0.770-no-inbox"></script>
     <script type="application/json" data-game-module="game/eventsheets/battle/hud/base-hud.js?v=20261224-45"></script>
@@ -929,7 +931,7 @@
     <script type="application/json" data-game-module="game/eventsheets/main-menu/play/lobby-controls.js?v=2.0.770-no-inbox"></script>
     <script
       type="application/json"
-      data-game-module="game/eventsheets/battle/characters/camera.js?v=2.0.770-no-inbox"
+      data-game-module="game/eventsheets/battle/characters/camera.js?v=20261225-render-distance"
     ></script>
     <script
       type="application/json"
@@ -1109,7 +1111,7 @@
     ></script>
     <script type="application/json" data-game-module="game/eventsheets/main-menu/ranking/leaderboard.js?v=20261225-guest" data-load-group="leaderboard"></script>
     <script type="application/json" data-game-module="game/eventsheets/main-menu/clans/clan-widgets.js?v=2.0.770-no-inbox" data-load-group="leaderboard"></script>
-    <script type="application/json" data-game-module="game/eventsheets/main-menu/ranking/clan-ranking.js?v=2.0.770-no-inbox" data-load-group="leaderboard"></script>
+    <script type="application/json" data-game-module="game/eventsheets/main-menu/ranking/clan-ranking.js?v=20261225-site-startup" data-load-group="leaderboard"></script>
     <script type="application/json" data-game-module="game/eventsheets/main-menu/shop/catalog/combat-products.js?v=2.0.770-no-inbox"></script>
     <script type="application/json" data-game-module="game/eventsheets/main-menu/shop/catalog/weapon-optics.js?v=2.0.770-no-inbox"></script>
     <script type="application/json" data-game-module="game/eventsheets/main-menu/shop/catalog/weapon-finishes.js?v=2.0.770-no-inbox"></script>
@@ -1153,8 +1155,8 @@
     <script type="application/json" data-game-module="game/eventsheets/main-menu/shop/gifts.js?v=2.0.770-no-inbox"></script>
     <script type="application/json" data-game-module="game/eventsheets/main-menu/clans/clan-service.js?v=20261225-guest"></script>
     <script type="application/json" data-game-module="game/eventsheets/main-menu/clans/clan-widgets.js?v=2.0.770-no-inbox" data-load-group="clans"></script>
-    <script type="application/json" data-game-module="game/eventsheets/main-menu/clans/clans.js?v=20261225-guest" data-load-group="clans"></script>
-    <script type="application/json" data-game-module="game/eventsheets/main-menu/settings/settings-view.js?v=2.0.770-no-inbox" data-load-group="settings"></script>
+    <script type="application/json" data-game-module="game/eventsheets/main-menu/clans/clans.js?v=20261225-site-startup" data-load-group="clans"></script>
+    <script type="application/json" data-game-module="game/eventsheets/main-menu/settings/settings-view.js?v=20261225-render-distance" data-load-group="settings"></script>
     <script type="application/json" data-game-module="game/eventsheets/main-menu/profile/menu-wallet.js?v=2.0.770-no-inbox"></script>
     <script type="application/json" data-game-module="game/eventsheets/main-menu/profile/menu-profile.js?v=20261225-guest-profile"></script>
     <script type="application/json" data-game-module="game/eventsheets/main-menu/play/server-details.js?v=20261224-50"></script>
@@ -1267,8 +1269,8 @@
     <script src="game/eventsheets/authorization/account-ban.js?v=2.0.770-no-inbox"></script>
     <script src="game/eventsheets/shared/interface/loading-state.js?v=2.0.770-no-inbox"></script>
 
-    <script src="game/eventsheets/authorization/account.js?v=20261225-guest"></script>
+    <script src="game/eventsheets/authorization/account.js?v=20261225-site-startup"></script>
     <script src="game/eventsheets/maintenance/maintenance.js?v=2.0.770-no-inbox"></script>
-    <script src="game/eventsheets/startup/startup-hooks.js?v=2.0.770-no-inbox" data-stage="recovery"></script>
+    <script src="game/eventsheets/startup/startup-hooks.js?v=20261225-site-startup" data-stage="recovery"></script>
   </body>
 </html>

@@ -621,7 +621,7 @@
       b.classList.toggle('active', tab === key);
     }
     if (!account()) {
-      if(window.accountService?.isGuest)tabs.hidden=true;
+      tabs.remove();
       state(body, tr("SIGN IN TO JOIN CLANS", "УВІЙДІТЬ В АКАУНТ, ЩОБ ВСТУПАТИ ДО КЛАНІВ"));
       reveal();
       return;

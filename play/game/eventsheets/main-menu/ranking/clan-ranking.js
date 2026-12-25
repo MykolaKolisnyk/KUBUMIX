@@ -129,7 +129,7 @@
   };
   window.installClanRanking = () => {
     const root = document.getElementById('page-leaderboard');
-    if (!root || root.querySelector('.clanRankToolbar')) return;
+    if (!root || !account() || root.querySelector('.clanRankToolbar')) return;
     const players = el('div', 'clanPlayersRanking');
     const clans = el('div', 'clanBody clanRankingContent');
     players.append(...root.children);

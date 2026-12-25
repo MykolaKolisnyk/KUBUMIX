@@ -16,7 +16,7 @@ function segment(m, a, b, col, width = 0.009, eye = null, midpoint = null) {
   emitWorldProp(m, mid, [width * 2, length, 1], col, "worldFXPanel95", [n, axis, normal]);
 }
 function getRenderViewDistance() {
-  return Math.max(24, Math.min(120, Number(cfg.viewDistance) || 68)) * (sceneIsNight() ? 0.78 : 1);
+  return normalizeViewDistance(cfg.viewDistance);
 }
 
 const actorProjection = createPerspectiveVisibility();

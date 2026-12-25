@@ -2,6 +2,8 @@
 
 'use strict';
 
+const renderViewDistanceBounds = Object.freeze({ min: 24, max: 360, step: 4, default: 68 });
+
 const defaultGameSettings = {
   musicVolume: 0.35,
   menuUiVolume: 0.8,
@@ -67,13 +69,17 @@ let cfg = {
   snow: true,
   snowDensity: 1,
   muzzleSmoke: true,
-  viewDistance: 68,
+  viewDistance: renderViewDistanceBounds.default,
   renderScale: 1
 };
 // Єдина валідація графічних параметрів незалежно від форми налаштувань.
 function graphicsNumber(value, fallback) {
   return (typeof value === 'number' || (typeof value === 'string' && value.trim() !== '')) &&
     Number.isFinite(Number(value)) ? Number(value) : fallback;
+}
+function normalizeViewDistance(value) {
+  const { min, max, default: fallback } = renderViewDistanceBounds;
+  return Math.max(min, Math.min(max, graphicsNumber(value, fallback)));
 }
 function graphicsQuality(value) {
   const n = graphicsNumber(value, 1);
@@ -102,7 +108,7 @@ function normalizeGraphics(settings) {
     settings[key] = choices.includes(value) ? value : fallback;
   }
   settings.renderScale = Math.max(0.5, Math.min(1, graphicsNumber(settings.renderScale, 1)));
-  settings.viewDistance = Math.max(24, Math.min(120, graphicsNumber(settings.viewDistance, 68)));
+  settings.viewDistance = normalizeViewDistance(settings.viewDistance);
 }
 // Діагностику показують лише явно ввімкнені налаштування.
 function indicatorEnabled(value) {

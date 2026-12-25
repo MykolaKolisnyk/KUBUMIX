@@ -366,11 +366,11 @@ function createMenuSettings({ root, tr, el, btn, openDropdown, ui, q, nav, optio
       row(
         tr("DRAW DISTANCE", "ДАЛЬНІСТЬ ПРОМАЛЬОВУВАННЯ"),
         range(
-          24,
-          120,
-          4,
-          cfg.viewDistance || 68,
-          (v) => (cfg.viewDistance = v),
+          renderViewDistanceBounds.min,
+          renderViewDistanceBounds.max,
+          renderViewDistanceBounds.step,
+          normalizeViewDistance(cfg.viewDistance),
+          (v) => (cfg.viewDistance = normalizeViewDistance(v)),
           false,
           (v) => formatBlockDistance(v, 0)
         ),
@@ -819,7 +819,7 @@ function createMenuSettings({ root, tr, el, btn, openDropdown, ui, q, nav, optio
             snow: true,
             snowDensity: 1,
             muzzleSmoke: true,
-            viewDistance: 68,
+            viewDistance: renderViewDistanceBounds.default,
             renderScale: 1,
             brightness: 1,
             bloodEffects: true,

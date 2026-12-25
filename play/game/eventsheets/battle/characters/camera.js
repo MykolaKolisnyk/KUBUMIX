@@ -12,7 +12,8 @@ function worldFov() {
   return Math.max(55, Math.min(95, Number(cfg.fov) || 70));
 }
 function battleCamera(x,y,z,yaw,pitch,zoom=1,roll=0) {
-  return camera(x,y,z,yaw,pitch,zoom,roll,worldFov());
+  const far = Math.max(220, getRenderViewDistance() + 16);
+  return camera(x,y,z,yaw,pitch,zoom,roll,worldFov(),far);
 }
 
 // Погойдуємо лише вид від першої особи; дію інструмента визначає

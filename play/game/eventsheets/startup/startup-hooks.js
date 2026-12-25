@@ -4,7 +4,7 @@
   // Визначає наявність збереженого входу до показу заставки.
   if (stage === 'session') {
     try {
-      if (window.siteSession?.read())
+      if (window.siteSession?.guest === true || window.siteSession?.read())
         document.documentElement.setAttribute('data-session-start', '');
     } catch {}
     return;
@@ -58,6 +58,7 @@
           login.disabled = false;
           login.textContent = say("RETRY LOADING", "ПОВТОРИТИ ЗАВАНТАЖЕННЯ");
           login.onclick = recover;
+          window.reportStartupFailure?.('Sign-in components could not be loaded');
         } finally {
           busy = false;
         }

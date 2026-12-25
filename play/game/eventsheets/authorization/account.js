@@ -148,12 +148,19 @@
   }
   async function restoreGuest() {
     gate.dataset.restoring='true';login.disabled=true;
+    let captchaToken='';
     try {
+      captchaToken=siteSession.takeGuestCaptcha?.()||'';
+      if(!captchaToken)throw Error('guest_verification_required');
       const response=await new Promise((resolve,reject)=>{
         const ws=guestControl=new WebSocket('wss://kubumix-server.onrender.com/ws');
         let ready=false;
-        const timeout=setTimeout(()=>{ws.close();reject(Error('guest_timeout'))},12000);
-        ws.onopen=()=>ws.send(JSON.stringify({op:'guestStart782',release:GAME_VERSION,accepted16:true}));
+        const timeout=setTimeout(()=>{ws.close();reject(Error('guest_timeout'))},20000);
+        ws.onopen=()=>{
+          if(!captchaToken){ws.close();reject(Error('guest_verification_required'));return}
+          const proof=captchaToken;captchaToken='';
+          ws.send(JSON.stringify({op:'guestStart782',release:GAME_VERSION,accepted16:true,captchaToken:proof}));
+        };
         ws.onmessage=event=>{
           let m;try{m=JSON.parse(event.data)}catch{return}
           if(!ready&&m.op==='guestStarted782'){ready=true;clearTimeout(timeout);resolve(m);return}
@@ -177,7 +184,7 @@
       hydrate(response);
       await launch();
     }catch(e){fail(e)}
-    finally{delete gate.dataset.restoring;document.documentElement.removeAttribute('data-session-start')}
+    finally{captchaToken='';delete gate.dataset.restoring;document.documentElement.removeAttribute('data-session-start')}
   }
   // Старі ключі з ID використовуємо лише для перенесення даних поточного профілю.
   function preferenceName(k) {
@@ -1198,17 +1205,9 @@
       if (e.code === 401 || e.code === 403) {
         saveSession('');
         siteSession.goToSite();
+        return;
       }
-      accountNotice(
-        'error',
-        e.code === 401 || e.code === 403
-          ? tr("YOUR SESSION HAS EXPIRED. SIGN IN AGAIN", "СЕАНС ЗАВЕРШЕНО. УВІЙДІТЬ ЗНОВУ")
-          : tr(
-              "COULD NOT RECONNECT. SIGN IN AGAIN OR RELOAD",
-              "НЕ ВДАЛОСЯ ВІДНОВИТИ СЕАНС. УВІЙДІТЬ ЗНОВУ АБО ПЕРЕЗАВАНТАЖТЕ ГРУ"
-            )
-      );
-      login.disabled = false;
+      fail(e);
     } finally {
       delete gate.dataset.restoring;
       document.documentElement.removeAttribute('data-session-start');
@@ -1226,7 +1225,7 @@
   }
   if (!configured) {
     login.disabled = true;
-    accountNotice('offline', tr("ACCOUNT SERVICE IS UNAVAILABLE. TRY AGAIN LATER.", "СЛУЖБА АКАУНТІВ НЕДОСТУПНА. СПРОБУЙТЕ ПІЗНІШЕ."));
+    fail(Error('Account service unavailable'));
   }
 
   window.addEventListener('pagehide', () => {

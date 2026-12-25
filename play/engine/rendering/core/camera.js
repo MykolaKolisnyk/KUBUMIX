@@ -10,7 +10,8 @@ function camera(
   pitch,
   zoom = 1,
   roll = 0,
-  fov = 70
+  fov = 70,
+  far = 220
 ) {
   x = Number.isFinite(x) ? x : 0;
   y = Number.isFinite(y) ? y : 0;
@@ -19,6 +20,7 @@ function camera(
   pitch = Number.isFinite(pitch) ? pitch : 0;
   roll = Number.isFinite(roll) ? roll : 0;
   zoom = Number.isFinite(zoom) && zoom > 0 ? zoom : 1;
+  far = Number.isFinite(far) && far > 0.06 ? far : 220;
   const {right:r,up:u,back:b} = cameraBasis(yaw,pitch,roll);
   let v = new Float32Array([
     r[0],
@@ -41,7 +43,6 @@ function camera(
   let f = 1 / Math.tan(((fov / zoom) * PI) / 360),
     aspect = Math.max(1, canvas.width) / Math.max(1, canvas.height),
     n = 0.06,
-    far = 220,
     p = new Float32Array([
       f / aspect,
       0,
