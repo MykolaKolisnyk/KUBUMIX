@@ -18,15 +18,15 @@
 <link rel="icon" href="assets/site-head.webp">
 <link rel="preload" as="image" href="assets/game-background.webp">
 <link rel="preload" as="font" type="font/woff2" href="assets/sciencegothic-variable.woff2" crossorigin>
-<link rel="stylesheet" href="css/styles.css?v=20261225-turnstile">
+<link rel="stylesheet" href="css/styles.css?v=20261225-no-about">
 <link rel="stylesheet" href="css/news.css?v=20261225-comment-structure">
-<script src="js/device.js?v=20261224-48" defer></script><script src="js/locales.js?v=20261225-turnstile" defer></script><script src="js/session.js?v=20261224-44" defer></script><script src="js/account-header.js?v=20261224-61" defer></script><script src="js/game-modal.js?v=20261225-guest" defer></script><script src="js/turnstile.js?v=20261225" defer></script><script src="js/main.js?v=20261225-turnstile" defer></script><script src="js/news.js?v=20261225-comment-structure" defer></script>
+<script src="js/device.js?v=20261224-48" defer></script><script src="js/locales.js?v=20261225-no-about" defer></script><script src="js/session.js?v=20261224-44" defer></script><script src="js/account-header.js?v=20261224-61" defer></script><script src="js/game-modal.js?v=20261225-guest" defer></script><script src="js/turnstile.js?v=20261225" defer></script><script src="js/main.js?v=20261225-no-about" defer></script><script src="js/news.js?v=20261225-comment-structure" defer></script>
 <script src="js/flags.js?v=20261224-44" defer></script><script src="js/select.js?v=20261224-44" defer></script><script src="js/navigation.js?v=20261224-47" defer></script></head>
 <body class="site-body" data-news-view="home">
 <a class="site-skip-link" href="#siteMain" data-i18n="skipToContent">Skip to content</a>
 <header class="topbar site-header">
   <a href="#home" class="link-brand link-brand-logo link" aria-label="KUBUMIX home" data-i18n-aria-label="homeLabel"><img src="assets/site-logo.webp" alt="KUBUMIX" width="112" height="56" class="image-header-logo"></a>
-  <nav aria-label="Navigation" data-i18n-aria-label="navigation" class="header-nav"><a href="#home" data-i18n="home" class="link link-header">Home</a><a href="#about" data-i18n="about" class="link link-header">About the game</a><a href="news.html" data-i18n="news" class="link link-header">News</a><a href="#support" data-i18n="support" class="link link-header">Support</a><a href="documents.html" data-i18n="documents" class="link link-header link-header-documents">Documents</a></nav>
+  <nav aria-label="Navigation" data-i18n-aria-label="navigation" class="header-nav"><a href="#home" data-i18n="home" class="link link-header">Home</a><a href="news.html" data-i18n="news" class="link link-header">News</a><a href="#support" data-i18n="support" class="link link-header">Support</a><a href="documents.html" data-i18n="documents" class="link link-header link-header-documents">Documents</a></nav>
   <div class="header-actions"><div class="site-language"><label class="sr-only" for="siteLanguage" data-i18n="language">Language</label><select id="siteLanguage" data-i18n-aria-label="language" aria-label="Language" class="field-select field-site-language-select"><option value="en" selected class="select-option">English</option><option value="uk" class="select-option">Українська</option><option value="cs" class="select-option">Čeština</option><option value="de" class="select-option">Deutsch</option><option value="es" class="select-option">Español</option><option value="fr" class="select-option">Français</option><option value="id" class="select-option">Bahasa Indonesia</option><option value="it" class="select-option">Italiano</option><option value="pl" class="select-option">Polski</option><option value="pt-BR" class="select-option">Português (Brasil)</option><option value="ro" class="select-option">Română</option><option value="tr" class="select-option">Türkçe</option></select></div><div class="account-actions" id="accountActions" hidden>
     <button class="button button-secondary button-header-account button-header-login" data-auth="login" data-i18n="signIn">Sign in</button><button class="button button-primary button-header-account button-header-register" data-auth="register" data-i18n="register">Register</button>
   </div>
@@ -51,60 +51,7 @@
     <div class="hero-meta"><span class="text-age-mark text-hero-meta-item">16+</span><span class="hero-meta-icon icon-hero-shooter" role="img" aria-label="Shooter" title="Shooter" data-i18n-aria-label="heroShooter" data-i18n-title="heroShooter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon icon-hero-meta"><circle cx="12" cy="12" r="7"></circle><path d="M12 2v6m0 8v6M2 12h6m8 0h6"></path></svg></span><span class="hero-meta-icon icon-hero-building" role="img" aria-label="Building and destruction" title="Building and destruction" data-i18n-aria-label="buildLabel" data-i18n-title="buildLabel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon icon-hero-meta"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5zm0 20V12m9-5-9 5-9-5"></path></svg></span><span class="hero-meta-icon icon-hero-engine" role="img" aria-label="In-house engine" title="In-house engine" data-i18n-aria-label="engineLabel" data-i18n-title="engineLabel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon icon-hero-meta"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"></path></svg></span><span class="hero-meta-icon icon-hero-webgpu" role="img" aria-label="WebGPU graphics" title="WebGPU graphics" data-i18n-aria-label="webgpuLabel" data-i18n-title="webgpuLabel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon icon-hero-meta"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="M9 9h6v6H9zM9 1v3m6-3v3M9 20v3m6-3v3M1 9h3m-3 6h3m16-6h3m-3 6h3"></path></svg></span></div>
     </div>
   </div>
-  <div class="hero-bottom"><a href="#about" aria-label="Learn more" data-i18n-aria-label="learnMore" class="link link-hero-scroll"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" class="icon"><path d="m6 9 6 6 6-6" class="icon-path"></path></svg></a></div>
-</section>
-<section id="about" class="section about">
-  <div class="section-heading"><h2 data-i18n="about" class="text-section-title">About the game</h2></div>
-  <div class="features feature-cards">
-    <article class="feature-card feature-card-gameplay">
-      <header class="feature-card-top"><span class="text-feature-card-number">01</span><h3 data-i18n="featureCategoryGameplay" class="text-feature-category">Gameplay</h3></header>
-      <div class="feature-card-copy">
-        <section class="feature-subsection feature-subsection-teams">
-          <div class="feature-subsection-heading"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" class="icon icon-feature-subsection"><path d="M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm8 0a3 3 0 1 0 0-6M2 20v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3m2-7h2a4 4 0 0 1 4 4v3" class="icon-path"></path></svg><h4 data-i18n="teamsLabel" class="text-feature-subsection-title">Teams and modes</h4></div>
-          <p data-i18n="teamsDesc" class="text-feature-description">Battle, Counter, Infection, Survival, Capture.</p>
-          
-        </section>
-        <section class="feature-subsection feature-subsection-build">
-          <div class="feature-subsection-heading"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true" class="icon icon-feature-subsection"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5zm0 20V12m9-5-9 5-9-5" class="icon-path"></path></svg><h4 data-i18n="buildLabel" class="text-feature-subsection-title">Building and destruction</h4></div>
-          <p data-i18n="buildDesc" class="text-feature-description">Build cover, destroy blocks and use the voxel world to your advantage during a match.</p>
-        </section>
-      </div>
-    </article>
-    <article class="feature-card feature-card-classes">
-      <header class="feature-card-top"><span class="text-feature-card-number">02</span><h3 data-i18n="featureCategoryClasses" class="text-feature-category">Classes and progression</h3></header>
-      <div class="feature-card-copy">
-        <section class="feature-subsection feature-subsection-combat-classes">
-          <div class="feature-subsection-heading"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon icon-feature-subsection"><path d="M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2M8 21h8"></path></svg><h4 data-i18n="classSummaryLabel" class="text-feature-subsection-title">Five combat classes</h4></div>
-          <p data-i18n="classSummaryDesc" class="text-feature-description">Assault, Recon, Medic, Engineer, Support.</p>
-        </section>
-        <section class="feature-subsection feature-subsection-weapons">
-          <div class="feature-subsection-heading"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" class="icon icon-feature-subsection"><circle cx="12" cy="12" r="7" class="icon-circle"></circle><path d="M12 2v6m0 8v6M2 12h6m8 0h6" class="icon-path"></path></svg><h4 data-i18n="weaponsLabel" class="text-feature-subsection-title">Weapons and equipment</h4></div>
-          <p data-i18n="weaponsDesc" class="text-feature-description">Choose your class, weapons, equipment and character appearance.</p>
-        </section>
-        <section class="feature-subsection feature-subsection-progression">
-          <div class="feature-subsection-heading"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon icon-feature-subsection"><path d="M3 20h18M5 16l5-5 4 4 6-8m-6 0h6v6" class="icon-path"></path></svg><h4 data-i18n="progressionLabel" class="text-feature-subsection-title">Player progression</h4></div>
-          <p data-i18n="progressionDesc" class="text-feature-description">Earn experience, unlock equipment, track rankings and join or create clans.</p>
-        </section>
-      </div>
-    </article>
-    <article class="feature-card feature-card-technology">
-      <header class="feature-card-top"><span class="text-feature-card-number">03</span><h3 data-i18n="featureCategoryTechnology" class="text-feature-category">Technology</h3></header>
-      <div class="feature-card-copy">
-        <section class="feature-subsection feature-subsection-engine">
-          <div class="feature-subsection-heading"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon icon-feature-subsection"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16" class="icon-path"></path></svg><h4 data-i18n="engineLabel" class="text-feature-subsection-title">In-house engine</h4></div>
-          <p data-i18n="engineDesc" class="text-feature-description">KUBUMIX runs on its own game engine, ENGINE, designed for voxel worlds and gameplay directly in the browser.</p>
-        </section>
-        <section class="feature-subsection feature-subsection-webgpu">
-          <div class="feature-subsection-heading"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon icon-feature-subsection"><rect x="4" y="4" width="16" height="16" rx="2" class="icon-rectangle"></rect><path d="M9 9h6v6H9zM9 1v3m6-3v3M9 20v3m6-3v3M1 9h3m-3 6h3m16-6h3m-3 6h3" class="icon-path"></path></svg><h4 data-i18n="webgpuLabel" class="text-feature-subsection-title">WebGPU graphics</h4></div>
-          <p data-i18n="webgpuDesc" class="text-feature-description">WebGPU powers the 3D world, lighting, shadows, materials and visual effects.</p>
-        </section>
-        <section class="feature-subsection feature-subsection-online">
-          <div class="feature-subsection-heading"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon icon-feature-subsection"><path d="M3 3h7v6H3zM14 3h7v6h-7zM8.5 15h7v6h-7zM6.5 9v3H17.5V9M12 12v3"></path></svg><h4 data-i18n="onlinePlayLabel" class="text-feature-subsection-title">Online play and KUBUMIX ID</h4></div>
-          <p data-i18n="onlinePlayDesc" class="text-feature-description">Play online in a WebGPU browser on a computer. Progress is saved to your account.</p>
-        </section>
-      </div>
-    </article>
-  </div>
+  <div class="hero-bottom"><a href="#news" aria-label="News" data-i18n-aria-label="news" class="link link-hero-scroll"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" class="icon"><path d="m6 9 6 6 6-6" class="icon-path"></path></svg></a></div>
 </section>
 <section id="news" class="section news-section">
   <div class="section-heading news-home-heading"><h2 data-i18n="newsLatest" class="text-section-title">Recent events and announcements</h2><div class="news-home-actions"><a class="news-view-all" href="news.html" data-i18n="newsViewAll">View all</a></div></div>

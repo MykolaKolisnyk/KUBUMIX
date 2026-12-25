@@ -383,7 +383,7 @@
   }
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const observer=new IntersectionObserver(entries=>{for(const item of entries){if(item.isIntersecting){item.target.classList.add('in-view');observer.unobserve(item.target)}}},{threshold:.12});
-    document.querySelectorAll('.section-heading,.feature-card,.support-intro,.support-form,.news-list').forEach(el=>{el.classList.add('reveal');observer.observe(el)});
+    document.querySelectorAll('.section-heading,.support-intro,.support-form,.news-list').forEach(el=>{el.classList.add('reveal');observer.observe(el)});
   }
   const desktopOnlyRequested=new URL(location.href).searchParams.get('pcOnly')==='1';
   if(desktopOnlyRequested){const url=new URL(location.href);url.searchParams.delete('pcOnly');history.replaceState(null,'',url.href);void restoreSession();message('pcOnly');return;}
