@@ -246,7 +246,7 @@
   function setupCenter(){
     if(!center)return;
     const accountHeader=window.createKUBUMIXAccountHeader({translate:t,assetBase:'assets/'});
-    const localize=()=>{document.documentElement.lang=locale;document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=t(e.dataset.i18n));for(const attr of ['aria-label','content','title'])document.querySelectorAll('[data-i18n-'+attr+']').forEach(e=>e.setAttribute(attr,t(e.getAttribute('data-i18n-'+attr))));$('siteLanguage').value=locale;document.title=t('newsCenterTitle')+' | KUBUMIX';accountHeader.repaint();};
+    const localize=()=>{document.documentElement.lang=locale;document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=t(e.dataset.i18n));for(const attr of ['aria-label','content','title'])document.querySelectorAll('[data-i18n-'+attr+']').forEach(e=>e.setAttribute(attr,t(e.getAttribute('data-i18n-'+attr))));$('siteLanguage').value=locale;document.title='KUBUMIX';accountHeader.repaint();};
     $('siteLanguage').addEventListener('change',()=>{const code=$('siteLanguage').value;if(!Object.hasOwn(locales,code))return;locale=code;try{localStorage.setItem(key,locale)}catch{}localize();document.dispatchEvent(new CustomEvent('kubumix:site-language-changed',{detail:{locale}}));});
     localize();syncNewsMetadata();
     const browserSession=window.KUBUMIXBrowserSession;

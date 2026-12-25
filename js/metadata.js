@@ -12,7 +12,8 @@
     absolute,
     update({path,title,description,image='assets/game-background.webp',type='website',index=true,data=null,published=null}){
       const url=absolute(path);
-      document.title=title;
+      // Назва вкладки завжди однакова; назви для пошуку й поширення залишаються окремими.
+      document.title='KUBUMIX';
       meta('name','description',description);
       meta('name','robots',index?'index,follow,max-image-preview:large':'noindex,follow');
       let canonical=document.head.querySelector('link[rel="canonical"]');
