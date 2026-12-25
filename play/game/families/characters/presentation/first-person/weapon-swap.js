@@ -11,6 +11,8 @@ function grenadeRaiseCurve(age) {
   return 1 - u * u * (3 - 2 * u);
 }
 function startWeaponSwap(afterGrenade = false) {
+  if (afterGrenade && typeof clearFirearmVisualMotion === 'function') clearFirearmVisualMotion();
+  else if (typeof syncFirearmVisualIdentity === 'function') syncFirearmVisualIdentity();
   lastSlotPlayerClient = slot;
   weaponSwap = 1;
   grenadeRaise = afterGrenade

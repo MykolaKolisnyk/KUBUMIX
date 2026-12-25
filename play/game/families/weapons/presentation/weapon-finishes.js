@@ -74,11 +74,31 @@ let raiseAt = -1,
   seenDead = true;
 // Короткі імпульси додаються: новий постріл не обриває попереднє повернення ствола.
 let firearmRecoilPulses = [];
+let visualWeaponSlot = 0, visualWeaponId = '';
+function localFirearmVisualId(weaponSlot = slot) {
+  return weaponSlot === 1 ? String(classDef?.gun || '').toUpperCase() :
+    weaponSlot === 2 ? String(ownedEquipmentState.side || 'PX05').toUpperCase() : '';
+}
+function clearFirearmVisualMotion() {
+  firearmRecoilPulses.length = 0;
+  shotAtWeaponFinishes = -Infinity;
+  shotSlot = 0;
+  visualWeaponSlot = 0;
+  visualWeaponId = '';
+}
+function syncFirearmVisualIdentity() {
+  const id = localFirearmVisualId(slot);
+  if (visualWeaponSlot === slot && visualWeaponId === id) return;
+  clearFirearmVisualMotion();
+  visualWeaponSlot = slot;
+  visualWeaponId = id;
+}
 function recordFirearmRecoil(now, weaponSlot) {
   // Ініціалізація нового життя має передувати першому візуальному імпульсу,
   // навіть коли подія пострілу надійшла раніше першого кадру моделі.
-  if (!player || player.dead || player.awaitingDeployment || !Number.isFinite(now) || ![1, 2].includes(weaponSlot)) return;
+  if (!player || player.dead || player.awaitingDeployment || !Number.isFinite(now) || weaponSlot !== slot || ![1, 2].includes(weaponSlot)) return;
   syncSpawnWeaponMotion();
+  syncFirearmVisualIdentity();
   shotAtWeaponFinishes = now;
   shotSlot = weaponSlot;
   firearmRecoilPulses = firearmRecoilPulses.filter(p => now - p.at < 420);
@@ -86,6 +106,7 @@ function recordFirearmRecoil(now, weaponSlot) {
   if (firearmRecoilPulses.length > 16) firearmRecoilPulses.shift();
 }
 function localFirearmRecoil(now, weaponSlot, type) {
+  syncFirearmVisualIdentity();
   firearmRecoilPulses = firearmRecoilPulses.filter(p => now - p.at < 420);
   const sum = firearmRecoilPulses.reduce((total, p) =>
     total + (p.slot === weaponSlot ? recoilCurve(now - p.at, type) : 0), 0);
@@ -114,15 +135,14 @@ function syncSpawnWeaponMotion() {
     seenPlayer = player;
     seenSpawn = player.spawn;
     raiseAt = -Infinity;
-    shotAtWeaponFinishes = -Infinity;
-    shotSlot = 0;
-    firearmRecoilPulses = [];
+    clearFirearmVisualMotion();
     pickupAt = pickupLower = -Infinity;
     startWeaponSwap();
   }
   seenDead = false;
 }
 function motionVisual(type) {
+  syncFirearmVisualIdentity();
   const now = performance.now();
   const age = shotSlot === slot ? now - shotAtWeaponFinishes : Infinity;
   return firearmVisualMotion(age, now - raiseAt);
@@ -144,6 +164,7 @@ netEvent = function (e) {
     e.source === myId &&
     player && !player.dead &&
     eventSlot(e) === slot &&
+    String(e.gun || '').toUpperCase() === localFirearmVisualId(slot) &&
     (e.spawn == null || e.spawn === player?.spawn) &&
     predictedShotIndex(e) < 0
   ) {

@@ -214,6 +214,7 @@ function syncHeld(self, initial = false) {
   player.localClassRole = roleKey(role);
   if (!initial && serial !== (old || 0)) {
     slot = self.slot === 5 ? 1 : self.slot;
+    if (typeof clearFirearmVisualMotion === 'function') clearFirearmVisualMotion();
     cancelAimOnEquip();
     reload = 0;
     pickupAt = performance.now();
