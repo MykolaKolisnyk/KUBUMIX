@@ -174,7 +174,7 @@ function createServerBrowserView(mainMenuContext) {
 
   // Один рухомий акцент у контейнері; координати у логічних CSS-пікселях,
   // тому при масштабуванні браузера не множимо їх повторно на DPR/zoom.
-  let modeHighlightObserver = null, highlightedMode = null, highlightGeometry = '';
+  let modeHighlightObserver = null, highlightedMode = null, highlightGeometry = '', highlightFrame = 0;
   function syncModeHighlight(animate = false) {
     const panel = mainMenuContext.filters, active = panel.querySelector('.mainMenuFilter.active');
     if (!active || !active.offsetWidth || !active.offsetHeight) {
@@ -208,7 +208,10 @@ function createServerBrowserView(mainMenuContext) {
   function observeModeHighlight() {
     syncModeHighlight(true);
     if (typeof ResizeObserver !== 'function') return;
-    modeHighlightObserver ||= new ResizeObserver(() => syncModeHighlight());
+    modeHighlightObserver ||= new ResizeObserver(() => {
+      if (highlightFrame) return;
+      highlightFrame = requestAnimationFrame(() => { highlightFrame = 0; syncModeHighlight(); });
+    });
     modeHighlightObserver.disconnect();
     modeHighlightObserver.observe(mainMenuContext.filters);
     for (const child of mainMenuContext.filters.children) modeHighlightObserver.observe(child);

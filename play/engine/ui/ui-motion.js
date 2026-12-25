@@ -64,16 +64,22 @@
       next.disabled = extent <= 1 || node.scrollLeft >= extent - 1;
       onPosition?.(node.scrollLeft);
     }
+    let layoutFrame = 0;
+    function scheduleSync() {
+      if (layoutFrame) return;
+      layoutFrame = requestAnimationFrame(() => { layoutFrame = 0; sync(); });
+    }
     node.addEventListener('scroll', sync, {passive: true});
-    window.addEventListener('resize', sync);
-    const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(sync) : null;
+    window.addEventListener('resize', scheduleSync);
+    const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(scheduleSync) : null;
     observer?.observe(node);
     for (const child of node.children) observer?.observe(child);
     sync();
     return () => {
       node.removeEventListener('scroll', sync);
-      window.removeEventListener('resize', sync);
+      window.removeEventListener('resize', scheduleSync);
       observer?.disconnect();
+      if (layoutFrame) cancelAnimationFrame(layoutFrame);
     };
   }
   // Позиція видимого рядка відносно області прокрутки, а не екрана.

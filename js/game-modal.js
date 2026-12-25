@@ -49,7 +49,7 @@
       if(!dialog.open||frame)return false;
       const ready=++generation;
       const node=document.createElement('iframe');
-      node.id='gameFrame';node.className='game-frame';node.title=t('gameWindowTitle');node.allow='autoplay; fullscreen; gamepad';node.allowFullscreen=true;node.referrerPolicy='no-referrer';
+      node.id='gameFrame';node.className='game-frame';node.title=t('gameWindowTitle');node.allow='autoplay; fullscreen; gamepad';node.referrerPolicy='no-referrer';
       node.addEventListener('load',()=>{if(frame===node&&dialog.open&&generation===ready){loader.hidden=true;node.focus({preventScroll:true})}});
       const url=new URL('play/',location.href);url.searchParams.set('embedded','1');url.searchParams.set('launch',Date.now().toString(36)+'-'+ready);node.src=url.href;
       frame=node;stage.append(node);return true;

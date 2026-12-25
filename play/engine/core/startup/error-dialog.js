@@ -582,7 +582,17 @@
     else present();
   };
   window.addEventListener('error', e => {
-    const target = e.target, boot = document.getElementById('bootScreen');
+    const target = e.target;
+    // Це нативне сповіщення браузера про відкладений перерахунок макета,
+    // а не виняток JS чи збій завантаження ресурсів. Винятки не приховуємо.
+    if (target === window && e.error == null && e.lineno === 0 &&
+        (e.message === 'ResizeObserver loop completed with undelivered notifications.' ||
+         e.message === 'ResizeObserver loop limit exceeded' ||
+         e.message === 'ResizeObserver loop limit exceeded.')) {
+      e.preventDefault();
+      return;
+    }
+    const boot = document.getElementById('bootScreen');
     const initial = !boot || boot.hasAttribute('data-initial-load');
     if (target?.tagName === 'SCRIPT' && !target.dataset.managedGameModule &&
         target.getAttribute('src') && !/^https?:/i.test(target.getAttribute('src')) && initial) {
