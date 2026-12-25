@@ -13,6 +13,7 @@
   };
   const t=(id)=>locales[locale]?.[id] ?? fallback[locale]?.[id] ?? locales.en?.[id] ?? fallback.en[id] ?? id;
   const $=id=>document.getElementById(id);
+  const errorToast=(key,owner=null,field=null)=>window.KUBUMIXToast.show({title:()=>t('authErrorTitle'),message:()=>t(key),closeLabel:()=>t('close'),owner,field});
   const node=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;};
   const svg=(path)=>{const e=document.createElementNS('http://www.w3.org/2000/svg','svg');e.setAttribute('class','icon');e.setAttribute('viewBox','0 0 24 24');e.setAttribute('fill','none');e.setAttribute('stroke','currentColor');e.setAttribute('stroke-width','1.8');e.setAttribute('stroke-linecap','round');e.setAttribute('stroke-linejoin','round');e.setAttribute('aria-hidden','true');const p=document.createElementNS(e.namespaceURI,'path');p.setAttribute('d',path);e.append(p);return e;};
   const imagePath=value=>typeof value==='string' && /^assets\/news\/[a-zA-Z0-9_./-]+\.(webp|png|jpe?g)$/i.test(value) && !value.includes('..');
@@ -141,7 +142,11 @@
     let viewerToken=session();
     const current=()=>panel.isConnected&&activeId===item.id;
     const updateButtons=()=>{like.disabled=busy||!signedIn;submit.disabled=busy||!input.value.trim();more.disabled=busy;remaining.textContent=input.value.length+' / '+input.maxLength;};
-    const showStatus=(message,retry=false)=>{status.replaceChildren(node('span','',message));if(retry){const b=node('button','button button-secondary',t('newsRetry'));b.type='button';b.addEventListener('click',()=>run('read'));status.append(b)}status.hidden=!message;};
+    const showStatus=(message,retry=false)=>{status.replaceChildren();if(message)status.append(node('span','',message));if(retry){const b=node('button','button button-secondary',t('newsRetry'));b.type='button';b.addEventListener('click',()=>run('read'));status.append(b)}status.hidden=!message&&!retry;};
+    function discussionError(key,action){
+      showStatus('',action==='read');
+      errorToast(key,dialog?.d,action==='comment'?input:null);
+    }
     const date=value=>{try{const stamp=new Date(value);const time=new Intl.DateTimeFormat(locale,{hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(stamp);const day=new Intl.DateTimeFormat(locale,{day:'numeric',month:'short',year:'numeric'}).formatToParts(stamp);
       if(locale==='uk'){const parts=Object.fromEntries(day.map(x=>[x.type,x.value]));return parts.day+' '+parts.month.replace(/\.$/,'')+'. '+parts.year+'р ('+time+')'}
       return day.map(x=>x.value).join('')+' ('+time+')';}catch{return ''}};
@@ -171,9 +176,9 @@
       try{
         const res=await fetch('https://vcfemeccohqyowkxrajv.supabase.co/functions/v1/news',{method:'POST',headers,body:JSON.stringify({article:item.id,action,offset:append?offset:0,...extra}),cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(18000)});
         const data=await res.json();if(!current())return;if(token!==session()){refreshPending=true;return;}
-        if(!res.ok||data.error){if(res.status===401){signedIn=false;form.hidden=true;guest.hidden=false;showStatus(t('newsCommentSignIn'));}else showStatus(res.status===429?t('newsCommentRate'):t('newsDiscussionError'),action==='read');return;}
+        if(!res.ok||data.error){if(res.status===401){signedIn=false;form.hidden=true;guest.hidden=false;showStatus('');errorToast('newsCommentSignIn',dialog?.d,login);}else discussionError(res.status===429?'newsCommentRate':'newsDiscussionError',action);return;}
         if(action==='comment'){input.value='';commentId=null}apply(data,append);showStatus('');
-      }catch{if(current())showStatus(t('newsDiscussionError'),action==='read')}finally{busy=false;if(current()){updateButtons();if(refreshPending){refreshPending=false;void run('read')}}}
+      }catch{if(current())discussionError('newsDiscussionError',action)}finally{busy=false;if(current()){updateButtons();if(refreshPending){refreshPending=false;void run('read')}}}
     }
     input.addEventListener('input',()=>{commentId=null;updateButtons()});
     like.addEventListener('click',()=>void run('like',{liked:!liked}));
@@ -232,7 +237,7 @@
   async function load(){
     const current=++requestId;state='loading';render();
     try{const res=await fetch('news.json',{cache:'no-cache'});if(!res.ok)throw Error('news');const data=normalized(await res.json());if(current!==requestId)return;entries=data;state='ready';render();applyRoute();}
-    catch{if(current!==requestId)return;state='error';render();}
+    catch{if(current!==requestId)return;state='error';render();errorToast('newsLoadError');}
   }
   function updateLanguage(code){
     if(!Object.hasOwn(locales,code))return;locale=code;render();

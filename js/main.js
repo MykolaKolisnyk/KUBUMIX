@@ -19,6 +19,7 @@
       const label=t(requiredFieldLabels[field]);
       return t('requiredFieldNamed',{field:field.startsWith('birth')?t('birthDate')+' — '+label:label});
     }
+    if((key==='checkData'||key==='shortMessage')&&requiredFieldLabels[field])return t(requiredFieldLabels[field])+': '+t(key);
     return t(key);
   }
   function translateStatic(){
@@ -60,6 +61,7 @@
   }
   function requestCaptcha(action){
     if(pendingCaptcha)return Promise.resolve('');
+    window.KUBUMIXToast.clear();
     return new Promise(resolve=>{pendingCaptcha=resolve;try{captchaDialog.showModal();captchaGate.start(action);$('captchaCancel').focus({preventScroll:true})}catch{finishCaptcha(false)}});
   }
   $('captchaCancel').addEventListener('click',()=>finishCaptcha(false));
@@ -131,11 +133,18 @@
     }
   }
   function showAuthFeedback(kind,key,focusId=''){
-    authNotice={kind,key,focusId};renderAuthNotice();
+    window.KUBUMIXToast.clear();authNotice={kind,key,focusId};renderAuthNotice();
     if(!authFeedbackDialog.open)authFeedbackDialog.showModal();
     (kind==='loading'?$('authFeedbackLoader'):$('authFeedbackOkay')).focus({preventScroll:true});
   }
-  const message=(key,error=false,focusId='')=>{if(key)showAuthFeedback(error?'error':'notice',key,focusId)};
+  function message(key,error=false,focusId=''){
+    if(!key)return;
+    if(!error){showAuthFeedback('notice',key,focusId);return}
+    // Dismiss only the loading dialog before revealing the non-modal error.
+    if(authFeedbackDialog.open)closeAuthFeedback(false);
+    window.KUBUMIXToast.show({title:()=>t('authErrorTitle'),message:()=>validationText(key,focusId),closeLabel:()=>t('close'),
+      owner:$('authDialog').open?$('authDialog'):null,field:focusId?$(focusId):null});
+  }
   function closeAuthFeedback(restoreFocus=true){
     if(!authFeedbackDialog.open)return;
     const focusId=authNotice.focusId;
@@ -197,6 +206,7 @@
     document.querySelectorAll('[data-password]').forEach(b=>b.setAttribute('aria-label',t($(b.dataset.password).type==='password'?'showPassword':'hidePassword')));
   }
   function resetAuthFields(){
+    window.KUBUMIXToast.clear();
     const form=$('authForm');form.reset();
     $('email').value='';$('password').value='';$('repeatPassword').value='';$('termsAccepted').checked=false;$('rememberMe').checked=false;
     clearTimeout(nicknameTimer);++nicknameSequence;nicknameInput.value='';setNicknameState('default');
@@ -235,14 +245,6 @@
   $('authDialog').addEventListener('cancel',event=>{if(loading)event.preventDefault()});
   $('authDialog').addEventListener('close',()=>{resetAuthFields();recoveryToken='';postAuthReturn=''});
   document.querySelectorAll('[data-password]').forEach(b=>b.addEventListener('click',()=>{const input=$(b.dataset.password),show=input.type==='password';input.type=show?'text':'password';b.classList.toggle('revealed',show);b.setAttribute('aria-pressed',String(show));b.setAttribute('aria-label',t(show?'hidePassword':'showPassword'))}));
-  for(const form of [$('supportForm')]){
-    form.addEventListener('invalid',event=>{
-      const el=event.target,valid=el.validity;if(!valid)return;
-      const key=el.id==='termsAccepted'?'termsRequired':el.id==='supportConsent'?'consentRequired':valid.valueMissing?(el.tagName==='SELECT'?'selectRequired':'fieldRequired'):valid.typeMismatch?'invalidEmail':valid.tooShort?(el.id==='supportMessage'?'shortMessage':'weakPassword'):'checkData';
-      el.setCustomValidity(validationText(key,el.id));
-    },true);
-    for(const type of ['input','change'])form.addEventListener(type,event=>event.target.setCustomValidity?.(''));
-  }
   function paintSession(value){
     return accountHeader.show(value,token,session=>request('/api/clans',{action:'mine'},session,RANKING));
   }
@@ -368,7 +370,14 @@
   supportForm.addEventListener('submit',async event=>{
     event.preventDefault();if(supportSending)return;
     const email=$('supportEmail').value.trim(),name=$('supportName').value.trim(),topic=$('supportTopic').value,messageText=$('supportMessage').value.trim(),consent=$('supportConsent').checked,website=$('supportWebsite').value;
-    if(messageText.length<20){supportMessage('shortMessage',true);return}
+    const invalid=!email?['fieldRequired','supportEmail']
+      :email.length>254||$('supportEmail').validity.typeMismatch?['invalidEmail','supportEmail']
+      :!topic?['selectRequired','supportTopic']
+      :!messageText?['fieldRequired','supportMessage']
+      :messageText.length<20?['shortMessage','supportMessage']
+      :messageText.length>5000?['checkData','supportMessage']
+      :!consent?['consentRequired','supportConsent']:null;
+    if(invalid){message(invalid[0],true,invalid[1]);return}
     const generation=supportGeneration;supportSending=true;updateSupportSubmit();supportMessage('');
     try{
       const captchaToken=await requestCaptcha('support');if(!captchaToken||generation!==supportGeneration)return;
@@ -377,7 +386,7 @@
       const data=await res.json();
       if(!res.ok||data.ok!==true)throw Object.assign(Error('support'),{code:data.error});
       if(generation===supportGeneration){supportForm.reset();$('supportCounter').textContent='0 / 5000';message('supportSent',false,'supportSubmit')}
-    }catch(e){if(generation===supportGeneration)message(e.code==='rate_limited'?'supportRate':e.code==='invalid'?'checkData':e.code==='consent_required'?'consentRequired':e.code==='captcha_required'||e.code==='captcha_failed'?'captchaFailed':'supportFailed',true,'supportSubmit')}
+    }catch(e){if(generation===supportGeneration)message(e.code==='rate_limited'?'supportRate':e.code==='invalid'?'checkData':e.code==='consent_required'?'consentRequired':e.code==='captcha_required'||e.code==='captcha_failed'?'captchaFailed':'supportFailed',true,e.code==='consent_required'?'supportConsent':'supportSubmit')}
     finally{supportSending=false;updateSupportSubmit();if(authNotice.kind==='loading'&&authNotice.key==='sending')closeAuthFeedback(false)}
   });
   function resetSupportFields(){
@@ -385,6 +394,7 @@
     supportForm.querySelectorAll('input,select,textarea').forEach(el=>el.setCustomValidity(''));
   }
   function resetTransientViews(event){
+    window.KUBUMIXToast.clear();
     if(pendingCaptcha)finishCaptcha(false);
     if(event?.type!=='pagehide'&&gameModal.active())void gameModal.requestClose();
     if(!loading){

@@ -325,3 +325,15 @@ textarea{resize:none}
 
 .dialog-base.dialog-captcha{width:min(430px,calc(100% - 28px));max-height:calc(100dvh - 28px);border-radius:15px;overflow:auto}.captcha-panel{padding:23px 24px;text-align:center}.captcha-panel .text-auth-feedback-title{margin:0 0 16px}.captcha-panel .captcha-widget{display:flex;justify-content:center;align-items:center;overflow:hidden}.captcha-panel .captcha-status{text-align:center}.captcha-panel .captcha-retry{justify-self:center}.captcha-cancel{width:100%;margin-top:14px}
 @media(max-width:360px){.captcha-panel{padding:18px 12px;}}
+
+/* One shared, non-modal error notification for the website. */
+.site-toast{position:fixed;inset:auto auto max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));margin:0;width:min(380px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 32px);overflow:auto;padding:13px 12px 13px 13px;display:grid;grid-template-columns:22px minmax(0,1fr) 28px;align-items:start;gap:10px;background:var(--panel,#141e2a);border:1px solid #a95b54;border-left:3px solid #ff8377;border-radius:9px;box-shadow:0 8px 30px #0008;color:var(--text,#f5f7fa);font:inherit;text-align:left;animation:siteToastIn .22s var(--ease,cubic-bezier(.2,.8,.2,1)) both}
+.site-toast[popover]:not(:popover-open){display:none}.site-toast::backdrop{background:transparent;backdrop-filter:none;pointer-events:none}
+.site-toast.toast-fallback{z-index:1000}
+.site-toast-icon{width:22px;height:22px;color:#ff9b93;margin-top:2px}
+.site-toast-copy{min-width:0;overflow-wrap:anywhere}.site-toast-copy strong{display:block;color:#ffa59c;font-size:13px;line-height:1.35;font-weight:750}.site-toast-copy p{margin:3px 0 0;font-size:12px;line-height:1.5;color:var(--text,#f5f7fa)}
+.site-toast-close{display:grid;place-items:center;width:28px;height:28px;padding:4px;border:0;border-radius:5px;background:transparent;color:var(--muted,#aebbc9)}.site-toast-close svg{width:19px;height:19px}.site-toast-close:hover{color:#fff;background:rgba(255,255,255,.08)}
+.site-toast.toast-exit{animation:siteToastOut .18s ease-in both;pointer-events:none}
+@keyframes siteToastIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}@keyframes siteToastOut{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(12px)}}
+@media(max-width:480px){.site-toast{inset:auto auto max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));width:calc(100vw - 20px);max-width:380px}}
+@media(prefers-reduced-motion:reduce){.site-toast,.site-toast.toast-exit{animation:none}}
