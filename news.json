@@ -3,67 +3,67 @@
     "id": "kubumix-new-chapter",
     "date": "2026-12-24",
     "title": "Meet KUBUMIX",
-    "summary": "KUBUMIX is a team-based first-person voxel shooter you can play directly in your browser on a PC or laptop.",
+    "summary": "KUBUMIX is a team-based first-person voxel shooter you can play directly in your browser on a computer.",
     "body": "I created KUBUMIX to combine team battles with a world that you can reshape during a match.\n\nChoose from five combat classes and five game modes. Build cover, destroy blocks, open up new routes and fight for victory alongside your teammates.\n\nThe game runs on my own game engine and uses WebGPU for 3D graphics. Try KUBUMIX and share your feedback!",
     "translations": {
       "en": {
         "title": "Meet KUBUMIX",
-        "summary": "KUBUMIX is a team-based first-person voxel shooter you can play directly in your browser on a PC or laptop.",
+        "summary": "KUBUMIX is a team-based first-person voxel shooter you can play directly in your browser on a computer.",
         "body": "I created KUBUMIX to combine team battles with a world that you can reshape during a match.\n\nChoose from five combat classes and five game modes. Build cover, destroy blocks, open up new routes and fight for victory alongside your teammates.\n\nThe game runs on my own game engine and uses WebGPU for 3D graphics. Try KUBUMIX and share your feedback!"
       },
       "uk": {
         "title": "Знайомтеся з KUBUMIX",
-        "summary": "KUBUMIX — командний воксельний шутер від першої особи, у який можна грати просто в браузері на ПК або ноутбуці.",
+        "summary": "KUBUMIX — командний воксельний шутер від першої особи, у який можна грати просто в браузері на комп’ютері.",
         "body": "Я створив KUBUMIX, щоб поєднати командні бої зі світом, який Ви можете змінювати безпосередньо під час матчу.\n\nОбирайте один із п’яти бойових класів і п’яти ігрових режимів. Будуйте укриття, руйнуйте блоки, відкривайте нові шляхи та боріться за перемогу разом із командою.\n\nГра працює на моєму власному ігровому рушії та використовує WebGPU для 3D-графіки. Спробуйте KUBUMIX і поділіться своїми враженнями!"
       },
       "cs": {
         "title": "Seznamte se s KUBUMIX",
-        "summary": "KUBUMIX je týmová voxelová střílečka z pohledu první osoby, kterou si můžete zahrát přímo v prohlížeči na počítači nebo notebooku.",
+        "summary": "KUBUMIX je týmová voxelová střílečka z pohledu první osoby, kterou si můžete zahrát přímo v prohlížeči na počítači.",
         "body": "Vytvořil jsem KUBUMIX, abych spojil týmové bitvy se světem, který můžete měnit přímo během zápasu.\n\nVyberte si z pěti bojových tříd a pěti herních režimů. Stavte úkryty, ničte bloky, otevírejte nové cesty a bojujte o vítězství se svým týmem.\n\nHra běží na mém vlastním herním enginu a pro 3D grafiku využívá WebGPU. Vyzkoušejte KUBUMIX a podělte se o své dojmy!"
       },
       "de": {
         "title": "Lernen Sie KUBUMIX kennen",
-        "summary": "KUBUMIX ist ein teambasierter Voxel-Ego-Shooter, den Sie direkt im Browser auf einem PC oder Laptop spielen können.",
+        "summary": "KUBUMIX ist ein teambasierter Voxel-Ego-Shooter, den Sie direkt im Browser auf einem Computer spielen können.",
         "body": "Ich habe KUBUMIX entwickelt, um Teamkämpfe mit einer Welt zu verbinden, die Sie während einer Partie verändern können.\n\nWählen Sie aus fünf Kampfklassen und fünf Spielmodi. Bauen Sie Deckungen, zerstören Sie Blöcke, öffnen Sie neue Wege und kämpfen Sie gemeinsam mit Ihrem Team um den Sieg.\n\nDas Spiel läuft auf meiner eigenen Game-Engine und verwendet WebGPU für die 3D-Grafik. Probieren Sie KUBUMIX aus und teilen Sie Ihre Eindrücke mit mir!"
       },
       "es": {
         "title": "Conozca KUBUMIX",
-        "summary": "KUBUMIX es un juego de disparos vóxel en primera persona y por equipos que puede jugar directamente en el navegador de su PC o portátil.",
+        "summary": "KUBUMIX es un juego de disparos vóxel en primera persona y por equipos que puede jugar directamente en el navegador de su ordenador.",
         "body": "Creé KUBUMIX para combinar los combates por equipos con un mundo que puede transformar durante la partida.\n\nElija entre cinco clases de combate y cinco modos de juego. Construya refugios, destruya bloques, abra nuevas rutas y luche por la victoria junto a su equipo.\n\nEl juego funciona con mi propio motor de juego y utiliza WebGPU para los gráficos en 3D. ¡Pruebe KUBUMIX y comparta sus impresiones!"
       },
       "fr": {
         "title": "Découvrez KUBUMIX",
-        "summary": "KUBUMIX est un jeu de tir voxel en équipe à la première personne, accessible directement dans votre navigateur sur PC ou ordinateur portable.",
+        "summary": "KUBUMIX est un jeu de tir voxel en équipe à la première personne, accessible directement dans votre navigateur sur ordinateur.",
         "body": "J'ai créé KUBUMIX pour associer les combats en équipe à un monde que vous pouvez transformer pendant une partie.\n\nChoisissez parmi cinq classes de combat et cinq modes de jeu. Construisez des abris, détruisez des blocs, ouvrez de nouveaux passages et combattez aux côtés de votre équipe pour remporter la victoire.\n\nLe jeu fonctionne avec mon propre moteur de jeu et utilise WebGPU pour les graphismes en 3D. Essayez KUBUMIX et partagez vos impressions !"
       },
       "id": {
         "title": "Kenali KUBUMIX",
-        "summary": "KUBUMIX adalah gim tembak-menembak voxel berbasis tim dengan sudut pandang orang pertama yang dapat Anda mainkan langsung di peramban pada PC atau laptop.",
+        "summary": "KUBUMIX adalah gim tembak-menembak voxel berbasis tim dengan sudut pandang orang pertama yang dapat Anda mainkan langsung di peramban pada komputer.",
         "body": "Saya menciptakan KUBUMIX untuk memadukan pertempuran tim dengan dunia yang dapat Anda ubah saat pertandingan berlangsung.\n\nPilih dari lima kelas tempur dan lima mode permainan. Bangun tempat berlindung, hancurkan balok, buka jalur baru, dan berjuang meraih kemenangan bersama tim Anda.\n\nGim ini berjalan dengan mesin gim buatan saya sendiri dan menggunakan WebGPU untuk grafis 3D. Coba KUBUMIX dan bagikan kesan Anda!"
       },
       "it": {
         "title": "Scopra KUBUMIX",
-        "summary": "KUBUMIX è uno sparatutto voxel in prima persona a squadre giocabile direttamente nel browser su PC o portatile.",
+        "summary": "KUBUMIX è uno sparatutto voxel in prima persona a squadre giocabile direttamente nel browser su computer.",
         "body": "Ho creato KUBUMIX per unire le battaglie a squadre a un mondo che può trasformare durante la partita.\n\nScelga tra cinque classi di combattimento e cinque modalità di gioco. Costruisca ripari, distrugga blocchi, apra nuovi percorsi e combatta per la vittoria insieme alla Sua squadra.\n\nIl gioco funziona sul mio motore di gioco e utilizza WebGPU per la grafica 3D. Provi KUBUMIX e condivida le Sue impressioni!"
       },
       "pl": {
         "title": "Poznajcie KUBUMIX",
-        "summary": "KUBUMIX to drużynowa, wokselowa strzelanka pierwszoosobowa dostępna bezpośrednio w przeglądarce na komputerze lub laptopie.",
+        "summary": "KUBUMIX to drużynowa, wokselowa strzelanka pierwszoosobowa dostępna bezpośrednio w przeglądarce na komputerze.",
         "body": "Stworzyłem KUBUMIX, aby połączyć bitwy drużynowe ze światem, który gracze mogą zmieniać w trakcie meczu.\n\nDo wyboru jest pięć klas bojowych i pięć trybów gry. Można budować osłony, niszczyć bloki, otwierać nowe drogi i walczyć o zwycięstwo wraz ze swoją drużyną.\n\nGra działa na moim własnym silniku i wykorzystuje WebGPU do grafiki 3D. Zapraszam do wypróbowania KUBUMIX i podzielenia się wrażeniami!"
       },
       "pt-BR": {
         "title": "Conheça KUBUMIX",
-        "summary": "KUBUMIX é um jogo de tiro voxel em primeira pessoa e em equipe que você pode jogar diretamente no navegador do seu PC ou notebook.",
+        "summary": "KUBUMIX é um jogo de tiro voxel em primeira pessoa e em equipe que você pode jogar diretamente no navegador do seu computador.",
         "body": "Criei KUBUMIX para combinar batalhas em equipe com um mundo que você pode transformar durante a partida.\n\nEscolha entre cinco classes de combate e cinco modos de jogo. Construa abrigos, destrua blocos, abra novos caminhos e lute pela vitória ao lado da sua equipe.\n\nO jogo roda no meu próprio motor de jogo e utiliza WebGPU para os gráficos em 3D. Experimente KUBUMIX e compartilhe suas impressões!"
       },
       "ro": {
         "title": "Faceți cunoștință cu KUBUMIX",
-        "summary": "KUBUMIX este un shooter voxel la persoana întâi, pe echipe, pe care îl puteți juca direct în browser, pe PC sau laptop.",
+        "summary": "KUBUMIX este un shooter voxel la persoana întâi, pe echipe, pe care îl puteți juca direct în browser, pe computer.",
         "body": "Am creat KUBUMIX pentru a combina luptele pe echipe cu o lume pe care o puteți transforma în timpul meciului.\n\nAlegeți dintre cinci clase de luptă și cinci moduri de joc. Construiți adăposturi, distrugeți blocuri, deschideți noi căi și luptați pentru victorie alături de echipa dumneavoastră.\n\nJocul rulează pe propriul meu motor de joc și utilizează WebGPU pentru grafica 3D. Încercați KUBUMIX și împărtășiți-vă impresiile!"
       },
       "tr": {
         "title": "KUBUMIX ile tanışın",
-        "summary": "KUBUMIX, masaüstü veya dizüstü bilgisayarınızda doğrudan tarayıcı üzerinden oynayabileceğiniz takım tabanlı, birinci şahıs bir voksel nişancı oyunudur.",
+        "summary": "KUBUMIX, bilgisayarınızda doğrudan tarayıcı üzerinden oynayabileceğiniz takım tabanlı, birinci şahıs bir voksel nişancı oyunudur.",
         "body": "KUBUMIX'i takım savaşlarını maç sırasında değiştirebileceğiniz bir dünyayla birleştirmek için yarattım.\n\nBeş savaşçı sınıfı ve beş oyun modundan birini seçin. Siperler inşa edin, blokları yıkın, yeni yollar açın ve takımınızla birlikte zafer için mücadele edin.\n\nOyun kendi geliştirdiğim oyun motoruyla çalışır ve 3D grafikler için WebGPU kullanır. KUBUMIX'i deneyin ve izlenimlerinizi paylaşın!"
       }
     },
