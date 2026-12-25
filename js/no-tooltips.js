@@ -1,7 +1,5 @@
-/* Suppress browser hover tooltips without removing accessible control names. */
 (() => {
   const root = document.documentElement;
-  // A modal can focus a button automatically; only keyboard navigation should show a ring.
   document.addEventListener('keydown', event => {
     if (event.key === 'Tab' || ['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(event.key)) root.setAttribute('data-keyboard-nav','');
   }, true);

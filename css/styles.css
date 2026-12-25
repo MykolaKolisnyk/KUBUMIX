@@ -309,26 +309,22 @@ textarea{resize:none}
 
 .site-skip-link{position:fixed;top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));z-index:100;display:block;max-width:calc(100vw - 16px);padding:10px 14px;border:1px solid var(--blue);border-radius:7px;background:var(--panel);color:var(--text);text-decoration:none;font-size:14px;opacity:0;transform:translateY(-200%);pointer-events:none}.site-skip-link:focus-visible{opacity:1;transform:none;pointer-events:auto}.site-main:focus{outline:none}
 
-/* The play control and its five game attributes share the same width. */
 .hero-play-group{display:inline-grid;grid-template-columns:minmax(0,1fr);width:max-content;max-width:100%;vertical-align:top}
 .hero-play-group .hero-actions{display:block;width:100%}
 .hero-play-group .button-play{width:100%;min-width:0;min-height:58px}
 .hero-play-group .hero-meta{justify-content:space-between;flex-wrap:nowrap;gap:10px;width:100%;margin-top:23px}
 @media(max-width:640px){.hero-play-group .button-play{min-height:46px}.hero-play-group .hero-meta{margin-top:12px;gap:8px}}
 
-/* Guests use the same document links, checkboxes and label color as registration. */
 .guest-notice .guest-checks{display:grid;gap:12px;margin-top:20px;text-align:left}
 .guest-notice .registration-accept{margin:0;align-items:flex-start}
 .guest-notice .guest-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:24px}
 .guest-notice .guest-actions .button{width:100%;min-height:44px;margin:0;white-space:normal}
 
-/* Перевірка Turnstile у формах сайту. */
 .form-captcha{display:grid;gap:5px;min-width:0;width:100%;}.captcha-widget{min-width:0;min-height:65px;width:100%;overflow:hidden}.captcha-status{margin:0;font-size:11px;line-height:1.35;color:var(--muted)}.captcha-retry{justify-self:start;margin:0;padding:0;font-size:12px}
 
 .dialog-base.dialog-captcha{width:min(430px,calc(100% - 28px));max-height:calc(100dvh - 28px);border-radius:15px;overflow:auto}.captcha-panel{padding:23px 24px;text-align:center}.captcha-panel .text-auth-feedback-title{margin:0 0 16px}.captcha-panel .captcha-widget{display:flex;justify-content:center;align-items:center;overflow:hidden}.captcha-panel .captcha-status{text-align:center}.captcha-panel .captcha-retry{justify-self:center}.captcha-cancel{width:100%;margin-top:14px}
 @media(max-width:360px){.captcha-panel{padding:18px 12px;}}
 
-/* One shared, non-modal error notification for the website. */
 .site-toast{position:fixed;inset:auto auto max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));margin:0;width:min(380px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 32px);overflow:auto;padding:14px 12px 14px 16px;display:grid;grid-template-columns:minmax(0,1fr) 28px;align-items:center;gap:10px;background:var(--panel,#141e2a);border:0;border-left:3px solid #ff8377;border-radius:9px;box-shadow:0 8px 30px #0008;color:var(--text,#f5f7fa);font:inherit;text-align:left;animation:siteToastIn .22s var(--ease,cubic-bezier(.2,.8,.2,1)) both}
 .site-toast[popover]:not(:popover-open){display:none}.site-toast::backdrop{background:transparent;backdrop-filter:none;pointer-events:none}
 .site-toast.toast-fallback{z-index:1000}
@@ -339,11 +335,9 @@ textarea{resize:none}
 @media(max-width:480px){.site-toast{inset:auto auto max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));width:calc(100vw - 20px);max-width:380px}}
 @media(prefers-reduced-motion:reduce){.site-toast,.site-toast.toast-exit{animation:none}}
 
-/* Keep every floating close control in the upper-right corner. */
 .site-toast-close{align-self:start;justify-self:end;margin-top:-2px;margin-right:0}
 .dialog-auth .button-close-auth{top:12px;right:12px;width:34px;height:34px;min-width:34px;min-height:34px;padding:0;display:grid;place-items:center}
 .dialog-auth .auth-panel-content{height:100%;min-height:0;padding-top:52px}
-/* Native scrollbars stay just inside the curved borders of website modals. */
 @supports selector(::-webkit-scrollbar){
  .dialog-base::-webkit-scrollbar,.auth-panel-content::-webkit-scrollbar{background:transparent;border-radius:99px}
  .dialog-base::-webkit-scrollbar-track,.auth-panel-content::-webkit-scrollbar-track{margin:0;border-radius:99px}
@@ -353,6 +347,5 @@ textarea{resize:none}
  .dialog-base::-webkit-scrollbar-thumb,.auth-panel-content::-webkit-scrollbar-thumb{border:1px solid transparent;background-clip:padding-box;border-radius:99px}
 }
 
-/* Pointer-opened controls do not inherit a keyboard-focus outline. */
 .site-root:not([data-keyboard-nav]) :is(button,[role="button"],a.button,.button-control):focus-visible{outline:none}
 .site-root:not([data-keyboard-nav]) .button-select-trigger:focus-visible:not([aria-expanded="true"]){box-shadow:none;outline:none;border-color:var(--line)}

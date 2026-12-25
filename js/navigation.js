@@ -1,6 +1,5 @@
 'use strict';
 (() => {
-  // Переходи між секціями не записують #home, #support тощо в адресу.
   const sections = new Set(['home','news','support','siteMain','newsCenterMain','documentsMain']);
   function sectionElement(id){return sections.has(id)?document.getElementById(id):null}
   function removeSectionAddress(){
@@ -29,7 +28,7 @@
   });
   function handleSectionAddress(){
     const url=new URL(location.href),id=url.searchParams.get('section')||url.hash.slice(1);
-    if(!sectionElement(id))return; // Не чіпаємо токени підтвердження та відновлення пароля.
+    if(!sectionElement(id))return;
     removeSectionAddress();
     requestAnimationFrame(()=>navigateSection(id,false,false));
   }

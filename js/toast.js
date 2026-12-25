@@ -1,6 +1,4 @@
 'use strict';
-// Shared non-blocking error notifications. A manual popover inside an open
-// modal remains interactive in the browser's top layer, without a backdrop.
 (() => {
   let current=null;
   const resolve=value=>typeof value==='function'?value():String(value??'');
@@ -48,7 +46,6 @@
     el.addEventListener('focusin',()=>{item.focused=true;schedule(item)});
     el.addEventListener('focusout',()=>{item.focused=false;schedule(item)});
     try{el.showPopover()}catch{el.removeAttribute('popover');el.classList.add('toast-fallback')}
-    // Focus the real field (or its custom select trigger), never the toast.
     requestAnimationFrame(()=>{if(current!==item)return;repaint();const field=controlFor(options.field);if(field?.isConnected&&!field.disabled)field.focus();});
     schedule(item);
   }

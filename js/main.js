@@ -7,7 +7,6 @@
   try{const saved=localStorage.getItem(LOCALE_KEY);if(Object.hasOwn(LANGUAGES,saved))locale=saved}catch{}
   const t=(key,params={})=>(LANGUAGES[locale][key]??LANGUAGES.en[key]??key).replace(/\{([a-zA-Z]+)\}/g,(_,name)=>String(params[name]??''));
   const text=(id,key,params)=>{$(id).textContent=t(key,params)};
-  // Повідомлення називають конкретне поле, а не лише просять його заповнити.
   const requiredFieldLabels={email:'email',password:'password',repeatPassword:'repeatPassword',birthDay:'birthDay',birthMonth:'birthMonth',birthYear:'birthYearShort',supportEmail:'yourEmail',supportTopic:'topic',supportMessage:'message'};
   function validationText(key,field=''){
     if(key==='birthDateRequired'){
@@ -140,7 +139,6 @@
   function message(key,error=false,focusId=''){
     if(!key)return;
     if(!error){showAuthFeedback('notice',key,focusId);return}
-    // Dismiss only the loading dialog before revealing the non-modal error.
     if(authFeedbackDialog.open)closeAuthFeedback(false);
     window.KUBUMIXToast.show({title:()=>t('authErrorTitle'),message:()=>validationText(key,focusId),closeLabel:()=>t('close'),
       owner:$('authDialog').open?$('authDialog'):null,field:focusId?$(focusId):null});

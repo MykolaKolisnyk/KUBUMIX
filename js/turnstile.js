@@ -1,8 +1,6 @@
 'use strict';
-// Cloudflare Turnstile: токен одноразовий, перевірку виконує лише сервер.
 (() => {
   const SITE_KEY = '0x4AAAAAAHA_UUSpRUBiypCq';
-  // Мова віджета відповідає мові сайту, а не налаштуванням браузера.
   const LANGUAGES = Object.freeze({en:'en',uk:'uk',cs:'cs',de:'de',es:'es',fr:'fr',id:'id',it:'it',pl:'pl', 'pt-br':'pt-br',ro:'ro',tr:'tr'});
   const widgetLanguage=()=>LANGUAGES[String(document.documentElement.lang||'en').toLowerCase()]||'en';
   let scriptPromise = null;
