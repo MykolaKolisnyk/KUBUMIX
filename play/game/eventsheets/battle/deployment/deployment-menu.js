@@ -389,7 +389,7 @@ function renderDeploy() {
     }
   }
   function image(id, k, large = false) {
-    if (k === 'none') return nodeEquipmentCatalog('span', undefined, 'emptyEquipmentPreview');
+    if (k === 'none') return null;
     let im = uiElement('img', 'ui-deploymentMenu-image-im-img');
     im.alt = '';
     if (id === 'blocks' && k !== 'team') {
@@ -432,9 +432,11 @@ function renderDeploy() {
     b.classList.toggle('active', categoryDeploymentMenu === id);
     b.setAttribute('aria-pressed', String(categoryDeploymentMenu === id));
     let label = nodeEquipmentCatalog('small', g.name, 'ui-deploymentMenu-renderDeploy-label-small');
+    const preview = image(id, d[g.key]);
+    b.classList.toggle('emptySelection', !preview);
+    b.append(label);
+    if (preview) b.append(preview);
     b.append(
-      label,
-      image(id, d[g.key]),
       nodeEquipmentCatalog(
         'strong',
         g.items.find((a) => a[0] === d[g.key])?.[1] || g.items[0][1],
@@ -492,7 +494,9 @@ function renderDeploy() {
       let caption = nodeEquipmentCatalog('div', undefined, 'weaponCaption');
       caption.append(nodeEquipmentCatalog('span', name, 'ui-deploymentMenu-renderDeploy-caption-span'));
       equippedBadge(caption, d[group.key] === k);
-      b.append(image(categoryDeploymentMenu, k), caption);
+      const preview = image(categoryDeploymentMenu, k);
+      if (preview) b.append(preview);
+      b.append(caption);
       b.onclick = () => {
         if (d[group.key] === k) return;
         if (categoryDeploymentMenu === 'blocks') d.blockKind = k;
@@ -514,7 +518,8 @@ function renderDeploy() {
         : weaponHero(d, categoryDeploymentMenu, k, meshFor);
     if (categoryDeploymentMenu === 'blocks' && k !== 'team')
       hero.classList.add('weaponHero', 'deploymentSupplyPreview');
-    right.append(heading, hero);
+    right.append(heading);
+    if (hero) right.append(hero);
     const statsTitle = deploymentText("CHARACTERISTICS", "ХАРАКТЕРИСТИКИ");
     if (categoryDeploymentMenu === 'special' && (isMine(k) || isLauncher(k))) {
       const m = mineTypes[k] || heavyTypes[k];
@@ -693,9 +698,8 @@ function renderDeploy() {
         b.className = 'deploymentAttachmentCard protectionCard';
         b.classList.toggle('selected', d[key] === id);
         b.setAttribute('aria-pressed', String(d[key] === id));
-        if (id === 'none') {
-          b.append(nodeEquipmentCatalog('span', '—', 'protectionNone'));
-        } else {
+        b.classList.toggle('emptySelection', id === 'none');
+        if (id !== 'none') {
           const pic = document.createElement('img');
           pic.className = 'protectionThumbnail';
           pic.alt = '';

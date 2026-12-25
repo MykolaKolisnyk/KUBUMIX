@@ -672,7 +672,7 @@ function previewPanel(d, count) {
   return wrap;
 }
 function weaponHero(d, id, k, meshFor) {
-  if (k === 'none') return nodeEquipmentCatalog('div', undefined, 'weaponHero deploymentPreviewEmpty');
+  if (k === 'none') return null;
   const cv = document.createElement('canvas');
   cv.className = 'weaponHero';
   const look = ['primary', 'side'].includes(id) ? deploymentWeaponLook(d, id, k) : null;

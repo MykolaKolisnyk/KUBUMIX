@@ -247,9 +247,7 @@
   }
 
   #teamUI .slotDeploymentMenu img,
-  #teamUI .slotDeploymentMenu .emptyEquipmentPreview {
-    height: 25px;
-  }
+
 
   #teamUI .weaponDeploymentMenu {
     min-height: 60px;
@@ -1378,12 +1376,6 @@ body.matchTransition #board {
   outline-offset: -1px;
 }
 
-#teamUI .detailDeploymentMenu > .deploymentPreviewEmpty {
-  display: grid;
-  place-items: center;
-  color: var(--ui-text-muted);
-}
-
 #teamUI .legacyDeploymentOperatorLabel {
   text-align: center;
   align-self: center;
@@ -1676,7 +1668,7 @@ body.matchTransition #board {
   align-items: center;
 }
 
-#teamUI .slotDeploymentMenu:not(.armorSlotMatchmakingMenu) :is(img, .emptyEquipmentPreview) {
+#teamUI .slotDeploymentMenu:not(.armorSlotMatchmakingMenu) img {
   display: block;
   width: 100%;
   height: 44px;
@@ -1700,7 +1692,7 @@ body.matchTransition #board {
     gap: var(--ui-space-2) var(--ui-space-xs);
     padding: var(--ui-space-xs);
   }
-  #teamUI .slotDeploymentMenu:not(.armorSlotMatchmakingMenu) :is(img, .emptyEquipmentPreview) {
+  #teamUI .slotDeploymentMenu:not(.armorSlotMatchmakingMenu) img {
     height: 30px;
   }
 }
@@ -1836,7 +1828,7 @@ body.matchTransition #board {
   padding: 0;
   margin: 0;
 }
-#teamUI .loadoutDeploymentMenu .slotDeploymentMenu > :is(img, .emptyEquipmentPreview) {
+#teamUI .loadoutDeploymentMenu .slotDeploymentMenu > img {
   grid-column: 1;
   grid-row: 2;
   width: 100%;
@@ -1847,12 +1839,6 @@ body.matchTransition #board {
   justify-self: center;
   object-fit: contain;
   object-position: right center;
-}
-#teamUI .loadoutDeploymentMenu .slotDeploymentMenu > .emptyEquipmentPreview {
-  display: grid;
-  place-items: center end;
-  padding: 0;
-  filter: none;
 }
 #teamUI .loadoutDeploymentMenu .slotDeploymentMenu > strong {
   grid-column: 2;
@@ -2383,4 +2369,20 @@ body.matchTransition #board {
     flex: 0 0 auto !important;
     overflow: visible !important;
   }
+}
+
+/* Прямі краї смуги та рамки прокручуваних колонок. */
+#teamUI .loadoutDeploymentMenu :is(.slotsDeploymentMenu, .itemsDeploymentMenu, .detailDeploymentMenu) {
+  border-radius: 0;
+}
+#teamUI .loadoutDeploymentMenu .slotDeploymentMenu.emptySelection {
+  grid-template-columns: minmax(0, 1fr);
+}
+#teamUI .loadoutDeploymentMenu .slotDeploymentMenu.emptySelection > strong {
+  grid-column: 1/-1;
+  text-align: center;
+}
+#teamUI .protectionCard.emptySelection {
+  grid-template-rows: auto 7px auto auto;
+  align-content: center;
 }

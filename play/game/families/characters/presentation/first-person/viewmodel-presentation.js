@@ -528,7 +528,8 @@ function emitFirearmView(
       pistol ? 0.085 : /^VX|^EX/.test(type) ? 0.135 : 0.105,
       true,
       partType,
-      muzzlePose.forward
+      muzzlePose.forward,
+      observedAge === null ? shotAtWeaponFinishes : performance.now() - observedAge
     );
   }
   if (observedAge === null) viewMuzzle(muzzlePose, type);

@@ -643,14 +643,6 @@
   object-fit: contain;
 }
 
-#teamUI .protectionNone {
-  height: 56px;
-  display: grid;
-  place-items: center;
-  color: var(--ui-text-muted);
-  font-size: var(--type-title-lg);
-}
-
 #teamUI .protectionCard small:not(.equippedItemStatus) {
   font-size: var(--type-compact);
   color: var(--ui-text-secondary);
@@ -669,22 +661,6 @@
 
 #teamUI .protectionOptions {
   gap: var(--ui-space-10);
-}
-
-#teamUI .slotDeploymentMenu .emptyEquipmentPreview {
-  display: grid;
-  place-items: center;
-  min-height: 0;
-  height: 30px;
-  width: 100%;
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  background: transparent;
-  font-size: var(--type-heading-lg);
-  line-height: 1;
-  color: #a5bfd2;
-  align-self: center;
 }
 
 #teamUI .slotDeploymentMenu {
@@ -1102,40 +1078,6 @@
   ) {
   box-shadow: none !important;
   border-color: var(--ui-orange) !important;
-}
-
-#teamUI .weaponDeploymentMenu .emptyEquipmentPreview {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  height: clamp(55px, 9vh, 88px);
-  min-height: 0;
-  background: transparent;
-  color: #a5bfd2;
-}
-
-#teamUI .emptyEquipmentPreview::before,
-#teamUI .deploymentPreviewEmpty::before {
-  content: '';
-  display: block;
-  width: 30px;
-  height: 30px;
-  box-sizing: border-box;
-  border: 2px solid currentColor;
-  border-radius: 50%;
-  background: linear-gradient(currentColor, currentColor) center/14px 2px no-repeat;
-}
-
-#teamUI .slotDeploymentMenu .emptyEquipmentPreview::before {
-  width: 21px;
-  height: 21px;
-  background-size: 10px 2px;
-}
-
-#teamUI .deploymentPreviewEmpty::before {
-  width: 44px;
-  height: 44px;
-  background-size: 21px 2px;
 }
 
 #teamUI .detailDeploymentMenu > .deploymentSupplyPreview {

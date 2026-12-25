@@ -150,11 +150,12 @@ function worldMuzzle(info, pose) {
       info.kind === 'side' ? 0.13 : /^VX|^EX/.test(info.type) ? 0.24 : 0.18,
       false,
       info.kind === 'side' ? info.variant : info.type,
-      forward
+      forward,
+      firedAt
     );
   }
 }
-// Межі реально намальованого шару за руками; локальний спалах після маски сюди не входить.
+// Межі намальованого шару ефектів за власною моделлю та руками.
 let overlayBounds = null;
 const overlayStats = { frames: 0, masked: 0, triangles: 0, emitted: 0, skipped: 0 };
 window.combatOverlayStatus = () => ({ ...overlayStats });
@@ -205,6 +206,11 @@ const combatFXSlots = Object.freeze({
 });
 const combatFXAtlas = new Image();
 combatFXAtlas.src = 'game/assets/effects/textures/combat-effects-atlas.png?v=2.0.540-v337';
+const muzzleFlameAtlas = new Image();
+muzzleFlameAtlas.src = 'game/assets/effects/textures/muzzle-flame-atlas.png?v=20261225-801';
+function muzzleFlameReady() {
+  return muzzleFlameAtlas.complete && muzzleFlameAtlas.naturalWidth === 1024 && muzzleFlameAtlas.naturalHeight === 384;
+}
 function combatFXReady() {
   return combatFXAtlas.complete && combatFXAtlas.naturalWidth === 768 && combatFXAtlas.naturalHeight === 512;
 }
@@ -500,9 +506,9 @@ function paintBlastClouds(c, W, H, now) {
 // Екранний розмір художнього ефекту обмежений сімейством ігрової моделі.
 // Компактні спалахи не зникають при звуженій перспективі; великі не закривають HUD.
 const muzzleScreenLimits = Object.freeze({
-  PX:[.009,.026,.075], MX:[.009,.030,.085], KX:[.011,.038,.120],
-  VX:[.012,.047,.160], EX:[.014,.052,.130], HX:[.012,.042,.140],
-  LX:[.015,.060,.180], EXHAUST:[.008,.035,.100]
+  PX:[.021,.045,.075], MX:[.023,.050,.085], KX:[.027,.064,.120],
+  VX:[.030,.070,.160], EX:[.033,.078,.130], HX:[.030,.072,.140],
+  LX:[.036,.084,.180], EXHAUST:[.018,.045,.100]
 });
 const muzzleProfiles = Object.freeze(
   Object.fromEntries(
@@ -570,7 +576,7 @@ const muzzleProfiles = Object.freeze(
 function muzzleProfile(gun) {
   return muzzleProfiles[String(gun || 'KX12').toUpperCase()] || muzzleProfiles.KX12;
 }
-function queueMuzzle(point, age, size, local, gun = null, forward = null) {
+function queueMuzzle(point, age, size, local, gun = null, forward = null, shotTime = null) {
   if (
     (local &&
       ((typeof aim !== 'undefined' && aim) ||
@@ -588,7 +594,9 @@ function queueMuzzle(point, age, size, local, gun = null, forward = null) {
     muzzleFlashes.length >= 64
   )
     return;
-  muzzleFlashes.push({ point, age, size, local, profile, forward });
+  const stamp = Number.isFinite(shotTime) ? shotTime : performance.now() - age;
+  const seed = Math.imul(Math.round(stamp * 10), 0x9e3779b1) >>> 0;
+  muzzleFlashes.push({ point, age, size, local, profile, forward, seed });
 }
 function paintMuzzle(c, W, H, m, localVP = null) {
   const { profile: p, point, forward, local, age } = m;
@@ -648,40 +656,65 @@ function paintMuzzle(c, W, H, m, localVP = null) {
     visibility = Math.min(1, (range - dist) / 18) * (1 - 0.55 * Math.min(1, dist / range));
   }
   const heading = directed ? Math.atan2(headingY, headingX) : 0,
-    sin = Math.sin(heading), cos = Math.cos(heading),
-    alpha = life ** 1.18 * visibility;
+    seed = m.seed ?? 0,
+    cell = seed % 8,
+    orientation = (seed >>> 8) / 16777216 * Math.PI * 2,
+    evolution = Math.min(2, Math.max(0, dt * 2.7)),
+    frame = Math.floor(evolution),
+    alpha = Math.min(1, life ** .65 * visibility),
+    // Форма та обертання змінюються між пострілами; під час спалаху
+    // полум'я розширюється, зміщується вперед і згасає.
+    reach = Math.max(radius * 1.04, span * .84),
+    broad = radius * (p.family === 'EX' ? 1.85 : 1.55);
   c.save();
   c.globalCompositeOperation = 'screen';
-  // Ефект не повинен заходити назад на ствол або ствольну коробку.
-  if (directed) {
-    // Обмежуємо кліп реальним радіусом цього спалаху, а не шестикратним екраном.
-    const extent = span * 1.4 + radius * 3 + 4;
+  // Віддалені ефекти не малюються позаду торця. Власна модель має
+  // точну маску силуету, тому бічні язики полум'я можуть виходити з-за неї.
+  if (!local && directed) {
+    const extent = reach * 3 + broad * 3 + 4;
     c.save();
     c.translate(q[0], q[1]);
     c.rotate(heading);
     c.beginPath();
-    c.rect(0, -extent, extent, extent * 2);
+    c.rect(-broad * .16, -extent, extent, extent * 2);
     c.restore();
     c.clip();
   }
-  // Кожна частина має еліптичне радіальне згасання; центр за фактичним дулом.
-  const lobe = (along, side, rx, ry, a) => {
+  const ready = muzzleFlameReady(), tile = 128;
+  const plume = (cellIndex, offset, sideways, rx, ry, turn, intensity) => {
+    const cx = q[0] + Math.cos(heading) * offset - Math.sin(heading) * sideways,
+      cy = q[1] + Math.sin(heading) * offset + Math.cos(heading) * sideways;
     c.save();
-    c.translate(q[0] + dx * along - sin * side, q[1] + dy * along + cos * side);
+    c.translate(cx, cy);
     c.rotate(heading);
-    c.globalAlpha = Math.min(1, a);
-    paintCombatFX(c, 'muzzle-hue-' + p.hue, -rx, -ry, rx * 2, ry * 2);
+    c.scale(rx, ry);
+    c.rotate(turn);
+    if (ready) {
+      c.globalAlpha = Math.min(1, intensity * (1 - (evolution - frame)));
+      c.drawImage(muzzleFlameAtlas, cellIndex * tile, frame * tile, tile, tile, -1, -1, 2, 2);
+      if (frame < 2 && evolution > frame) {
+        c.globalAlpha = Math.min(1, intensity * (evolution - frame));
+        c.drawImage(muzzleFlameAtlas, cellIndex * tile, (frame + 1) * tile, tile, tile, -1, -1, 2, 2);
+      }
+    } else {
+      c.globalAlpha = Math.min(1, intensity);
+      paintCombatFX(c, 'muzzle-hue-' + p.hue, -1, -1, 2, 2);
+    }
     c.restore();
   };
-  lobe(0.46, 0, Math.max(radius * 0.55, span * 0.49), radius, alpha * 0.88);
-  lobe(0.2, 0, Math.max(radius * 0.38, span * 0.27), radius * 0.47, alpha);
-  if (p.lobes > 1) lobe(0.78, 0, Math.max(radius * 0.35, span * 0.34), radius * 0.55, alpha * 0.66);
+  plume(cell, reach * (.40 + dt * .36), 0, Math.max(reach * .90, broad), broad, orientation + dt * .45, alpha);
+  // Додаткові несиметричні частини розходяться й обертаються окремо.
+  const sign = (seed & 8) ? -1 : 1;
+  plume((cell + 3) % 8, reach * (.53 + dt * .45), sign * broad * (.38 + .26 * dt),
+    Math.max(broad * .72, reach * .56), broad * .63, -orientation + dt * .9, alpha * .78);
+  if (p.lobes > 1)
+    plume((cell + 5) % 8, reach * (.72 + dt * .45), -sign * broad * (.50 + dt * .18),
+      Math.max(broad * .70, reach * .60), broad * .71, orientation * .7 - dt, alpha * .64);
   if (p.lobes > 2)
-    for (const sign of [-1, 1])
-      lobe(0.4, sign * radius * 0.44, Math.max(radius * 0.32, span * 0.27), radius * 0.32, alpha * 0.54);
+    plume((cell + 1) % 8, reach * (1 + dt * .65), sign * broad * (.20 + dt * .38),
+      Math.max(broad * .46, reach * .49), broad * .44, -orientation * .6 + dt, alpha * .48);
   c.restore();
-  // Усі еліптичні лопаті лежать в цій консервативній області.
-  markOverlay(q[0], q[1], span * 1.4 + radius * 3 + 2);
+  markOverlay(q[0], q[1], reach * 3 + broad * 3 + 4);
   return true;
 }
 // Малюємо заданий шар; після власних спалахів очищаємо чергу кадру.
@@ -1059,14 +1092,12 @@ function paintSmoke() {
     if (paintCombatFX(c, 'barrel-smoke', q[0] - r, q[1] - r, r * 2, r * 2)) markOverlay(q[0], q[1], r);
     c.restore();
   }
+  // Полум’я проходить через той самий силует рук та зброї, що і дим.
+  paintMuzzles(c, W, H, true, localVP);
   const bounds = overlayBounds;
   overlayBounds = null;
   if (bounds.left < bounds.right && bounds.top < bounds.bottom) maskViewEffects(c, W, H, localVP, view, bounds);
   else overlayStats.skipped++;
-  // Власний спалах малюємо окремо від фонових ефектів: повна маска
-  // силуету ховала короткі спалахи при погляді вздовж компактної моделі.
-  // Його екранний кліп і межі контролює paintMuzzle.
-  paintMuzzles(c, W, H, true, localVP);
 }
 // Вимірюємо час ефектів і число променів окремо від мережевого RTT.
 const paintSmokeBase = paintSmoke;
