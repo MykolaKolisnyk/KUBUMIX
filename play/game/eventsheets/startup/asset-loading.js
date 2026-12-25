@@ -76,20 +76,24 @@ async function optionalStartupTask(task, limit) {
 // Підготовка зображень для всіх вкладок. URL збігаються з фактичними джерелами img/CSS.
 const menuImageCache = new Map();
 async function preloadMenuImages() {
+  // Гостьове меню не має магазину, кланів і нагород. Їхні зображення
+  // доступні за потреби в бою, але не конкурують за канал при старті.
+  const guest = window.accountService?.isGuest === true;
   const urls = new Set([
     ...mapFileNames.flatMap((name, i) => name ? [mapAsset(i, 'webp')] : []),
     ...mapsByGameMode[3].map(i => mapPreviewAsset(i, 3)),
     ...mapsByGameMode[5].map(i => mapPreviewAsset(i, 5)),
+    ...(guest ? [] : [
     ...[...sprayAssetNames].map(key => sprayAsset({key})),
     ...battleCardArtCatalog.filter(i => i.cardIndex).map(i =>
       battleCardBackground(i.cardIndex).match(/^url\("(.*)"\)$/)?.[1]),
     ...window.clanCore.emblems.map(name => window.clanCore.emblemUrl(name)),
     ...['anniversary', 'autumn', 'birthday', 'christmas', 'community', 'compensation', 'defenders', 'easter', 'elite', 'event', 'halloween', 'independence', 'legendary', 'mystery', 'new_year', 'nicholas', 'player_birthday', 'playtester', 'special', 'spring', 'standard', 'summer', 'tournament', 'update', 'valentine', 'winter']
       .map(name => 'game/assets/gifts/' + name + '.webp?v=' + GAME_VERSION),
-    'game/assets/gifts/standard.webp', 'game/assets/ui/kubcoin.webp', 'game/assets/ui/game-head.webp?v=2.0.540-v366'
+    'game/assets/gifts/standard.webp', 'game/assets/ui/kubcoin.webp'
+    ]),
+    'game/assets/ui/game-head.webp?v=2.0.540-v366'
   ].filter(Boolean));
-  // Категорії карток використовують також невірсіонований pixel_ URL.
-  for (const url of [...urls]) if (url.startsWith('game/assets/battlecards/') && url.includes('?v=25')) urls.add(url.split('?')[0]);
   let next = 0;
   const paths = [...urls];
   await Promise.all(Array.from({length: 6}, async () => {
@@ -98,6 +102,7 @@ async function preloadMenuImages() {
       const url = paths[next++];
       if (menuImageCache.has(url)) continue;
       const image = new Image();
+      image.fetchPriority = 'low';
       await new Promise((resolve, reject) => {
         const timer = setTimeout(() => finish(Error('Menu image timed out: ' + url)), 25000);
         function finish(error) {

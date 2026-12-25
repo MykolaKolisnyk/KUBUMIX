@@ -497,6 +497,13 @@ function paintBlastClouds(c, W, H, now) {
 // Єдиний профіль для власного виду, ботів, спостереження та мережевих бійців.
 // len/width — розмір світіння в блоках, life — мілісекунди, lobes — форма, hue — відтінок.
 // Параметри — художні властивості ігрових моделей, а не номер зброї чи зміна її шкоди.
+// Екранний розмір художнього ефекту обмежений сімейством ігрової моделі.
+// Компактні спалахи не зникають при звуженій перспективі; великі не закривають HUD.
+const muzzleScreenLimits = Object.freeze({
+  PX:[.009,.026,.075], MX:[.009,.030,.085], KX:[.011,.038,.120],
+  VX:[.012,.047,.160], EX:[.014,.052,.130], HX:[.012,.042,.140],
+  LX:[.015,.060,.180], EXHAUST:[.008,.035,.100]
+});
 const muzzleProfiles = Object.freeze(
   Object.fromEntries(
     Object.entries({
@@ -557,7 +564,7 @@ const muzzleProfiles = Object.freeze(
       LX60: [0.38, 0.105, 86, 2, 39],
       LX80: [0.62, 0.17, 128, 3, 28],
       EXHAUST: [0.3, 0.055, 100, 1, 25]
-    }).map(([id, [len, width, life, lobes, hue]]) => [id, Object.freeze({ len, width, life, lobes, hue })])
+    }).map(([id, [len, width, life, lobes, hue]]) => [id, Object.freeze({ len, width, life, lobes, hue, family:id==='EXHAUST'?'EXHAUST':id.slice(0,2) })])
   )
 );
 function muzzleProfile(gun) {
@@ -595,8 +602,10 @@ function paintMuzzle(c, W, H, m, localVP = null) {
   if (!vp || (!local && !battleEye)) return false;
   const dt = age / p.life,
     life = Math.max(0, 1 - dt),
-    length = p.len * (0.52 + 0.48 * Math.sqrt(life)),
-    width = p.width * (0.62 + 0.38 * Math.sqrt(life));
+    screenLimits = local ? muzzleScreenLimits[p.family] || muzzleScreenLimits.KX : null,
+    displayScale = local ? clamp((m.size || .105) / .105,.75,1.2) : 1,
+    length = p.len * (0.52 + 0.48 * Math.sqrt(life)) * displayScale,
+    width = p.width * (0.62 + 0.38 * Math.sqrt(life)) * displayScale;
   const axis = vnorm(forward),
     basis = Math.abs(axis[1]) > 0.92 ? [1, 0, 0] : [0, 1, 0],
     sideAxis = vnorm(vcross(axis, basis)),
@@ -607,15 +616,23 @@ function paintMuzzle(c, W, H, m, localVP = null) {
     side = projectEquipmentPreviews(vp, vadd(point, vmul(sideAxis, width)), W, H);
   if (!q || !end || !up || !side || life <= 0) return false;
   const radius = Math.max(
-      0.01,
+      screenLimits ? H*screenLimits[0] : .01,
       Math.min(
-        H * 0.065,
+        H * (screenLimits?.[1] ?? .065),
         Math.max(Math.hypot(up[0] - q[0], up[1] - q[1]), Math.hypot(side[0] - q[0], side[1] - q[1]))
       )
     ),
-    dx = end[0] - q[0],
-    dy = end[1] - q[1],
-    span = Math.hypot(dx, dy);
+    rawX = end[0] - q[0], rawY = end[1] - q[1],
+    rawSpan = Math.hypot(rawX, rawY),
+    cap = screenLimits && rawSpan>H*screenLimits[2] ? H*screenLimits[2]/rawSpan : 1,
+    dx = rawX*cap, dy = rawY*cap, span = rawSpan*cap;
+  // При погляді вздовж осі екранний напрямок попереду може бути дуже малим.
+  // Беремо напрямок від точки позаду мітки, а при повному збігу лишаємо
+  // компактний центрований спалах замість повного вирізання силуетом.
+  const rear = local&&rawSpan<=.3 ? projectEquipmentPreviews(vp,vadd(point,vmul(axis,-length*.4)),W,H) : null;
+  const headingX = rawSpan>.3 ? rawX : rear ? q[0]-rear[0] : 0,
+    headingY = rawSpan>.3 ? rawY : rear ? q[1]-rear[1] : 0,
+    directed = Math.hypot(headingX,headingY)>.3;
   if (q[0] < -radius * 3 || q[0] > W + radius * 3 || q[1] < -radius * 3 || q[1] > H + radius * 3)
     return false;
   let visibility = 1;
@@ -630,13 +647,13 @@ function paintMuzzle(c, W, H, m, localVP = null) {
       return false;
     visibility = Math.min(1, (range - dist) / 18) * (1 - 0.55 * Math.min(1, dist / range));
   }
-  const heading = span > 0.3 ? Math.atan2(dy, dx) : 0,
+  const heading = directed ? Math.atan2(headingY, headingX) : 0,
     sin = Math.sin(heading), cos = Math.cos(heading),
     alpha = life ** 1.18 * visibility;
   c.save();
   c.globalCompositeOperation = 'screen';
   // Ефект не повинен заходити назад на ствол або ствольну коробку.
-  if (span > 0.3) {
+  if (directed) {
     // Обмежуємо кліп реальним радіусом цього спалаху, а не шестикратним екраном.
     const extent = span * 1.4 + radius * 3 + 4;
     c.save();
@@ -1042,14 +1059,14 @@ function paintSmoke() {
     if (paintCombatFX(c, 'barrel-smoke', q[0] - r, q[1] - r, r * 2, r * 2)) markOverlay(q[0], q[1], r);
     c.restore();
   }
-  // Спалах власної моделі теж проходить через маску видимої геометрії.
-  // Інакше блиск може накластися на середину моделі з боку камери,
-  // хоча його 3D-позиція правильно знаходиться на кінцевій мітці.
-  paintMuzzles(c, W, H, true, localVP);
   const bounds = overlayBounds;
   overlayBounds = null;
   if (bounds.left < bounds.right && bounds.top < bounds.bottom) maskViewEffects(c, W, H, localVP, view, bounds);
   else overlayStats.skipped++;
+  // Власний спалах малюємо окремо від фонових ефектів: повна маска
+  // силуету ховала короткі спалахи при погляді вздовж компактної моделі.
+  // Його екранний кліп і межі контролює paintMuzzle.
+  paintMuzzles(c, W, H, true, localVP);
 }
 // Вимірюємо час ефектів і число променів окремо від мережевого RTT.
 const paintSmokeBase = paintSmoke;

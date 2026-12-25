@@ -30,32 +30,10 @@ function matchesBakedAtlas(bytes) {
 function materialImageUrl(src) {
   return src + '?v=' + GAME_BUILD_VERSION;
 }
-// Межа часу включає також читання тіла відповіді. Лише тимчасовий
-// транспортний збій повторюємо один раз, не пошкоджений ресурс.
-async function readMaterialBuffer(path) {
-  for (let attempt=0;attempt<2;attempt++) {
-    const controller=new AbortController();
-    let timer;
-    const deadline=new Promise((_,reject)=>{
-      timer=setTimeout(()=>{controller.abort();reject(Error('Material request timed out'));},15000);
-    });
-    try {
-      return await Promise.race([deadline,(async()=>{
-        const response=await fetch(materialImageUrl(path),{signal:controller.signal,cache:attempt?'reload':'no-cache'});
-        if(!response.ok){
-          const error=Error('Material HTTP '+response.status);
-          error.retryable=response.status===408||response.status===429||response.status>=500;
-          if(response.body)void response.body.cancel().catch(()=>{});
-          throw error;
-        }
-        return response.arrayBuffer();
-      })()]);
-    } catch(error) {
-      if(attempt||error.retryable===false)throw error;
-    } finally {
-      clearTimeout(timer);
-    }
-  }
+// Матеріали використовують той самий лімітований завантажувач,
+// що й інші моделі: активний потік не обривається через фіксований час.
+function readMaterialBuffer(path) {
+  return fetchModelData(path,'arrayBuffer','no-cache',2);
 }
 // Один запит використовується для матеріалів та високого атласу; нижній
 // атлас і каталожні кольори залишені як аварійний резерв при мережевій помилці.
