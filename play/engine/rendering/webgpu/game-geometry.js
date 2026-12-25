@@ -1,12 +1,17 @@
 "use strict";
 // Адаптер реальних виробників ігрових сіток. Геометрія, матеріали, результати Worker і видимість незалежні від рендерера.
+function equalTerrainView(a,b){
+  if(a.length!==b.length)return false;
+  for(let i=0;i<a.length;i++)if(a[i]!==b[i])return false;
+  return true;
+}
 class WebGPUGameGeometry{
   constructor(bridge){
     this.bridge=bridge;this.renderer=bridge.renderer;
-    this.sections=new Map();this.ordinary=new WeakMap();this.cachedNative=new Set();
+    this.sections=new Map();this.visibilityCache=null;this.ordinary=new WeakMap();this.cachedNative=new Set();
   }
   setWorld(world){
-    if(this.bridge.world!==world){this.bridge.setWorld(world);this.sections.clear();}
+    if(this.bridge.world!==world){this.bridge.setWorld(world);this.sections.clear();this.visibilityCache=null;}
   }
   installTerrain(key,result,sx,sz,shadows,faceDefs){
     if(!result.prepared)result=prepareTerrainSectionGPU(result,sx,sz,shadows,faceDefs);
@@ -17,9 +22,9 @@ class WebGPUGameGeometry{
       originalVertices:s.originalVertices,stats:s.stats,count:native.mesh.count};
     if(native.water)item.water={key,x:sx+4,y:result.water.y,z:sz+4,
       height:result.water.height,terrain:true,opacity:.49,count:native.water.count};
-    this.sections.set(key,item);return item;
+    this.sections.set(key,item);this.visibilityCache=null;return item;
   }
-  clearTerrain(){this.bridge.clear();this.sections.clear();}
+  clearTerrain(){this.bridge.clear();this.sections.clear();this.visibilityCache=null;}
   selectTerrain({eye,planes,fog=false,range=0,height,visible,outside,shadowVisible,opaqueVisible=null}){
     const opaqueKeys=[],water=[],shadowKeys=[];
     for(const [key,s] of this.sections){
@@ -33,6 +38,30 @@ class WebGPUGameGeometry{
       if(s.count&&(s.x-eye[0])**2+(s.z-eye[2])**2<3600)opaqueKeys.push(key);
     water.sort((a,b)=>b.distance-a.distance);
     return {opaqueKeys,waterKeys:water.map(w=>w.key),shadowKeys};
+  }
+  selectTerrainFromView({eye,viewMatrix,fog=false,range=0,height,visible,outside,shadowVisible,makePlanes,makeOpaqueVisible}){
+    // Кеш статичних секцій тільки для абсолютно однакової камери та параметрів огляду.
+    const cached=this.visibilityCache;
+    if(cached&&cached.fog===fog&&cached.range===range&&cached.height===height&&
+        cached.makePlanes===makePlanes&&cached.makeOpaqueVisible===makeOpaqueVisible&&cached.visible===visible&&
+        cached.outside===outside&&equalTerrainView(cached.viewMatrix,viewMatrix)&&equalTerrainView(cached.eye,eye)){
+      const shadowKeys=[];
+      // Тіні мають власний цикл оновлення, незалежний від незмінного огляду.
+      if(shadowVisible)for(const [key,s] of this.sections)if(s.count&&shadowVisible(s))shadowKeys.push(key);
+      return {opaqueKeys:cached.opaqueKeys,waterKeys:cached.waterKeys,shadowKeys};
+    }
+    const result=this.selectTerrain({eye,planes:makePlanes(viewMatrix),fog,range,height,visible,outside,shadowVisible,
+      opaqueVisible:makeOpaqueVisible(viewMatrix,eye,height,range,fog)});
+    // Буфери ключа перевикористовуються, навіть коли камера рухається щокадру.
+    const dest=cached&&cached.viewMatrix.length===viewMatrix.length&&cached.eye.length===eye.length
+      ?cached:{viewMatrix:new Float64Array(viewMatrix.length),eye:new Float64Array(eye.length)};
+    dest.viewMatrix.set(viewMatrix);dest.eye.set(eye);
+    dest.fog=fog;dest.range=range;dest.height=height;
+    dest.makePlanes=makePlanes;dest.makeOpaqueVisible=makeOpaqueVisible;
+    dest.visible=visible;dest.outside=outside;
+    // Списки ключів споживаються лише для читання протягом кадру.
+    dest.opaqueKeys=result.opaqueKeys;dest.waterKeys=result.waterKeys;this.visibilityCache=dest;
+    return result;
   }
   // Викликаємо на кінцевій межі завантаження після всіх декораторів геометрії. Захоплюємо дані до їх очищення виробником.
   capture(mesh,{runs=[],record=()=>null,withUV=false}={}){

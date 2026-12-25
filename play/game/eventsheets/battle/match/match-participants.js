@@ -229,9 +229,9 @@ function applyOwn(o) {
   if (!o) return;
   if (netServer?.official && o.supplyStock350) shopEconomy.setReservedBattleStock(o.supplyStock350, o.collectionLease351 === true);
   if (player && Number.isFinite(o.stamina104)) {
-    player.stamina104 = Math.max(0, Math.min(1, o.stamina104));
-    player.staminaRest104 = Math.max(0, Math.min(0.8, Number(o.staminaRest104) || 0));
-    player.sprintLocked104 = !!o.sprintLocked104;
+    player.stamina = Math.max(0, Math.min(1, o.stamina104));
+    player.staminaRecoveryRemaining = Math.max(0, Math.min(0.8, Number(o.staminaRest104) || 0));
+    player.sprintLocked = !!o.sprintLocked104;
     player.sprint104 = !!o.sprint104;
   }
   mag = o.mag;

@@ -56,9 +56,9 @@ handleNet = function (m) {
           jumpHeld107: p.jumpHeld107,
           fallStartHeight: p.fallStartHeight,
           spawnFallActive: p.spawnFallActive,
-          stamina104: p.stamina104,
-          staminaRest104: p.staminaRest104,
-          sprintLocked104: p.sprintLocked104,
+          stamina: p.stamina,
+          staminaRecoveryRemaining: p.staminaRecoveryRemaining,
+          sprintLocked: p.sprintLocked,
           sprint104: p.sprint104
         }
       : null;
@@ -167,27 +167,27 @@ handleNet = function (m) {
     movementPrediction.corrections++;
     return res;
   }
-  const authStamina = p.stamina104, authRest = p.staminaRest104,
-    authLock = p.sprintLocked104, authSprint = p.sprint104;
+  const authStamina = p.stamina, authRest = p.staminaRecoveryRemaining,
+    authLock = p.sprintLocked, authSprint = p.sprint104;
   Object.assign(p, old);
   if (supportsStamina && Number.isFinite(authStamina)) {
     const allowance = Math.min(0.12, Math.max(0.025,
       ((movementPrediction.RTT ?? 100) + movementPrediction.interval * 2 + movementPrediction.jitter * 2) / 6000));
-    p.stamina104 = Math.max(0, Math.min(1, authStamina + allowance,
+    p.stamina = Math.max(0, Math.min(1, authStamina + allowance,
       Math.max(authStamina - allowance, getPlayerStamina(p))));
     // Не ігноруємо підтверджене сервером виснаження через локальне передбачення.
     if (authLock || authStamina <= 0) {
-      p.stamina104 = authStamina;
-      p.staminaRest104 = authRest;
-      p.sprintLocked104 = authLock;
+      p.stamina = authStamina;
+      p.staminaRecoveryRemaining = authRest;
+      p.sprintLocked = authLock;
       p.sprint104 = authSprint;
-    } else if (p.sprintLocked104 && authStamina >= 0.2 && !localMotionControls().run) {
-      p.sprintLocked104 = false;
+    } else if (p.sprintLocked && authStamina >= 0.2 && !localMotionControls().run) {
+      p.sprintLocked = false;
     }
   } else {
-    p.stamina104 = authStamina;
-    p.staminaRest104 = authRest;
-    p.sprintLocked104 = authLock;
+    p.stamina = authStamina;
+    p.staminaRecoveryRemaining = authRest;
+    p.sprintLocked = authLock;
     p.sprint104 = authSprint;
   }
   if (p.actorMotionState) {

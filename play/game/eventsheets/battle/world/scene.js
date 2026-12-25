@@ -46,9 +46,9 @@ class WebGPUGameScene{
     const now=performance.now(),sun=shadow?.cache.sun??sceneSun();
     const night=sceneIsNight()?1:0,winter=winterScene()?1:0,fog=sceneFog();
     const overview=state==="teamselect"&&!battleRedeploy;
-    const plane=sectionFrustum(vp),fogCull=state==="play"||state==="chat",range=getRenderViewDistance();
-    const selection=this.geometry.selectTerrain({eye,planes:plane,fog:fogCull,range,height:H,
-      opaqueVisible:terrainOpaqueVisibility(vp,eye,H,range,fogCull),
+    const fogCull=state==="play"||state==="chat",range=getRenderViewDistance();
+    const selection=this.geometry.selectTerrainFromView({eye,viewMatrix:vp,fog:fogCull,range,height:H,
+      makePlanes:sectionFrustum,makeOpaqueVisible:terrainOpaqueVisibility,
       visible:sectionVisible,outside:outsideFog,
       shadowVisible:shadow?.refresh?s=>shadowSection(s,shadow.light,s.height||H):null});
     const wakes=[];

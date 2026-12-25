@@ -8,20 +8,20 @@ function calculateLandingDepth(speed) {
 function startLandingAnimation(m, speed) {
   const depth = calculateLandingDepth(speed);
   if (depth <= 0) return false;
-  m.landPeak541 = depth;
-  m.landAge541 = 0;
+  m.landingPeak = depth;
+  m.landingAge = 0;
   return true;
 }
 function advanceLandingAnimation(m, dt) {
-  const peak = m.landPeak541 || 0;
+  const peak = m.landingPeak || 0;
   if (!peak) return 0;
   const attack = 0.05, recovery = 0.34 + peak * 0.8;
-  m.landAge541 = (m.landAge541 || 0) + Math.max(0, dt);
-  const t = m.landAge541;
+  m.landingAge = (m.landingAge || 0) + Math.max(0, dt);
+  const t = m.landingAge;
   const ease = x => x * x * (3 - 2 * x);
   if (t < attack) return peak * ease(t / attack);
   const q = Math.min(1, (t - attack) / recovery);
-  if (q >= 1) m.landPeak541 = 0;
+  if (q >= 1) m.landingPeak = 0;
   return peak * (1 - ease(q));
 }
 function eyeHeight(p) {
@@ -36,7 +36,7 @@ function updateCrouchStance(value, want, dt, blocked) {
 }
 
 function getPlayerStamina(p) {
-  return Number.isFinite(p.stamina104) ? Math.max(0, Math.min(1, p.stamina104)) : 1;
+  return Number.isFinite(p.stamina) ? Math.max(0, Math.min(1, p.stamina)) : 1;
 }
 // Допоміжний алгоритм пошуку вільного місця появи.
 function isSpawnCellFree(x, y, z, actors, actor) {
@@ -111,9 +111,9 @@ function resetPlayerMovement(p) {
   p.moveVX295 = 0;
   p.moveVZ295 = 0;
   p.turnRate295 = 0;
-  p.stamina104 = 1;
-  p.staminaRest104 = 0;
-  p.sprintLocked104 = false;
+  p.stamina = 1;
+  p.staminaRecoveryRemaining = 0;
+  p.sprintLocked = false;
   p.sprint104 = false;
   p.fallStartHeight = null;
   p.fallDamage104 = 0;
@@ -132,7 +132,7 @@ function hasSprintIntent(p, inp, behavior = classMovementFor(p)) {
     isForwardSprint(inp) &&
     !inp.crouch &&
     (p.crouchAmount || 0) < behavior.sprintCrouchLimit &&
-    !p.sprintLocked104 &&
+    !p.sprintLocked &&
     getPlayerStamina(p) > 0
   );
 }
@@ -142,25 +142,25 @@ function updatePlayerStamina(p, inp, aiming, dt, grounded = true, behavior = cla
     want = isForwardSprint(inp) && !inp.crouch && (p.crouchAmount || 0) < behavior.sprintCrouchLimit && !aiming;
   let energy = getPlayerStamina(p);
   if (!grounded) {
-    p.sprint104 = !!p.sprint104 && want && !p.sprintLocked104 && energy > 0;
+    p.sprint104 = !!p.sprint104 && want && !p.sprintLocked && energy > 0;
     return p.sprint104;
   }
-  if (!inp.run && energy >= 0.2) p.sprintLocked104 = false;
-  const sprint = want && !p.sprintLocked104 && energy > 0;
+  if (!inp.run && energy >= 0.2) p.sprintLocked = false;
+  const sprint = want && !p.sprintLocked && energy > 0;
   dt = Math.max(0, Math.min(0.12, Number(dt) || 0));
   if (sprint) {
     energy = Math.max(0, energy - dt / behavior.sprintDuration);
-    p.staminaRest104 = behavior.staminaRecoveryDelay;
+    p.staminaRecoveryRemaining = behavior.staminaRecoveryDelay;
     if (energy <= 1e-8) {
       energy = 0;
-      p.sprintLocked104 = true;
+      p.sprintLocked = true;
     }
   } else {
-    p.staminaRest104 = Math.max(0, (p.staminaRest104 || 0) - dt);
-    if (p.staminaRest104 === 0) energy = Math.min(1, energy + dt / behavior.staminaRecoveryDuration);
-    if (!inp.run && energy >= 0.2) p.sprintLocked104 = false;
+    p.staminaRecoveryRemaining = Math.max(0, (p.staminaRecoveryRemaining || 0) - dt);
+    if (p.staminaRecoveryRemaining === 0) energy = Math.min(1, energy + dt / behavior.staminaRecoveryDuration);
+    if (!inp.run && energy >= 0.2) p.sprintLocked = false;
   }
-  p.stamina104 = energy;
+  p.stamina = energy;
   p.sprint104 = sprint && energy > 0;
   return sprint;
 }
