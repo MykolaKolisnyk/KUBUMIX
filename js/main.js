@@ -184,7 +184,8 @@
     $('rememberMeRow').hidden=reg||reset||recover;
     $('emailRow').hidden=reset;$('email').required=!reset;$('registerFields').hidden=!(reg||reset);$('birthDateRow').hidden=!reg;$('termsRow').hidden=!reg;$('forgotPassword').hidden=reg||reset||recover;
     $('password').autocomplete=(reg||reset)?'new-password':'current-password';
-    $('password').minLength=(reg||reset)?12:1;
+    $('password').minLength=(reg||reset)?15:1;
+    $('passwordRequirements').hidden=!(reg||reset);
     $('repeatPassword').required=reg||reset;birthSelects.forEach(select=>select.required=reg);$('termsAccepted').required=reg;
     $('authSubmit').disabled=loading||(reg&&birthAgeInvalid());
     renderModeLabels();
@@ -264,7 +265,7 @@
       if(pass.length>128)return ['checkData','password'];
     }
     if(reg||reset){
-      if(pass.length<12)return ['weakPassword','password'];
+      if(pass.length<15)return ['weakPassword','password'];
       if(pass!==$('repeatPassword').value)return ['passwordMismatch','repeatPassword'];
       if(reg){
         const nickValidation=nicknameValidationState(nicknameInput.value);

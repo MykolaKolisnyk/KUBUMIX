@@ -184,7 +184,7 @@
 @media(max-width:480px){.auth-feedback-notice{padding:27px 21px 22px}}
 
  
-.text-registration-nickname-status{display:block;margin-top:5px;min-width:0;font-size:10px;line-height:1.4;font-weight:400;text-transform:none;color:var(--muted);overflow-wrap:anywhere}
+.text-registration-nickname-status,.text-password-requirements{display:block;margin-top:5px;min-width:0;font-size:10px;line-height:1.4;font-weight:400;text-transform:none;color:var(--muted);overflow-wrap:anywhere}
 .text-registration-nickname-status[data-state=available]{color:#82d39c}
 .text-registration-nickname-status[data-state=taken],.text-registration-nickname-status[data-state=invalid],.text-registration-nickname-status[data-state=reserved],.text-registration-nickname-status[data-state=tooShort]{color:#ff9b93}
 .field-registration-nickname[aria-invalid=true]{border-color:#bc635b}
