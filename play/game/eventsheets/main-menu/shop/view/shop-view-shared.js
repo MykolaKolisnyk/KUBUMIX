@@ -696,62 +696,6 @@ Object.assign(shopViewContext, ((shared) => {
   }
 
   // Головний екран використовує оригінальні моделі гри й косметичні ресурси замість зайвих вкладок меню.
-  const categoryArtworkCache = new Map();
-  function createCategoryModelPreview(id) {
-    const im = el('img', 'shopCategoryModel');
-    im.alt = '';
-    im.draggable = false;
-    const generate = async () => {
-      const key = previewResourceKey() + ':' + id;
-      if (categoryArtworkCache.has(key)) return categoryArtworkCache.get(key);
-      let url;
-      if (id.startsWith('block:')) url = await supplyIcon(id.slice(6));
-      else {
-        const i = shopEconomy.catalog.get(id);
-        if (!i) return '';
-        // Обкладинки не залежать від обраного камуфляжу або спорядження гравця.
-        let mesh, type = null, side = null;
-        if (i.kind === 'primary') {
-          type = classes[i.key].gun;
-          mesh = primaryMesh(type, skins[0].c, defaultOptic(type));
-        } else if (i.kind === 'side') {
-          type = 'PISTOL';
-          side = i.key;
-          mesh = pistolMesh(i.key, 0, 'iron');
-        } else if (i.kind === 'helmet' || i.kind === 'vest') mesh = protectionMesh(i.kind, i.key);
-        else if (i.kind === 'grenade') mesh = grenadeModel(i.key);
-        if (!mesh?.length) return '';
-        url = await weaponIcon(mesh, 'category:' + id, type, side, true, 0,
-          ['helmet', 'vest', 'grenade'].includes(i.kind), false, false, i.kind === 'helmet' ? Math.PI : 0);
-      }
-      if (key !== previewResourceKey() + ':' + id) return '';
-      if (url) {
-        categoryArtworkCache.set(key, url);
-        if (categoryArtworkCache.size > 24) categoryArtworkCache.delete(categoryArtworkCache.keys().next().value);
-      }
-      return url;
-    };
-    paintIcon(im, generate);
-    return im;
-  }
-  function createCategoryAssetPreview(id, cls = '') {
-    const i = shopEconomy.catalog.get(id),
-      im = el('img', 'shopCategoryAsset ' + cls);
-    im.alt = '';
-    im.draggable = false;
-    paintIcon(im, i ? sprayAsset(i) : '');
-    return im;
-  }
-  const categoryDescriptions = {
-    weapons: ["PRIMARY WEAPONS, PISTOLS AND KNIVES", "ОСНОВНА ЗБРОЯ, ПІСТОЛЕТИ ТА НОЖІ"],
-    equipment: ["SPECIAL EQUIPMENT, GRENADES AND PROTECTION", "СПЕЦСПОРЯДЖЕННЯ, ГРАНАТИ ТА ЗАХИСТ"],
-    blocks: ["FIELD SUPPLIES AND RESOURCES", "БОЄПРИПАСИ, ЗДОРОВ’Я, БРОНЯ ТА МАТЕРІАЛИ"],
-    sprays: ["WALL SPRAYS", "НАСТІННІ СПРЕЇ"],
-    skins: ["CHARACTER APPEARANCES", "ЗОВНІШНІСТЬ ПЕРСОНАЖІВ"],
-    battlecards: ["PERSONAL COMBAT PORTRAIT BACKGROUNDS", "ПЕРСОНАЛЬНІ ФОНИ БОЙОВОГО ПОРТРЕТА"],
-    premium: ["EXCLUSIVE BENEFITS AND BONUS XP", "ЕКСКЛЮЗИВНІ ПЕРЕВАГИ ТА БОНУС XP"],
-    gifts: ["GIFTS AND REWARDS", "ПОДАРУНКИ ТА НАГОРОДИ"]
-  };
   function resetShopCategoryScroll(container, inventory) {
     container.scrollTop = container.scrollLeft = 0;
     for (const parent of container.querySelectorAll(
@@ -786,14 +730,11 @@ Object.assign(shopViewContext, ((shared) => {
     render(container, inventory);
     resetShopCategoryScroll(container, inventory);
     if (focus) {
-      const target =
-        category === 'home'
-          ? container.querySelector('[data-category="' + previous + '"]') ||
-            container.querySelector('.shopCategoryTile,.inventoryCategoryTile')
-          : container.querySelector('.shopCategoryBack');
+      const target = [...container.querySelectorAll('.shopCategoryTab')].find(node => node.dataset.category === category) ||
+        container.querySelector('.shopCategoryTab.active');
       target?.focus?.({ preventScroll: true });
     }
   }
 
-  return { weaponImage, image, categoryArtworkCache, createCategoryModelPreview, createCategoryAssetPreview, categoryDescriptions, resetShopCategoryScroll, openShopCategory };
+  return { weaponImage, image, resetShopCategoryScroll, openShopCategory };
 })(shopViewContext));

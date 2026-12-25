@@ -3,7 +3,7 @@
 'use strict';
 
 Object.assign(shopViewContext, ((shared) => {
-  const { button, createCategoryAssetPreview, categoryDescriptions, createCategoryModelPreview, coin, el, openShopCategory, groups, name, names, renderFlatCatalog, resetShopCategoryScroll, skinPortraitCanvas, subs, tr } = shared;
+  const { button, coin, el, openShopCategory, groups, name, names, renderFlatCatalog, resetShopCategoryScroll, skinPortraitCanvas, subs, tr } = shared;
   const getInventoryLoadout = (...args) => shared.getInventoryLoadout(...args);
   const label = (...args) => shared.label(...args);
   const purchaseDialog = (...args) => shared.purchaseDialog(...args);
@@ -195,176 +195,25 @@ Object.assign(shopViewContext, ((shared) => {
       .filter((i) => groups[k]?.includes(i.kind) && selected(i, 'all'))
       .map((item) => ({ item }));
   }
-  // Фіксовані обкладинки категорій не читають володіння, кількість, екіпіровані скіни чи камуфляжі. Прибираємо нерівні прозорі поля лише обкладинок без розтягування зображень.
-  const categoryCoverCache = new Map();
-  function findCategoryCoverBounds(data, w, h) {
-    let x0 = w,
-      y0 = h,
-      x1 = -1,
-      y1 = -1;
-    for (let y = 0; y < h; y++)
-      for (let x = 0; x < w; x++) {
-        if (data[(y * w + x) * 4 + 3] < 8) continue;
-        if (x < x0) x0 = x;
-        if (x > x1) x1 = x;
-        if (y < y0) y0 = y;
-        if (y > y1) y1 = y;
-      }
-    if (x1 < x0 || y1 < y0) return null;
-    const width = x1 - x0 + 1,
-      height = y1 - y0 + 1,
-      pad = Math.max(2, Math.ceil(Math.max(width, height) * 0.02));
-    return { x: x0, y: y0, width, height, pad };
+  function shopCategoryKeys(inventory) {
+    const all = ['weapons', 'equipment', 'blocks', 'skins', 'battlecards', 'sprays'];
+    if (!inventory) return [...all, 'premium'];
+    const owned = all.filter(k => inventoryCategoryEntries(k).length > 0);
+    if (window.accountService?.signedIn && !window.accountService?.isGuest) owned.push('gifts');
+    return owned;
   }
-  function normalizeCategoryCover(im) {
-    // Полотна персонажів уже мають кадрування за геометрією та звичайне спостереження за розміром.
-    if (im.tagName !== 'IMG') return im;
-    const crop = async () => {
-      // Спочатку завершуємо спільний paintIcon. Зміна src у події load
-      // перериває decode(), і готова обкладинка помилково стає «failed».
-      const original = im.equipmentIconReady;
-      if (original && !await original) return;
-      const src = im.currentSrc || im.src,
-        w = im.naturalWidth,
-        h = im.naturalHeight;
-      if (!src || !w || !h || w * h > 4194304 || im.equipmentIconReady !== original) return;
-      let url = categoryCoverCache.get(src);
-      if (!url) {
-        try {
-          const cv = document.createElement('canvas');
-          cv.width = w;
-          cv.height = h;
-          const g = cv.getContext('2d', { willReadFrequently: true });
-          g.drawImage(im, 0, 0);
-          const box = findCategoryCoverBounds(g.getImageData(0, 0, w, h).data, w, h);
-          if (!box) return;
-          const { x, y, width, height, pad } = box,
-            framed = document.createElement('canvas');
-          framed.width = width + 2 * pad;
-          framed.height = height + 2 * pad;
-          framed.getContext('2d').drawImage(cv, x, y, width, height, pad, pad, width, height);
-          url = framed.toDataURL('image/png');
-          if (categoryCoverCache.size >= 18) categoryCoverCache.delete(categoryCoverCache.keys().next().value);
-          categoryCoverCache.set(src, url);
-        } catch { return; }
-      }
-      // Оригінал лишається видимим до готовності нового кадрування.
-      // Не запускаємо другий paintIcon, який знову приховав би картку.
-      if (await preloadEquipmentIcon(url) && im.equipmentIconReady === original &&
-          (im.currentSrc || im.src) === src && url !== src) im.src = url;
-    };
-    if (im.equipmentIconReady || (im.complete && im.naturalWidth)) void crop();
-    else im.addEventListener('load', () => void crop(), { once: true });
-    return im;
-  }
-  function createCategoryCover(k, inventory) {
-    if (k === 'gifts') {
-      const im = el('img', 'shopCategoryAsset');
-      im.src = 'game/assets/gifts/standard.webp';
-      im.alt = '';
-      im.draggable = false;
-      return im;
+  function renderCategoryTabs(bar, container, s, inventory, categories) {
+    const nav = el('nav', 'shopCategoryTabs');
+    nav.setAttribute('aria-label', inventory ? tr("INVENTORY", "ІНВЕНТАР") : tr("SHOP", "МАГАЗИН"));
+    for (const k of categories) {
+      const label = collectionText(...names[k]);
+      const b = button(label, () => openShopCategory(container, inventory, s, k), 'shopCategoryTab');
+      b.dataset.category = k;
+      b.classList.toggle('active', s.category === k);
+      b.setAttribute('aria-pressed', String(s.category === k));
+      nav.append(b);
     }
-    if (k === 'battlecards') {
-      const cover = el('div', 'battleCardCover');
-      for (const key of ['forest', 'ridge', 'relay']) {
-        const im = el('img', 'battleCardCoverLayer');
-        im.src = 'game/assets/battlecards/' + key + '.webp';
-        im.alt = '';
-        im.draggable = false;
-        cover.append(im);
-      }
-      return cover;
-    }
-    if (k === 'skins') {
-      const id = inventory ? 'skin:standard' : 'skin:urban',
-        skin = characterSkinCatalog.find((i) => i.id === id);
-      const cv = skinPortraitCanvas(skin, 0, 'assault');
-      cv.dataset.skinCoverBottom = '1';
-      return cv;
-    }
-    if (k === 'sprays') return createCategoryAssetPreview('spray:target');
-    if (k === 'premium') return createCategoryModelPreview('primary:vx91');
-    return createCategoryModelPreview({ weapons: 'primary:kx07', equipment: 'vest:heavy', blocks: 'block:health' }[k]);
-  }
-  function renderInventoryHome(container, content, s) {
-    content.classList.add('shopCategoryHome');
-    window.refreshGiftAlerts?.();
-    const grid = el('div', 'inventoryCategoryGrid');
-    const labels = {
-      weapons: ["ITEMS", "ПРЕДМЕТІВ"],
-      equipment: ["ITEMS", "ПРЕДМЕТІВ"],
-      blocks: ["TYPES", "ВИДІВ"],
-      skins: ["SKINS", "СКІНІВ"],
-      battlecards: ["CARDS", "КАРТОК"],
-      sprays: ["TYPES", "ВИДІВ"],
-      gifts: ["GIFTS", "ПОДАРУНКІВ"]
-    };
-    for (const k of ['weapons', 'equipment', 'blocks', 'skins', 'battlecards', 'sprays', 'gifts']) {
-      const entries = k === 'gifts' ? [] : inventoryCategoryEntries(k);
-      const count = k === 'gifts' ? (window.inventoryGiftCount?.() ?? null) : entries.length;
-      // На головній інвентарю показуємо лише категорії з фактично придбаним вмістом.
-      if (k === 'gifts' ? !window.accountService?.signedIn : !(count > 0)) continue;
-      const tile = button(
-        '',
-        () => openShopCategory(container, true, s, k),
-        'inventoryCategoryTile shopCategory-' + k
-      );
-      tile.dataset.category = k;
-      const art = el('span', 'inventoryCategoryArt');
-      art.setAttribute('aria-hidden', 'true');
-      const cover = normalizeCategoryCover(createCategoryCover(k, true));
-      cover.classList.remove('shopCategoryModel', 'shopCategoryAsset');
-      cover.classList.add('inventoryCategoryModel');
-      art.append(cover);
-      const name = collectionText(...names[k]),
-        summary = tr(...labels[k]) + ': ' + (count ?? '—');
-      const copy = el('span', 'inventoryCategoryCopy');
-      copy.append(
-        el('strong', 'inventoryCategoryTitle', name),
-        el('span', 'inventoryCategoryCount', String(count ?? '—'))
-      );
-      const arrow = el('span', 'inventoryCategoryArrow', tr("VIEW COLLECTION", "ПЕРЕГЛЯНУТИ"));
-      arrow.append(window.createGameIcon('chevronRight'));
-      arrow.setAttribute('aria-hidden', 'true');
-      copy.append(arrow);
-      tile.setAttribute('aria-label', name + ' — ' + summary);
-      tile.append(copy, art);
-      grid.append(tile);
-    }
-    if (!grid.childElementCount) {
-      const loading = shopEconomy.loading || window.giftSectionLoading?.();
-      content.append(
-        window.uiState(
-          loading ? 'loading' : 'empty',
-          loading
-            ? tr("LOADING INVENTORY", "ЗАВАНТАЖЕННЯ ІНВЕНТАРЮ")
-            : tr("INVENTORY IS EMPTY", "ІНВЕНТАР ПОРОЖНІЙ"),
-          '',
-          { icon: 'empty' }
-        )
-      );
-    } else content.append(grid);
-    container.append(content);
-  }
-  function renderShopCategoryHome(container, content, s, inventory) {
-    if (inventory) return renderInventoryHome(container, content, s);
-    content.classList.add('shopCategoryHome');
-    const grid = el('div', 'shopCategoryGrid');
-    for (const k of ['weapons', 'equipment', 'blocks', 'skins', 'battlecards', 'sprays', 'premium']) {
-      const tile = document.getElementById('shop-category-tile-template').content.firstElementChild.cloneNode(true);
-      tile.classList.add('shopCategory-' + k);
-      tile.onclick = () => openShopCategory(container, inventory, s, k);
-      tile.dataset.category = k;
-      tile.setAttribute('aria-label', collectionText(...names[k]));
-      tile.querySelector('.shopCategoryArt').append(normalizeCategoryCover(createCategoryCover(k, false)));
-      tile.querySelector('.shopCategoryTitle').textContent = collectionText(...names[k]);
-      tile.querySelector('.shopCategoryDesc').textContent = collectionText(...categoryDescriptions[k]);
-      tile.querySelector('.shopCategoryArrow').append(window.createGameIcon('chevronRight'));
-      grid.append(tile);
-    }
-    content.append(grid);
-    container.append(content);
+    bar.append(nav);
   }
   function changeShopCategoryFilter(s, field, value) {
     if (s[field] === value) return false;
@@ -386,10 +235,9 @@ Object.assign(shopViewContext, ((shared) => {
     }
     return true;
   }
-  function renderCategoryHeader(container, s, inventory) {
-    const bar = el('div', 'shopCategoryHeader menuSectionToolbar'),
-      back = button(collectionText("BACK", "НАЗАД"), () => openShopCategory(container, inventory, s, 'home'), 'shopCategoryBack menuToolbarBack');
-    bar.append(back, el('h2', 'shopCategoryHeading menuToolbarTitle', collectionText(...names[s.category])));
+  function renderCategoryHeader(container, s, inventory, categories) {
+    const bar = el('div', 'shopCategoryHeader menuSectionToolbar');
+    renderCategoryTabs(bar, container, s, inventory, categories);
     // Ті самі доступні клавіатурі списки вибору, що й у налаштуваннях та перегляді серверів.
     const filters = el('div', 'shopCategoryFilters menuToolbarFilters');
     const addFilter = (field, title, choices) => {
@@ -441,5 +289,5 @@ Object.assign(shopViewContext, ((shared) => {
     container.append(bar);
     for (const choice of filters.querySelectorAll('select')) window.menuStyledSelect?.(choice);
   }
-  return { battleCardArt, battleCardPreview, renderBattleCards, inventoryCategoryEntries, categoryCoverCache, findCategoryCoverBounds, normalizeCategoryCover, createCategoryCover, renderInventoryHome, renderShopCategoryHome, renderCategoryHeader };
+  return { battleCardArt, battleCardPreview, renderBattleCards, inventoryCategoryEntries, shopCategoryKeys, renderCategoryHeader };
 })(shopViewContext));

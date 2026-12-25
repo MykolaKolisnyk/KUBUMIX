@@ -6,8 +6,8 @@ function uiElement(tag, role) {
   return node;
 }
 const GAME_VERSION = '2.0.713'; // Сумісний реліз клієнта й сервера; формат пакетів 184.
-const GAME_PUBLIC_VERSION = '2.0.806';
-const GAME_BUILD_VERSION = '2.0.806-logo-size'; // Ключ кешу клієнтської збірки, незалежний від мережевого контракту.
+const GAME_PUBLIC_VERSION = '2.0.807';
+const GAME_BUILD_VERSION = '2.0.807-menu-redesign'; // Ключ кешу клієнтської збірки, незалежний від мережевого контракту.
 function gameCanvasFont(weight, size) {
   return weight + ' ' + size + 'px "Science Gothic", sans-serif';
 }
@@ -145,7 +145,6 @@ function setLoadingPercent(pct) {
 }
 // Фон і дим — одна декоративна сцена, але готовність визначає
 // реальне декодування фонового img саме цього екрана.
-const wallpaperUrl = 'game/assets/ui/game-background.webp?v=2.0.540-v346';
 // Окремий фон блокування не входить до передзавантаження звичайного меню.
 const banWallpaperUrl = 'game/assets/ui/ban-background.webp?v=2.0.540-v363';
 const wallpaperScenes = new WeakMap();
@@ -167,6 +166,10 @@ function decodedWallpaperImage(image) {
 }
 function prepareWallpaperScene(scene) {
   if (!scene) return Promise.resolve(false);
+  if (scene.dataset.wallpaperKind === 'pattern') {
+    scene.setAttribute('data-wallpaper-ready', '');
+    return Promise.resolve(true);
+  }
   if (!wallpaperScenes.has(scene)) {
     const image = scene.querySelector('.loadingWallpaperImage');
     // Сцена стає видимою тільки після готовності власного зображення.
@@ -189,6 +192,11 @@ function prepareLoadingWallpapers() {
 function createWallpaperScene(kind = 'default') {
   const scene = uiElement('div', 'loadingWallpaperScene');
   scene.setAttribute('aria-hidden', 'true');
+  if (kind !== 'ban') {
+    scene.dataset.wallpaperKind = 'pattern';
+    scene.setAttribute('data-wallpaper-ready', '');
+    return scene;
+  }
   const image = uiElement('img', 'loadingWallpaperImage');
   image.alt = '';
   image.draggable = false;
@@ -197,7 +205,7 @@ function createWallpaperScene(kind = 'default') {
     scene.setAttribute('data-wallpaper-kind', 'ban');
     image.fetchPriority = 'high';
   }
-  image.src = kind === 'ban' ? banWallpaperUrl : wallpaperUrl;
+  image.src = banWallpaperUrl;
   scene.append(image);
   void prepareWallpaperScene(scene);
   return scene;
@@ -266,7 +274,7 @@ window.playStartupIntro = function () {
         if (event.target === image && event.animationName === 'bootLogoGrowAnimation') finish();
       };
       image.addEventListener('animationend', onEnd);
-      timer = setTimeout(finish, 2150);
+      timer = setTimeout(finish, 950);
     });
     boot.classList.add('bootIntroPlaying');
     // Не перемикаємо фон посеред анімації навіть за миттєвого кешованого завантаження.
@@ -274,7 +282,7 @@ window.playStartupIntro = function () {
     if (window.startupError) return;
     setLoadingHeading();
     window.loadingStages.setStage('engine');
-    // DOM не змінюється: CSS плавно переміщує емблему вгору разом із проявленням фону.
+    // DOM не змінюється: показуємо компактний прогрес у центрі.
     boot.setAttribute('data-intro-complete', '');
     boot.dataset.phase = 'loading';
     boot.classList.remove('bootIntroPlaying');

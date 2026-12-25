@@ -1,0 +1,258 @@
+/* Єдина графітова тема головного меню. Бойовий HUD та логіка матчів не змінюються. */
+#mainMenu {
+  --ui-surface-deep: #1c1e21;
+  --ui-surface-deep-rgb: 28, 30, 33;
+  --ui-surface-input: #232629;
+  --ui-surface-input-rgb: 35, 38, 41;
+  --ui-surface-panel: #25282b;
+  --ui-surface-panel-rgb: 37, 40, 43;
+  --ui-surface-card: #303438;
+  --ui-surface-card-rgb: 48, 52, 56;
+  --ui-surface-raised: #383d42;
+  --ui-surface-raised-rgb: 56, 61, 66;
+  --ui-button-top: #3b3f43;
+  --ui-button-bottom: #303337;
+  --ui-button-top-rgb: 59, 63, 67;
+  --ui-button-bottom-rgb: 48, 51, 55;
+  --ui-line: #464a4e;
+  --ui-line-rgb: 70, 74, 78;
+  --ui-line-strong: #565c62;
+  --ui-line-strong-rgb: 86, 92, 98;
+  --ui-line-subtle: #35393d;
+  --ui-line-subtle-rgb: 53, 57, 61;
+  --ui-text: #f2f3f5;
+  --ui-text-rgb: 242, 243, 245;
+  --ui-text-muted: #a6abb0;
+  --ui-text-muted-rgb: 166, 171, 176;
+  --ui-text-secondary: #c1c5cb;
+  --ui-text-secondary-rgb: 193, 197, 203;
+  --section-divider: #41454a;
+  --scrollbar-track: #272a2d;
+  --scrollbar-thumb: #1c63be;
+  --scrollbar-active: #1c63be;
+  --button-radius: 2px;
+  --card-radius: 3px;
+  --panel-radius: 0px;
+}
+#mainMenu:not(.battleSettingsView):not([hidden]) {
+  --menu-toolbar-height: 58px;
+  --menu-top-height: 58px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 58px minmax(0, 1fr);
+  row-gap: clamp(14px,5dvh,54px);
+  padding-bottom: clamp(14px,9dvh,90px);
+}
+#mainMenu:not(.battleSettingsView) > .menuTop:not([hidden]) {
+  display: grid !important;
+  grid-template-columns: minmax(110px,1fr) minmax(0,max-content) minmax(85px,1fr) 32px !important;
+  grid-template-rows: 58px !important;
+  align-items:center;
+  gap: 8px !important;
+  padding: 0 clamp(12px,1.65vw,26px) !important;
+  height: 58px !important; max-height:58px !important;
+  background: #1c1e21 !important;
+  border:0; box-shadow:none;
+}
+#mainMenu > .menuTop > .headerAccountGroup {
+  grid-column: 1 !important; grid-row: 1 !important;
+  position:static !important; transform:none !important;
+  height:auto !important; min-height:0 !important; width:100% !important;
+  min-width:0; display:flex!important; align-items:center; gap:8px;
+}
+#mainMenu > .menuTop #playerRank {
+  width:100% !important; height:42px !important; min-height:0 !important;
+  display:flex!important; gap:8px!important; align-items:center!important;
+  padding:0 !important; background:none !important; clip-path:none !important;
+  border:0!important; box-shadow:none!important; margin:0!important; text-align:left;
+}
+#mainMenu > .menuTop .topAvatar {
+  flex:0 0 36px !important; width:36px !important; height:36px !important;
+  border-radius:2px; overflow:hidden;
+}
+#mainMenu > .menuTop .topIdentity { min-width: 0; }
+#mainMenu > .menuTop .topNickname { font-size:clamp(10px, .82vw, 13px); }
+#mainMenu > .menuTop .topClanRow { font-size:clamp(8px,.65vw,10px); }
+#mainMenu > .menuTop > .mainMenuNav {
+  grid-column: 2; grid-row: 1;
+  display:flex; align-items:stretch; justify-content:safe center;
+  gap:3px; height:100%; min-width:0; max-width:100%;
+  overflow-x:auto; overflow-y:hidden; scrollbar-width:none;
+  background:transparent; border:0; margin:0; padding:0;
+}
+#mainMenu > .menuTop > .mainMenuNav::-webkit-scrollbar { display:none; }
+#mainMenu > .menuTop > .mainMenuNav > .mainMenuNavbtn {
+  position:relative;
+  flex:0 0 auto; display:flex; align-items:center; justify-content:center;
+  height:100%; padding:0 clamp(7px,1.05vw,15px);
+  border:0 !important; border-radius:0!important;
+  background:transparent !important; color:#aeb2b6;
+  font-size:clamp(10px,.82vw,13px); font-weight:var(--weight-semibold);
+  white-space:nowrap; overflow:hidden; box-shadow:none!important;
+  transition:background .2s ease,color .2s ease;
+}
+#mainMenu > .menuTop > .mainMenuNav > .mainMenuNavbtn::after {
+  content:""; position:absolute; inset:auto 9px 0; height:2px;
+  background:#ff9f10; transform:scaleX(0); transition:transform .22s ease;
+}
+#mainMenu > .menuTop > .mainMenuNav > .mainMenuNavbtn.active {
+  color:white;
+  background:linear-gradient(0deg,#ff9f1010,transparent 85%) !important;
+}
+#mainMenu > .menuTop > .mainMenuNav > .mainMenuNavbtn:hover { color:white; background:#ffffff08!important; }
+#mainMenu > .menuTop > .mainMenuNav > .mainMenuNavbtn:is(.active,:hover)::after { transform:scaleX(1); }
+#mainMenu > .menuTop > .shopTopWallet {
+  grid-column:3!important; grid-row:1!important;
+  position:static!important; transform:none!important; width:100%!important; height:auto!important;
+  min-width:0!important; display:flex!important; justify-content:flex-end!important;
+  margin:0!important; background:none!important; overflow:visible!important; clip-path:none!important;
+}
+#mainMenu > .menuTop .shopWalletBalance {
+  clip-path:none!important; transform:none!important; background:none!important;
+  width:auto!important; min-width:0!important; max-width:100%!important; height:36px!important;
+  display:flex!important; align-items:center; justify-content:flex-end; gap:7px;
+  padding:0!important; overflow:visible!important; margin:0!important;
+}
+#mainMenu > .menuTop .shopWalletCoin { flex:0 0 21px!important; width:21px!important; height:21px!important; }
+#mainMenu > .menuTop .shopWalletAmount {
+  width:auto!important; min-width:max-content!important; max-width:none!important;
+  height:auto!important; flex:0 0 auto!important; white-space:nowrap!important;
+  font-size:clamp(11px,.82vw,13px)!important; overflow:visible!important;
+}
+#mainMenu > .menuTop .shopWalletAmount[data-long="wide"] { font-size:10px!important; }
+#mainMenu > .menuTop > .topMenuActions { grid-column:4!important; grid-row:1!important; position:static!important; transform:none!important; width:32px; height:36px; display:flex; align-items:center; justify-content:flex-end; }
+#mainMenu > .menuTop .muteButton { width:32px!important; height:32px!important; padding:5px!important; border:0!important; background:none!important; }
+#mainMenu:not(.battleSettingsView) > .mainMenuFrame {
+  grid-row:2; grid-template-rows:minmax(0,1fr)!important;
+  width:min(1660px,calc(100% - clamp(30px,13.75vw,260px)))!important;
+  max-width:100%!important; min-height:0!important;
+  margin:0 auto!important; border:0!important; border-radius:0!important;
+  overflow:hidden!important; box-shadow:0 9px 25px #14141440!important;
+}
+#mainMenu:not(.battleSettingsView) .mainMenuMain {
+  grid-row:1!important; background:#232629eb!important; border:0!important;
+}
+#mainMenu:not(.battleSettingsView) .mainMenuSplit {
+  grid-template-columns:minmax(150px,.74fr) minmax(0,2.45fr) minmax(255px,1.62fr);
+}
+#mainMenu .mainMenuFilters { padding:10px 8px 8px!important; gap:3px!important; }
+#mainMenu .mainMenuFilters .mainMenuFilterHeading { padding:6px 9px 8px!important; margin:0!important; text-align:left!important; justify-content:flex-start!important; font-size:var(--type-compact); font-weight:var(--weight-semibold); }
+#mainMenu .mainMenuFilters > .mainMenuFilter {
+  min-height:40px!important; background:transparent; border:0!important;
+  padding:7px 12px; border-radius:0!important; font-size:var(--type-label);
+}
+#mainMenu .mainMenuFilters > .mainMenuFilter:not(.active):hover { background:#393d41; }
+#mainMenu .mainMenuFilters > .mainMenuFilter.active { background:#ff9f10!important; }
+#mainMenu .mainMenuBrowser { padding:10px 8px!important; }
+#mainMenu .mainMenuList { gap:0!important; }
+#mainMenu .mainMenuServerHeading{font-size:var(--type-compact);color:var(--ui-text-muted);font-weight:var(--weight-semibold);margin:0 0 6px;padding:6px 8px;line-height:1.2;flex:0 0 auto}
+#mainMenu .mainMenuList > .mainMenuRow {
+  min-height:45px!important; background:transparent; border:0!important;
+  border-bottom:1px solid #363a3e!important; border-radius:0!important;
+  box-shadow:none!important; gap:0!important;
+}
+#mainMenu .mainMenuList > .mainMenuRow > :is(.mainMenuIcon,.mainMenuRowtext,.mainMenuCount){background:transparent!important;border:0!important;border-radius:0!important}
+#mainMenu .mainMenuList > .mainMenuRow.fullServer:not(.selected){background:#44292b!important}
+#mainMenu .mainMenuList > .mainMenuRow.survivalRunning:not(.selected,.fullServer){background:#493923!important}
+#mainMenu .mainMenuList > .mainMenuRow.selected { background:#244e80!important; box-shadow:inset 3px 0 #ff9f10!important; }
+#mainMenu .mainMenuList > .mainMenuRow.selected.fullServer {background:#44292b!important;box-shadow:inset 3px 0 #1c63be!important}
+#mainMenu .mainMenuList > .mainMenuRow.selected.survivalRunning:not(.fullServer) {background:#493923!important;box-shadow:inset 3px 0 #1c63be!important}
+#mainMenu .mainMenuList > .mainMenuRow:not(.selected,.fullServer,.survivalRunning):hover { background:#363a3e!important; }
+#mainMenu .serverDetailHeader { gap:8px; }
+#mainMenu .serverDetailHeader > .serverDetailPreview { border:0!important; border-radius:0!important; }
+#mainMenu .serverDetailFact { border:0!important; padding-inline:6px; background:transparent!important; }
+#mainMenu .serverDetailRotation { border-left-color:#ff9f10; }
+#mainMenu .mainMenuActions button { min-height:40px; border:0; }
+#mainMenu .mainMenuActions .mainMenuPrimary { background:#ff9f10!important; }
+
+/* Категорії каталогу та налаштувань — компактні постійні вкладки, не сторінки-плитки. */
+#mainMenu .shopCategoryHeader.menuSectionToolbar {
+  display:flex!important; flex-direction:column!important; align-items:stretch!important; justify-content:flex-start!important;
+  padding:0!important; gap:0!important; min-height:0!important; background:transparent!important; border:0!important;
+}
+#mainMenu .shopCategoryTabs, #mainMenu .mainMenuSettings > .mainMenuTabs, #mainMenu .clansPage > .sectionTopTabs {
+  display:flex!important; align-items:stretch!important; gap:3px!important;
+  background:#292c2f!important; border:0!important; padding:0 8px!important; margin:0!important;
+  overflow-x:auto; scrollbar-width:thin; flex:0 0 auto!important;
+}
+#mainMenu .shopCategoryTabs > button, #mainMenu .mainMenuSettings > .mainMenuTabs > button, #mainMenu .clansPage > .sectionTopTabs > button {
+  position:relative; display:flex!important; align-items:center!important; justify-content:center!important; flex:1 0 auto;
+  min-width:0; min-height:40px!important; height:40px!important;
+  border:0!important; border-radius:0!important; background:transparent!important;
+  color:#b9bdc2!important; font-size:var(--type-label)!important; font-weight:var(--weight-semibold)!important;
+  padding:6px 10px!important; white-space:nowrap; box-shadow:none!important;
+}
+#mainMenu .shopCategoryTabs > button::after, #mainMenu .mainMenuSettings > .mainMenuTabs > button::after, #mainMenu .clansPage > .sectionTopTabs > button::after {
+  content:""; position:absolute; inset:auto 10px 0; height:2px; background:#ff9f10;
+  transform:scaleX(0); transition:transform .22s ease;
+}
+#mainMenu .shopCategoryTabs > button:is(.active,:hover), #mainMenu .mainMenuSettings > .mainMenuTabs > button:is(.active,:hover), #mainMenu .clansPage > .sectionTopTabs > button:is(.active,:hover) {
+  color:white!important; background:#ffffff08!important;
+}
+#mainMenu .shopCategoryTabs > button:is(.active,:hover)::after, #mainMenu .mainMenuSettings > .mainMenuTabs > button:is(.active,:hover)::after, #mainMenu .clansPage > .sectionTopTabs > button:is(.active,:hover)::after { transform:scaleX(1); }
+#mainMenu .shopCategoryFilters { padding:7px 12px; align-items:center; align-self:flex-end; }
+#mainMenu .shopCategoryFilters:empty { display:none; }
+#mainMenu :is(.shopCategoryFilters,.leaderboardFilters,.clanBody) .gameDropdownButton {background:#2a2e32!important;border-color:var(--ui-line)!important}
+#mainMenu .profileInventory > .shopCategoryHeader { position:static!important; }
+#mainMenu .shopCategoryHeader + .shop-content { min-height:0; flex:1 1 auto; }
+#mainMenu .storeItemTile { border-radius:3px; }
+#mainMenu .storeItemTile[aria-pressed="true"] { outline:1px solid #ff9f10; outline-offset:-1px; }
+#mainMenu .storeItemPanel { background:transparent!important; }
+#mainMenu .storeItemImage, #mainMenu .shop-item-image { background:radial-gradient(ellipse at 50% 60%,#3a414a,#292c30); }
+
+/* Профіль: компактна ідентичність, дані та статистика, без дубльованого підменю. */
+#mainMenu #page-stats > .profileContent { flex:1 1 auto; min-height:0; }
+#mainMenu .profileAccount, #mainMenu .profileStatsPanel { border:0!important; border-radius:0!important; background:transparent!important; padding:12px!important; }
+#mainMenu .profileHero .playerAvatar { width:84px; height:84px; border-radius:2px; }
+#mainMenu .profileHeroIdentity { align-items:center; }
+#mainMenu .profileHero{grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:14px}
+#mainMenu .profileHeroTools,#mainMenu .profileHeroTools .profileAvatarActions{display:flex!important;flex-wrap:wrap;gap:6px!important;justify-content:flex-end}
+#mainMenu .profileHeroTools .mainMenuSecondary{width:auto!important;min-width:0!important;min-height:32px!important;padding:6px 12px!important;font-size:var(--type-compact)}
+#mainMenu .profileMetaItem { background:transparent!important; border:0!important;border-radius:0!important; padding:8px 0!important; border-top:1px solid var(--ui-line-subtle)!important; }
+#mainMenu .profileMeta{gap:14px!important}
+#mainMenu .profileBenefits { display:flex; flex-wrap:wrap; gap:8px; border-top:1px solid var(--ui-line-subtle); padding-top:10px; }
+#mainMenu .profileBenefits > :is(.shopWalletEarn,.premiumTopButton) {
+  position:static!important; display:inline-flex; align-items:center; gap:8px; clip-path:none!important;
+  transform:none!important; width:auto!important; min-width:0!important; height:auto!important;
+  min-height:34px; padding:6px 12px!important; border:1px solid var(--ui-line); border-radius:2px!important;
+  background:#363a3f; font-size:var(--type-compact); color:var(--ui-text);
+}
+#mainMenu .profileBenefits .premiumCrown { color:#ffbf55; width:20px; height:20px; display:inline-flex; }
+#mainMenu .profileBenefits .shopWalletEarn.rewardReady { color:#ffbf55; border-color:#b17f36; }
+#mainMenu .profileBenefits .shopWalletEarnCopy, #mainMenu .profileBenefits .premiumTopCopy { display:flex; align-items:center; gap:8px; transform:none!important; }
+#mainMenu .profileBenefits .shopWalletEarnTimer, #mainMenu .profileBenefits .premiumTopStatus { font-size:var(--type-micro); }
+#mainMenu .profileStatsPanel #statCards {grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:8px!important}
+#mainMenu .profileStatsPanel #statCards > .menuStat { grid-column:auto!important;border:0!important; border-radius:2px; padding:12px!important;min-height:74px!important; }
+#mainMenu .profileStatsPanel #statCards strong{font-size:clamp(18px,1.5vw,24px)}
+@media(max-width:1200px){#mainMenu .profileStatsPanel #statCards {grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(max-width:1000px){#mainMenu .profileHero{grid-template-columns:1fr}#mainMenu .profileHeroTools,#mainMenu .profileHeroTools .profileAvatarActions{justify-content:flex-start}}
+#mainMenu .leaderboardFilters, #mainMenu .leaderboardFilterRow { border-bottom:0!important; }
+#mainMenu .mainMenuSettingsrows { background:transparent!important; }
+#mainMenu .settingsCardGrid { gap:10px; }
+#mainMenu .mainMenuSettings .menuSettingsfooter { background:#272a2d; border-top:0; }
+#mainMenu :is(.mainMenuList,.mainMenuDetailScroll,.profileContent,.storeCatalogList,.storeItemPanel,.mainMenuSettingsrows,.clanBody,.leaderboardTableWrap) {
+  scrollbar-color:#1c63be #272a2d;
+}
+#mainMenu :is(.mainMenuList,.mainMenuDetailScroll,.profileContent,.storeCatalogList,.storeItemPanel,.mainMenuSettingsrows,.clanBody,.leaderboardTableWrap)::-webkit-scrollbar-thumb { border-radius:0; background:#1c63be; }
+#mainMenu :is(.mainMenuList,.mainMenuDetailScroll,.profileContent,.storeCatalogList,.storeItemPanel,.mainMenuSettingsrows,.clanBody,.leaderboardTableWrap)::-webkit-scrollbar-track { background:#272a2d; }
+@media (max-width: 1120px) {
+  #mainMenu:not(.battleSettingsView) > .menuTop:not([hidden]) { grid-template-columns: minmax(100px,1fr) minmax(0,max-content) minmax(75px,1fr) 28px!important; gap:5px!important; }
+  #mainMenu > .menuTop > .mainMenuNav > .mainMenuNavbtn { padding-inline:7px; font-size:clamp(10px,1vw,12px); }
+  #mainMenu:not(.battleSettingsView) > .mainMenuFrame { width:calc(100% - 30px)!important; }
+}
+@media (max-height: 760px) {
+  #mainMenu:not(.battleSettingsView):not([hidden]) { row-gap:12px; padding-bottom:12px; }
+  #mainMenu .mainMenuList > .mainMenuRow { min-height:40px!important; }
+  #mainMenu .mainMenuFilters > .mainMenuFilter { min-height:36px!important; }
+}
+@media (max-width: 850px) {
+  #mainMenu:not(.battleSettingsView) > .menuTop:not([hidden]) { grid-template-columns:100px minmax(0,1fr) 72px 26px!important; padding-inline:6px!important; }
+  #mainMenu > .menuTop .topAvatar { flex:0 0 28px!important; width:28px!important;height:28px!important; }
+  #mainMenu > .menuTop > .mainMenuNav { justify-content:flex-start; }
+  #mainMenu > .menuTop > .mainMenuNav > .mainMenuNavbtn { font-size:10px!important; padding-inline:7px; }
+  #mainMenu:not(.battleSettingsView) > .mainMenuFrame { width:calc(100% - 16px)!important; }
+  #mainMenu:not(.battleSettingsView) .mainMenuSplit { grid-template-columns:minmax(115px,.7fr) minmax(0,1.7fr) minmax(215px,1.2fr); }
+}
+@media(prefers-reduced-motion:reduce) {
+  #mainMenu :is(.mainMenuNavbtn,.shopCategoryTab)::after { transition:none; }
+}

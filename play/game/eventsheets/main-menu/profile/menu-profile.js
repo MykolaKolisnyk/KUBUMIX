@@ -73,15 +73,6 @@ function createMenuProfileView(mainMenuContext) {
     mainMenuContext.historyPane.hidden = !isAccount;
     mainMenuContext.profileAccount.hidden = !isAccount;
     mainMenuContext.inventoryPage.hidden = !isInventory;
-    mainMenuContext.accountTab.lastChild.textContent = mainMenuContext.tr("ACCOUNT", "АКАУНТ");
-    mainMenuContext.inventoryTab.lastChild.textContent = mainMenuContext.tr("INVENTORY", "ІНВЕНТАР");
-    for (const [b, on] of [
-      [mainMenuContext.accountTab, isAccount],
-      [mainMenuContext.inventoryTab, isInventory]
-    ]) {
-      b.classList.toggle('active', on);
-      b.setAttribute('aria-pressed', String(on));
-    }
     if (isInventory) {
       shopEconomy.refresh();
       if (window.gameModules.ready('shop')) shopView.render(mainMenuContext.inventoryPage, true);
@@ -203,6 +194,10 @@ function createMenuProfileView(mainMenuContext) {
       );
 
       mainMenuContext.profileAccount.append(meta);
+      // Нагорода та преміум доступні у профілі; основна шапка лишається компактною.
+      const benefits = mainMenuContext.el('div', 'profileBenefits');
+      benefits.append(mainMenuContext.earnButton, mainMenuContext.premiumButton);
+      mainMenuContext.profileAccount.append(benefits);
     }
   }
   return { paintProfile, paintHeaderProfile };

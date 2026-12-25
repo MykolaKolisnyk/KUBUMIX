@@ -6,7 +6,6 @@
 (() => {
   // Єдиний стан та DOM-посилання головного меню. Модулі не створюють копії mutable-даних.
   const mainMenuContext = Object.defineProperties({}, {
-    accountTab: { get: () => accountTab },
     assignServerNumbers: { get: () => assignServerNumbers },
     btn: { get: () => btn },
     createMenuChoiceButtons: { get: () => createMenuChoiceButtons },
@@ -21,7 +20,6 @@
     historyPane: { get: () => historyPane },
     icon: { get: () => icon },
     inventoryPage: { get: () => inventoryPage },
-    inventoryTab: { get: () => inventoryTab },
     lastPaint: { get: () => lastPaint, set: value => { lastPaint = value; } },
     lastProfile: { get: () => lastProfile, set: value => { lastProfile = value; } },
     lastServerClick: { get: () => lastServerClick, set: value => { lastServerClick = value; } },
@@ -162,7 +160,7 @@
   walletBalance.append(walletCoin, walletAmount);
   earnCopy.append(earnText, earnTimer);
   earnButton.append(earnCopy);
-  wallet.append(walletBalance, earnButton);
+  wallet.append(walletBalance);
   q('.menuTop').insertBefore(wallet, q('.topMenuActions'));
   // Оновлення балансу та таймера у верхній панелі.
   // Єдина гранована золота корона для профілю, магазину та матчу.
@@ -187,7 +185,7 @@
   const headerAccountGroup = el('div', 'headerAccountGroup'),
     headerPlayerRankNode = q('#playerRank');
   headerPlayerRankNode.before(headerAccountGroup);
-  headerAccountGroup.append(headerPlayerRankNode, premiumButton);
+  headerAccountGroup.append(headerPlayerRankNode);
   
   window.openPremiumShop = showPremium;
   
@@ -214,8 +212,7 @@
   root.classList.add('classicRoot');
   let filter = -1,
     lastPaint = '',
-    view = '',
-    lastMainPage = 'servers';
+    view = '';
   try {
     accountStore.removeItem('offline_battle_options');
   } catch {}
@@ -253,24 +250,20 @@
     attributes: true, attributeFilter: ['hidden', 'style', 'data-menu-music-ready', 'data-phase', 'data-initial-load', 'data-failed', 'class']
   });
   const rankButton = q('#playerRank');
-  rankButton.onclick = () => {
-    open('stats');
-    if (profileTab !== 'account') selectProfileTab('account');
-  };
+  rankButton.onclick = () => openProfileView('account');
   const profilePage = $('page-stats'),
     profileCards = $('statCards'),
     historyPane = $('history').parentElement;
   let profileTab = 'account',
     lastProfile = '';
   const profileLayout = document.getElementById('profile-content-template').content.cloneNode(true);
-  const profileTabs = profileLayout.querySelector('.profileTabs'),
-    profileAccount = profileLayout.querySelector('.profileAccount'),
+  const profileAccount = profileLayout.querySelector('.profileAccount'),
     inventoryPage = profileLayout.querySelector('.profileInventory');
   window.refreshInventoryGiftCards = () => {
     if (window.gameModules.ready('shop') && view === 'stats' && profileTab === 'inventory' && !inventoryPage.hidden) shopView.refreshInventoryGiftCards(inventoryPage);
   };
   const selectProfileTab = (id) => {
-    if (profileTab === id) return;
+    if (profileTab === id) { paintMainNav('stats'); return; }
     if (window.gameModules.ready('shop')) shopView.reset(true);
     profileTab = id;
     lastProfile = '';
@@ -279,21 +272,20 @@
       if (window.gameModules.ready('profile')) renderStats();
     }
     paintProfile();
+    paintMainNav('stats');
     resetScroll(other);
     syncSectionState('stats');
     window.menuUiMotion?.enterMenuContent(ui, 'stats');
   };
-  window.returnToStudioInventory = () => {
-    go('stats');
-    selectProfileTab('inventory');
-  };
-  const accountTab = textButton("ACCOUNT", () => selectProfileTab('account')),
-    inventoryTab = textButton("INVENTORY", () => selectProfileTab('inventory'));
+  function openProfileView(tab) {
+    if (view !== 'stats') go('stats');
+    selectProfileTab(tab);
+  }
+  window.returnToStudioInventory = () => openProfileView('inventory');
   const profileContent = profileLayout.querySelector('.profileContent'),
     profileStats = profileLayout.querySelector('.profileStatsPanel'),
     profileStatsTitle = profileLayout.querySelector('.profileStatisticsTitle');
   profileStats.append(profileCards, historyPane);
-  profileTabs.append(accountTab, inventoryTab);
   profilePage.prepend(profileLayout);
 
   q('.muteButton').onclick = () => {
@@ -302,12 +294,7 @@
     syncMusic();
     paint();
   };
-  // Налаштування — праворуч у верхній панелі, без дублювання головної навігації.
-  const settingsButton = q('.menuSettingsButton');
   options.id = 'mainMenuSettingsPanel';
-  settingsButton.setAttribute('aria-controls', options.id);
-  settingsButton.append(icon('navSettings'));
-  settingsButton.onclick = () => open(view === 'options' ? lastMainPage : 'options');
   document.addEventListener('fullscreenchange', () => paint());
   document.addEventListener('webkitfullscreenchange', () => paint());
   window.addEventListener('resize', () => paint());
@@ -334,37 +321,35 @@
     if (view === p) return;
     go(p);
   }
+  // Сім незалежних текстових вкладок; інвентар використовує власний стан каталогу, а не вкладку-дублікат профілю.
   function makeNav() {
     nav.replaceChildren();
     for (const [id, en, uk] of [
       ['servers', "PLAY", "ГРАТИ"],
       ['stats', "PROFILE", "ПРОФІЛЬ"],
+      ['inventory', "INVENTORY", "ІНВЕНТАР"],
       ['store', "SHOP", "МАГАЗИН"],
       ['leaderboard', "RANKINGS", "РЕЙТИНГ"],
-      ['clans', "CLANS", "КЛАНИ"]
+      ['clans', "CLANS", "КЛАНИ"],
+      ['options', "SETTINGS", "НАЛАШТУВАННЯ"]
     ]) {
-      let b = btn(
-        '',
-        () => {
-          open(id);
-        },
-        'mainMenuNavbtn'
-      );
+      const label = tr(en, uk);
+      const b = textButton(label, () => {
+        if (id === 'stats' || id === 'inventory') openProfileView(id === 'stats' ? 'account' : 'inventory');
+        else open(id);
+      }, 'mainMenuNavbtn');
       b.dataset.targetMainMenu = id;
-      b.setAttribute('aria-label', tr(en, uk));
-      b.title = tr(en, uk);
-      b.append(
-        icon(
-          {
-            servers: 'navPlayShovels',
-            stats: 'navProfile',
-            store: 'navStoreBag',
-            leaderboard: 'navRank',
-            clans: 'navClan'
-          }[id]
-        )
-      );
+      b.setAttribute('aria-label', label);
       nav.append(b);
+    }
+  }
+  function paintMainNav(p) {
+    const active = p === 'stats' && profileTab === 'inventory' ? 'inventory' : p;
+    for (const b of nav.children) {
+      const selected = b.dataset.targetMainMenu === active;
+      b.classList.toggle('active', selected);
+      if (selected) b.setAttribute('aria-current', 'page');
+      else b.removeAttribute('aria-current');
     }
   }
   let navLang = '';
@@ -457,6 +442,8 @@
     if (navLang !== gameLanguage) {
       navLang = gameLanguage;
       makeNav();
+      const serverHeading = q('.mainMenuServerHeading');
+      if (serverHeading) serverHeading.textContent = tr("SERVERS", "СЕРВЕРИ");
       lastPaint = '';
       settings?.reset();
     }
@@ -477,9 +464,6 @@
       ? page
       : 'servers';
     const entering = view !== p;
-    if (p !== 'options') lastMainPage = p;
-    settingsButton.title = settingsButton.ariaLabel = tr("SETTINGS", "НАЛАШТУВАННЯ");
-    settingsButton.setAttribute('aria-pressed', String(p === 'options'));
     if (entering) {
       openDropdown?.();
       if (window.gameModules.ready('shop')) shopView.reset(false);
@@ -505,12 +489,7 @@
         if (window.gameModules.ready('profile')) renderStats();
       }
     }
-    for (const b of nav.children) {
-      const selected = b.dataset.targetMainMenu === p;
-      b.classList.toggle('active', selected);
-      if (selected) b.setAttribute('aria-current', 'page');
-      else b.removeAttribute('aria-current');
-    }
+    paintMainNav(p);
     q('.mainMenuPlay').hidden = p !== 'servers';
     options.hidden = p !== 'options';
     other.hidden = !['stats', 'store', 'leaderboard', 'clans'].includes(p);

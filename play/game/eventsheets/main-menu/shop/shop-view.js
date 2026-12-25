@@ -3,7 +3,7 @@
 'use strict';
 
 const shopView = ((shared) => {
-  const { battleCardArt, closeStudioScreen, coin, defaults, el, openShopCategory, groups, image, name, names, premiumViewSignature, renderBattleCards, renderCategoryHeader, renderShopCategoryHome, renderEditor, renderPremiumShop, renderSkinCatalog, renderSprayInventory, renderStoreCatalog, skinPortraitCanvas, state } = shared;
+  const { battleCardArt, closeStudioScreen, coin, defaults, el, openShopCategory, groups, image, name, names, premiumViewSignature, renderBattleCards, renderCategoryHeader, shopCategoryKeys, renderEditor, renderPremiumShop, renderSkinCatalog, renderSprayInventory, renderStoreCatalog, skinPortraitCanvas, state } = shared;
 
   // Один стан прокрутки, вибору й фокуса для повторних рендерів усіх каталогів.
   // Явна навігація (категорія, фільтр, редактор) не успадковує попередні координати.
@@ -43,7 +43,7 @@ const shopView = ((shared) => {
       else if (keyed) {
         for (const key of Object.keys(catalogFocusAttributes))
           if (keyed.dataset[key] !== undefined) { focusKey = [key, keyed.dataset[key]]; break; }
-      } else if (focused.closest('.shopCategoryBack')) focusKey = ['back', ''];
+      }
     }
     return {scroll, anchor, anchorKey: anchor?.node.dataset.shopItemKey, selected: selectedKey(container),
       focused, fromModal, focusKey};
@@ -78,8 +78,7 @@ const shopView = ((shared) => {
     if (kind === 'filter') {
       const field = [...container.querySelectorAll('select[data-filter]')].find(node => node.dataset.filter === value);
       target = field?.parentElement?.querySelector('.gameDropdownButton') || field;
-    } else if (kind === 'back') target = container.querySelector('.shopCategoryBack');
-    else if (kind) {
+    } else if (kind) {
       const attribute = catalogFocusAttributes[kind];
       if (attribute) target = [...container.querySelectorAll('[' + attribute + ']')].find(node => node.dataset[kind] === value);
     }
@@ -90,24 +89,26 @@ const shopView = ((shared) => {
 
   function render(container, inventory = false) {
     if (!container || window.studioRangeSession || (!inventory && window.accountService?.isGuest)) return;
-    const s = state[inventory ? 'inventory' : 'store'];
-    if (
-      (s.category !== 'home' && !Object.hasOwn(names, s.category)) ||
-      (inventory && s.category === 'premium') ||
-      (!inventory && s.category === 'gifts')
-    )
-      s.category = 'home';
+    const keyName = inventory ? 'inventory' : 'store';
+    let s = state[keyName];
+    const categories = shopCategoryKeys(inventory);
+    // Перший доступний каталог відкривається одразу. При втраті останнього предмета
+    // новий перегляд не залишає застарілі фільтри, але студію не перериваємо.
+    if (!s.weapon && !categories.includes(s.category)) {
+      const first = categories[0] || 'home';
+      if (s.category !== first) {
+        s = state[keyName] = {...defaults(), category: first, premiumVisit: (s.premiumVisit || 0) + 1};
+        shared.resetSerial++;
+      }
+    }
     if (s.weapon === 'primary:vx91') { s.weapon = ''; s.preview = null; }
-    // Статичні обкладинки магазину не залежать від балансу, преміуму
-    // чи таймерів. Не знищуємо вже декодовані зображення при кожному оновленні рахунку.
-    const staticShopHome = !inventory && s.category === 'home' && !s.weapon;
-    const sig = staticShopHome ? JSON.stringify(['storeHome', previewScale(), shared.resetSerial,
-      gameLanguage, previewAtlasKey(), shopEconomy.equipmentReady]) : JSON.stringify([
+    const sig = JSON.stringify([
+      categories,
       previewScale(),
       previewAtlasKey(),
       shared.resetSerial,
       equippedBattleCard().id,
-      inventory && s.category === 'home' ? window.inventoryGiftRenderSignature?.() : null,
+      inventory && s.category === 'gifts' ? window.inventoryGiftRenderSignature?.() : null,
       Object.keys(combatClasses).map((r) => equippedCharacterSkin(r).id),
       shopAppearanceSignature(),
       s.category === 'battlecards' ? [selectedRole, equipped] : null,
@@ -193,13 +194,12 @@ const shopView = ((shared) => {
         renderEditor(container, s, content);
         return;
       }
-      // Магазин та інвентар мають спільну плиткову навігацію з окремими станами.
       if (s.category === 'home') {
-        renderShopCategoryHome(container, content, s, inventory);
+        content.append(window.uiState('empty', inventory ? shared.tr("INVENTORY IS EMPTY", "ІНВЕНТАР ПОРОЖНІЙ") : shared.tr("NO ITEMS MATCH THE SELECTED FILTERS", "НЕМАЄ ПРЕДМЕТІВ ЗА ВИБРАНИМИ ФІЛЬТРАМИ"), '', {icon: false}));
+        container.append(content);
         return;
       }
-      // Відкрита категорія має спільний заголовок і повернення до плиток.
-      renderCategoryHeader(container, s, inventory);
+      renderCategoryHeader(container, s, inventory, categories);
       container.append(content);
       if (inventory && s.category === 'gifts') {
         const pane = oldGiftPane || el('section', 'profileGifts');
@@ -251,7 +251,7 @@ const shopView = ((shared) => {
       return ['weapons', 'equipment', 'blocks', 'skins', 'battlecards', 'sprays', 'premium'].map(k => [k, collectionText(...names[k]), catalog.filter(i => by[k].includes(i.kind))]).filter(g => g[2].length);
     },
     refreshInventoryGiftCards(container) {
-      if (state.inventory.category === 'home') render(container, true);
+      if (state.inventory.category === 'gifts' || state.inventory.category === 'home') render(container, true);
     },
     rewardName: (id) => {
       const i = shopEconomy.catalog.get(id);
