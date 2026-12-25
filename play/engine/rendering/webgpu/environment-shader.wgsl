@@ -14,8 +14,8 @@ struct EnvironmentScene {
 @group(1) @binding(0) var decalTex: texture_2d<f32>;
 @group(1) @binding(1) var decalSampler: sampler;
 fn envSkyColour(y: f32, night: f32, fog: vec3f) -> vec3f {
-  let horizon=mix(vec3f(.74,.86,.95),vec3f(.105,.16,.26),night);
-  let zenith=mix(vec3f(.19,.46,.79),vec3f(.018,.036,.092),night);
+  let horizon=mix(vec3f(.74,.86,.95),vec3f(.048,.073,.125),night);
+  let zenith=mix(vec3f(.19,.46,.79),vec3f(.010,.018,.048),night);
   return mix(mix(horizon,zenith,smoothstep(-.03,.92,y)),fog,(1.0-smoothstep(0.0,.28,abs(y)))*.40);
 }
 fn starHash(id: vec3f) -> f32 {
@@ -100,7 +100,7 @@ struct CloudOut { @builtin(position) position: vec4f, @location(0) color: vec3f,
 @fragment fn cloudFragment(v: CloudOut) -> @location(0) vec4f {
   let dist=length(v.rel);if(dist>460.0){discard;}
   let night=u.eyeNight.w;
-  let lit=v.color*mix(vec3f(1.0),vec3f(.34,.44,.64),night);
+  let lit=v.color*mix(vec3f(1.0),vec3f(.19,.26,.40),night);
   return vec4f(mix(lit,envSkyColour(normalize(v.rel).y,night,u.fogWinter.xyz),smoothstep(175.0,460.0,dist)),1.0);
 }
 // Нативні інстансовані чотирикутники зберігають форму й прозорість сніжинок.

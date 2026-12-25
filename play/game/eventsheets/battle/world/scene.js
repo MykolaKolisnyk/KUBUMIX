@@ -12,7 +12,7 @@ function sceneSun() {
 }
 function sceneFog() {
   const light = mapLighting[mapIndex];
-  if (sceneIsNight()) return (light?.nightFog || [0.09, 0.13, 0.21]).slice();
+  if (sceneIsNight()) return (light?.nightFog || [0.09, 0.13, 0.21]).map(channel=>channel*.5);
   return light?.dayFogOverride ? light.dayFogOverride.slice() : mapDefs[mapIndex].fog;
 }
 
@@ -32,14 +32,14 @@ class WebGPUGameScene{
   shadowPlan(eye, needsRefresh=()=>true,cachedLight=null){
     if(!shadowAvailable())return null;
     const size=Math.min(cfg.shadowQuality,this.renderer.device.limits.maxTextureDimension2D);
-    const focus=eye;
-    const cache={eye:focus.slice(),now:performance.now(),world:blocks,revision:terrainRevision,
+    const coverage=shadowCoverage(eye,getRenderViewDistance(),N,H),focus=coverage.focus;
+    const cache={eye:focus.slice(),distance:coverage.distance,whole:coverage.whole,now:performance.now(),world:blocks,revision:terrainRevision,
       quality:Math.max(0,[512,1024,2048,4096].indexOf(cfg.shadowQuality)),level:perfPerformance.level,sun:sceneSun()};
     const shadow={size,cache};
     shadow.refresh=!cachedLight||needsRefresh(shadow);
     // Обидва шари мають ту саму світлову матрицю. Рухомий шар оновлюється
     // кожен кадр, навіть якщо статична геометрія карти не змінилася.
-    shadow.light=shadow.refresh?lightMatrix(focus,size,cache.sun):cachedLight;
+    shadow.light=shadow.refresh?lightMatrix(focus,size,cache.sun,coverage):cachedLight;
     return shadow;
   }
   prepare(eye,yaw,pitch,zoom,roll=0,shadow=this.shadowPlan(eye),vp=battleCamera(...eye,yaw,pitch,zoom,roll)){
@@ -58,6 +58,7 @@ class WebGPUGameScene{
     }
     const scene={vp,eye,sun,fog,night,winter,quality:cfg.quality===3?2:cfg.quality===2?1:cfg.quality===1?.65:.25,
       time:now*.001,opacity:1,fogEnabled:overview||cfg.fog===false?0:1,viewDistance:range,
+      nightAtmosphere:night&&!overview?1:0,
       underwater:cameraWaterDepth(eye),atlasReady:cfg.textures!==false?1:0,contacts:[],wakes};
     const sky={scene:{angles:[yaw,pitch,roll],fov:typeof worldFov==="function"?worldFov():70,zoom},
       clouds:this.clouds(voxelSky.data),offsets:voxelSky.offsets(eye,now*.001)};

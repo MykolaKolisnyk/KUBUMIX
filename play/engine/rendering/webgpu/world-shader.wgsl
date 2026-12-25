@@ -49,8 +49,8 @@ fn makeVertex(p: vec3f, n: vec3f, color: vec3f, material: f32, localUV: vec3f, t
 fn flag(value: bool) -> f32 { return select(0.0, 1.0, value); }
 fn modulo(x: f32, y: f32) -> f32 { return x - y * floor(x / y); }
 fn skyColour(y: f32, night: f32, fog: vec3f) -> vec3f {
-  let horizon = mix(vec3f(.74,.86,.95), vec3f(.105,.16,.26), night);
-  let zenith = mix(vec3f(.19,.46,.79), vec3f(.018,.036,.092), night);
+  let horizon = mix(vec3f(.74,.86,.95), vec3f(.048,.073,.125), night);
+  let zenith = mix(vec3f(.19,.46,.79), vec3f(.010,.018,.048), night);
   let c = mix(horizon, zenith, smoothstep(-.03,.92,y));
   return mix(c,fog,(1.0-smoothstep(0.0,.28,abs(y)))*.40);
 }
@@ -59,6 +59,11 @@ fn environmentLight(dir: vec3f, rough: f32) -> vec3f {
   let ground = mix(vec3f(.22,.24,.21),u.fog.xyz,.25);
   let reflected = mix(ground,sky,smoothstep(-.45,.08,dir.y));
   return mix(reflected,mix(ground,sky,.5),rough*.40);
+}
+// Нічна атмосфера є властивістю карти, незалежною від дальності та перемикача туману.
+fn applyNightAtmosphere(col: vec3f, dist: f32, eye: vec3f) -> vec3f {
+  let darkness=u.eye.w*smoothstep(11.0,52.0,dist);
+  return mix(col,skyColour(-eye.y,1.0,u.fog.xyz),darkness);
 }
 fn shadeShadowMap(p: vec3f, n: vec3f, sun: vec3f, terrain: f32) -> f32 {
   if (u.range.z < .5) { return 1.0; }
@@ -77,7 +82,8 @@ fn shadeShadowMap(p: vec3f, n: vec3f, sun: vec3f, terrain: f32) -> f32 {
                   dot(n,rz)/max(dot(rz,rz),1e-8));
   let denom=select(-max(abs(plane.z),.001),max(abs(plane.z),.001),plane.z>=0.);
   let slope=clamp(-plane.xy/denom,vec2f(-12.),vec2f(12.));
-  let bias=(mix(.00115,.00020,step(.5,terrain))+.00065*(1.0-max(0.0,dot(n,sun))))*precisionScale;
+  // Зберігаємо зміщення у світових одиницях, навіть коли атлас охоплює велику карту.
+  let bias=(mix(.00115,.00020,step(.5,terrain))+.00065*(1.0-max(0.0,dot(n,sun))))*precisionScale*min(1.0,54.0*length(rz));
   // Плавні ваги PCF між центрами текселів: при переході через межу
   // крайній тексель має нульову вагу, тому фільтр не стрибає сходинкою.
   let position=vec2f(q.x,1.0-q.y)*vec2f(dims)-vec2f(.5);
@@ -246,15 +252,15 @@ fn terrainTextureWeight(terrain: f32, quality: f32, dist: f32) -> f32 {
     col+=v.color*fres*(.035+.035*ultra);
     if(ultra>.5&&metal>.5){col+=vec3f(.22,.29,.36)*fres*(1.0-rough)*.28;}
     if(glass>.5){col+=vec3f(.14,.26,.34)*fres*.42+vec3f(.68,.87,1.0)*gloss*.21*day*vis;}
-    if(day<.5){col*=mix(vec3f(.48,.57,.77),vec3f(.49,.61,.82),winter);}
+    if(day<.5){col*=mix(vec3f(.38,.46,.62),vec3f(.41,.49,.66),winter);}
     if(ultra>.5){col=col*(vec3f(1.12)-.12*col);col+=vec3f(.018,.025,.037)*(1.0-direct)*day;}
     col=mix(col,(v.color*.94+vec3f(.035))*mix(1.0,tex,texOn*.85),flatness);
     if(v.color.r>2.0){col=vec3f(clamp(v.color.r-2.0,0.0,1.0),v.color.g,v.color.b);}
     col=clamp(col,vec3f(0.0),vec3f(1.0));
-    let fog=fogEnabled*smoothstep(viewDistance*.35,viewDistance,dist)*(1.0-step(.01,flatness));
+    let fog=fogEnabled*day*smoothstep(viewDistance*.35,viewDistance,dist)*(1.0-step(.01,flatness));
     let opacity=select(opacitySetting,select(mix(opacitySetting,.74,fres),.23,underwater>.5),water>.5);
     let outCol=mix(mix(col,u.fog.xyz,fog),vec3f(.32,.57,.69),underwater*.18);
-    return vec4f(outCol,opacity);
+    return vec4f(applyNightAtmosphere(outCol,dist,eye),opacity);
   }
   // Світ, вода та контактні тіні.
   var nn=n;
@@ -320,17 +326,17 @@ fn terrainTextureWeight(terrain: f32, quality: f32, dist: f32) -> f32 {
       col+=vec3f(.27,.39,.43)*min(wake,1.0)*.60;
     }
   }
-  if(day<.5){col*=mix(vec3f(.48,.57,.77),vec3f(.49,.61,.82),winter);}
+  if(day<.5){col*=mix(vec3f(.38,.46,.62),vec3f(.41,.49,.66),winter);}
   if(ultra>.5){col=col*(vec3f(1.12)-.12*col);col+=vec3f(.018,.025,.037)*(1.0-direct)*day;}
   col=mix(col,(v.color*.94+vec3f(.035))*mix(1.0,tex,texOn*.85),flatness);
   if(terrain<.5&&v.color.r>2.0){col=vec3f(clamp(v.color.r-2.0,0.0,1.0),v.color.g,v.color.b);}
   col=clamp(col,vec3f(0.0),vec3f(1.0));
-  var fog=fogEnabled*smoothstep(viewDistance*.35,viewDistance,dist)*(1.0-step(.01,flatness));
+  var fog=fogEnabled*day*smoothstep(viewDistance*.35,viewDistance,dist)*(1.0-step(.01,flatness));
   let opacity=select(opacitySetting,select(mix(opacitySetting,.74,fres),.23,underwater>.5),water>.5);
   let scatter=pow(max(0.0,dot(-eye,sun)),5.0)*day*step(1.0,quality);
   let lowAir=1.0-smoothstep(-.10,.26,-eye.y);
   let haze=mix(u.fog.xyz,vec3f(1.0,.86,.67),scatter*.13);
   fog=clamp(fog+fog*(1.0-fog)*lowAir*.10*step(1.0,quality),0.0,1.0);
   let outCol=mix(mix(col,haze,fog),vec3f(.32,.57,.69),underwater*.18);
-  return vec4f(outCol,opacity);
+  return vec4f(applyNightAtmosphere(outCol,dist,eye),opacity);
 }

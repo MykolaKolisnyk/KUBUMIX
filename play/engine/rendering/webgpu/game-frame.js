@@ -10,7 +10,7 @@ class WebGPUGameFrame {
   refreshShadow(shadow) {
     const q=this.shadowCache,c=shadow?.cache;
     if(!shadow||!c||!q||!this.renderer.shadowReady)return !!shadow;
-    return q.size!==shadow.size||q.sun.some((v,i)=>v!==c.sun[i])||
+    return q.size!==shadow.size||q.distance!==c.distance||q.whole!==c.whole||q.sun.some((v,i)=>v!==c.sun[i])||
       shadowRefreshNeeded(q,c.eye,c.now,c.revision,c.world,c.quality,c.level);
   }
   begin(frame,dynamicMesh) {
@@ -84,7 +84,7 @@ class WebGPUGameFrame {
     this.assertActive();
     if(this.firstPerson)throw new Error("First-person pass opened more than once");
     this.renderer.beginWorld({loadColor:true,loadDepth:false});
-    this.scene={...this.scene,...(this.frame.viewLighting??{}),vp,eye:[0,0,0],contacts:[],wakes:[],shadowOn:0,fogEnabled:0};
+    this.scene={...this.scene,...(this.frame.viewLighting??{}),vp,eye:[0,0,0],contacts:[],wakes:[],shadowOn:0,fogEnabled:0,nightAtmosphere:0};
     this.firstPerson=true;this.flat=flat;this.transparent=false;
   }
   finish(){

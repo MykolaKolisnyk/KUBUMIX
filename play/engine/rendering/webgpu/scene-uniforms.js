@@ -17,7 +17,7 @@ function packWebGPUScene(scene, output = new Float32Array(WEBGPU_SCENE_BYTES / 4
   output.fill(0);
   put(0,16,scene.vp ?? WEBGPU_SCENE_IDENTITY);
   put(16,16,scene.light ?? WEBGPU_SCENE_IDENTITY);
-  put(32,4,[...(scene.eye ?? [0,0,0]),0]);
+  put(32,4,[...(scene.eye ?? [0,0,0]),scene.nightAtmosphere ?? 0]);
   put(36,4,[...(scene.fog ?? [.74,.86,.95]),0]);
   put(40,4,[...(scene.sun ?? [.4,.8,.3]),scene.sunVisibility ?? 1]);
   put(44,4,[scene.winter ?? 0,scene.night ?? 0,scene.flat ?? 0,scene.terrain ?? 0]);

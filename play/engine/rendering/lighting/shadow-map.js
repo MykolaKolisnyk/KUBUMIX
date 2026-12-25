@@ -1,11 +1,23 @@
 // Вибір секцій і оптимізація нативної карти тіней.
 'use strict';
-function lightMatrix(eye, size, sun) {
+// Якщо діапазон охоплює більшу частину мапи, фіксуємо атлас у центрі мапи.
+// Це зберігає деталізацію й не потребує перерахунку статичних тіней при ходьбі.
+function shadowCoverage(eye, distance, mapSize, height) {
+  const whole = distance >= Math.hypot(mapSize, mapSize, height) * .5;
+  const focus = whole ? [mapSize*.5, height*.5, mapSize*.5] : eye.slice();
+  return {focus, distance, whole, mapSize, height};
+}
+function lightMatrix(eye, size, sun, coverage) {
   const z = vnorm(sun),
     x = vnorm(vcross([0, 1, 0], z)),
     y = vcross(z, x),
-    span = 28,
-    range = 54,
+    // Запас для зміщення кешованої камери та м’якої межі атласу.
+    // Для цілої мапи проєктуємо її точні межі на осі світла.
+    half = [coverage.mapSize*.5, coverage.height*.5, coverage.mapSize*.5],
+    extent = axis => half.reduce((sum,v,i)=>sum+Math.abs(axis[i])*v,0),
+    span = Math.max(28, (coverage.whole ? Math.max(extent(x),extent(y))+8 : coverage.distance+8)/.87),
+    // Глибина містить також об'єкти, які кидають тіні з-за меж огляду.
+    range = Math.max(54, (coverage.whole ? extent(z)+8 : coverage.distance+8+coverage.height/Math.max(.2,Math.abs(z[1])))/.91),
     texel = (2 * span) / size;
   let cx = Math.round(vdot(x, eye) / texel) * texel,
     cy = Math.round(vdot(y, eye) / texel) * texel,
