@@ -11,7 +11,7 @@
     document.documentElement.lang=locale;
     document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n)});
     for(const attr of ['aria-label','placeholder','alt','content','title'])document.querySelectorAll('[data-i18n-'+attr+']').forEach(el=>el.setAttribute(attr,t(el.getAttribute('data-i18n-'+attr))));
-    $('siteLanguage').value=locale;
+    $('siteLanguage').value=locale;updatePlayLabel();
     const structured=$('siteStructuredData');if(structured){try{const data=JSON.parse(structured.textContent);data.description=t('description');data.alternativeHeadline=t('slogan');structured.textContent=JSON.stringify(data)}catch{}}
   }
   function setLocale(value,explicit=false){
@@ -37,11 +37,18 @@
   const accountHeader=window.createKUBUMIXAccountHeader({translate:t,assetBase:'assets/'});
   let token='', mode='login', playAfterAuth=false, loading=false, recoveryToken='', postAuthReturn='', playSequence=0;
   token=browserSession.read();if(!token)accountHeader.hide();
-  const storeSession=(value,remember=false)=>{token=TOKEN.test(value||'')?value:'';if(token)browserSession.save(token,remember);else browserSession.clear()};
+  function updatePlayLabel() {const label=$('playButton').querySelector('span');label.dataset.i18n=token?'play':'guestPlay';label.textContent=t(label.dataset.i18n)}
+  const storeSession=(value,remember=false)=>{token=TOKEN.test(value||'')?value:'';if(token)browserSession.save(token,remember);else browserSession.clear();updatePlayLabel()};
+  const guestDialog=$('guestDialog'),guestAge=$('guestAge'),guestTerms=$('guestTerms'),guestConfirm=$('guestConfirm');
+  function guestReady(){guestConfirm.disabled=!(guestAge.checked&&guestTerms.checked)}
+  function showGuestDialog(){guestAge.checked=guestTerms.checked=false;guestReady();guestDialog.showModal()}
+  guestAge.addEventListener('change',guestReady);guestTerms.addEventListener('change',guestReady);
+  $('guestCancel').onclick=()=>guestDialog.close();
+  guestConfirm.onclick=()=>{if(guestConfirm.disabled)return;guestDialog.close();syncBrowserSession();if(token){void play();return}if(gameModal.open())gameModal.mount(true)};
   const gameModal=window.createKUBUMIXGameModal({
     translate:t,
     onClosed:(reason,mounted)=>{++playSequence;if(reason==='user'&&mounted&&token)void restoreSession(true)},
-    onReturn:()=>{syncBrowserSession();if(!token){accountHeader.hide();openAuth('login',true)}else void restoreSession(true)}
+    onReturn:(guest)=>{syncBrowserSession();if(!token){accountHeader.hide();if(guest)showGuestDialog();else openAuth('login',true)}else void restoreSession(true)}
   });
 
   const yearSelect=$('birthYear'),monthSelect=$('birthMonth'),daySelect=$('birthDay');
@@ -208,8 +215,8 @@
   let sessionRefreshTimer=0;
   function syncBrowserSession(){
     const next=browserSession.read();if(next===token)return false;
-    clearTimeout(sessionRefreshTimer);++playSequence;token=next;accountHeader.hide();
-    if(gameModal.active()&&(!next||!$('gameFrame')))gameModal.dismiss('session');
+    clearTimeout(sessionRefreshTimer);++playSequence;token=next;accountHeader.hide();updatePlayLabel();if(guestDialog.open)guestDialog.close();
+    if(gameModal.active()&&(!next||!$('gameFrame')||gameModal.guest()))gameModal.dismiss('session');
     if(next&&!accountHeader.restore(next))sessionRefreshTimer=setTimeout(()=>{if(token===next)void restoreSession()},150);
     return true;
   }
@@ -235,7 +242,7 @@
     if(window.KUBUMIXDevice?.mobile()){message('pcOnly');return;}
     syncBrowserSession();
     if(gameModal.active())return;
-    if(!token){openAuth('login',true);return}
+    if(!token){showGuestDialog();return}
     const launch=++playSequence,session=token;
     if(!gameModal.open())return;
     const valid=await restoreSession(true);

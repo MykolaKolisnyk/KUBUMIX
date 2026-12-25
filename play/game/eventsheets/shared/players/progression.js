@@ -73,7 +73,7 @@ const progression = Object.freeze({
 let rankedOnline = false,
   officialAuthority = false;
 function progressAllowed() {
-  if (window.accountService?.signedIn && officialAuthority) return false;
+  if (window.accountService?.isGuest || window.accountService?.signedIn && officialAuthority) return false;
   return (
     modeIndex !== TRAINING_MODE_ID &&
     netActive && rankedOnline && netServer?.official === true &&

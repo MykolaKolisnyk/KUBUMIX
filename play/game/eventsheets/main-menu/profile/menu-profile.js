@@ -13,7 +13,7 @@ function createMenuProfileView(mainMenuContext) {
     const clan = account && core?.valid(core.own?.clan) ? core.own.clan : null;
     const known = !!account && core?.ownState === 'ready';
     const localized = (en, uk) => gameLanguage === 'uk' ? uk : (window.translateUiText?.(en) || en);
-    const label = clan ? clan.name + ' [' + clan.level + ']' : known ? localized("NOT IN A CLAN", "НЕ В КЛАНІ") :
+    const label = window.accountService?.isGuest ? localized("NOT IN A CLAN", "НЕ В КЛАНІ") : clan ? clan.name + ' [' + clan.level + ']' : known ? localized("NOT IN A CLAN", "НЕ В КЛАНІ") :
       core?.ownState === 'loading' ? localized("CHECKING CLAN…", "ПЕРЕВІРКА КЛАНУ…") :
         localized("CLAN UNAVAILABLE", "КЛАН: НЕМАЄ ДАНИХ");
     if (!row) return label;
@@ -127,7 +127,7 @@ function createMenuProfileView(mainMenuContext) {
       notice.setAttribute('role', 'status');
       mainMenuContext.profileAccount.append(notice);
     }
-    if (api) {
+    if (api && !api.isGuest) {
       const avatarActions = mainMenuContext.el('div', 'profileAvatarActions'),
         input = mainMenuContext.el('input', 'ui-mainMenu-paintProfile-input');
       input.type = 'file';
@@ -184,7 +184,7 @@ function createMenuProfileView(mainMenuContext) {
       avatarActions.append(input, upload, reset);
       profileTools.append(avatarActions);
     }
-    if (profile) {
+    if (profile && !api?.isGuest) {
       const date = new Date(profile.createdAt),
         meta = mainMenuContext.el('div', 'profileMeta');
       const row = (name, value) => {

@@ -93,7 +93,7 @@
     return r;
   }
   function render() {
-    const signedIn = !!window.accountService?.signedIn,
+    const signedIn = !!window.accountService?.signedIn && !window.accountService.isGuest,
       hasRows = signedIn && !!data?.players.length;
     head.hidden = filterRow.hidden = filters.hidden = !signedIn;
     filters.setAttribute('aria-label', tr("SORT BY", "СОРТУВАТИ ЗА"));
@@ -202,7 +202,7 @@
       content.scrollTop = content.scrollLeft = wrap.scrollTop = wrap.scrollLeft = 0;
       lastY = 0;
     } else lastY = content.scrollTop;
-    if (!window.accountService?.signedIn) {
+    if ((!window.accountService?.signedIn || window.accountService.isGuest)) {
       data = null;
       cache.clear();
       render();
@@ -222,7 +222,7 @@
   }
   // Курсори — серверні offset, а не число унікальних рядків: зміни рейтингу не спричиняють нескінченні повтори.
   async function request(offset, kind) {
-    if (busy || !window.accountService?.signedIn) return;
+    if (busy || (!window.accountService?.signedIn || window.accountService.isGuest)) return;
     if (navigator.onLine === false) {
       error = true;
       failedPage = { offset, kind };
@@ -318,7 +318,7 @@
     if (failedPage && !busy) request(failedPage.offset, failedPage.kind);
   };
   own.onclick = () => {
-    if (!window.accountService?.signedIn || !(Number(data?.myRank) > 0) || busy) return;
+    if ((!window.accountService?.signedIn || window.accountService.isGuest) || !(Number(data?.myRank) > 0) || busy) return;
     const current = body.querySelector('.leaderboardSelf');
     if (current) {
       current.scrollIntoView({ block: 'center', behavior: 'smooth' });
@@ -341,7 +341,7 @@
   };
   window.paintLeaderboard = (entering) => {
     const identity = String(
-      window.accountService?.signedIn ? window.accountService?.profile?.playerId || 'signed-in' : 'signed-out'
+      window.accountService?.signedIn && !window.accountService.isGuest ? window.accountService?.profile?.playerId || 'signed-in' : 'signed-out'
     );
     if (lastIdentity !== identity) {
       lastIdentity = identity;
@@ -364,7 +364,7 @@
     }
   };
   window.addEventListener('offline', () => {
-    if (!window.accountService?.signedIn) return;
+    if ((!window.accountService?.signedIn || window.accountService.isGuest)) return;
     serial++;
     busy = false;
     error = true;

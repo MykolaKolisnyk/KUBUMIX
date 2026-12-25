@@ -15,7 +15,7 @@
   const name = uiElement('span', 'ui-playerMenu-name-span');
   name.id = 'nameText';
   edit.append(name);
-  edit.append(window.createGameIcon('edit'));
+  if(!window.accountService?.isGuest)edit.append(window.createGameIcon('edit'));else{edit.disabled=true;edit.removeAttribute('title');edit.removeAttribute('aria-label')}
   top.prepend(edit);
   const field = $('nickname');
   const update = () => {
@@ -30,6 +30,7 @@
   };
   update();
   edit.onclick = () => {
+    if(window.accountService?.isGuest)return;
     const tr = (en, uk) => gameText(en, uk);
     modal(
       tr("EDIT NICKNAME", "ЗМІНИТИ НІКНЕЙМ"),

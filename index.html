@@ -18,9 +18,9 @@
 <link rel="icon" href="assets/site-head.webp">
 <link rel="preload" as="image" href="assets/game-background.webp">
 <link rel="preload" as="font" type="font/woff2" href="assets/sciencegothic-variable.woff2" crossorigin>
-<link rel="stylesheet" href="css/styles.css?v=20261224-61">
+<link rel="stylesheet" href="css/styles.css?v=20261225-play-icons">
 <link rel="stylesheet" href="css/news.css?v=20261225-comment-structure">
-<script src="js/device.js?v=20261224-48" defer></script><script src="js/locales.js?v=20261224-61" defer></script><script src="js/session.js?v=20261224-44" defer></script><script src="js/account-header.js?v=20261224-61" defer></script><script src="js/game-modal.js?v=20261225-resize" defer></script><script src="js/main.js?v=20261225-launch-guard" defer></script><script src="js/news.js?v=20261225-comment-structure" defer></script>
+<script src="js/device.js?v=20261224-48" defer></script><script src="js/locales.js?v=20261225-guest" defer></script><script src="js/session.js?v=20261224-44" defer></script><script src="js/account-header.js?v=20261224-61" defer></script><script src="js/game-modal.js?v=20261225-guest" defer></script><script src="js/main.js?v=20261225-guest" defer></script><script src="js/news.js?v=20261225-comment-structure" defer></script>
 <script src="js/flags.js?v=20261224-44" defer></script><script src="js/select.js?v=20261224-44" defer></script><script src="js/navigation.js?v=20261224-47" defer></script></head>
 <body class="site-body" data-news-view="home">
 <a class="site-skip-link" href="#siteMain" data-i18n="skipToContent">Skip to content</a>
@@ -44,10 +44,12 @@
   <div class="hero-content">
     <h1 class="text-hero-title"><b data-i18n="hero1" class="text-hero-line">Every block</b><br class="text-hero-line-break"><b data-i18n="hero2" class="text-hero-line">Every battle</b><br class="text-hero-line-break"><span data-i18n="hero3" class="text-hero-title-accent">Your story</span></h1>
     <p class="text-hero-description" data-i18n="heroText">A team-based voxel shooter in your browser. Choose your class, build cover, destroy blocks and play online.</p>
+    <div class="hero-play-group">
     <div class="hero-actions">
       <button class="button button-primary button-play" id="playButton"><span data-i18n="play" class="text-play">Play</span></button>
     </div>
     <div class="hero-meta"><span class="text-age-mark text-hero-meta-item">16+</span><span class="hero-meta-icon icon-hero-shooter" role="img" aria-label="Shooter" title="Shooter" data-i18n-aria-label="heroShooter" data-i18n-title="heroShooter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon icon-hero-meta"><circle cx="12" cy="12" r="7"></circle><path d="M12 2v6m0 8v6M2 12h6m8 0h6"></path></svg></span><span class="hero-meta-icon icon-hero-building" role="img" aria-label="Building and destruction" title="Building and destruction" data-i18n-aria-label="buildLabel" data-i18n-title="buildLabel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon icon-hero-meta"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5zm0 20V12m9-5-9 5-9-5"></path></svg></span><span class="hero-meta-icon icon-hero-engine" role="img" aria-label="In-house engine" title="In-house engine" data-i18n-aria-label="engineLabel" data-i18n-title="engineLabel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon icon-hero-meta"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"></path></svg></span><span class="hero-meta-icon icon-hero-webgpu" role="img" aria-label="WebGPU graphics" title="WebGPU graphics" data-i18n-aria-label="webgpuLabel" data-i18n-title="webgpuLabel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon icon-hero-meta"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="M9 9h6v6H9zM9 1v3m6-3v3M9 20v3m6-3v3M1 9h3m-3 6h3m16-6h3m-3 6h3"></path></svg></span></div>
+    </div>
   </div>
   <div class="hero-bottom"><a href="#about" aria-label="Learn more" data-i18n-aria-label="learnMore" class="link link-hero-scroll"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" class="icon"><path d="m6 9 6 6 6-6" class="icon-path"></path></svg></a></div>
 </section>
@@ -161,6 +163,16 @@
     <h2 id="authFeedbackTitle" class="text-auth-feedback-title"></h2>
     <p id="authFeedbackDescription" class="text-auth-feedback-description"></p>
     <button type="button" id="authFeedbackOkay" class="button button-primary button-auth-feedback-okay" data-i18n="authFeedbackOkay">OK</button>
+  </section>
+</dialog>
+<dialog id="guestDialog" class="dialog-base dialog-auth-feedback" aria-labelledby="guestTitle">
+  <section class="auth-feedback-notice">
+    <h2 id="guestTitle" class="text-auth-feedback-title" data-i18n="guestPlay">Play as guest</h2>
+    <p class="text-auth-feedback-description" data-i18n="guestNotice">Your progress, items and settings will be lost when you leave the game.</p>
+    <label class="label-check"><input type="checkbox" id="guestAge" class="field-input field-auth-check-input field-checkbox"><span data-i18n="guestAge">I am at least 16 years old.</span></label>
+    <div class="registration-accept terms-row"><input type="checkbox" id="guestTerms" class="field-input field-auth-check-input field-checkbox"><span class="text-registration-accept-copy"><label for="guestTerms" data-i18n="acceptTerms"></label> <a href="documents.html" target="_blank" rel="noopener" data-i18n="documents"></a></span></div>
+    <button type="button" id="guestConfirm" class="button button-primary button-auth-feedback-okay" data-i18n="guestPlay" disabled>Play as guest</button>
+    <button type="button" id="guestCancel" class="button button-secondary" data-i18n="newsCancel">Cancel</button>
   </section>
 </dialog>
 <dialog id="gameDialog" class="dialog-base dialog-game" aria-label="KUBUMIX game" data-i18n-aria-label="gameWindowTitle">

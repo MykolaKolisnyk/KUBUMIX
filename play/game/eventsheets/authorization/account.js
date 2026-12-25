@@ -135,6 +135,50 @@
     renaming = false,
     renameBusy = false;
   const siteSession = window.siteSession;
+  const guestMode = siteSession?.guest === true;
+  let guestControl=null, guestRequest=0, guestXp=0;
+  const guestPending=new Map();
+  function guestCall(op,item) {
+    if(!guestControl||guestControl.readyState!==WebSocket.OPEN)return Promise.reject(Error('guest_unavailable'));
+    return new Promise((resolve,reject)=>{
+      const request=++guestRequest,timeout=setTimeout(()=>{guestPending.delete(request);reject(Error('guest_timeout'))},8000);
+      guestPending.set(request,{resolve,reject,timeout});
+      guestControl.send(JSON.stringify({op,request,...(item===undefined?{}:{item})}));
+    });
+  }
+  async function restoreGuest() {
+    gate.dataset.restoring='true';login.disabled=true;
+    try {
+      const response=await new Promise((resolve,reject)=>{
+        const ws=guestControl=new WebSocket('wss://kubumix-server.onrender.com/ws');
+        let ready=false;
+        const timeout=setTimeout(()=>{ws.close();reject(Error('guest_timeout'))},12000);
+        ws.onopen=()=>ws.send(JSON.stringify({op:'guestStart782',release:GAME_VERSION,accepted16:true}));
+        ws.onmessage=event=>{
+          let m;try{m=JSON.parse(event.data)}catch{return}
+          if(!ready&&m.op==='guestStarted782'){ready=true;clearTimeout(timeout);resolve(m);return}
+          if(m.op==='guestResult782'){const p=guestPending.get(m.request);if(p){guestPending.delete(m.request);clearTimeout(p.timeout);p.resolve(m.result)}}
+          if(m.op==='guestProgress782'&&Number.isSafeInteger(m.xp)&&m.xp>=guestXp) {
+            const old=guestXp;guestXp=m.xp;
+            if(typeof xp!=='undefined'){
+              xp=guestXp;cache.set('xp',String(guestXp));
+              if(typeof battleExperience!=='undefined')battleExperience+=guestXp-old;
+              if(typeof showKillXp==='function'&&guestXp>old)showKillXp(guestXp-old);
+              if(profile)profile.level=progression.info(xp).level;
+              window.refreshProfile?.();
+              if(typeof shopEconomy!=='undefined')void shopEconomy.refresh(true);
+            }
+          }
+          if(!ready&&m.op==='error'){clearTimeout(timeout);reject(Error('guest_unavailable'));ws.close()}
+        };
+        ws.onclose=()=>{clearTimeout(timeout);for(const p of guestPending.values()){clearTimeout(p.timeout);p.reject(Error('guest_closed'))}guestPending.clear();if(!ready)reject(Error('guest_closed'));else if(!blocked){blocked=true;token='';siteSession.goToSite(false)}};
+        ws.onerror=()=>{if(!ready){clearTimeout(timeout);reject(Error('guest_unavailable'))}};
+      });
+      hydrate(response);
+      await launch();
+    }catch(e){fail(e)}
+    finally{delete gate.dataset.restoring;document.documentElement.removeAttribute('data-session-start')}
+  }
   // Старі ключі з ID використовуємо лише для перенесення даних поточного профілю.
   function preferenceName(k) {
     if (preferenceFields.has(k)) return k;
@@ -171,11 +215,11 @@
       'offline_battle_options', 'relay_url', 'server_endpoint', 'show_online_indicator', 'mouse_bindings',
       'safe_graphics', 'kubumix:last-ui-language', 'kubumix:last-successful-boot', 'kubumix.maintenance.v230']);
     const prefixes = ['collections404:', 'character_skin:', 'battle_card:', 'notifications_inbox_', 'premium_pending_'];
-    for (let i = localStorage.length - 1; i >= 0; i--) {
+    for (let i = guestMode ? -1 : localStorage.length - 1; i >= 0; i--) {
       const key = localStorage.key(i);
       if (obsolete.has(key) || prefixes.some(prefix => key?.startsWith(prefix))) localStorage.removeItem(key);
     }
-    sessionStorage.removeItem('kubumix.desktop-display');
+    if(!guestMode)sessionStorage.removeItem('kubumix.desktop-display');
   } catch {}
   function reservedNickname(name) {
     const n = String(name ?? '')
@@ -194,7 +238,7 @@
     status = s;
   }
   function schedule(delay = 500) {
-    if (!token || blocked || savePaused || renaming || (!needsRebase && !writable())) return;
+    if (guestMode || !token || blocked || savePaused || renaming || (!needsRebase && !writable())) return;
     clearTimeout(timer);
     timer = setTimeout(() => flush(), delay);
   }
@@ -216,7 +260,7 @@
     if (before === v) return;
     if (v === null) store.delete(k);
     else store.set(k, v);
-    if (token && keys.has(k)) {
+    if (!guestMode && token && keys.has(k)) {
       pending.set(k, v);
       if (status !== 'conflict') savePaused = false;
       setStatus(blocked || savePaused ? status : writable() ? 'saving' : 'conflict');
@@ -248,6 +292,17 @@
     removeItem: (k) => temporary.delete(String(k))
   });
   async function api(path, data = {}, auth = '', keepalive = false, serviceRoot = root) {
+    if(guestMode){
+      if(serviceRoot===root&&path==='/api/status')return {isOwner:false};
+      if(serviceRoot===root.replace(/account$/,'shop')&&path===''){
+        if(data.action==='status')return guestCall('guestStatus782');
+        if(data.action==='buy')return guestCall('guestBuy782',data.item);
+        if(data.action==='gift_list')return {gifts:[]};
+      }
+      // All other account, presence, premium and ranking services are forbidden
+      // even if a guest invokes their client functions directly.
+      throw Object.assign(Error('sign_in_required'),{code:403});
+    }
     const headers = { 'Content-Type': 'application/json' };
     if (auth) headers.Authorization = 'Bearer ' + auth;
     const body = JSON.stringify(data);
@@ -309,6 +364,7 @@
   }
   async function flush(keepalive = false) {
     clearTimeout(timer);
+    if(guestMode)return !!token&&!blocked;
     if (inFlight) return inFlight;
     if (!token || blocked || savePaused || renaming) return false;
     if (!needsRebase && !writable()) {
@@ -404,7 +460,7 @@
     if (!cache.get('nickname')?.trim() || reservedNickname(cache.get('nickname')))
       cache.set('nickname', 'PLAYER_' + String(profile.playerId));
     setStatus(pending.size ? 'saving' : 'saved');
-    startAccountCheck();
+    if(!guestMode)startAccountCheck();
   }
   const gate = document.getElementById('accountGate'),
     info = document.getElementById('accountInfo'),
@@ -729,7 +785,7 @@
     });
   }
   async function validateAccount() {
-    if (!token || checking || banScreen || navigator.onLine === false) return;
+    if (guestMode || !token || checking || banScreen || navigator.onLine === false) return;
     const session = token;
     checking = true;
     try {
@@ -987,6 +1043,7 @@
   let nicknameChangeCoinCost = 0,
     nicknameFreeChangesRemaining = null;
   async function checkNickname(value) {
+    if(guestMode)throw Error('sign_in_required');
     const name = String(value).trim();
     if (
       reservedNickname(name) ||
@@ -1014,6 +1071,7 @@
   }
 
   async function setAvatar(value) {
+    if(guestMode)throw Error('sign_in_required');
     if (!token || blocked || renameBusy) throw Error('sync_unavailable');
     if (
       value !== null &&
@@ -1057,6 +1115,7 @@
     }
   }
   async function rename(value, approvedCost = 0) {
+    if(guestMode)throw Error('sign_in_required');
     const name = String(value).trim();
     if (
       reservedNickname(name) ||
@@ -1158,7 +1217,8 @@
   // Відновлюємо тільки раніше підтверджений сеанс.
   if (configured && !readSession()) login.disabled = false;
   if (configured) {
-    if (readSession()) void restoreSession();
+    if (guestMode) void restoreGuest();
+    else if (readSession()) void restoreSession();
     else {
       document.documentElement.removeAttribute('data-session-start');
       siteSession.goToSite();
@@ -1170,6 +1230,7 @@
   }
 
   window.addEventListener('pagehide', () => {
+    if(guestMode){blocked=true;if(guestControl?.readyState===WebSocket.OPEN){guestControl.send(JSON.stringify({op:'guestEnd782'}));guestControl.close()}return}
     if (pending.size && !inFlight) flush(true);
   });
   document.addEventListener('visibilitychange', () => {
@@ -1372,7 +1433,7 @@
   });
   let progressRefresh = null;
   async function refreshTrustedProgress() {
-    if (!token || blocked) return;
+    if (guestMode || !token || blocked) return;
     const session = token;
     if (progressRefresh?.session === session) {
       // Подія, що надійшла після початку читання, може містити новішу ревізію.
@@ -1419,6 +1480,7 @@
   }
   async function presenceTick() {
     if (
+      guestMode ||
       !started ||
       !profile ||
       blocked ||
@@ -1477,11 +1539,12 @@
     if (!(ws instanceof WebSocket) || ws.url !== 'wss://kubumix-server.onrender.com/ws' ||
       ws.readyState !== WebSocket.OPEN || !token || !profile || blocked || banScreen)
       return false;
-    WebSocket.prototype.send.call(ws, JSON.stringify({ op: 'register', id, release: GAME_VERSION, accountSession326: token }));
+    WebSocket.prototype.send.call(ws, JSON.stringify({ op: 'register', id, release: GAME_VERSION, ...(guestMode?{guestSession782:token}:{accountSession326:token}) }));
     return true;
   }
   window.accountService = Object.freeze({
     registerOfficialRelay,
+    get isGuest(){return guestMode},
     refreshTrustedProgress,
     collection: async (payload) => {
       if (!token || blocked || banScreen) throw Error('unauthorized');

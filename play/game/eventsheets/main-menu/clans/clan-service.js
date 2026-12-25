@@ -20,7 +20,7 @@
   const requests = new WeakMap();
   const rankCache = { value: null };
   let identityEpoch = 0;
-  const account = () => String(window.accountService?.signedIn ? window.accountService.profile?.playerId || '' : '');
+  const account = () => String(window.accountService?.signedIn && !window.accountService.isGuest ? window.accountService.profile?.playerId || '' : '');
   const num = n => Number(n || 0).toLocaleString(gameLanguage);
   const clanThreshold = level => {
     const n = Math.max(0, level - 1);

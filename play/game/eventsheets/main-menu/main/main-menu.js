@@ -145,6 +145,7 @@
     premiumTopText = el('span', 'premiumTopStatus'),
     premiumCopy = el('span', 'premiumTopCopy');
   premiumBadge.hidden = true;
+  if(window.accountService?.isGuest)premiumButton.hidden=true;
   premiumCopy.append(premiumTopTitle, premiumTopText);
   premiumButton.append(premiumCrown(), premiumCopy);
   // Преміум після ніка та рівня, лише за активної підписки.

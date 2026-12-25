@@ -13,7 +13,7 @@ function createServerConnection(serverContext) {
     return new RelayConnection(
       id || (serverContext.relayClientIdentifier ??= 'client-' + relayToken()), relayURL(), {
         register: (ws, clientId) => window.accountService?.registerOfficialRelay(ws, clientId),
-        acceptRegistered: message => message.release === GAME_VERSION && message.accountVerified326 === true,
+        acceptRegistered: message => message.release === GAME_VERSION && (window.accountService?.isGuest ? message.guestVerified782 === true : message.accountVerified326 === true),
         maintenance: value => window.gameMaintenance?.apply(value),
         rejectJoin: value => window.gameMaintenance?.rejectJoin(value)
       }
