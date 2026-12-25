@@ -10,6 +10,11 @@
   // Повідомлення називають конкретне поле, а не лише просять його заповнити.
   const requiredFieldLabels={email:'email',password:'password',repeatPassword:'repeatPassword',birthDay:'birthDay',birthMonth:'birthMonth',birthYear:'birthYearShort',supportEmail:'yourEmail',supportTopic:'topic',supportMessage:'message'};
   function validationText(key,field=''){
+    if(key==='birthDateRequired'){
+      const missing=birthSelects.filter(select=>!select.value);
+      const label=t('birthDate')+(missing.length===2?' — '+missing.map(select=>t(requiredFieldLabels[select.id])).join(', '):'');
+      return t('requiredFieldNamed',{field:label});
+    }
     if((key==='fieldRequired'||key==='selectRequired')&&requiredFieldLabels[field]){
       const label=t(requiredFieldLabels[field]);
       return t('requiredFieldNamed',{field:field.startsWith('birth')?t('birthDate')+' — '+label:label});
@@ -304,8 +309,8 @@
         if(nicknameState==='taken')return ['registrationNicknameTaken','registrationNickname'];
       }
       if(reg&&!birthDate()){
-        const missing=birthSelects.find(select=>!select.value);
-        return missing?['selectRequired',missing.id]:['invalidBirthDate','birthDay'];
+        const missing=birthSelects.filter(select=>!select.value);
+        return missing.length?[missing.length>1?'birthDateRequired':'selectRequired',missing[0].id]:['invalidBirthDate','birthDay'];
       }
       if(reg&&!checkedAge())return ['underage','birthYear'];
       if(reg&&!$('termsAccepted').checked)return ['termsRequired','termsAccepted'];

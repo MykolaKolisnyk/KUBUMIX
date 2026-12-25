@@ -1,4 +1,4 @@
-// Реєстр мов, збереження вибраної мови та локалізація.
+// Реєстр підтримуваних мов та локалізація за мовою сайту.
 
 'use strict';
 
@@ -37,19 +37,11 @@ const gameLanguages = Object.freeze([
   ['cs', 'ČEŠTINA'],
   ['ro', 'ROMÂNĂ']
 ]);
-// Під час першого запуску використовуємо English, незалежно від мови браузера.
+// Вибрана мова сайту успадковується грою; без вибору стандартом є English.
 let gameLanguage = 'en';
-try {
-  const saved = accountStore.getItem('language');
-  if (gameLanguages.some(([code]) => code === saved)) gameLanguage = saved;
-} catch {}
-// Зберігаємо лише перевірений код мови.
-function setGameLanguage(lang = gameLanguage) {
+function setGameLanguage(lang = window.siteSession?.language() || 'en') {
   gameLanguage = gameLanguages.some(([code]) => code === lang) ? lang : 'en';
   document.documentElement.lang = gameLanguage;
-  try {
-    accountStore.setItem('language', gameLanguage);
-  } catch {}
 }
 function localize(s) {
   return window.translateUiText?.(s) ?? s;

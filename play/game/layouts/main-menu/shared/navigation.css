@@ -174,7 +174,7 @@
 /* Основна навігація: суцільна смуга з одним нижнім розділювачем. */
 #mainMenu .mainMenuFrame {
   --menu-nav-columns: repeat(5, minmax(0, 1fr));
-  --menu-settings-columns: repeat(6, minmax(0, 1fr));
+  --menu-settings-columns: repeat(5, minmax(0, 1fr));
   grid-template-rows: max-content minmax(0, 1fr);
 }
 /* Єдиний зовнішній контур меню: не обрізаємо кути окремих вкладок вдруге. */
@@ -265,15 +265,15 @@
     gap: 1px;
   }
 }
-/* Головна смуга має п'ять іконок; підписи шести вкладок налаштувань на вузьких екранах переносяться окремо. */
+/* Головна смуга й налаштування мають по п'ять вкладок; вузька сітка: три й дві рівні плитки. */
 @media (max-width: 760px) {
   #mainMenu .mainMenuFrame {
-    --menu-settings-columns: repeat(3, minmax(0, 1fr));
+    --menu-settings-columns: repeat(6, minmax(0, 1fr));
   }
 }
 @media (max-width: 1080px) {
   :root[data-large-text='on'] #mainMenu .mainMenuFrame {
-    --menu-settings-columns: repeat(3, minmax(0, 1fr));
+    --menu-settings-columns: repeat(6, minmax(0, 1fr));
   }
 }
 @media (max-width: 450px) {
@@ -711,10 +711,14 @@
   border-inline-start-color: transparent !important;
 }
 @media (max-width: 760px) {
+  #mainMenu .mainMenuFrame .mainMenuSettings > .mainMenuTabs > button { grid-column: span 2; }
+  #mainMenu .mainMenuFrame .mainMenuSettings > .mainMenuTabs > button:nth-child(n + 4) { grid-column: span 3; }
   #mainMenu .mainMenuFrame .mainMenuSettings > .mainMenuTabs > button:nth-child(3n + 1) { border-inline-start-color: transparent !important; }
   #mainMenu .mainMenuFrame .mainMenuSettings > .mainMenuTabs > button:nth-child(n + 4) { border-top: var(--section-divider-width) solid var(--section-divider) !important; }
 }
 @media (max-width: 1080px) {
+  :root[data-large-text='on'] #mainMenu .mainMenuFrame .mainMenuSettings > .mainMenuTabs > button { grid-column: span 2; }
+  :root[data-large-text='on'] #mainMenu .mainMenuFrame .mainMenuSettings > .mainMenuTabs > button:nth-child(n + 4) { grid-column: span 3; }
   :root[data-large-text='on'] #mainMenu .mainMenuFrame .mainMenuSettings > .mainMenuTabs > button:nth-child(3n + 1) { border-inline-start-color: transparent !important; }
   :root[data-large-text='on'] #mainMenu .mainMenuFrame .mainMenuSettings > .mainMenuTabs > button:nth-child(n + 4) { border-top: var(--section-divider-width) solid var(--section-divider) !important; }
 }

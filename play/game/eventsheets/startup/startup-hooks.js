@@ -13,6 +13,7 @@
   if (stage === 'intro') {
     // Заставка та форма входу вже в DOM: можна зняти захист першого кадру.
     window.prepareLoadingWallpapers?.();
+    window.activateStartupTranslations?.(window.siteSession?.language() || 'en');
     document.documentElement.removeAttribute('data-first-paint');
     if (document.documentElement.hasAttribute('data-session-start')) window.playStartupIntro?.();
     return;

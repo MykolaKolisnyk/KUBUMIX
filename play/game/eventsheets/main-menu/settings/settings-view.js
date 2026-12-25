@@ -142,9 +142,6 @@ function createMenuSettings({ root, tr, el, btn, openDropdown, ui, q, nav, optio
     lastSettings = sig;
     const priorRows = options.querySelector('.mainMenuSettingsrows'),
       priorScroll = priorRows?.dataset.tabMainMenu === String(settingsTab) ? priorRows.scrollTop : 0;
-    const priorLangFocus = options.contains(document.activeElement)
-      ? document.activeElement.dataset.language
-      : null;
     options.replaceChildren();
     const layout = document.getElementById('settings-content-template').content.cloneNode(true);
     const top = layout.querySelector('.mainMenuTabs');
@@ -153,8 +150,7 @@ function createMenuSettings({ root, tr, el, btn, openDropdown, ui, q, nav, optio
       [7, 'crosshair', "CROSSHAIR", "ПРИЦІЛ"],
       [0, 'graphics', "GRAPHICS", "ГРАФІКА"],
       [2, 'audio', "AUDIO", "ЗВУК"],
-      [1, 'controls', "CONTROLS", "КЕРУВАННЯ"],
-      [6, 'language', "LANGUAGE", "МОВА"]
+      [1, 'controls', "CONTROLS", "КЕРУВАННЯ"]
     ]) {
       const b = btn(
         '',
@@ -175,8 +171,7 @@ function createMenuSettings({ root, tr, el, btn, openDropdown, ui, q, nav, optio
         controls: ["MOUSE AND KEY BINDINGS", "МИША ТА ПРИЗНАЧЕННЯ КЛАВІШ"],
         interface: ["INTERFACE", "ІНТЕРФЕЙС"],
         graphics: ["IMAGE QUALITY, FPS AND VISUAL EFFECTS", "ЯКІСТЬ ЗОБРАЖЕННЯ, FPS ТА ВІЗУАЛЬНІ ЕФЕКТИ"],
-        audio: ["GAME SOUNDS, MENU SOUNDS AND MUSIC", "ЗВУКИ ГРИ, МЕНЮ ТА МУЗИКА"],
-        language: ["INTERFACE LANGUAGE", "МОВА ІНТЕРФЕЙСУ"]
+        audio: ["GAME SOUNDS, MENU SOUNDS AND MUSIC", "ЗВУКИ ГРИ, МЕНЮ ТА МУЗИКА"]
       };
       b.title = tr(...descriptions[k]);
       b.setAttribute('aria-description', b.title);
@@ -693,30 +688,6 @@ function createMenuSettings({ root, tr, el, btn, openDropdown, ui, q, nav, optio
         tr("LARGER INTERFACE TEXT", "ЗБІЛЬШЕНИЙ ТЕКСТ ІНТЕРФЕЙСУ"),
         toggleSetting('largeText', applyAccessibility)
       );
-    } else if (settingsTab === 6) {
-      // Усі підтримані мови видимі; зберігаємо спільний механізм зміни мови.
-      const grid = el('div', 'settingsLanguageGrid');
-      grid.setAttribute('role', 'group');
-      grid.setAttribute('aria-label', tr("INTERFACE LANGUAGE", "МОВА ІНТЕРФЕЙСУ"));
-      for (const [code, name] of gameLanguages) {
-        const tile = btn('', () => {
-          const language = $('languageSelect');
-          language.value = code;
-          language.dispatchEvent(new Event('change', { bubbles: true }));
-        }, 'languageSelectionTile');
-        tile.dataset.language = code;
-        tile.setAttribute('aria-pressed', String(code === gameLanguage));
-        tile.classList.toggle('active', code === gameLanguage);
-        const flag = window.createGameLanguageFlag(code);
-        flag.classList.add('settingsLanguageFlag');
-        const label = el('span', 'settingsLanguageName', name);
-        label.lang = code;
-        label.dataset.noTranslate = '';
-        tile.append(flag, label, el('span', 'settingsLanguageCheck'));
-        tile.lastElementChild.setAttribute('aria-hidden', 'true');
-        grid.append(tile);
-      }
-      cards.append(grid);
     } else if (settingsTab === 1) {
       section("COMBAT", "БІЙ");
       row(
@@ -910,12 +881,6 @@ function createMenuSettings({ root, tr, el, btn, openDropdown, ui, q, nav, optio
           ])
             cfg[k] = defaultGameSettings[k];
           updateAccessibility();
-        } else if (settingsTab === 6) {
-          const l = $('languageSelect');
-          if (l) {
-            l.value = 'en';
-            l.dispatchEvent(new Event('change', { bubbles: true }));
-          }
         }
         save();
         lastSettings = '';
@@ -935,9 +900,6 @@ function createMenuSettings({ root, tr, el, btn, openDropdown, ui, q, nav, optio
     footer.prepend(el('span', 'menuGameVersion', tr("GAME VERSION", "ВЕРСІЯ ГРИ") + ': ' + GAME_PUBLIC_VERSION));
     options.append(footer);
     rows.scrollTop = priorScroll;
-    if (priorLangFocus && settingsTab === 6)
-      [...rows.querySelectorAll('.languageSelectionTile')]
-        .find((tile) => tile.dataset.language === priorLangFocus)?.focus({ preventScroll: true });
   }
   let battleSettingsView = null;
   const battleSettingsTopBar = el('header', 'battleSettingsTopBar');

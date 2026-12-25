@@ -21,20 +21,6 @@
     }
   }
 
-  const pane = $('page-options').querySelector('.legacyLobbySettingsPane'),
-    row = document.createElement('label');
-  row.className = 'legacyLobbySettingRow';
-  row.innerHTML =
-    "<span class=\"ui-localization-span\">LANGUAGE</span><select class=\"ui-languageSelect\" id=\"languageSelect\"></select>";
-  // Назви мов завжди подані їхньою власною мовою.
-  for (const [code, label] of gameLanguages) {
-    const option = document.createElement('option');
-    option.value = code;
-    option.textContent = label;
-    row.querySelector('select').append(option);
-  }
-  row.hidden = true;
-  pane.prepend(row);
   const pairs = `Play|ГРАТИ
 Stats|СТАТИСТИКА
 Options|НАЛАШТУВАННЯ
@@ -420,8 +406,7 @@ Enter — global chat, T — team chat.|ENTER — ЗАГАЛЬНИЙ ЧАТ, T �
   // Скасування застарілого запиту не дозволяє зміні мови перезаписати новіший вибір.
   async function applyChosenLanguage(code, initial = false) {
     if (!gameLanguages.some(([id]) => id === code)) code = 'en';
-    const request = ++languageRequestGeneration,
-      select = $('languageSelect');
+    const request = ++languageRequestGeneration;
     let pack = null;
     if (code !== 'en') {
       try {
@@ -438,17 +423,12 @@ Enter — global chat, T — team chat.|ENTER — ЗАГАЛЬНИЙ ЧАТ, T �
         if (code === 'uk') {
           pack = null;
         } else if (initial) code = 'en';
-        else {
-          select.value = gameLanguage;
-          document.dispatchEvent(new Event('game-language-changed'));
-          return false;
-        }
+        else return false;
       }
     }
     if (request !== languageRequestGeneration) return false;
     activeLanguageDictionary = pack;
     setGameLanguage(code);
-    select.value = code;
     refreshLanguage();
     document.dispatchEvent(new Event('game-language-changed'));
     return true;
@@ -459,7 +439,7 @@ Enter — global chat, T — team chat.|ENTER — ЗАГАЛЬНИЙ ЧАТ, T �
   const roots =
     '#menu,#mainMenu,#modal,#teamUI,#bootScreen,#hud,#accountGate,#sideTacticalHud,#matchPanel,#deadPanel,#gameQuestion,#weaponStudioLayer,#fatal,.accAppealBackdrop';
   const skip =
-    'script,style,textarea,input,#nameText,.playerNameButton,#profileAccount,#lobbyName,#chatLog,#feed,.server-row strong,#nickname,#nameInput,#workName,#edTitle,#languageSelect,.scorePlayerIdentity,.leaderboardNickname,.resultPlayerIdentity,.watchName,.combatCardPlayerName,.playerAvatar,.matchChatIdentity,.chatline,.accAppealMessage,.profileNickname,.topClanRow.hasClan .topClanName,.clanUserName,.clanUserTag,.clanDescription,[data-preserve-case],[contenteditable=true],[data-no-translate]';
+    'script,style,textarea,input,#nameText,.playerNameButton,#profileAccount,#lobbyName,#chatLog,#feed,.server-row strong,#nickname,#nameInput,#workName,#edTitle,.scorePlayerIdentity,.leaderboardNickname,.resultPlayerIdentity,.watchName,.combatCardPlayerName,.playerAvatar,.matchChatIdentity,.chatline,.accAppealMessage,.profileNickname,.topClanRow.hasClan .topClanName,.clanUserName,.clanUserTag,.clanDescription,[data-preserve-case],[contenteditable=true],[data-no-translate]';
   function canTranslateAttrs(e) {
     return (
       e.matches('input,textarea') && !e.matches('[data-no-translate]') && !e.parentElement?.closest(skip)
@@ -504,9 +484,8 @@ Enter — global chat, T — team chat.|ENTER — ЗАГАЛЬНИЙ ЧАТ, T �
     });
   }
   window.translateUiText = translateInterfaceText;
-  window.selectGameLanguage = applyChosenLanguage;
-  $('languageSelect').value = gameLanguage;
-  $('languageSelect').onchange = (e) => applyChosenLanguage(e.target.value);
+  // Зміни надходять лише з вибору мови на сайті.
+  window.siteSession?.watchLanguage(code => void applyChosenLanguage(code));
   const observer = new MutationObserver((records) => {
     if (gameLanguage === 'en') return;
     for (const r of records) {

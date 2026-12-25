@@ -154,9 +154,7 @@ function networkModeNotice() {
   );
 }
 networkModeNotice();
-document.addEventListener('change', (e) => {
-  if (e.target.id === 'languageSelect') networkModeNotice();
-});
+document.addEventListener('game-language-changed', networkModeNotice);
 
 // Правила режиму зараження.
 

@@ -760,8 +760,8 @@
     if (banScreen) return;
     details = { ...details };
     if (!started) {
-      if (['uk', 'en'].includes(details.language)) document.documentElement.lang = details.language;
-      else document.documentElement.lang = 'en';
+      document.documentElement.lang = siteSession?.language() || 'en';
+      window.activateStartupTranslations?.(document.documentElement.lang);
     }
     banScreen = true;
     blocked = true;
@@ -821,10 +821,10 @@
     return api('/api/report/submit', payload);
   }
 
-  // До підтвердження профілю англійська є єдиною початковою мовою.
-  // Після входу initializeAccountLocale застосує збережений вибір гравця.
-  document.documentElement.lang = 'en';
-  window.activateStartupTranslations?.('en');
+  // До й після підтвердження профілю джерелом мови залишається тільки сайт.
+  const siteLanguage = siteSession?.language() || 'en';
+  if(document.documentElement.lang !== siteLanguage)
+    window.activateStartupTranslations?.(siteLanguage);
   resetAccountButton();
   const intro = gate.querySelector('.ui-accBody-p');
   if (intro) intro.textContent = "SIGN IN ON THE OFFICIAL KUBUMIX WEBSITE TO PLAY.";
@@ -838,7 +838,7 @@
     started = true;
     attempt++;
     window.startupTimestamp = Date.now();
-    // Відновлюємо мову профілю до завантаження модулів.
+    // Застосовуємо мову сайту до завантаження модулів.
     window.initializeAccountLocale?.();
     const boot = document.getElementById('bootScreen');
     // Під час завантаження модулів cfg ще не існує: читаємо ті ж збережені

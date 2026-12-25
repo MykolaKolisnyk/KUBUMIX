@@ -6,8 +6,8 @@ function uiElement(tag, role) {
   return node;
 }
 const GAME_VERSION = '2.0.713'; // Сумісний реліз клієнта й сервера; формат пакетів 184.
-const GAME_PUBLIC_VERSION = '2.0.789';
-const GAME_BUILD_VERSION = '2.0.789-shadow-night'; // Ключ кешу клієнтської збірки, незалежний від мережевого контракту.
+const GAME_PUBLIC_VERSION = '2.0.790';
+const GAME_BUILD_VERSION = '2.0.790-site-language-previews'; // Ключ кешу клієнтської збірки, незалежний від мережевого контракту.
 function gameCanvasFont(weight, size) {
   return weight + ' ' + size + 'px "Science Gothic", sans-serif';
 }
@@ -281,10 +281,10 @@ window.playStartupIntro = function () {
   })();
   return startupIntroPromise;
 };
-// Збережена мова використовується лише після підтвердження акаунта.
+// Мова запуску походить лише з налаштування сайту, не з профілю гри.
 window.initializeAccountLocale = function () {
-  const saved = window.accountStore?.getItem('language');
-  document.documentElement.lang = supportedStartupLocales.includes(saved) ? saved : 'en';
+  const selected = window.siteSession?.language();
+  document.documentElement.lang = supportedStartupLocales.includes(selected) ? selected : 'en';
   window.activateStartupTranslations(document.documentElement.lang);
   setLoadingHeading();
   window.loadingStages.setStage('engine');
