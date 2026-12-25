@@ -8,10 +8,7 @@ Object.assign(shopViewContext, ((shared) => {
 
   function label(i) {
     if (i.desc) return collectionText(i.desc, i.ukdesc);
-    if (i.roles.includes('all')) return tr("ALL CLASSES", "УСІ КЛАСИ");
-    return [...new Set(i.roles.map((r) => r.split(':')[0]))]
-      .map((r) => (roleNames[r] ? tr(...roleNames[r]) : r))
-      .join(', ');
+    return shared.formatClassAvailability(i.roles);
   }
   function selected(i, role) {
     if (i.consumable) return shopEconomy.quantity(i.id) > 0;

@@ -506,6 +506,13 @@ const shopViewContext = (() => {
   }
   // Один блок характеристик усіх товарів. Бойові числа беремо лише з чинного
   // обладнання; для решти — лише підтверджені властивості каталогу.
+  function formatClassAvailability(roles) {
+    const raw = Array.isArray(roles) ? roles : [];
+    const available = new Set(raw.map(key => String(key).split(':')[0]));
+    const classes = Object.keys(roleNames);
+    if (available.has('all') || classes.every(key => available.has(key))) return tr("ALL CLASSES", "УСІ КЛАСИ");
+    return classes.filter(key => available.has(key)).map(key => tr(...roleNames[key])).join(', ');
+  }
   function renderItemCharacteristics(parent, item, { base = 0, role = null, inventory = false } = {}) {
     if (!item || !parent) return null;
     const rows = equipmentStatRows(item.kind, item.key, base, role || item.roles?.find(key => roleNames[key]));
@@ -515,10 +522,7 @@ const shopViewContext = (() => {
     if (item.kind === 'vest' && roleNames[role])
       add('class', "ARMOR FOR CLASS", "БРОНЯ ДЛЯ КЛАСУ", tr(...roleNames[role]));
     else if (!rows.some(row => row[4] === 'class')) {
-      const roles = Array.isArray(item.roles) ? item.roles : [];
-      const className = roleNames[role] ? tr(...roleNames[role]) :
-        roles.includes('all') ? tr("ALL CLASSES", "УСІ КЛАСИ") :
-          roles.filter(key => roleNames[key]).map(key => tr(...roleNames[key])).join(', ');
+      const className = formatClassAvailability(item.roles) || (roleNames[role] ? tr(...roleNames[role]) : '');
       if (className) add('class', "CLASS", "КЛАС", className);
     }
     if (item.weapon) {
@@ -538,7 +542,7 @@ const shopViewContext = (() => {
   }
   const coin = shopCoinPrice;
   const countLabel = (n) => n + ' ' + tr("PCS", "ШТ");
-  return { tr, el, button, isStudioFullscreen, onStudioFullscreenChange, enterStudioFullscreen, exitStudioFullscreen, openStudioScreen, closeStudioScreen, setStudioShelfCleanup, defaults, state, storeItemDescriptions, names, groups, subs, finishNames, name, renderItemCharacteristics, coin, countLabel,
+  return { tr, el, button, isStudioFullscreen, onStudioFullscreenChange, enterStudioFullscreen, exitStudioFullscreen, openStudioScreen, closeStudioScreen, setStudioShelfCleanup, defaults, state, storeItemDescriptions, names, groups, subs, finishNames, name, renderItemCharacteristics, formatClassAvailability, coin, countLabel,
     get resetSerial() { return resetSerial; },
     set resetSerial(value) { resetSerial = value; },
     get studioLayer() { return studioLayer; },
