@@ -1,6 +1,6 @@
 'use strict';
 (() => {
-  const base='https://mykolakolisnyk.github.io/KUBUMIX/';
+  const base='https://kubumix.com/';
   const absolute=path=>new URL(path,base).href;
   function meta(attribute,key,value){
     let el=document.head.querySelector('meta['+attribute+'="'+key+'"]');

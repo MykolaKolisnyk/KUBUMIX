@@ -7,9 +7,9 @@
 <title>KUBUMIX</title>
 <script>
   const url=new URL(location.href);
-  if(/\/documents(?:\/index\.html|\/)?$/.test(url.pathname)){url.pathname=url.pathname.replace(/\/documents(?:\/index\.html|\/)?$/,'/documents.html');location.replace(url.href)}
+  if(/\/documents(?:\/index\.html|\/)?$/.test(url.pathname)){url.pathname='/documents.html';location.replace(url.href)}
 </script>
 <style>body{margin:0;background:#0b121b;color:#f5f7fa;font-family:system-ui;min-height:100dvh;display:grid;place-items:center;text-align:center}a{color:#ff9f10}</style>
 </head>
-<body><main><h1>404</h1><p>Page not found.</p><a href="/KUBUMIX/">KUBUMIX</a></main></body>
+<body><main><h1>404</h1><p>Page not found.</p><a href="/">KUBUMIX</a></main></body>
 </html>
