@@ -1,52 +1,41 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="960" viewBox="0 0 960 960">
   <defs>
-    <path id="skull" d="M14 4H34V7H39V11H43V29H38V34H33V43H15V34H10V29H5V11H9V7H14ZM11 15V24H21V15ZM27 15V24H37V15ZM21 27V31H27V27ZM18 36V43H21V36ZM23 36V43H25V36ZM27 36V43H30V36Z" fill-rule="evenodd"/>
-    <path id="reticle" d="M18 2H30V5H36V9H40V15H44V33H40V39H36V43H30V46H18V43H12V39H8V33H4V15H8V9H12V5H18ZM18 9V12H13V18H11V30H13V36H18V39H30V36H35V30H37V18H35V12H30V9Z M21 5H27V18H21ZM21 30H27V43H21ZM7 21H18V27H7ZM30 21H41V27H30ZM21 21H27V27H21Z" fill-rule="evenodd"/>
-    <path id="medkit" d="M14 4H34V10H40V13H44V37H40V42H8V37H4V13H8V10H14ZM18 7V10H30V7ZM21 15V22H14V28H21V35H27V28H34V22H27V15Z M8 15H12V18H8ZM36 32H40V35H36Z" fill-rule="evenodd"/>
-    <path id="helmet" d="M13 5H35V8H40V13H44V29H40V34H36V39H12V34H8V29H4V18H7V13H10V8H13ZM10 19V24H37V19ZM13 29V32H23V29ZM27 29V32H35V29ZM17 8V11H30V8Z" fill-rule="evenodd"/>
-    <path id="blaster" d="M2 15H9V18H14V12H28V14H36V17H46V22H36V25H29L31 34H24L20 25H13L8 32H3V24H2Z M18 15H24V19H18ZM28 8H34V10H28Z M34 21H39V23H34Z" fill-rule="evenodd"/>
-    <path id="sidearm" d="M5 8H40V11H44V18H39V21H26L23 27H19L16 40H7L12 21H5ZM10 12H38V15H10ZM24 22L22 25H25L27 22Z M11 29H15V32H11Z" fill-rule="evenodd"/>
-    <path id="radio" d="M9 2H14V11H33V8H38V11H41V44H7V40H4V15H9ZM10 16V25H35V16ZM11 31V34H34V31ZM11 37V40H26V37ZM29 36V41H35V36Z" fill-rule="evenodd"/>
-    <path id="trophy" d="M12 3H36V8H44V20H40V25H35V29H30V35H37V42H11V35H18V29H13V25H8V20H4V8H12ZM8 12V19H12V22H16V12ZM32 12V22H36V19H40V12ZM19 6V9H29V6Z" fill-rule="evenodd"/>
-    <path id="crystal" d="M24 3L42 13V35L24 46L6 35V13ZM24 9L12 16L24 23L36 16ZM12 22V31L21 37V27ZM27 27V37L36 31V22Z" fill-rule="evenodd"/>
-    <path id="shield" d="M8 5H40V12H43V28H39V34H34V39H28V43H20V39H14V34H9V28H5V12H8ZM12 12V26H15V31H20V36H28V31H33V26H36V12ZM22 15H26V22H33V26H26V33H22V26H15V22H22Z" fill-rule="evenodd"/>
-    <path id="badge" d="M18 3H30V8H35V13H41V19H45V29H41V35H35V40H30V45H18V40H13V35H7V29H3V19H7V13H13V8H18ZM24 12L28 21H37L30 27L33 36L24 30L15 36L18 27L11 21H20Z" fill-rule="evenodd"/>
-    <path id="cartridge" d="M7 8H12V4H17V8H20V39H7ZM12 28V32H16V28ZM23 13H28V9H33V13H36V44H23ZM28 33V37H32V33Z M7 36H20V39H7ZM23 41H36V44H23Z" fill-rule="evenodd"/>
-    <path id="backpack" d="M15 4H33V9H39V16H43V42H34V45H14V42H5V16H9V9H15ZM19 9V13H29V9ZM12 17V20H36V17ZM15 25V38H33V25ZM19 29H29V32H19Z" fill-rule="evenodd"/>
-    <path id="flag" d="M8 4H13V8H39V12H35V16H31V20H36V24H40V28H13V44H8ZM17 12V16H28V12ZM17 20V24H29V20Z" fill-rule="evenodd"/>
-    <path id="block" d="M4 10H44V38H4ZM9 15V20H22V15ZM26 15V20H39V15ZM9 24V29H16V24ZM20 24V29H32V24ZM36 24V29H39V24ZM9 33V35H39V33Z" fill-rule="evenodd"/>
-    <path id="compass" d="M17 4H31V7H37V13H42V19H45V29H42V35H37V41H31V44H17V41H11V35H6V29H3V19H6V13H11V7H17ZM17 10V14H12V19H9V29H12V34H17V38H31V34H36V29H39V19H36V14H31V10ZM31 14L27 27L14 34L20 20Z" fill-rule="evenodd"/>
+    <g id="skull"><path d="M12 2C6.6 2 3 6.2 3 11C3 14.4 4.8 16.5 7.4 17.6V19.8C7.4 21 8.3 22 9.5 22H14.5C15.7 22 16.6 21 16.6 19.8V17.6C19.2 16.5 21 14.4 21 11C21 6.2 17.4 2 12 2ZM8.1 8C6.5 8 5.8 9.2 5.8 10.9C5.8 12.6 6.9 13.4 8.3 13.4C9.7 13.4 10.4 12.1 10.4 10.8C10.4 9.3 9.6 8 8.1 8ZM15.9 8C14.4 8 13.6 9.3 13.6 10.8C13.6 12.1 14.3 13.4 15.7 13.4C17.1 13.4 18.2 12.6 18.2 10.9C18.2 9.2 17.5 8 15.9 8ZM12 13.8L10.5 16.6H13.5ZM10 19H11V22H10ZM13 19H14V22H13Z" fill-rule="evenodd" transform="translate(0 0) scale(2.6667)"/></g>
+    <g id="crosshair"><path fill-rule="evenodd" d="M32 5a27 27 0 1 1 0 54 27 27 0 0 1 0-54Zm0 8a19 19 0 1 0 0 38 19 19 0 0 0 0-38Z"/><rect x="28" y="0" width="8" height="23" rx="3"/><rect x="28" y="41" width="8" height="23" rx="3"/><rect x="0" y="28" width="23" height="8" rx="3"/><rect x="41" y="28" width="23" height="8" rx="3"/><circle cx="32" cy="32" r="5"/></g>
+    <g id="medkit"><path fill-rule="evenodd" d="M21 6h22a5 5 0 0 1 5 5v6h6a8 8 0 0 1 8 8v25a8 8 0 0 1-8 8H10a8 8 0 0 1-8-8V25a8 8 0 0 1 8-8h6v-6a5 5 0 0 1 5-5Zm2 7v4h18v-4Zm4 12v9h-9v10h9v9h10v-9h9V34h-9v-9Z"/></g>
+    <g id="helmet"><path fill-rule="evenodd" d="M32 5C17 5 8 15 6 27L3 32v11c0 3 2 5 5 5h8l6 7h20l6-7h8a5 5 0 0 0 5-5V32l-3-5C56 15 47 5 32 5ZM12 29l5-3h30l5 3v9H12Zm10 15h20l-4 4H26Z"/></g>
+    <g id="cube"><path d="M32 4 58 18 32 33 6 18Z" stroke="#a6b5c7" stroke-width="2" stroke-linejoin="round"/><path d="M5 23 29 37v24L5 47Z" stroke="#a6b5c7" stroke-width="2" stroke-linejoin="round"/><path d="M35 37 59 23v24L35 61Z" stroke="#a6b5c7" stroke-width="2" stroke-linejoin="round"/></g>
+    <g id="star"><path d="M29 5q3-5 6 0l7 14 16 3q6 1 2 5L48 39l3 17q1 6-4 3l-15-8-15 8q-5 3-4-3l3-17L4 27q-4-4 2-5l16-3Z"/></g>
+    <g id="blaster"><path d="M5 19h9l6 5h7v-5q0-3 3-3h13l5 5h12q3 0 3 3v4q0 3-3 3H46l-4 5h-7l5 12q1 3-2 3h-7q-2 0-3-2l-7-13h-5l-6 7H4q-3 0-3-3V22q0-3 4-3Z"/><rect x="32" y="10" width="11" height="5" rx="2"/></g>
+    <g id="pistol"><path fill-rule="evenodd" d="M8 12h48q5 0 5 5v9q0 5-5 5H32l-4 9-7 19H8q-5 0-3-5l8-23H8q-5 0-5-5v-9q0-5 5-5Zm23 19-3 6h8q4 0 5-6Z"/></g>
+    <g id="trophy"><path fill-rule="evenodd" d="M19 7h26q3 0 3 3v3h11q3 0 3 3v6c0 10-7 16-17 17-3 5-6 8-9 9v6h10q3 0 3 3v4H15v-4q0-3 3-3h10v-6c-3-1-6-4-9-9-10-1-17-7-17-17v-6q0-3 3-3h11v-3q0-3 3-3ZM9 20v2c0 5 3 9 8 10l-1-12Zm39 0-1 12c5-1 8-5 8-10v-2Z"/></g>
     <g id="scatter">
-      <use href="#badge" transform="translate(923 726) rotate(-20) scale(1.570) translate(-24 -24)"/>
-      <use href="#backpack" transform="translate(362 226) rotate(10) scale(1.399) translate(-24 -24)"/>
-      <use href="#reticle" transform="translate(892 229) rotate(-24) scale(1.541) translate(-24 -24)"/>
-      <use href="#medkit" transform="translate(409 827) rotate(5) scale(1.395) translate(-24 -24)"/>
-      <use href="#cartridge" transform="translate(704 488) rotate(-20) scale(1.422) translate(-24 -24)"/>
-      <use href="#flag" transform="translate(286 552) rotate(5) scale(1.337) translate(-24 -24)"/>
-      <use href="#reticle" transform="translate(145 26) rotate(10) scale(1.453) translate(-24 -24)"/>
-      <use href="#backpack" transform="translate(716 906) rotate(14) scale(1.508) translate(-24 -24)"/>
-      <use href="#radio" transform="translate(543 631) rotate(-6) scale(1.569) translate(-24 -24)"/>
-      <use href="#medkit" transform="translate(633 276) rotate(-11) scale(1.361) translate(-24 -24)"/>
-      <use href="#helmet" transform="translate(130 314) rotate(-20) scale(1.427) translate(-24 -24)"/>
-      <use href="#flag" transform="translate(892 23) rotate(-24) scale(1.402) translate(-24 -24)"/>
-      <use href="#cartridge" transform="translate(206 794) rotate(-6) scale(1.393) translate(-24 -24)"/>
-      <use href="#blaster" transform="translate(447 394) rotate(14) scale(1.453) translate(-24 -24)"/>
-      <use href="#skull" transform="translate(102 508) rotate(23) scale(1.332) translate(-24 -24)"/>
-      <use href="#skull" transform="translate(494 78) rotate(-20) scale(1.331) translate(-24 -24)"/>
-      <use href="#trophy" transform="translate(749 100) rotate(10) scale(1.389) translate(-24 -24)"/>
-      <use href="#shield" transform="translate(305 80) rotate(-15) scale(1.503) translate(-24 -24)"/>
-      <use href="#flag" transform="translate(754 687) rotate(-6) scale(1.488) translate(-24 -24)"/>
-      <use href="#medkit" transform="translate(286 406) rotate(-20) scale(1.335) translate(-24 -24)"/>
-      <use href="#block" transform="translate(147 666) rotate(-20) scale(1.455) translate(-24 -24)"/>
-      <use href="#crystal" transform="translate(794 381) rotate(-24) scale(1.527) translate(-24 -24)"/>
-      <use href="#sidearm" transform="translate(532 767) rotate(23) scale(1.359) translate(-24 -24)"/>
-      <use href="#compass" transform="translate(908 597) rotate(19) scale(1.329) translate(-24 -24)"/>
-      <use href="#compass" transform="translate(188 187) rotate(19) scale(1.545) translate(-24 -24)"/>
-      <use href="#compass" transform="translate(497 244) rotate(-6) scale(1.350) translate(-24 -24)"/>
-      <use href="#reticle" transform="translate(593 942) rotate(23) scale(1.402) translate(-24 -24)"/>
+      <use href="#crosshair" transform="translate(92 590) rotate(-12) scale(1.314) translate(-32 -32)"/>
+      <use href="#pistol" transform="translate(636 126) rotate(15) scale(1.183) translate(-32 -32)"/>
+      <use href="#medkit" transform="translate(170 79) rotate(15) scale(1.334) translate(-32 -32)"/>
+      <use href="#helmet" transform="translate(661 681) rotate(22) scale(1.183) translate(-32 -32)"/>
+      <use href="#skull" transform="translate(374 829) rotate(-7) scale(1.174) translate(-32 -32)"/>
+      <use href="#cube" transform="translate(416 308) rotate(-24) scale(1.320) translate(-32 -32)"/>
+      <use href="#crosshair" transform="translate(879 866) rotate(5) scale(1.333) translate(-32 -32)"/>
+      <use href="#crosshair" transform="translate(872 342) rotate(15) scale(1.235) translate(-32 -32)"/>
+      <use href="#trophy" transform="translate(430 86) rotate(-24) scale(1.327) translate(-32 -32)"/>
+      <use href="#skull" transform="translate(657 402) rotate(9) scale(1.280) translate(-32 -32)"/>
+      <use href="#cube" transform="translate(484 582) rotate(15) scale(1.158) translate(-32 -32)"/>
+      <use href="#star" transform="translate(235 415) rotate(22) scale(1.227) translate(-32 -32)"/>
+      <use href="#skull" transform="translate(692 908) rotate(-7) scale(1.208) translate(-32 -32)"/>
+      <use href="#pistol" transform="translate(309 615) rotate(-7) scale(1.265) translate(-32 -32)"/>
+      <use href="#blaster" transform="translate(104 271) rotate(-12) scale(1.128) translate(-32 -32)"/>
+      <use href="#trophy" transform="translate(783 518) rotate(-7) scale(1.260) translate(-32 -32)"/>
+      <use href="#star" transform="translate(843 168) rotate(5) scale(1.292) translate(-32 -32)"/>
+      <use href="#skull" transform="translate(26 740) rotate(-7) scale(1.195) translate(-32 -32)"/>
+      <use href="#cube" transform="translate(811 727) rotate(-17) scale(1.135) translate(-32 -32)"/>
+      <use href="#helmet" transform="translate(513 434) rotate(15) scale(1.198) translate(-32 -32)"/>
+      <use href="#blaster" transform="translate(226 790) rotate(9) scale(1.287) translate(-32 -32)"/>
+      <use href="#medkit" transform="translate(273 923) rotate(9) scale(1.322) translate(-32 -32)"/>
+      <use href="#medkit" transform="translate(543 895) rotate(-12) scale(1.304) translate(-32 -32)"/>
     </g>
   </defs>
-  <g fill="#131a21">
+  <g fill="#a6b5c7">
     <use href="#scatter" transform="translate(-960 -960)"/>
     <use href="#scatter" transform="translate(-960 0)"/>
     <use href="#scatter" transform="translate(-960 960)"/>

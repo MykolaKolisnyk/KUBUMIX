@@ -112,7 +112,6 @@ function createMenuProfileView(mainMenuContext) {
     const identityGroup = mainMenuContext.el('div', 'profileHeroIdentity');
     identityGroup.append(window.makePlayerAvatar(nick, true, false), identity);
     hero.append(identityGroup);
-    if (!api?.isGuest) hero.append(profileTools);
     mainMenuContext.profileAccount.replaceChildren(hero);
     if (warning) {
       const notice = mainMenuContext.el('div', 'profileSaveWarning', warning);
@@ -194,11 +193,8 @@ function createMenuProfileView(mainMenuContext) {
       );
 
       mainMenuContext.profileAccount.append(meta);
-      // Нагорода та преміум доступні у профілі; основна шапка лишається компактною.
-      const benefits = mainMenuContext.el('div', 'profileBenefits');
-      benefits.append(mainMenuContext.earnButton, mainMenuContext.premiumButton);
-      mainMenuContext.profileAccount.append(benefits);
     }
+    if (!api?.isGuest) mainMenuContext.profileAccount.append(profileTools);
   }
   return { paintProfile, paintHeaderProfile };
 }

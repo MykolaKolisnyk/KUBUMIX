@@ -609,11 +609,7 @@ Object.assign(shopViewContext, ((shared) => {
     if (list.length && !eligible.length) {
       panel.hidden = false;
       panel.append(
-        el(
-          'p',
-          'storeItemNote',
-          tr("REACH THE REQUIRED LEVEL TO UNLOCK ITEMS", "ДОСЯГНІТЬ ПОТРІБНОГО РІВНЯ, ЩОБ ВІДКРИТИ ПРЕДМЕТИ")
-        )
+        window.uiState('empty', tr("REACH THE REQUIRED LEVEL TO UNLOCK ITEMS", "ДОСЯГНІТЬ ПОТРІБНОГО РІВНЯ, ЩОБ ВІДКРИТИ ПРЕДМЕТИ"), '', {icon: 'lock'})
       );
     }
   }

@@ -615,8 +615,8 @@ html[data-session-start] #accountGate {
   content: "";
   position: absolute;
   inset: 0 0 -960px -960px;
-  background: url("../../assets/ui/menu-pattern.svg?v=20261225-809") repeat 0 0 / 960px 960px;
-  opacity: .56;
+  background: url("../../assets/ui/menu-pattern.svg?v=20261225-810") repeat 0 0 / 960px 960px;
+  opacity: .145;
   will-change: transform;
   animation: menuPatternRise 120s linear infinite;
 }

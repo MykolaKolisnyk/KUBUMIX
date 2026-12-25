@@ -185,6 +185,7 @@
     headerPlayerRankNode = q('#playerRank');
   headerPlayerRankNode.before(headerAccountGroup);
   headerAccountGroup.append(headerPlayerRankNode, wallet);
+  if (!window.accountService?.isGuest) wallet.append(earnButton, premiumButton);
   
   window.openPremiumShop = showPremium;
   
@@ -284,7 +285,9 @@
   const profileContent = profileLayout.querySelector('.profileContent'),
     profileStats = profileLayout.querySelector('.profileStatsPanel'),
     profileStatsTitle = profileLayout.querySelector('.profileStatisticsTitle');
-  profileStats.append(profileCards, historyPane);
+  const profileStatSummary = el('section', 'profileStatSummary');
+  profileStatSummary.append(profileStatsTitle, profileCards);
+  profileStats.append(profileStatSummary, historyPane);
   profilePage.prepend(profileLayout);
 
   q('.muteButton').onclick = () => {
