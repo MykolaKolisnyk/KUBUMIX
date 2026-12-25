@@ -62,6 +62,12 @@ function paintHUD(force = false) {
   let t = performance.now();
   if (!force && t - hudAtTeamDeployment < 55) return;
   hudAtTeamDeployment = t;
+  // Keep only the equipment strip's accent synchronized with the current UI team palette.
+  // Infection and accessibility colors are resolved by the shared actor helper.
+  const slotStrip = $('slots'),
+    slotTeamColor = actorUiColor(player) || 'var(--ui-orange)';
+  if (slotStrip.style.getPropertyValue('--hud-slot-team-color') !== slotTeamColor)
+    slotStrip.style.setProperty('--hud-slot-team-color', slotTeamColor);
   let target = state === 'play' ? targetLoot() : null;
   if (lootPickupPrompt.hidden !== !target) lootPickupPrompt.hidden = !target;
   if (target) {

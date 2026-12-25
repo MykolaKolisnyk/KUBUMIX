@@ -637,7 +637,7 @@
 }
 
 #hud #slots#slots .slot.active {
-  background: rgba(var(--ui-blue-rgb), 0.88) !important;
+  background: color-mix(in srgb, var(--hud-slot-team-color, var(--ui-orange)) 47%, var(--ui-surface-deep)) !important;
   border-color: transparent !important;
   outline: none !important;
   box-shadow: none !important;
