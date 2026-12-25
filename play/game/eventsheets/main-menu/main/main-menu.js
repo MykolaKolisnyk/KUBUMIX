@@ -112,6 +112,40 @@
   const clansPage = q('#page-clans');
   const storePage = q('#page-store');
   other.prepend($('page-stats'));
+  // Один спільний блок для всіх закритих розділів.
+  const guestSectionLabels = Object.freeze({
+    en: 'Sign in to your account to access this section.',
+    uk: 'Увійдіть в акаунт, щоб отримати доступ до цього розділу.',
+    pl: 'Zaloguj się na swoje konto, aby uzyskać dostęp do tej sekcji.',
+    de: 'Melden Sie sich bei Ihrem Konto an, um auf diesen Bereich zuzugreifen.',
+    es: 'Inicie sesión en su cuenta para acceder a esta sección.',
+    'pt-BR': 'Entre na sua conta para acessar esta seção.',
+    fr: 'Connectez-vous à votre compte pour accéder à cette section.',
+    tr: 'Bu bölüme erişmek için hesabınıza giriş yapın.',
+    it: 'Acceda al suo account per accedere a questa sezione.',
+    id: 'Masuk ke akun Anda untuk mengakses bagian ini.',
+    cs: 'Přihlaste se ke svému účtu, abyste získali přístup k této sekci.',
+    ro: 'Autentificați-vă în contul dvs. pentru a accesa această secțiune.'
+  });
+  const guestSectionGate = el('div', 'guestSectionGate');
+  guestSectionGate.hidden = true;
+  guestSectionGate.dataset.noTranslate = 'true';
+  other.append(guestSectionGate);
+  function guestSectionLocked(p) {
+    return window.accountService?.isGuest === true && ['store', 'leaderboard', 'clans'].includes(p);
+  }
+  function paintGuestSection(p) {
+    const locked = guestSectionLocked(p);
+    guestSectionGate.hidden = !locked;
+    if (locked) {
+      for (const pane of [storePage, leaderboardPage, clansPage]) pane.hidden = true;
+      if (guestSectionGate.dataset.language !== gameLanguage) {
+        guestSectionGate.dataset.language = gameLanguage;
+        guestSectionGate.replaceChildren(window.uiState('empty', guestSectionLabels[gameLanguage] || guestSectionLabels.en, '', {icon: false}));
+      }
+    }
+    return locked;
+  }
   const wallet = el('div', 'shopTopWallet'),
     walletBalance = el('div', 'shopWalletBalance'),
     walletCoin = el('img', 'shopWalletCoin'),
@@ -480,7 +514,9 @@
     q('.mainMenuPlay').hidden = p !== 'servers';
     options.hidden = p !== 'options';
     other.hidden = !['stats', 'store', 'leaderboard', 'clans'].includes(p);
-    if (p === 'servers') {
+    if (paintGuestSection(p)) {
+      // Не відкриваємо каталог, рейтинг або клани для гостей.
+    } else if (p === 'servers') {
       if (entering && onlineSelected) window.resumeServerDirectory223?.();
       paintPlay();
     } else if (p === 'options') {
@@ -505,7 +541,7 @@
       resetScroll(pane);
       // Не повторюємо анімацію при балансі, пінгу чи інших фонових перемальовуваннях.
       // Клани самі показують готову форму після асинхронного отримання даних.
-      sectionMotionPending = window.mainMenuAssetsReady && p !== 'clans' ? {page: p} : null;
+      sectionMotionPending = window.mainMenuAssetsReady && (p !== 'clans' || guestSectionLocked(p)) ? {page: p} : null;
     }
     syncSectionState(p);
   }
@@ -616,7 +652,7 @@
       paintTopWallet();
       // Клановий кеш та зміна акаунта оновлюють тільки верхню картку, не весь екран.
       paintHeaderProfile(rankButton);
-      if (window.gameModules.ready('shop') && view === 'store' && !storePage.hidden) shopView.refreshPremium(storePage);
+      if (!guestSectionLocked('store') && window.gameModules.ready('shop') && view === 'store' && !storePage.hidden) shopView.refreshPremium(storePage);
       if (window.gameModules.ready('shop') && view === 'stats' && profileTab === 'inventory') shopView.refreshPremium(inventoryPage, true);
     }
   }, 1000);

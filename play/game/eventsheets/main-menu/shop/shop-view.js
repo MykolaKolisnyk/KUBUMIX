@@ -89,7 +89,7 @@ const shopView = ((shared) => {
   }
 
   function render(container, inventory = false) {
-    if (!container || window.studioRangeSession) return;
+    if (!container || window.studioRangeSession || (!inventory && window.accountService?.isGuest)) return;
     const s = state[inventory ? 'inventory' : 'store'];
     if (
       (s.category !== 'home' && !Object.hasOwn(names, s.category)) ||
@@ -238,6 +238,7 @@ const shopView = ((shared) => {
       if (state[inventory ? 'inventory' : 'store'].category === 'premium') render(container, inventory);
     },
     openCategory(container, category, inventory = false) {
+      if (!inventory && window.accountService?.isGuest) return;
       openShopCategory(container, inventory, state[inventory ? 'inventory' : 'store'], category);
     },
     inventoryRewardGroups: (catalog) => {

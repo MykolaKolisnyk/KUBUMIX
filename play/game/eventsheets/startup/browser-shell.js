@@ -6,8 +6,8 @@ function uiElement(tag, role) {
   return node;
 }
 const GAME_VERSION = '2.0.713'; // Сумісний реліз клієнта й сервера; формат пакетів 184.
-const GAME_PUBLIC_VERSION = '2.0.791';
-const GAME_BUILD_VERSION = '2.0.791-preview-sky'; // Ключ кешу клієнтської збірки, незалежний від мережевого контракту.
+const GAME_PUBLIC_VERSION = '2.0.792';
+const GAME_BUILD_VERSION = '2.0.792-guest-shop'; // Ключ кешу клієнтської збірки, незалежний від мережевого контракту.
 function gameCanvasFont(weight, size) {
   return weight + ' ' + size + 'px "Science Gothic", sans-serif';
 }
@@ -376,43 +376,7 @@ window.addEventListener(
   true
 );
 
-(() => {
-  function strip(n) {
-    if (n.nodeType !== 1) return;
-    if (n.hasAttribute('title')) {
-      const t = n.getAttribute('title');
-      if (
-        t &&
-        !n.hasAttribute('aria-label') &&
-        n.matches('button,input,select,textarea,a,[role=button]') &&
-        !n.textContent.trim()
-      )
-        n.setAttribute('aria-label', t);
-      n.removeAttribute('title');
-    }
-    if (n.localName === 'title' && n.namespaceURI === 'http://www.w3.org/2000/svg') n.remove();
-  }
-  function scan(n) {
-    strip(n);
-    n.querySelectorAll?.('[title],svg title').forEach(strip);
-  }
-  function start() {
-    scan(document.documentElement);
-    new MutationObserver((records) => {
-      for (const r of records) {
-        if (r.type === 'attributes') strip(r.target);
-        else for (const node of r.addedNodes) if (node.nodeType === 1) scan(node);
-      }
-    }).observe(document.documentElement, {
-      subtree: true,
-      childList: true,
-      attributes: true,
-      attributeFilter: ['title']
-    });
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
-  else start();
-})();
+// Hover tooltip suppression is shared with the website in js/no-tooltips.js.
 
 document.addEventListener(
   'selectstart',

@@ -2,6 +2,12 @@
 <!-- KUBUMIX: структура екранів, завантаження стилів і модулів. Рушій у engine/, об’єкти у game/object-types/, екрани у game/layouts/, події у game/eventsheets/. -->
 <html lang="en" data-first-paint>
   <head>
+    <script src="../js/no-tooltips.js?v=20261225-792"></script>
+    <style>
+      html:not([data-keyboard-nav]) :is(button,[role="button"]):focus-visible,
+      html:not([data-keyboard-nav]) :is(#modal,#teamUI,#mainMenu,#fatal) :is(button,[role="button"]):focus-visible { outline:none!important; }
+      html:not([data-keyboard-nav]) #mainMenu .mainMenuPlay .mainMenuSplit .mainMenuFilters > .mainMenuFilter:focus-visible::after { outline:none!important; }
+    </style>
     <meta charset="utf-8" />
     <meta name="referrer" content="no-referrer" />
     <script src="../js/device.js?v=20261224-48"></script>
@@ -60,7 +66,7 @@
 
     <script src="game/eventsheets/startup/startup-hooks.js?v=20261225-site-language" data-stage="session"></script>
     <script src="engine/core/startup/desktop-viewport.js?v=2.0.770-no-inbox"></script>
-    <script src="game/eventsheets/startup/browser-shell.js?v=20261225-791"></script>
+    <script src="game/eventsheets/startup/browser-shell.js?v=20261225-792-2"></script>
     <script src="game/eventsheets/shared/interface/icons.js?v=20261224-55"></script>
     <script src="game/eventsheets/loading/loading-progress.js?v=20261224-58"></script>
     <script src="engine/ui/ui-motion.js?v=20261225-resize"></script>
@@ -105,7 +111,7 @@
       data-game-style="game/layouts/weapon-studio/weapon-studio.css?v=2.0.770-no-inbox"
       data-load-group="weaponStudio"
     />
-    <link rel="stylesheet" href="game/layouts/main-menu/shared/navigation.css?v=20261225-site-language" />
+    <link rel="stylesheet" href="game/layouts/main-menu/shared/navigation.css?v=20261225-guest-shop" />
     <link rel="stylesheet" href="game/layouts/main-menu/play/server-details.css?v=20261224-50" />
     <link rel="stylesheet" href="engine/ui/form-controls.css?v=2.0.770-no-inbox" />
     <link rel="stylesheet" href="game/layouts/shared/typography.css?v=2.0.770-no-inbox" />
@@ -1130,7 +1136,7 @@
     ></script>
     <script
       type="application/json"
-      data-game-module="game/eventsheets/main-menu/shop/shop-economy.js?v=2.0.770-no-inbox"
+      data-game-module="game/eventsheets/main-menu/shop/shop-economy.js?v=20261225-guest-shop"
     ></script>
     
     <script type="application/json" data-game-module="game/eventsheets/main-menu/profile/inventory/inventory-selection.js?v=2.0.770-no-inbox"></script>
@@ -1142,7 +1148,7 @@
     <script type="application/json" data-game-module="game/eventsheets/main-menu/shop/view/shop-purchase-dialog.js?v=20261225-all-classes" data-load-group="shop"></script>
     <script type="application/json" data-game-module="game/eventsheets/main-menu/shop/view/shop-weapon-editor.js?v=2.0.770-no-inbox" data-load-group="shop"></script>
     <script type="application/json" data-game-module="game/eventsheets/main-menu/shop/view/shop-inventory-and-catalog.js?v=2.0.770-no-inbox" data-load-group="shop"></script>
-    <script type="application/json" data-game-module="game/eventsheets/main-menu/shop/shop-view.js?v=2.0.770-no-inbox" data-load-group="shop"></script>
+    <script type="application/json" data-game-module="game/eventsheets/main-menu/shop/shop-view.js?v=20261225-guest-shop" data-load-group="shop"></script>
     
     <script
       type="application/json"
@@ -1162,7 +1168,7 @@
     <script type="application/json" data-game-module="game/eventsheets/main-menu/play/server-details.js?v=20261224-50"></script>
     <script type="application/json" data-game-module="game/eventsheets/main-menu/play/server-browser.js?v=20261225-resize"></script>
     <script type="application/json" data-game-module="game/eventsheets/main-menu/main/menu-music.js?v=2.0.770-no-inbox"></script>
-    <script type="application/json" data-game-module="game/eventsheets/main-menu/main/main-menu.js?v=20261225-guest"></script>
+    <script type="application/json" data-game-module="game/eventsheets/main-menu/main/main-menu.js?v=20261225-guest-shop"></script>
     <script
       type="application/json"
       data-game-module="game/eventsheets/battle/hud/scoreboard/player-actions.js?v=2.0.770-no-inbox"
@@ -1269,7 +1275,7 @@
     <script src="game/eventsheets/authorization/account-ban.js?v=2.0.770-no-inbox"></script>
     <script src="game/eventsheets/shared/interface/loading-state.js?v=2.0.770-no-inbox"></script>
 
-    <script src="game/eventsheets/authorization/account.js?v=20261225-site-language"></script>
+    <script src="game/eventsheets/authorization/account.js?v=20261225-guest-shop"></script>
     <script src="game/eventsheets/maintenance/maintenance.js?v=2.0.770-no-inbox"></script>
     <script src="game/eventsheets/startup/startup-hooks.js?v=20261225-site-language" data-stage="recovery"></script>
   </body>

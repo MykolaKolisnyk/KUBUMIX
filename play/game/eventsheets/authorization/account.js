@@ -302,8 +302,7 @@
     if(guestMode){
       if(serviceRoot===root&&path==='/api/status')return {isOwner:false};
       if(serviceRoot===root.replace(/account$/,'shop')&&path===''){
-        if(data.action==='status')return guestCall('guestStatus782');
-        if(data.action==='buy')return guestCall('guestBuy782',data.item);
+        // Статус і покупки магазину недоступні гостям; решта потрапляє в sign_in_required.
         if(data.action==='gift_list')return {gifts:[]};
       }
       // All other account, presence, premium and ranking services are forbidden
@@ -1561,6 +1560,7 @@
       }
     },
     shop: async (payload) => {
+      if (guestMode && payload?.action !== 'gift_list') throw Object.assign(Error('sign_in_required'), {code:403});
       if (String(payload?.action).startsWith('gift_admin_')) throw Error('forbidden');
       if (!token || blocked || banScreen) throw Error('unauthorized');
       const saved =

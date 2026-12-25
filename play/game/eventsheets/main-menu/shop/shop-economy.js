@@ -89,7 +89,8 @@ const shopEconomy = (() => {
     clockOffset = 0,
     syncEpoch = 0,
     identity = null;
-  const server = () => !!window.accountService?.signedIn;
+  const guest = () => window.accountService?.isGuest === true;
+  const server = () => !!window.accountService?.signedIn && !guest();
   const cleanInt = (n, max = 100000000) => (Number.isSafeInteger(n) && n >= 0 ? Math.min(n, max) : 0);
   function update(v) {
     if (v?.error) throw Object.assign(Error(v.error), { details: v });
@@ -544,7 +545,7 @@ const shopEconomy = (() => {
     }
   }
   async function premiumTicket(peer) {
-    if (!getPremium().active || !peer) return '';
+    if (guest() || !getPremium().active || !peer) return '';
     try {
       return (await window.accountService.shop({ action: 'premium_issue', peer })).ticket || '';
     } catch {
@@ -568,7 +569,7 @@ const shopEconomy = (() => {
     hasReservedCollectionStock,
     consume: (id) => equipmentAction(id, 1, 'use'),
     get equipmentReady() {
-      return equipmentReady;
+      return guest() || equipmentReady;
     },
     applyGiftBalance,
     catalog,
@@ -582,7 +583,8 @@ const shopEconomy = (() => {
       return getDailyReward();
     },
     get balance() {
-      return balance;
+      // Гість не здійснює покупок, тому тимчасові монети визначаються підтвердженим XP.
+      return guest() ? 8 * (progression.info(xp).level - 1) : balance;
     },
     get revision() {
       return rev;
