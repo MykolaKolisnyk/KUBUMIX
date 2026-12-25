@@ -36,7 +36,7 @@
     if(!center)return;
     const seo=window.KUBUMIXMetadata;
     if(!seo)return;
-    const route=new URLSearchParams(location.search),id=route.get('article');
+    const route=window.KUBUMIXRoute.current().searchParams,id=route.get('article');
     if(route.has('article')&&state!=='ready')return;
     const item=entries.find(value=>value.id===id);
     const title=t('newsCenterTitle')+' | KUBUMIX',description=t('newsCenterIntro');
@@ -202,9 +202,7 @@
     return {d,article,close};
   }
   function setArticleUrl(id,push=false){
-    const url=new URL(location.href);
-    if(id)url.searchParams.set('article',id);else url.searchParams.delete('article');
-    if(url.href!==location.href)history[push?'pushState':'replaceState'](null,'',url);
+    window.KUBUMIXRoute.setArticle(id,push);
   }
   function openArticle(id,push=false,updateHistory=true){
     const item=entries.find(x=>x.id===id);if(!item)return false;
@@ -227,7 +225,7 @@
   }
   function applyRoute(){
     if(!center||state!=='ready')return;
-    const route=new URLSearchParams(location.search),id=route.get('article');
+    const route=window.KUBUMIXRoute.current().searchParams,id=route.get('article');
     list.querySelector('.news-unavailable')?.remove();
     if(id&&openArticle(id,false,false))return;
     if(dialog?.d.open){ignoreHistory=true;dialog.d.close();}

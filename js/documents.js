@@ -23,7 +23,7 @@
   const t=(key,params={})=>{const index=extraKeys.indexOf(key);return (index>=0?extra[locale][index]:LANGUAGES[locale][key]??LANGUAGES.en[key]??key).replace(/\{([a-zA-Z]+)\}/g,(_,name)=>String(params[name]??''))};
   const accountHeader=window.createKUBUMIXAccountHeader({translate:t,assetBase:'assets/'});
   const documentIds=['terms','rules','privacy','rights','safety'];
-  const wanted=new URLSearchParams(location.search).get('doc');
+  const wanted=window.KUBUMIXRoute.current().searchParams.get('doc');
   const docId=documentIds.includes(wanted)?wanted:null;
   if(docId)for(const link of document.querySelectorAll('.account-actions a[href*="auth="]')){const target=new URL(link.href);target.searchParams.set('return','documents');target.searchParams.set('doc',docId);link.href=target.href}
   let pack=null;
@@ -79,7 +79,7 @@
   };
   function makeTile(item,index){
     const title=legalDisplay(item.title,locale),lead=legalDisplay(item.lead,locale);
-    const link=node('a','link link-documents-tile');link.href='?doc='+encodeURIComponent(item.id);
+    const link=node('a','link link-documents-tile');link.href='documents.html?doc='+encodeURIComponent(item.id);
     const top=node('div','documents-tile-top');
     top.append(node('span','text-documents-tile-index',String(index+1).padStart(2,'0')),icon('documents-tile-icon icon-document-'+item.id,documentIconPaths[item.id]));
     const heading=node('h2','text-documents-tile-title',title);
