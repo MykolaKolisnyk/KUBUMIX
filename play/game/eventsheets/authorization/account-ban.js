@@ -19,7 +19,7 @@ window.accountBanUI = (() => {
     const card = node('section', 'accountBanCard'),
       hero = node('header', 'accountBanHero'),
       logo = node('img', 'accountBanLogo');
-    logo.src = 'game/assets/ui/game-head.webp';
+    logo.src = 'game/assets/ui/kubumix-mark.webp';
     logo.alt = 'KUBUMIX';
     logo.width = 64;
     logo.height = 64;

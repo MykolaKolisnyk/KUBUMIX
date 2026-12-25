@@ -92,7 +92,7 @@ async function preloadMenuImages() {
       .map(name => 'game/assets/gifts/' + name + '.webp?v=' + GAME_VERSION),
     'game/assets/gifts/standard.webp', 'game/assets/ui/kubcoin.webp'
     ]),
-    'game/assets/ui/game-head.webp?v=2.0.540-v366'
+    'game/assets/ui/kubumix-mark.webp'
   ].filter(Boolean));
   let next = 0;
   const paths = [...urls];

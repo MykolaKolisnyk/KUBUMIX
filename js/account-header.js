@@ -6,7 +6,7 @@
   window.createKUBUMIXAccountHeader=({translate:t,assetBase='assets/'})=>{
     const $=id=>document.getElementById(id);
     const wrapper=$('accountProfile'),chip=$('accountChip'),menu=$('accountMenu'),avatars=[$('headerAvatar'),$('menuAvatar')],emblems=[$('clanEmblem'),$('menuClanEmblem')],actions=$('accountActions');
-    const defaultAvatar=assetBase+'site-head.webp';
+    const defaultAvatar=assetBase+'kubumix-mark.webp';
     const browserSession=window.KUBUMIXBrowserSession;
     const cacheLifetime=15*60*1000;
     let current=null,sequence=0,pending=Promise.resolve();

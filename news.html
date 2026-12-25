@@ -20,24 +20,24 @@
   <meta name="twitter:description" content="Announcements, updates and news from KUBUMIX.">
   <meta name="twitter:image" content="https://kubumix.com/assets/game-background.webp">
   <title>KUBUMIX</title>
-  <link rel="icon" href="assets/site-head.webp">
+  <link rel="icon" href="assets/kubumix-mark.webp">
   <link rel="preload" as="font" type="font/woff2" href="assets/sciencegothic-variable.woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=20261225-803-hover">
+  <link rel="stylesheet" href="css/styles.css?v=20261225-805-brand">
   <link rel="stylesheet" href="css/news.css?v=20261225-803-scroll">
   <script src="js/locales.js?v=20261225-birthday-purpose" defer></script>
   <script src="js/flags.js?v=20261224-44" defer></script>
   <script src="js/session.js?v=20261224-44" defer></script>
-  <script src="js/account-header.js?v=20261224-61" defer></script>
+  <script src="js/account-header.js?v=20261225-805-brand" defer></script>
   <script src="js/metadata.js?v=20261225-795-clean" defer></script>
   <script src="js/toast.js?v=20261225-795-clean" defer></script>
-  <script src="js/news.js?v=20261225-803-scroll" defer></script>
+  <script src="js/news.js?v=20261225-805-brand" defer></script>
   <script src="js/select.js?v=20261224-44" defer></script>
   <script src="js/navigation.js?v=20261225-795-clean" defer></script>
 </head>
 <body class="site-body news-center-page" data-news-view="center">
 <a class="site-skip-link" href="#newsCenterMain" data-i18n="skipToContent">Skip to content</a>
   <header class="topbar site-header">
-    <a href="./" class="link-brand link-brand-logo link" aria-label="KUBUMIX home" data-i18n-aria-label="homeLabel"><img src="assets/site-logo.webp" alt="KUBUMIX" width="112" height="56" class="image-header-logo"></a>
+    <a href="./" class="link-brand link-brand-logo link" aria-label="KUBUMIX home" data-i18n-aria-label="homeLabel"><img src="assets/kubumix-logo.webp" alt="KUBUMIX" width="160" height="33" class="image-header-logo"></a>
     <nav aria-label="Navigation" data-i18n-aria-label="navigation" class="header-nav">
       <a href="./" data-i18n="home" class="link link-header">Home</a>
       <a href="news.html" data-i18n="news" class="link link-header">News</a>
@@ -56,9 +56,9 @@
         <a href="./?auth=register&amp;return=news" data-i18n="register" class="button button-primary link button-header-account button-header-register">Register</a>
       </div>
       <div id="accountProfile" class="header-account-profile" hidden>
-    <button class="button-account-chip button-control" id="accountChip" type="button" aria-label="My profile" data-i18n-aria-label="myProfile" aria-expanded="false" aria-controls="accountMenu"><img id="headerAvatar" src="assets/site-head.webp" alt="" class="image-header-avatar image-account-chip-avatar"><span class="text-account-chip-copy"><b id="headerNickname" class="text-header-nickname"></b><span class="header-clan-line"><img id="clanEmblem" alt="" hidden class="image-header-clan"><small id="clanName" class="text-header-clan"></small></span></span><svg class="icon-account-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
+    <button class="button-account-chip button-control" id="accountChip" type="button" aria-label="My profile" data-i18n-aria-label="myProfile" aria-expanded="false" aria-controls="accountMenu"><img id="headerAvatar" src="assets/kubumix-mark.webp" alt="" class="image-header-avatar image-account-chip-avatar"><span class="text-account-chip-copy"><b id="headerNickname" class="text-header-nickname"></b><span class="header-clan-line"><img id="clanEmblem" alt="" hidden class="image-header-clan"><small id="clanName" class="text-header-clan"></small></span></span><svg class="icon-account-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
     <div id="accountMenu" class="header-account-menu" hidden>
-      <div class="header-menu-identity"><img id="menuAvatar" src="assets/site-head.webp" alt="" class="image-account-menu-avatar"><b id="menuNickname" class="text-account-menu-nickname"></b><span class="account-menu-clan-line"><img id="menuClanEmblem" alt="" hidden class="image-account-menu-clan"><small id="menuClan" class="text-account-menu-clan"></small></span></div>
+      <div class="header-menu-identity"><img id="menuAvatar" src="assets/kubumix-mark.webp" alt="" class="image-account-menu-avatar"><b id="menuNickname" class="text-account-menu-nickname"></b><span class="account-menu-clan-line"><img id="menuClanEmblem" alt="" hidden class="image-account-menu-clan"><small id="menuClan" class="text-account-menu-clan"></small></span></div>
       <div class="header-account-details"><b id="profileId" class="text-account-id"></b></div>
       <button type="button" id="logout" class="button-control button-header-logout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon"><path d="M9 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4m1-8h11m-4-4 4 4-4 4"/></svg><span data-i18n="signOut">Sign out</span></button>
     </div>

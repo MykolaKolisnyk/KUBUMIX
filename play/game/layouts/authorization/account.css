@@ -385,8 +385,8 @@
 }
 
 .playerAvatar:not(.playerAvatarBot) {
-  background-image: url("../../assets/ui/game-head.webp");
-  background-size: cover;
+  background-image: url("../../assets/ui/kubumix-mark.webp");
+  background-size: contain;
   background-position: center;
   background-repeat: no-repeat;
 }

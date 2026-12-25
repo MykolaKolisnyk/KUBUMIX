@@ -7,8 +7,8 @@
     root.setAttribute('aria-hidden', 'true');
     const logo = document.createElement('img');
     logo.className = 'uiStateBrandLogo';
-    // Компактний фірмовий знак: голова героя, окремо від повної емблеми.
-    logo.src = 'game/assets/ui/game-head.webp?v=2.0.540-v366';
+    // Компактний фірмовий знак: воксельний куб KM, окремо від повного напису.
+    logo.src = 'game/assets/ui/kubumix-mark.webp';
     logo.alt = '';
     logo.draggable = false;
     const ring = document.createElement('span');
