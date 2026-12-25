@@ -18,7 +18,7 @@
 <link rel="icon" href="assets/site-head.webp">
 <link rel="preload" as="image" href="assets/game-background.webp">
 <link rel="preload" as="font" type="font/woff2" href="assets/sciencegothic-variable.woff2" crossorigin>
-<link rel="stylesheet" href="css/styles.css?v=20261225-play-icons">
+<link rel="stylesheet" href="css/styles.css?v=20261225-guest-dialog">
 <link rel="stylesheet" href="css/news.css?v=20261225-comment-structure">
 <script src="js/device.js?v=20261224-48" defer></script><script src="js/locales.js?v=20261225-guest" defer></script><script src="js/session.js?v=20261224-44" defer></script><script src="js/account-header.js?v=20261224-61" defer></script><script src="js/game-modal.js?v=20261225-guest" defer></script><script src="js/main.js?v=20261225-guest" defer></script><script src="js/news.js?v=20261225-comment-structure" defer></script>
 <script src="js/flags.js?v=20261224-44" defer></script><script src="js/select.js?v=20261224-44" defer></script><script src="js/navigation.js?v=20261224-47" defer></script></head>
@@ -166,13 +166,17 @@
   </section>
 </dialog>
 <dialog id="guestDialog" class="dialog-base dialog-auth-feedback" aria-labelledby="guestTitle">
-  <section class="auth-feedback-notice">
+  <section class="auth-feedback-notice guest-notice">
     <h2 id="guestTitle" class="text-auth-feedback-title" data-i18n="guestPlay">Play as guest</h2>
     <p class="text-auth-feedback-description" data-i18n="guestNotice">Your progress, items and settings will be lost when you leave the game.</p>
-    <label class="label-check"><input type="checkbox" id="guestAge" class="field-input field-auth-check-input field-checkbox"><span data-i18n="guestAge">I am at least 16 years old.</span></label>
-    <div class="registration-accept terms-row"><input type="checkbox" id="guestTerms" class="field-input field-auth-check-input field-checkbox"><span class="text-registration-accept-copy"><label for="guestTerms" data-i18n="acceptTerms"></label> <a href="documents.html" target="_blank" rel="noopener" data-i18n="documents"></a></span></div>
-    <button type="button" id="guestConfirm" class="button button-primary button-auth-feedback-okay" data-i18n="guestPlay" disabled>Play as guest</button>
-    <button type="button" id="guestCancel" class="button button-secondary" data-i18n="newsCancel">Cancel</button>
+    <div class="guest-checks">
+      <div class="registration-accept terms-row"><input type="checkbox" id="guestAge" class="field-input field-terms-accepted field-auth-check-input field-checkbox"><span class="text-registration-accept-copy"><label for="guestAge" data-i18n="guestAge" class="label-auth-field label-registration-accept">I am at least 16 years old.</label></span></div>
+      <div class="registration-accept terms-row"><input type="checkbox" id="guestTerms" class="field-input field-terms-accepted field-auth-check-input field-checkbox"><span class="text-registration-accept-copy"><label for="guestTerms" data-i18n="acceptTerms" class="label-auth-field label-registration-accept">I have read and accept the</label> <a href="documents.html" target="_blank" rel="noopener" data-i18n="acceptDocs" class="link link-document-inline link-document">KUBUMIX documents</a>.</span></div>
+    </div>
+    <div class="guest-actions">
+      <button type="button" id="guestConfirm" class="button button-primary" data-i18n="guestPlay" disabled>Play as guest</button>
+      <button type="button" id="guestCancel" class="button button-secondary" data-i18n="newsCancel">Cancel</button>
+    </div>
   </section>
 </dialog>
 <dialog id="gameDialog" class="dialog-base dialog-game" aria-label="KUBUMIX game" data-i18n-aria-label="gameWindowTitle">

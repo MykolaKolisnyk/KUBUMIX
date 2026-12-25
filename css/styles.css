@@ -336,3 +336,9 @@ textarea{resize:none}
 .hero-play-group .button-play{width:100%;min-width:0;min-height:58px}
 .hero-play-group .hero-meta{justify-content:space-between;flex-wrap:nowrap;gap:10px;width:100%;margin-top:23px}
 @media(max-width:640px){.hero-play-group .button-play{min-height:46px}.hero-play-group .hero-meta{margin-top:12px;gap:8px}}
+
+/* Guests use the same document links, checkboxes and label color as registration. */
+.guest-notice .guest-checks{display:grid;gap:12px;margin-top:20px;text-align:left}
+.guest-notice .registration-accept{margin:0;align-items:flex-start}
+.guest-notice .guest-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:24px}
+.guest-notice .guest-actions .button{width:100%;min-height:44px;margin:0;white-space:normal}
