@@ -1042,13 +1042,14 @@ function paintSmoke() {
     if (paintCombatFX(c, 'barrel-smoke', q[0] - r, q[1] - r, r * 2, r * 2)) markOverlay(q[0], q[1], r);
     c.restore();
   }
+  // Спалах власної моделі теж проходить через маску видимої геометрії.
+  // Інакше блиск може накластися на середину моделі з боку камери,
+  // хоча його 3D-позиція правильно знаходиться на кінцевій мітці.
+  paintMuzzles(c, W, H, true, localVP);
   const bounds = overlayBounds;
   overlayBounds = null;
   if (bounds.left < bounds.right && bounds.top < bounds.bottom) maskViewEffects(c, W, H, localVP, view, bounds);
   else overlayStats.skipped++;
-  // Спалах виникає попереду власного дула, не є ефектом за руками.
-  // Та сама матриця, що вже використана для диму та маски рук у цьому кадрі.
-  paintMuzzles(c, W, H, true, localVP);
 }
 // Вимірюємо час ефектів і число променів окремо від мережевого RTT.
 const paintSmokeBase = paintSmoke;

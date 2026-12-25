@@ -979,15 +979,29 @@
       progress();
     }
     async function loadDependencies() {
-      // Попередньо завантажуємо малу групу. Виконуємо по одному без черги async=false або конкуруючих посилань попереднього завантаження.
-      for (let i = 0; i < items.length; i += 4) {
+      // Завантаження й виконання розділено: підтримуємо обмежене вікно запитів,
+      // але виконуємо модулі строго в порядку маніфесту, без повторної ініціалізації.
+      const lookahead = /2g/i.test(navigator.connection?.effectiveType || '') ? 6 : 12;
+      const pendingSources = new Map();
+      let nextDownload = 0;
+      function fillWindow() {
+        while (!aborted && !window.startupError && nextDownload < items.length && pendingSources.size < lookahead) {
+          const index = nextDownload++;
+          pendingSources.set(index, downloadModule(items[index]).then(source => ({source}), error => ({error})));
+        }
+      }
+      fillWindow();
+      for (let i = 0; i < items.length; i++) {
         if (aborted || window.startupError) throw Error('Module initialization stopped');
-        const batch = items.slice(i, i + 4);
-        activeModule = batch[0].dataset.gameModule.split('?')[0].split('/').pop();
-        window.loadingStages.setStage(window.loadingStages.moduleBatchStage(batch.map(item => item.dataset.gameModule)));
+        activeModule = items[i].dataset.gameModule.split('?')[0].split('/').pop();
+        if (i % 4 === 0)
+          window.loadingStages.setStage(window.loadingStages.moduleBatchStage(items.slice(i, i + 4).map(item => item.dataset.gameModule)));
         progress();
-        const sources = await Promise.all(batch.map(downloadModule));
-        for (let j = 0; j < batch.length; j++) await loadModule(batch[j], sources[j]);
+        const downloaded = await pendingSources.get(i);
+        pendingSources.delete(i);
+        if (downloaded.error) throw downloaded.error;
+        fillWindow();
+        await loadModule(items[i], downloaded.source);
       }
     }
     function timeoutModule(ms, message) {

@@ -3,6 +3,7 @@
 (() => {
   const messages = {
   "en": {
+    "webgpu could not start. update your browser and graphics driver.": "WEBGPU COULD NOT START. UPDATE YOUR BROWSER AND GRAPHICS DRIVER.",
     "loading error": "LOADING ERROR",
     "match startup error": "MATCH STARTUP ERROR",
     "graphics context lost": "GRAPHICS CONTEXT LOST",
@@ -44,6 +45,7 @@
     "the game encountered an unexpected error. restart the game.": "THE GAME ENCOUNTERED AN UNEXPECTED ERROR. RESTART THE GAME."
   },
   "uk": {
+    "webgpu could not start. update your browser and graphics driver.": "НЕ ВДАЛОСЯ ЗАПУСТИТИ WEBGPU. ОНОВІТЬ БРАУЗЕР І ДРАЙВЕР ВІДЕОКАРТИ.",
     "loading error": "ПОМИЛКА ЗАВАНТАЖЕННЯ",
     "match startup error": "ПОМИЛКА ЗАПУСКУ МАТЧУ",
     "graphics context lost": "ВТРАЧЕНО ГРАФІЧНИЙ КОНТЕКСТ",
@@ -85,6 +87,7 @@
     "the game encountered an unexpected error. restart the game.": "ВИНИКЛА НЕПЕРЕДБАЧЕНА ПОМИЛКА ГРИ. ПЕРЕЗАПУСТІТЬ ГРУ."
   },
   "de": {
+    "webgpu could not start. update your browser and graphics driver.": "WEBGPU KONNTE NICHT GESTARTET WERDEN. AKTUALISIERE BROWSER UND GRAFIKTREIBER.",
     "loading error": "LADEFEHLER",
     "match startup error": "FEHLER BEIM START DER PARTIE",
     "graphics context lost": "GRAFIKKONTEXT VERLOREN",
@@ -126,6 +129,7 @@
     "the game encountered an unexpected error. restart the game.": "EIN UNERWARTETER SPIELFEHLER IST AUFGETRETEN. STARTE DAS SPIEL NEU."
   },
   "pl": {
+    "webgpu could not start. update your browser and graphics driver.": "NIE UDAŁO SIĘ URUCHOMIĆ WEBGPU. ZAKTUALIZUJ PRZEGLĄDARKĘ I STEROWNIK GRAFIKI.",
     "loading error": "BŁĄD ŁADOWANIA",
     "match startup error": "BŁĄD URUCHAMIANIA MECZU",
     "graphics context lost": "UTRACONO KONTEKST GRAFICZNY",
@@ -167,6 +171,7 @@
     "the game encountered an unexpected error. restart the game.": "WYSTĄPIŁ NIEOCZEKIWANY BŁĄD GRY. URUCHOM GRĘ PONOWNIE."
   },
   "es": {
+    "webgpu could not start. update your browser and graphics driver.": "NO SE PUDO INICIAR WEBGPU. ACTUALIZA EL NAVEGADOR Y EL CONTROLADOR GRÁFICO.",
     "loading error": "ERROR DE CARGA",
     "match startup error": "ERROR AL INICIAR LA PARTIDA",
     "graphics context lost": "CONTEXTO GRÁFICO PERDIDO",
@@ -208,6 +213,7 @@
     "the game encountered an unexpected error. restart the game.": "SE PRODUJO UN ERROR INESPERADO. REINICIA EL JUEGO."
   },
   "fr": {
+    "webgpu could not start. update your browser and graphics driver.": "WEBGPU N’A PAS PU DÉMARRER. METTEZ À JOUR LE NAVIGATEUR ET LE PILOTE GRAPHIQUE.",
     "loading error": "ERREUR DE CHARGEMENT",
     "match startup error": "ERREUR AU DÉMARRAGE DE LA PARTIE",
     "graphics context lost": "CONTEXTE GRAPHIQUE PERDU",
@@ -249,6 +255,7 @@
     "the game encountered an unexpected error. restart the game.": "UNE ERREUR INATTENDUE EST SURVENUE. REDÉMARREZ LE JEU."
   },
   "pt-BR": {
+    "webgpu could not start. update your browser and graphics driver.": "NÃO FOI POSSÍVEL INICIAR O WEBGPU. ATUALIZE O NAVEGADOR E O DRIVER DE VÍDEO.",
     "loading error": "ERRO DE CARREGAMENTO",
     "match startup error": "ERRO AO INICIAR A PARTIDA",
     "graphics context lost": "CONTEXTO GRÁFICO PERDIDO",
@@ -290,6 +297,7 @@
     "the game encountered an unexpected error. restart the game.": "OCORREU UM ERRO INESPERADO. REINICIE O JOGO."
   },
   "tr": {
+    "webgpu could not start. update your browser and graphics driver.": "WEBGPU BAŞLATILAMADI. TARAYICIYI VE GRAFİK SÜRÜCÜSÜNÜ GÜNCELLE.",
     "loading error": "YÜKLEME HATASI",
     "match startup error": "MAÇ BAŞLATMA HATASI",
     "graphics context lost": "GRAFİK BAĞLAMI KAYBOLDU",
@@ -331,6 +339,7 @@
     "the game encountered an unexpected error. restart the game.": "BEKLENMEYEN BİR OYUN HATASI OLUŞTU. OYUNU YENİDEN BAŞLATIN."
   },
   "it": {
+    "webgpu could not start. update your browser and graphics driver.": "IMPOSSIBILE AVVIARE WEBGPU. AGGIORNA IL BROWSER E IL DRIVER GRAFICO.",
     "loading error": "ERRORE DI CARICAMENTO",
     "match startup error": "ERRORE DI AVVIO DELLA PARTITA",
     "graphics context lost": "CONTESTO GRAFICO PERSO",
@@ -372,6 +381,7 @@
     "the game encountered an unexpected error. restart the game.": "SI È VERIFICATO UN ERRORE IMPREVISTO. RIAVVIA IL GIOCO."
   },
   "id": {
+    "webgpu could not start. update your browser and graphics driver.": "WEBGPU TIDAK DAPAT DIMULAI. PERBARUI BROWSER DAN DRIVER GRAFIS.",
     "loading error": "KESALAHAN PEMUATAN",
     "match startup error": "KESALAHAN MEMULAI PERTANDINGAN",
     "graphics context lost": "KONTEKS GRAFIS HILANG",
@@ -413,6 +423,7 @@
     "the game encountered an unexpected error. restart the game.": "TERJADI KESALAHAN GAME YANG TIDAK TERDUGA. MULAI ULANG GAME."
   },
   "cs": {
+    "webgpu could not start. update your browser and graphics driver.": "WEBGPU SE NEPODAŘILO SPUSTIT. AKTUALIZUJTE PROHLÍŽEČ A GRAFICKÝ OVLADAČ.",
     "loading error": "CHYBA NAČÍTÁNÍ",
     "match startup error": "CHYBA PŘI ZAHÁJENÍ ZÁPASU",
     "graphics context lost": "GRAFICKÝ KONTEXT ZTRACEN",
@@ -454,6 +465,7 @@
     "the game encountered an unexpected error. restart the game.": "DOŠLO K NEOČEKÁVANÉ CHYBĚ HRY. RESTARTUJTE HRU."
   },
   "ro": {
+    "webgpu could not start. update your browser and graphics driver.": "WEBGPU NU A PUTUT PORNI. ACTUALIZAȚI BROWSERUL ȘI DRIVERUL GRAFIC.",
     "loading error": "EROARE DE ÎNCĂRCARE",
     "match startup error": "EROARE LA PORNIREA MECIULUI",
     "graphics context lost": "CONTEXTUL GRAFIC A FOST PIERDUT",
@@ -563,6 +575,13 @@
     if (window.startupError) return;
     window.startupError = true;
     console.error('KUBUMIX startup failure:', diagnostic);
+    const detail=String(diagnostic||'');
+    const graphicsUnavailable=/WebGPU is unavailable in this browser|No compatible WebGPU graphics device/i.test(detail);
+    const reference=code==='MATERIAL_TEXTURES'?'L04':graphicsUnavailable?'L02':
+      /guest_|session|sign-in/i.test(detail)?'L05':
+      /RENDERER|WebGPU/i.test(detail)?'L02':
+      /MODEL_CATALOG|CLASS_GEAR|POSE_LIBRARY|MENU_CHARACTERS|MODEL|ASSETS/i.test(detail)?'L03':
+      /MODULE|initialization|script/i.test(detail)?'L01':'L00';
     const present = () => {
       const status = document.getElementById('bootText');
       if (status) status.hidden = true;
@@ -575,8 +594,11 @@
       if (gate) gate.hidden = true;
       show('LOADING ERROR', code === 'MATERIAL_TEXTURES'
         ? 'MATERIAL TEXTURES FAILED TO LOAD. RELOAD THE GAME.'
+        : graphicsUnavailable ? 'WEBGPU COULD NOT START. UPDATE YOUR BROWSER AND GRAPHICS DRIVER.'
         : 'COULD NOT START THE GAME. RELOAD THE GAME AND TRY AGAIN.',
         [['RELOAD GAME', () => location.reload(), true]]);
+      const body=document.getElementById('systemErrorBody');
+      if(body)body.textContent+=' ('+reference+')';
     };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', present, {once:true});
     else present();

@@ -58,13 +58,23 @@ async function fetchModelDataUnshared(url, format, cache) {
   for (let attempt = 0; attempt < 3; attempt++) {
     const controller = new AbortController();
     // Обмежуємо і запит, і читання тіла: навіть якщо браузер не завершить abort.
-    let timer, error, retryable = false;
-    const timeout = new Promise((_, reject) => {
-      timer = setTimeout(() => {
-        controller.abort();
-        reject(Error('Model request timed out'));
-      }, 20000);
-    });
+    let timer, hardTimer, error, retryable = false, rejectTimeout, stopped = false;
+    const timeout = new Promise((_, reject) => { rejectTimeout=reject; });
+    function expire() {
+      if(stopped)return;
+      stopped=true;
+      controller.abort();
+      rejectTimeout(Error('Model request timed out'));
+    }
+    function activity() {
+      if(stopped)return;
+      clearTimeout(timer);
+      timer=setTimeout(expire,20000);
+    }
+    // Повільний, але живий потік не перериваємо через фіксовані 20 секунд.
+    // Двадцять секунд без даних і загальний бюджет дві хвилини лишаються.
+    activity();
+    hardTimer=setTimeout(expire,120000);
     try {
       return await Promise.race([timeout, (async () => {
         const response = await fetch(url, {cache: attempt ? 'reload' : cache, signal: controller.signal});
@@ -74,13 +84,23 @@ async function fetchModelDataUnshared(url, format, cache) {
           if (response.body) void response.body.cancel().catch(() => {});
           throw failure;
         }
+        if(response.body&&typeof TransformStream==='function'){
+          activity();
+          const stream=response.body.pipeThrough(new TransformStream({
+            transform(chunk,output){activity();output.enqueue(chunk);}
+          }));
+          return await new Response(stream)[format]();
+        }
+        // У старішому середовищі без потокового API читаємо тіло з більшим бюджетом.
+        clearTimeout(timer);timer=setTimeout(expire,60000);
         return await response[format]();
       })()]);
     } catch (e) {
       error = e;
       retryable = e?.modelRetryable ?? (e?.name !== 'SyntaxError');
     } finally {
-      clearTimeout(timer);
+      stopped=true;
+      clearTimeout(timer);clearTimeout(hardTimer);
     }
     if (!retryable || attempt === 2) {
       const failure = Error(url + ': ' + (error?.message || 'Unable to load model'));
