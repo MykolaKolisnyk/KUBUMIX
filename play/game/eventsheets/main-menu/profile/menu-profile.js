@@ -115,12 +115,13 @@ function createMenuProfileView(mainMenuContext) {
     paintClanIdentity(profileClan, window.clanCore, window.clanCore?.identityChanged() || '');
     identity.append(mainMenuContext.el('h3', 'profileNickname', nick + ' [' + pr.level + ']'), profileClan);
     const profileTools = mainMenuContext.el('div', 'profileHeroTools');
-    profileTools.append(
+    if (!api?.isGuest) profileTools.append(
       mainMenuContext.btn(mainMenuContext.tr("EDIT NICKNAME", "ЗМІНИТИ НІКНЕЙМ"), () => $('nameEdit')?.click(), 'mainMenuSecondary')
     );
     const identityGroup = mainMenuContext.el('div', 'profileHeroIdentity');
     identityGroup.append(window.makePlayerAvatar(nick, true, false), identity);
-    hero.append(identityGroup, profileTools);
+    hero.append(identityGroup);
+    if (!api?.isGuest) hero.append(profileTools);
     mainMenuContext.profileAccount.replaceChildren(hero);
     if (warning) {
       const notice = mainMenuContext.el('div', 'profileSaveWarning', warning);
