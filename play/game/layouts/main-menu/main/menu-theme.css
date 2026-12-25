@@ -1,33 +1,33 @@
 /* Єдина графітова тема головного меню. Бойовий HUD та логіка матчів не змінюються. */
 #mainMenu {
-  --ui-surface-deep: #1c1e21;
-  --ui-surface-deep-rgb: 28, 30, 33;
-  --ui-surface-input: #232629;
-  --ui-surface-input-rgb: 35, 38, 41;
-  --ui-surface-panel: #25282b;
-  --ui-surface-panel-rgb: 37, 40, 43;
-  --ui-surface-card: #303438;
-  --ui-surface-card-rgb: 48, 52, 56;
-  --ui-surface-raised: #383d42;
-  --ui-surface-raised-rgb: 56, 61, 66;
-  --ui-button-top: #3b3f43;
-  --ui-button-bottom: #303337;
-  --ui-button-top-rgb: 59, 63, 67;
-  --ui-button-bottom-rgb: 48, 51, 55;
-  --ui-line: #464a4e;
-  --ui-line-rgb: 70, 74, 78;
-  --ui-line-strong: #565c62;
-  --ui-line-strong-rgb: 86, 92, 98;
-  --ui-line-subtle: #35393d;
-  --ui-line-subtle-rgb: 53, 57, 61;
+  --ui-surface-deep: #1a1f24;
+  --ui-surface-deep-rgb: 26, 31, 36;
+  --ui-surface-input: #252b31;
+  --ui-surface-input-rgb: 37, 43, 49;
+  --ui-surface-panel: #252b31;
+  --ui-surface-panel-rgb: 37, 43, 49;
+  --ui-surface-card: #303840;
+  --ui-surface-card-rgb: 48, 56, 64;
+  --ui-surface-raised: #38434d;
+  --ui-surface-raised-rgb: 56, 67, 77;
+  --ui-button-top: #3d464f;
+  --ui-button-bottom: #303840;
+  --ui-button-top-rgb: 61, 70, 79;
+  --ui-button-bottom-rgb: 48, 56, 64;
+  --ui-line: #414a53;
+  --ui-line-rgb: 65, 74, 83;
+  --ui-line-strong: #56626e;
+  --ui-line-strong-rgb: 86, 98, 110;
+  --ui-line-subtle: #343d46;
+  --ui-line-subtle-rgb: 52, 61, 70;
   --ui-text: #f2f3f5;
   --ui-text-rgb: 242, 243, 245;
-  --ui-text-muted: #a6abb0;
-  --ui-text-muted-rgb: 166, 171, 176;
-  --ui-text-secondary: #c1c5cb;
-  --ui-text-secondary-rgb: 193, 197, 203;
-  --section-divider: #41454a;
-  --scrollbar-track: #272a2d;
+  --ui-text-muted: #a7b2bd;
+  --ui-text-muted-rgb: 167, 178, 189;
+  --ui-text-secondary: #c0cad4;
+  --ui-text-secondary-rgb: 192, 202, 212;
+  --section-divider: #414a53;
+  --scrollbar-track: #252b31;
   --scrollbar-thumb: #1c63be;
   --scrollbar-active: #1c63be;
   --button-radius: 2px;
@@ -40,8 +40,8 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: 58px minmax(0, 1fr);
-  row-gap: clamp(14px,5dvh,54px);
-  padding-bottom: clamp(14px,9dvh,90px);
+  row-gap: 40px;
+  padding-bottom: 0 !important;
 }
 #mainMenu:not(.battleSettingsView) > .menuTop:not([hidden]) {
   display: grid !important;
@@ -51,13 +51,14 @@
   gap: 8px !important;
   padding: 0 clamp(12px,1.65vw,26px) !important;
   height: 58px !important; max-height:58px !important;
-  background: #1c1e21 !important;
+  background: #1b2025 !important;
+  overflow:visible!important; z-index:3;
   border:0; box-shadow:none;
 }
 #mainMenu > .menuTop > .headerAccountGroup {
   grid-column: 1 !important; grid-row: 1 !important;
-  position:static !important; transform:none !important;
-  height:auto !important; min-height:0 !important; width:100% !important;
+  position:relative !important; transform:none !important;
+  height:42px !important; min-height:0 !important; width:100% !important;
   min-width:0; display:flex!important; align-items:center; gap:8px;
 }
 #mainMenu > .menuTop #playerRank {
@@ -101,19 +102,20 @@
 }
 #mainMenu > .menuTop > .mainMenuNav > .mainMenuNavbtn:hover { color:white; background:#ffffff08!important; }
 #mainMenu > .menuTop > .mainMenuNav > .mainMenuNavbtn:is(.active,:hover)::after { transform:scaleX(1); }
-#mainMenu > .menuTop > .shopTopWallet {
-  grid-column:3!important; grid-row:1!important;
-  position:static!important; transform:none!important; width:100%!important; height:auto!important;
-  min-width:0!important; display:flex!important; justify-content:flex-end!important;
-  margin:0!important; background:none!important; overflow:visible!important; clip-path:none!important;
+#mainMenu > .menuTop > .headerAccountGroup > .shopTopWallet {
+  position:absolute!important; inset:calc(100% + 8px) auto auto 0!important; transform:none!important;
+  width:max-content!important; height:32px!important; min-width:0!important; max-width:none!important;
+  display:flex!important; justify-content:flex-start!important; align-items:center;
+  margin:0!important; padding:0 9px 0 2px!important; background:#1b2025e8!important;
+  overflow:visible!important; clip-path:none!important; border-radius:0 0 3px 3px;
 }
 #mainMenu > .menuTop .shopWalletBalance {
   clip-path:none!important; transform:none!important; background:none!important;
-  width:auto!important; min-width:0!important; max-width:100%!important; height:36px!important;
-  display:flex!important; align-items:center; justify-content:flex-end; gap:7px;
+  width:auto!important; min-width:0!important; max-width:100%!important; height:32px!important;
+  display:flex!important; align-items:center; justify-content:flex-start; gap:7px;
   padding:0!important; overflow:visible!important; margin:0!important;
 }
-#mainMenu > .menuTop .shopWalletCoin { flex:0 0 21px!important; width:21px!important; height:21px!important; }
+#mainMenu > .menuTop .shopWalletCoin { flex:0 0 23px!important; width:23px!important; height:23px!important; }
 #mainMenu > .menuTop .shopWalletAmount {
   width:auto!important; min-width:max-content!important; max-width:none!important;
   height:auto!important; flex:0 0 auto!important; white-space:nowrap!important;
@@ -127,13 +129,13 @@
   width:min(1660px,calc(100% - clamp(30px,13.75vw,260px)))!important;
   max-width:100%!important; min-height:0!important;
   margin:0 auto!important; border:0!important; border-radius:0!important;
-  overflow:hidden!important; box-shadow:0 9px 25px #14141440!important;
+  overflow:hidden!important; box-shadow:0 0 24px #11141930!important;
 }
 #mainMenu:not(.battleSettingsView) .mainMenuMain {
-  grid-row:1!important; background:#232629eb!important; border:0!important;
+  grid-row:1!important; background:#22272dea!important; border:0!important;
 }
 #mainMenu:not(.battleSettingsView) .mainMenuSplit {
-  grid-template-columns:minmax(150px,.74fr) minmax(0,2.45fr) minmax(255px,1.62fr);
+  grid-template-columns:clamp(150px,12.3vw,222px) minmax(0,1fr) clamp(260px,23vw,390px);
 }
 #mainMenu .mainMenuFilters { padding:10px 8px 8px!important; gap:3px!important; }
 #mainMenu .mainMenuFilters .mainMenuFilterHeading { padding:6px 9px 8px!important; margin:0!important; text-align:left!important; justify-content:flex-start!important; font-size:var(--type-compact); font-weight:var(--weight-semibold); }
@@ -141,23 +143,23 @@
   min-height:40px!important; background:transparent; border:0!important;
   padding:7px 12px; border-radius:0!important; font-size:var(--type-label);
 }
-#mainMenu .mainMenuFilters > .mainMenuFilter:not(.active):hover { background:#393d41; }
+#mainMenu .mainMenuFilters > .mainMenuFilter:not(.active):hover { background:#343f49; }
 #mainMenu .mainMenuFilters > .mainMenuFilter.active { background:#ff9f10!important; }
 #mainMenu .mainMenuBrowser { padding:10px 8px!important; }
 #mainMenu .mainMenuList { gap:0!important; }
 #mainMenu .mainMenuServerHeading{font-size:var(--type-compact);color:var(--ui-text-muted);font-weight:var(--weight-semibold);margin:0 0 6px;padding:6px 8px;line-height:1.2;flex:0 0 auto}
 #mainMenu .mainMenuList > .mainMenuRow {
   min-height:45px!important; background:transparent; border:0!important;
-  border-bottom:1px solid #363a3e!important; border-radius:0!important;
+  border-bottom:1px solid #343d46!important; border-radius:0!important;
   box-shadow:none!important; gap:0!important;
 }
 #mainMenu .mainMenuList > .mainMenuRow > :is(.mainMenuIcon,.mainMenuRowtext,.mainMenuCount){background:transparent!important;border:0!important;border-radius:0!important}
 #mainMenu .mainMenuList > .mainMenuRow.fullServer:not(.selected){background:#44292b!important}
 #mainMenu .mainMenuList > .mainMenuRow.survivalRunning:not(.selected,.fullServer){background:#493923!important}
-#mainMenu .mainMenuList > .mainMenuRow.selected { background:#244e80!important; box-shadow:inset 3px 0 #ff9f10!important; }
+#mainMenu .mainMenuList > .mainMenuRow.selected { background:#3b4855!important; box-shadow:inset 3px 0 #ff9f10!important; }
 #mainMenu .mainMenuList > .mainMenuRow.selected.fullServer {background:#44292b!important;box-shadow:inset 3px 0 #1c63be!important}
 #mainMenu .mainMenuList > .mainMenuRow.selected.survivalRunning:not(.fullServer) {background:#493923!important;box-shadow:inset 3px 0 #1c63be!important}
-#mainMenu .mainMenuList > .mainMenuRow:not(.selected,.fullServer,.survivalRunning):hover { background:#363a3e!important; }
+#mainMenu .mainMenuList > .mainMenuRow:not(.selected,.fullServer,.survivalRunning):hover { background:#343d46!important; }
 #mainMenu .serverDetailHeader { gap:8px; }
 #mainMenu .serverDetailHeader > .serverDetailPreview { border:0!important; border-radius:0!important; }
 #mainMenu .serverDetailFact { border:0!important; padding-inline:6px; background:transparent!important; }
@@ -172,7 +174,7 @@
 }
 #mainMenu .shopCategoryTabs, #mainMenu .mainMenuSettings > .mainMenuTabs, #mainMenu .clansPage > .sectionTopTabs {
   display:flex!important; align-items:stretch!important; gap:3px!important;
-  background:#292c2f!important; border:0!important; padding:0 8px!important; margin:0!important;
+  background:#272e35!important; border:0!important; padding:0 8px!important; margin:0!important;
   overflow-x:auto; scrollbar-width:thin; flex:0 0 auto!important;
 }
 #mainMenu .shopCategoryTabs > button, #mainMenu .mainMenuSettings > .mainMenuTabs > button, #mainMenu .clansPage > .sectionTopTabs > button {
@@ -192,13 +194,13 @@
 #mainMenu .shopCategoryTabs > button:is(.active,:hover)::after, #mainMenu .mainMenuSettings > .mainMenuTabs > button:is(.active,:hover)::after, #mainMenu .clansPage > .sectionTopTabs > button:is(.active,:hover)::after { transform:scaleX(1); }
 #mainMenu .shopCategoryFilters { padding:7px 12px; align-items:center; align-self:flex-end; }
 #mainMenu .shopCategoryFilters:empty { display:none; }
-#mainMenu :is(.shopCategoryFilters,.leaderboardFilters,.clanBody) .gameDropdownButton {background:#2a2e32!important;border-color:var(--ui-line)!important}
+#mainMenu :is(.shopCategoryFilters,.leaderboardFilters,.clanBody) .gameDropdownButton {background:#2d353e!important;border-color:var(--ui-line)!important}
 #mainMenu .profileInventory > .shopCategoryHeader { position:static!important; }
 #mainMenu .shopCategoryHeader + .shop-content { min-height:0; flex:1 1 auto; }
 #mainMenu .storeItemTile { border-radius:3px; }
 #mainMenu .storeItemTile[aria-pressed="true"] { outline:1px solid #ff9f10; outline-offset:-1px; }
 #mainMenu .storeItemPanel { background:transparent!important; }
-#mainMenu .storeItemImage, #mainMenu .shop-item-image { background:radial-gradient(ellipse at 50% 60%,#3a414a,#292c30); }
+#mainMenu .storeItemImage, #mainMenu .shop-item-image { background:radial-gradient(ellipse at 50% 60%,#39434d,#292f36); }
 
 /* Профіль: компактна ідентичність, дані та статистика, без дубльованого підменю. */
 #mainMenu #page-stats > .profileContent { flex:1 1 auto; min-height:0; }
@@ -215,7 +217,7 @@
   position:static!important; display:inline-flex; align-items:center; gap:8px; clip-path:none!important;
   transform:none!important; width:auto!important; min-width:0!important; height:auto!important;
   min-height:34px; padding:6px 12px!important; border:1px solid var(--ui-line); border-radius:2px!important;
-  background:#363a3f; font-size:var(--type-compact); color:var(--ui-text);
+  background:#343d46; font-size:var(--type-compact); color:var(--ui-text);
 }
 #mainMenu .profileBenefits .premiumCrown { color:#ffbf55; width:20px; height:20px; display:inline-flex; }
 #mainMenu .profileBenefits .shopWalletEarn.rewardReady { color:#ffbf55; border-color:#b17f36; }
@@ -229,19 +231,19 @@
 #mainMenu .leaderboardFilters, #mainMenu .leaderboardFilterRow { border-bottom:0!important; }
 #mainMenu .mainMenuSettingsrows { background:transparent!important; }
 #mainMenu .settingsCardGrid { gap:10px; }
-#mainMenu .mainMenuSettings .menuSettingsfooter { background:#272a2d; border-top:0; }
+#mainMenu .mainMenuSettings .menuSettingsfooter { background:#252b31; border-top:0; }
 #mainMenu :is(.mainMenuList,.mainMenuDetailScroll,.profileContent,.storeCatalogList,.storeItemPanel,.mainMenuSettingsrows,.clanBody,.leaderboardTableWrap) {
-  scrollbar-color:#1c63be #272a2d;
+  scrollbar-color:#1c63be #252b31;
 }
 #mainMenu :is(.mainMenuList,.mainMenuDetailScroll,.profileContent,.storeCatalogList,.storeItemPanel,.mainMenuSettingsrows,.clanBody,.leaderboardTableWrap)::-webkit-scrollbar-thumb { border-radius:0; background:#1c63be; }
-#mainMenu :is(.mainMenuList,.mainMenuDetailScroll,.profileContent,.storeCatalogList,.storeItemPanel,.mainMenuSettingsrows,.clanBody,.leaderboardTableWrap)::-webkit-scrollbar-track { background:#272a2d; }
+#mainMenu :is(.mainMenuList,.mainMenuDetailScroll,.profileContent,.storeCatalogList,.storeItemPanel,.mainMenuSettingsrows,.clanBody,.leaderboardTableWrap)::-webkit-scrollbar-track { background:#252b31; }
 @media (max-width: 1120px) {
   #mainMenu:not(.battleSettingsView) > .menuTop:not([hidden]) { grid-template-columns: minmax(100px,1fr) minmax(0,max-content) minmax(75px,1fr) 28px!important; gap:5px!important; }
   #mainMenu > .menuTop > .mainMenuNav > .mainMenuNavbtn { padding-inline:7px; font-size:clamp(10px,1vw,12px); }
   #mainMenu:not(.battleSettingsView) > .mainMenuFrame { width:calc(100% - 30px)!important; }
 }
 @media (max-height: 760px) {
-  #mainMenu:not(.battleSettingsView):not([hidden]) { row-gap:12px; padding-bottom:12px; }
+  #mainMenu:not(.battleSettingsView):not([hidden]) { row-gap:40px; padding-bottom:0!important; }
   #mainMenu .mainMenuList > .mainMenuRow { min-height:40px!important; }
   #mainMenu .mainMenuFilters > .mainMenuFilter { min-height:36px!important; }
 }
@@ -251,8 +253,75 @@
   #mainMenu > .menuTop > .mainMenuNav { justify-content:flex-start; }
   #mainMenu > .menuTop > .mainMenuNav > .mainMenuNavbtn { font-size:10px!important; padding-inline:7px; }
   #mainMenu:not(.battleSettingsView) > .mainMenuFrame { width:calc(100% - 16px)!important; }
-  #mainMenu:not(.battleSettingsView) .mainMenuSplit { grid-template-columns:minmax(115px,.7fr) minmax(0,1.7fr) minmax(215px,1.2fr); }
+  #mainMenu:not(.battleSettingsView) .mainMenuSplit { grid-template-columns:minmax(115px,.7fr) minmax(0,1.7fr) minmax(215px,1.1fr); }
 }
 @media(prefers-reduced-motion:reduce) {
   #mainMenu :is(.mainMenuNavbtn,.shopCategoryTab)::after { transition:none; }
 }
+
+/* Підпорядковуємо активні вкладки, фільтри й панелі одному ритму, не змінюючи бойовий інтерфейс. */
+#mainMenu:not(.battleSettingsView) .mainMenuFrame :is(.mainMenuSettings > .mainMenuTabs, .mainMenuOther > .page > .sectionTopTabs) > button.active {
+  background:#ff9f1016!important;color:#ffb44d!important;box-shadow:none!important;
+}
+#mainMenu:not(.battleSettingsView) .mainMenuFrame :is(.mainMenuSettings > .mainMenuTabs, .mainMenuOther > .page > .sectionTopTabs) > button:not(.active):hover {
+  background:#ffffff09!important;
+}
+#mainMenu:not(.battleSettingsView) .mainMenuFrame :is(.mainMenuSettings > .mainMenuTabs, .mainMenuOther > .page > .sectionTopTabs) > button {
+  border-inline:0!important;
+}
+#mainMenu:not(.battleSettingsView) .mainMenuPlay > .mainMenuSplit > :is(.mainMenuFilters,.mainMenuDetails) {border-color:var(--ui-line-subtle)!important;}
+#mainMenu:not(.battleSettingsView) .mainMenuSplit > .mainMenuDetails > .mainMenuActions {padding:8px 10px!important;gap:6px;}
+#mainMenu:not(.battleSettingsView) .mainMenuSplit > .mainMenuDetails > .mainMenuActions > button {border-radius:2px!important;box-shadow:none!important;}
+#mainMenu:not(.battleSettingsView) :is(.gameDropdownButton,.serverDetailRotation button) {border-color:var(--ui-line)!important;background:#2d353e!important;}
+#mainMenu:not(.battleSettingsView) .storeItemTile:not(.active) {border-color:#414a53;}
+#mainMenu:not(.battleSettingsView) :is(.storeItemImage,.shop-item-image) {background:radial-gradient(ellipse at 50% 50%,#3c4854,#292f36)!important;}
+#mainMenu:not(.battleSettingsView) .mainMenuFilters > .mainMenuFilter.active,
+#mainMenu:not(.battleSettingsView) .mainMenuActions .mainMenuPrimary {color:#fff!important;background:#ff9f10!important;}
+#mainMenu:not(.battleSettingsView) .mainMenuActions .mainMenuPrimary:hover {background:#ffac30!important;}
+
+/* Три самостійні панелі браузера серверів, з проміжками замість розділювачів. */
+#mainMenu:not(.battleSettingsView) .mainMenuMain:has(> .mainMenuPlay:not([hidden])) {background:transparent!important;}
+#mainMenu:not(.battleSettingsView) .mainMenuFrame:has(.mainMenuPlay:not([hidden])) {box-shadow:none!important;background:transparent!important;}
+#mainMenu:not(.battleSettingsView) .mainMenuPlay > .mainMenuSplit {gap:10px!important;background:transparent!important;}
+#mainMenu:not(.battleSettingsView) .mainMenuSplit > :is(.mainMenuFilters,.mainMenuBrowser,.mainMenuDetails) {
+  background:#22272df2!important;border:0!important;box-shadow:none!important;border-radius:3px 3px 0 0!important;
+}
+#mainMenu:not(.battleSettingsView) .mainMenuSplit > :is(.mainMenuFilters,.mainMenuDetails) :is(.mainMenuFilterHeading,.mainMenuFilter,.serverDetailHeader,.serverDetailFacts,.serverDetailRotation,.mainMenuActions) {border:0!important;}
+#mainMenu:not(.battleSettingsView) .mainMenuList > .mainMenuRow {border:0!important;margin-bottom:1px;}
+#mainMenu:not(.battleSettingsView) .mainMenuList > .mainMenuRow:not(.selected,.fullServer,.survivalRunning):nth-child(even) {background:#ffffff03;}
+
+/* Ті ж незалежні поверхні в інвентарі, магазині, профілі, рейтингу, кланах і налаштуваннях. */
+#mainMenu:not(.battleSettingsView) > .mainMenuFrame,
+#mainMenu:not(.battleSettingsView) .mainMenuMain,
+#mainMenu:not(.battleSettingsView) .mainMenuOther > .page,
+#mainMenu:not(.battleSettingsView) .profileContent,
+#mainMenu:not(.battleSettingsView) .profileInventory,
+#mainMenu:not(.battleSettingsView) .mainMenuSettings,
+#mainMenu:not(.battleSettingsView) .shop-content.storeCatalog {background:transparent!important;box-shadow:none!important;border:0!important;}
+#mainMenu:not(.battleSettingsView) :is(.shopCategoryTabs,.mainMenuSettings > .mainMenuTabs,.clansPage > .sectionTopTabs) {border-radius:3px!important;margin-bottom:10px!important;}
+#mainMenu:not(.battleSettingsView) .mainMenuOther :is(#page-store,.profileInventory) > .shop-content.storeCatalog {gap:10px!important;padding:0!important;}
+#mainMenu:not(.battleSettingsView) .storeCatalog > :is(.storeCatalogList,.storeItemPanel) {
+  background:#22272df2!important;border:0!important;border-radius:3px 3px 0 0!important;padding:10px!important;
+}
+#mainMenu:not(.battleSettingsView) .storeCatalog > .storeItemPanel {height:100%!important;}
+#mainMenu:not(.battleSettingsView) :is(.profileAccount,.profileStatsPanel,.mainMenuSettingsrows,.menuSettingsfooter,.clanBody,.leaderboardContent) {
+  background:#22272df2!important;border:0!important;border-radius:3px!important;
+}
+#mainMenu:not(.battleSettingsView) .profileStatsPanel {margin-top:10px!important;}
+#mainMenu:not(.battleSettingsView) .mainMenuSettings > .mainMenuSettingsrows {padding:8px 10px!important;}
+#mainMenu:not(.battleSettingsView) .mainMenuSettings > .menuSettingsfooter {margin-top:10px!important;}
+#mainMenu:not(.battleSettingsView) .clanBody :is(.clanPanel,.clanTablePanel) {border:0!important;background:#303840!important;}
+#mainMenu:not(.battleSettingsView) .leaderboardContent {padding:10px!important;}
+
+/* Активність вкладки — колір і суцільна підкладка, без підкреслень. */
+#mainMenu:not(.battleSettingsView) :is(.mainMenuNav,.shopCategoryTabs,.mainMenuTabs,.sectionTopTabs,.commonSubtabs) > button::after {content:none!important;display:none!important;}
+#mainMenu:not(.battleSettingsView) :is(.mainMenuNav,.shopCategoryTabs,.mainMenuTabs,.sectionTopTabs,.commonSubtabs) > button.active {
+  color:#ffb44d!important;background:#ff9f1016!important;box-shadow:none!important;
+}
+#mainMenu:not(.battleSettingsView) :is(.mainMenuNav,.shopCategoryTabs,.mainMenuTabs,.sectionTopTabs,.commonSubtabs) > button.active:hover {
+  color:#ffc36d!important;background:#ff9f1020!important;
+}
+
+#mainMenu:not(.battleSettingsView) .mainMenuFrame :is(.mainMenuSettings > .mainMenuTabs, .mainMenuOther > .page > .sectionTopTabs) > button[aria-pressed="true"],
+#mainMenu:not(.battleSettingsView) .mainMenuFrame :is(.mainMenuSettings > .mainMenuTabs, .mainMenuOther > .page > .sectionTopTabs) > button.active {color:#ffb44d!important;background:#ff9f1016!important;}
+#mainMenu:not(.battleSettingsView) .mainMenuFrame :is(.mainMenuSettings > .mainMenuTabs, .mainMenuOther > .page > .sectionTopTabs) > button.active > span {color:inherit!important;}

@@ -161,8 +161,7 @@
   earnCopy.append(earnText, earnTimer);
   earnButton.append(earnCopy);
   wallet.append(walletBalance);
-  q('.menuTop').insertBefore(wallet, q('.topMenuActions'));
-  // Оновлення балансу та таймера у верхній панелі.
+  // Баланс залишається під ідентичністю гравця, не займаючи місця навігації.
   // Єдина гранована золота корона для профілю, магазину та матчу.
   const premiumCrown = () => {
     const node = el('span', 'premiumCrown');
@@ -185,7 +184,7 @@
   const headerAccountGroup = el('div', 'headerAccountGroup'),
     headerPlayerRankNode = q('#playerRank');
   headerPlayerRankNode.before(headerAccountGroup);
-  headerAccountGroup.append(headerPlayerRankNode);
+  headerAccountGroup.append(headerPlayerRankNode, wallet);
   
   window.openPremiumShop = showPremium;
   

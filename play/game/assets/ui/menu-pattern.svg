@@ -1,1 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="520" height="360" viewBox="0 0 520 360"><g fill="#101820" fill-rule="evenodd"><g transform="translate(23 36) scale(1.85)"><path d="M1 8H4L6.5 10H9V7H16V9H19V10H23V12H16L15 14H13L15 20H11L9 15H7L5 18H3V13H1ZM10 12V14H13V12Z"/></g><g transform="translate(153 36) scale(1.85)"><path d="M6 2H18V4H21V16H17V21H7V16H3V4H6ZM6 7H10V11H6ZM14 7H18V11H14ZM11 12H13V14H11ZM9 17H11V21H9ZM13 17H15V21H13Z"/></g><g transform="translate(283 36) scale(1.85)"><path d="M12 2A10 10 0 1 1 12 22A10 10 0 1 1 12 2ZM12 5A7 7 0 1 0 12 19A7 7 0 1 0 12 5ZM11 5H13V9H11ZM11 15H13V19H11ZM5 11H9V13H5ZM15 11H19V13H15ZM11 11H13V13H11Z"/></g><g transform="translate(413 36) scale(1.85)"><path d="M3 5H21V11H11L8 21H3L6 11H3Z"/></g><g transform="translate(88 156) scale(1.85)"><path d="M7 3H17V5H20V8H22V16H18V21H4V16H2V8H4V5H7ZM6 8V10H18V8ZM6 16V18H14V16Z"/></g><g transform="translate(218 156) scale(1.85)"><path d="M8 3H16V6H20L22 8V20L20 22H4L2 20V8L4 6H8ZM10 5V6H14V5ZM10 9V12H7V16H10V19H14V16H17V12H14V9Z"/></g><g transform="translate(348 156) scale(1.85)"><path d="M6 2H18V4H22V11H20V14H17V16H14V19H18V22H6V19H10V16H7V14H4V11H2V4H6ZM4 6V10H6V6ZM18 6V10H20V6Z"/></g><g transform="translate(478 156) scale(1.85)"><path d="M3 7L6 2L9 7V22H3ZM10 7L13 2L16 7V22H10ZM17 7L19.5 2L22 7V22H17ZM4 17H8V19H4ZM11 17H15V19H11ZM18 17H21V19H18Z"/></g><g transform="translate(-42 156) scale(1.85)"><path d="M3 7L6 2L9 7V22H3ZM10 7L13 2L16 7V22H10ZM17 7L19.5 2L22 7V22H17ZM4 17H8V19H4ZM11 17H15V19H11ZM18 17H21V19H18Z"/></g><g transform="translate(23 276) scale(1.85)"><path d="M3 5H21V11H11L8 21H3L6 11H3Z"/></g><g transform="translate(153 276) scale(1.85)"><path d="M12 2A10 10 0 1 1 12 22A10 10 0 1 1 12 2ZM12 5A7 7 0 1 0 12 19A7 7 0 1 0 12 5ZM11 5H13V9H11ZM11 15H13V19H11ZM5 11H9V13H5ZM15 11H19V13H15ZM11 11H13V13H11Z"/></g><g transform="translate(283 276) scale(1.85)"><path d="M1 8H4L6.5 10H9V7H16V9H19V10H23V12H16L15 14H13L15 20H11L9 15H7L5 18H3V13H1ZM10 12V14H13V12Z"/></g><g transform="translate(413 276) scale(1.85)"><path d="M8 3H16V6H20L22 8V20L20 22H4L2 20V8L4 6H8ZM10 5V6H14V5ZM10 9V12H7V16H10V19H14V16H17V12H14V9Z"/></g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="540" viewBox="0 0 780 540">
+  <defs>
+    <g id="skull" fill-rule="evenodd"><path d="M8 2H24V5H28V9H30V22H25V29H7V22H2V9H4V5H8ZM7 11V17H14V11ZM18 11V17H25V11ZM14 19V22H18V19ZM10 25V29H13V25ZM15 25V29H17V25ZM19 25V29H22V25Z"/></g>
+    <g id="target" fill-rule="evenodd"><path d="M12 1H20V4H25V7H28V12H31V20H28V25H25V28H20V31H12V28H7V25H4V20H1V12H4V7H7V4H12ZM12 6V9H9V12H6V20H9V23H12V26H20V23H23V20H26V12H23V9H20V6Z"/><path d="M14 3H18V12H14ZM14 20H18V29H14ZM3 14H12V18H3ZM20 14H29V18H20ZM14 14H18V18H14Z"/></g>
+    <g id="medkit" fill-rule="evenodd"><path d="M9 3H23V8H28V10H31V27H28V30H4V27H1V10H4V8H9ZM13 6V8H19V6ZM13 12V17H8V22H13V27H19V22H24V17H19V12Z"/></g>
+    <g id="helmet" fill-rule="evenodd"><path d="M9 4H23V7H27V11H30V21H24V27H8V24H3V16H1V12H5V7H9ZM6 16V19H25V16Z"/><path d="M11 28H21V30H11Z"/></g>
+    <g id="rifle"><path d="M1 8H7V10H11V7H20V9H23V11H31V15H24V17H20L22 25H17L14 18H10L7 23H3V17H1Z"/><path d="M17 4H22V6H17Z"/></g>
+    <g id="pistol"><path d="M3 6H29V9H31V13H29V16H15L13 26H6L9 16H3ZM15 18H20V21H15Z"/></g>
+    <g id="radio" fill-rule="evenodd"><path d="M6 1H10V7H23V9H26V29H23V31H6V29H3V9H6ZM8 11V17H21V11ZM8 21V23H20V21ZM8 25V27H16V25Z"/><path d="M18 3H23V5H18Z"/></g>
+    <g id="trophy" fill-rule="evenodd"><path d="M8 2H24V6H30V15H27V19H22V23H19V26H25V30H7V26H13V23H10V19H5V15H2V6H8ZM5 9V14H8V16H10V9ZM22 9V16H24V14H27V9Z"/></g>
+    <g id="ammo" fill-rule="evenodd"><path d="M2 9H5V4H9V9H12V30H2ZM4 23V25H10V23ZM12 9H15V4H19V9H22V30H12ZM14 23V25H20V23ZM22 9H25V4H29V9H32V30H22ZM24 23V25H30V23Z"/></g>
+    <g id="cube" fill-rule="evenodd"><path d="M16 1L30 9V24L16 32L2 24V9ZM16 5L6 11L16 17L26 11ZM6 14V22L14 27V19ZM18 19V27L26 22V14Z"/></g>
+  </defs>
+  <g fill="#131a21">
+    <g transform="translate(42 37) scale(2.6)"><use href="#rifle"/></g>
+    <g transform="translate(237 37) scale(2.6)"><use href="#skull"/></g>
+    <g transform="translate(432 37) scale(2.6)"><use href="#target"/></g>
+    <g transform="translate(627 37) scale(2.6)"><use href="#pistol"/></g>
+    <g transform="translate(139.5 217) scale(2.6)"><use href="#helmet"/></g>
+    <g transform="translate(334.5 217) scale(2.6)"><use href="#medkit"/></g>
+    <g transform="translate(529.5 217) scale(2.6)"><use href="#radio"/></g>
+    <g transform="translate(724.5 217) scale(2.6)"><use href="#trophy"/></g>
+    <g transform="translate(-55.5 217) scale(2.6)"><use href="#trophy"/></g>
+    <g transform="translate(42 397) scale(2.6)"><use href="#ammo"/></g>
+    <g transform="translate(237 397) scale(2.6)"><use href="#cube"/></g>
+    <g transform="translate(432 397) scale(2.6)"><use href="#rifle"/></g>
+    <g transform="translate(627 397) scale(2.6)"><use href="#medkit"/></g>
+  </g>
+</svg>

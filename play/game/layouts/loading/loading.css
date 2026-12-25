@@ -609,18 +609,18 @@ html[data-session-start] #accountGate {
 /* Фірмова сцена: один повторюваний SVG на композитному шарі, рух тільки вгору. */
 .loadingWallpaperScene[data-wallpaper-kind="pattern"] {
   opacity: 1;
-  background: radial-gradient(ellipse at 50% 38%, #3b536d 0, #2c3b4d 25%, #292b2e 59%, #202225 100%);
+  background: radial-gradient(ellipse at 50% 38%, #374755 0, #303b46 30%, #292e34 64%, #202429 100%);
 }
 .loadingWallpaperScene[data-wallpaper-kind="pattern"]::after {
   content: "";
   position: absolute;
-  inset: 0 0 -360px;
-  background: url("../../assets/ui/menu-pattern.svg") repeat 0 0 / 520px 360px;
-  opacity: .52;
+  inset: 0 0 -540px;
+  background: url("../../assets/ui/menu-pattern.svg?v=20261225-808") repeat 0 0 / 780px 540px;
+  opacity: .56;
   will-change: transform;
-  animation: menuPatternRise 42s linear infinite;
+  animation: menuPatternRise 66s linear infinite;
 }
-@keyframes menuPatternRise { to { transform: translate3d(0,-360px,0); } }
+@keyframes menuPatternRise { to { transform: translate3d(0,-540px,0); } }
 :is(#bootScreen, #accountGate) > .loadingWallpaperScene[data-wallpaper-kind="pattern"]::before {
   background: radial-gradient(ellipse at 50% 45%, transparent 26%, #1118202a 100%);
 }
@@ -632,7 +632,8 @@ html[data-wallpaper-effects-off] .loadingWallpaperScene[data-wallpaper-kind="pat
 
 /* Оновлена центральна композиція початкового завантаження. */
 #bootScreen[data-initial-load] #loadingScreenContent:not(.matchEquipmentPreviews) {
-  --startup-progress-width: min(44vw, 820px, calc(100vw - 36px));
+  --startup-logo-width: min(clamp(280px,36vw,690px),calc(100vw - 32px));
+  --startup-progress-width: calc(var(--startup-logo-width) * .94);
   --loading-rail-height: clamp(9px, 1.34dvh, 15px);
 }
 #bootScreen[data-initial-load] #loadingScreenContent:not(.matchEquipmentPreviews) .loadingBrand,
@@ -642,7 +643,7 @@ html[data-wallpaper-effects-off] .loadingWallpaperScene[data-wallpaper-kind="pat
 }
 #bootScreen[data-initial-load] #loadingScreenContent:not(.matchEquipmentPreviews) .loadingLogo,
 #bootScreen[data-initial-load][data-phase='loading'] #loadingScreenContent:not(.matchEquipmentPreviews) .loadingLogo {
-  width: clamp(280px, 36vw, 690px);
+  width: var(--startup-logo-width);
   max-width: calc(100vw - 32px);
 }
 #bootScreen[data-initial-load] #loadingScreenContent:not(.matchEquipmentPreviews) .loadingFooter {
@@ -668,8 +669,8 @@ html[data-wallpaper-effects-off] .loadingWallpaperScene[data-wallpaper-kind="pat
 #loadingScreenContent .loadRail {
   border-radius: 0;
   background: #435263;
-  -webkit-mask-image: repeating-linear-gradient(to right, #000 0 calc(2.5% - 3px), transparent calc(2.5% - 3px) 2.5%);
-  mask-image: repeating-linear-gradient(to right, #000 0 calc(2.5% - 3px), transparent calc(2.5% - 3px) 2.5%);
+  -webkit-mask-image: repeating-linear-gradient(to right, #000 0 calc(20% - 4px), transparent calc(20% - 4px) 20%);
+  mask-image: repeating-linear-gradient(to right, #000 0 calc(20% - 4px), transparent calc(20% - 4px) 20%);
 }
 #loadingScreenContent .loadRail i { border-radius: 0; background: #ff9f10; }
 #bootScreen[data-failed='true'] #loadingScreenContent:not(.matchEquipmentPreviews) .loadRail { top: calc(50% + 104px); }
@@ -677,11 +678,11 @@ html[data-wallpaper-effects-off] .loadingWallpaperScene[data-wallpaper-kind="pat
 /* Завантаження в бій зберігає посібник і всі індикатори. */
 #bootScreen.mapLoad { --wallpaper-shade: #11182022; }
 @media (max-width: 900px) {
-  #bootScreen[data-initial-load] #loadingScreenContent:not(.matchEquipmentPreviews) { --startup-progress-width: min(72vw, 650px, calc(100vw - 36px)); }
+  #bootScreen[data-initial-load] #loadingScreenContent:not(.matchEquipmentPreviews) { --startup-logo-width: min(64vw, 540px, calc(100vw - 36px)); }
 }
 @media (max-height: 560px) {
   #bootScreen[data-initial-load] #loadingScreenContent:not(.matchEquipmentPreviews) .loadingBrand { top: 39%; }
-  #bootScreen[data-initial-load] #loadingScreenContent:not(.matchEquipmentPreviews) .loadingLogo { width: min(44vw, 440px); }
+  #bootScreen[data-initial-load] #loadingScreenContent:not(.matchEquipmentPreviews) { --startup-logo-width: min(44vw, 440px); }
   #bootScreen[data-initial-load] #loadingScreenContent:not(.matchEquipmentPreviews) .loadingFooter { top: calc(50% + 22px); }
   #bootScreen[data-initial-load] #loadingScreenContent:not(.matchEquipmentPreviews) .loadRail { top: calc(50% + 48px); }
 }
