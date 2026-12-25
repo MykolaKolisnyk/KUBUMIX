@@ -362,10 +362,11 @@ textarea{resize:none}
 @media(max-width:740px){.dialog-auth .auth-shell{border-radius:17px;clip-path:inset(0 round 17px)}}
 .dialog-captcha,.dialog-auth-feedback:not([data-kind=loading]){clip-path:inset(0 round 15px)}
 
-.topbar .image-header-logo{width:160px;height:auto;max-width:100%;aspect-ratio:1378 / 284;object-fit:contain}
-.dialog-auth .image-auth-art-logo{width:min(100%,260px);height:auto;aspect-ratio:1378 / 284}
+.topbar .link-brand-logo{width:230px;max-width:100%;min-width:0}
+.topbar .image-header-logo{width:100%;height:auto;max-width:100%;min-width:0;aspect-ratio:1378 / 284;object-fit:contain}
+.dialog-auth .image-auth-art-logo{width:min(100%,316px);height:auto;aspect-ratio:1378 / 284}
 .image-account-menu-avatar[src$="kubumix-mark.webp"]{object-fit:contain;padding:5px}
-@media(max-width:1300px){.topbar .image-header-logo{width:142px}}
-@media(max-width:740px){.dialog-auth .image-mobile-auth-logo{width:140px;height:auto;aspect-ratio:1378 / 284}}
-@media(max-width:550px){.topbar .image-header-logo{width:clamp(78px,24vw,120px);height:auto}}
-@media(max-width:350px){.topbar .image-header-logo{width:100%;max-width:58px}}
+@media(max-width:1300px){.topbar .link-brand-logo{width:182px}}
+@media(max-width:740px){.dialog-auth .image-mobile-auth-logo{width:185px;height:auto;aspect-ratio:1378 / 284}}
+@media(max-width:550px){.topbar .link-brand-logo,.topbar.header-wrapped .link-brand-logo{width:clamp(96px,30vw,140px)}}
+@media(max-width:350px){.topbar .link-brand-logo,.topbar.header-wrapped .link-brand-logo{width:88px;max-width:100%;overflow:hidden}.topbar .image-header-logo{max-width:100%}}

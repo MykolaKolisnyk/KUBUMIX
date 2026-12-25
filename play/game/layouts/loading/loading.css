@@ -47,9 +47,9 @@
 #loadingScreenContent .loadingLogo {
   display: block;
   /* Повна HD-емблема: зберігаємо співвідношення сторін та місце для прогресу. */
-  width: clamp(256px, 72vh, 740px);
+  width: clamp(340px, 96vh, 1020px);
   height: auto;
-  max-width: min(78vw, 960px);
+  max-width: min(86vw, 1150px);
   object-fit: contain;
   margin: 0;
   filter: drop-shadow(0 5px 12px #000a);
@@ -141,7 +141,7 @@ html[data-session-start] #accountGate {
   transform: translate(-50%, 0);
 }
 #bootScreen[data-initial-load][data-phase='loading'] #loadingScreenContent:not(.matchEquipmentPreviews) .loadingLogo {
-  width: min(32vw, 44dvh, clamp(470px, 44dvh, 740px));
+  width: min(46vw, 68dvh, 920px);
   max-width: none;
 }
 /* У вузькому вертикальному вікні емблема розташована над полем бою. */
@@ -150,7 +150,7 @@ html[data-session-start] #accountGate {
     top: clamp(24px, 6vh, 58px);
   }
   #bootScreen[data-initial-load][data-phase='loading'] #loadingScreenContent:not(.matchEquipmentPreviews) .loadingLogo {
-    width: min(66vw, 38dvh, 350px);
+    width: min(78vw, 56dvh, 440px);
   }
 }
 #bootScreen[data-initial-load][data-phase='intro'] .loadingLogo {
