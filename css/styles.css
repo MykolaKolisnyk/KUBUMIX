@@ -327,7 +327,7 @@ textarea{resize:none}
 @media(max-width:360px){.captcha-panel{padding:18px 12px;}}
 
 /* One shared, non-modal error notification for the website. */
-.site-toast{position:fixed;inset:auto auto max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));margin:0;width:min(380px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 32px);overflow:auto;padding:13px 12px 13px 13px;display:grid;grid-template-columns:22px minmax(0,1fr) 28px;align-items:start;gap:10px;background:var(--panel,#141e2a);border:1px solid #a95b54;border-left:3px solid #ff8377;border-radius:9px;box-shadow:0 8px 30px #0008;color:var(--text,#f5f7fa);font:inherit;text-align:left;animation:siteToastIn .22s var(--ease,cubic-bezier(.2,.8,.2,1)) both}
+.site-toast{position:fixed;inset:auto auto max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));margin:0;width:min(380px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 32px);overflow:auto;padding:13px 12px 13px 13px;display:grid;grid-template-columns:22px minmax(0,1fr) 28px;align-items:start;gap:10px;background:var(--panel,#141e2a);border:0;border-left:3px solid #ff8377;border-radius:9px;box-shadow:0 8px 30px #0008;color:var(--text,#f5f7fa);font:inherit;text-align:left;animation:siteToastIn .22s var(--ease,cubic-bezier(.2,.8,.2,1)) both}
 .site-toast[popover]:not(:popover-open){display:none}.site-toast::backdrop{background:transparent;backdrop-filter:none;pointer-events:none}
 .site-toast.toast-fallback{z-index:1000}
 .site-toast-icon{width:22px;height:22px;color:#ff9b93;margin-top:2px}
