@@ -30,10 +30,43 @@ function matchesBakedAtlas(bytes) {
 function materialImageUrl(src) {
   return src + '?v=' + GAME_BUILD_VERSION;
 }
-// Матеріали використовують той самий лімітований завантажувач,
-// що й інші моделі: активний потік не обривається через фіксований час.
-function readMaterialBuffer(path) {
-  return fetchModelData(path,'arrayBuffer','no-cache',2);
+// Атлас запускається раніше за бібліотеку геометрії. Незалежний
+// завантажувач чекає активний потік, але відсікає зависання.
+async function readMaterialBuffer(path) {
+  for(let attempt=0;attempt<3;attempt++){
+    const controller=new AbortController();
+    let idleTimer,hardTimer,rejectTimeout,done=false,error;
+    const deadline=new Promise((_,reject)=>{rejectTimeout=reject;});
+    function expire(){if(done)return;done=true;controller.abort();rejectTimeout(Error('Material request timed out'));}
+    function activity(){if(done)return;clearTimeout(idleTimer);idleTimer=setTimeout(expire,20000);}
+    activity();hardTimer=setTimeout(expire,120000);
+    try{
+      return await Promise.race([deadline,(async()=>{
+        const response=await fetch(path,{signal:controller.signal,cache:attempt?'reload':'no-cache'});
+        if(!response.ok){
+          const failure=Error('Material HTTP '+response.status);
+          failure.retryable=[408,425,429].includes(response.status)||response.status>=500;
+          if(response.body)void response.body.cancel().catch(()=>{});
+          throw failure;
+        }
+        if(response.body&&typeof TransformStream==='function'){
+          activity();
+          const stream=response.body.pipeThrough(new TransformStream({
+            transform(chunk,out){activity();out.enqueue(chunk);}
+          }));
+          return await new Response(stream).arrayBuffer();
+        }
+        clearTimeout(idleTimer);idleTimer=setTimeout(expire,60000);
+        return await response.arrayBuffer();
+      })()]);
+    }catch(e){
+      error=e;
+      if(attempt===2||error.retryable===false)throw error;
+    }finally{
+      done=true;clearTimeout(idleTimer);clearTimeout(hardTimer);
+    }
+    await new Promise(resolve=>setTimeout(resolve,350*(attempt+1)));
+  }
 }
 // Один запит використовується для матеріалів та високого атласу; нижній
 // атлас і каталожні кольори залишені як аварійний резерв при мережевій помилці.
