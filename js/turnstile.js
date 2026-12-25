@@ -2,6 +2,9 @@
 // Cloudflare Turnstile: токен одноразовий, перевірку виконує лише сервер.
 (() => {
   const SITE_KEY = '0x4AAAAAAHA_UUSpRUBiypCq';
+  // Мова віджета відповідає мові сайту, а не налаштуванням браузера.
+  const LANGUAGES = Object.freeze({en:'en',uk:'uk',cs:'cs',de:'de',es:'es',fr:'fr',id:'id',it:'it',pl:'pl', 'pt-br':'pt-br',ro:'ro',tr:'tr'});
+  const widgetLanguage=()=>LANGUAGES[String(document.documentElement.lang||'en').toLowerCase()]||'en';
   let scriptPromise = null;
   function loadScript(){
     if(window.turnstile?.render)return Promise.resolve(window.turnstile);
@@ -32,7 +35,7 @@
         api=loaded;
         try{
           widget=api.render(canvas,{
-            sitekey:SITE_KEY,action:next,theme:'dark',size:container.clientWidth>0&&container.clientWidth<300?'compact':'flexible',
+            sitekey:SITE_KEY,action:next,theme:'dark',language:widgetLanguage(),size:container.clientWidth>0&&container.clientWidth<300?'compact':'flexible',
             appearance:'always','response-field':false,retry:'never','refresh-expired':'manual','refresh-timeout':'manual',
             callback(value){if(generation!==current)return;if(typeof value!=='string'||!value||value.length>2048){fail();return}token=value;validUntil=Date.now()+285000;retry.hidden=true;statusKey='';paint();clearTimeout(timer);timer=setTimeout(()=>{if(generation===current)fail('captchaExpired')},285000);emit()},
             'expired-callback':()=>{if(generation===current)fail('captchaExpired')},
