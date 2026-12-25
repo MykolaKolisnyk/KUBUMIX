@@ -18,9 +18,9 @@
 <link rel="icon" href="assets/site-head.webp">
 <link rel="preload" as="image" href="assets/game-background.webp">
 <link rel="preload" as="font" type="font/woff2" href="assets/sciencegothic-variable.woff2" crossorigin>
-<link rel="stylesheet" href="css/styles.css?v=20261225-no-about">
+<link rel="stylesheet" href="css/styles.css?v=20261225-captcha-modal">
 <link rel="stylesheet" href="css/news.css?v=20261225-comment-structure">
-<script src="js/device.js?v=20261224-48" defer></script><script src="js/locales.js?v=20261225-no-about" defer></script><script src="js/session.js?v=20261224-44" defer></script><script src="js/account-header.js?v=20261224-61" defer></script><script src="js/game-modal.js?v=20261225-guest" defer></script><script src="js/turnstile.js?v=20261225" defer></script><script src="js/main.js?v=20261225-no-about" defer></script><script src="js/news.js?v=20261225-comment-structure" defer></script>
+<script src="js/device.js?v=20261224-48" defer></script><script src="js/locales.js?v=20261225-captcha-modal" defer></script><script src="js/session.js?v=20261224-44" defer></script><script src="js/account-header.js?v=20261224-61" defer></script><script src="js/game-modal.js?v=20261225-captcha-modal" defer></script><script src="js/turnstile.js?v=20261225" defer></script><script src="js/main.js?v=20261225-captcha-modal" defer></script><script src="js/news.js?v=20261225-comment-structure" defer></script>
 <script src="js/flags.js?v=20261224-44" defer></script><script src="js/select.js?v=20261224-44" defer></script><script src="js/navigation.js?v=20261224-47" defer></script></head>
 <body class="site-body" data-news-view="home">
 <a class="site-skip-link" href="#siteMain" data-i18n="skipToContent">Skip to content</a>
@@ -66,7 +66,6 @@
     <label class="label-support"><span data-i18n="message" class="text-message">Message</span><textarea id="supportMessage" name="message" required minlength="20" maxlength="5000" rows="6" placeholder="Describe your request…" data-i18n-placeholder="messagePlaceholder" class="field-textarea field-support-message field-support-textarea"></textarea></label><div class="support-meta"><small data-i18n="messageLength" class="text-support-meta-text">20–5,000 characters.</small><small id="supportCounter" class="text-support-counter text-support-meta-text">0 / 5000</small></div>
     <div class="honeypot" aria-hidden="true"><label class="label-support"><span data-i18n="website" class="text-website">Website</span><input id="supportWebsite" name="website" tabindex="-1" autocomplete="off" class="field-input field-support-website field-support-input"></label></div>
     <div class="support-consent"><input id="supportConsent" type="checkbox" required class="field-input support-consent field-support-check-input field-checkbox"><span class="text-support-consent-copy"><label for="supportConsent" data-i18n="supportConsent" class="label-support label-support-consent">I consent to the processing of the information provided to respond to my request.</label> <a href="documents.html?doc=privacy" target="_blank" rel="noopener" data-i18n="privacy" class="link link-document-inline link-document">Privacy</a></span></div>
-    <div class="form-captcha support-captcha" id="supportCaptcha"><div class="captcha-widget"></div><p class="captcha-status" role="status" aria-live="polite" data-i18n="captchaPending">Verification pending.</p><button type="button" class="button-text button-control captcha-retry" hidden data-i18n="captchaRetry">Try again</button></div>
     <button type="submit" disabled id="supportSubmit" class="button button-primary button-support-submit"><svg viewbox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" class="icon"><path d="m3 10 18-7-7 18-3-8-8-3zm8 3 10-10" class="icon-path"></path></svg><span data-i18n="sendMessage" class="text-send-message">Send message</span></button>
     <p class="text-support-status" id="supportStatus" role="status" aria-live="polite"></p>
   </form>
@@ -95,7 +94,6 @@
       <div class="registration-accept terms-row" id="termsRow"><input type="checkbox" id="termsAccepted" class="field-input field-terms-accepted field-auth-check-input field-checkbox"><span class="text-registration-accept-copy"><label for="termsAccepted" data-i18n="acceptTerms" class="label-auth-field label-registration-accept">I have read and accept the</label> <a href="documents.html" target="_blank" rel="noopener" data-i18n="acceptDocs" class="link link-document-inline link-document">KUBUMIX documents</a>.</span></div>
     </div>
     <label id="rememberMeRow" class="label-check label-remember-me"><input type="checkbox" id="rememberMe" class="field-input field-auth-check-input field-checkbox"><span data-i18n="rememberMe" class="text-remember-me">Remember me</span></label>
-    <div class="form-captcha auth-captcha" id="authCaptcha"><div class="captcha-widget"></div><p class="captcha-status" role="status" aria-live="polite" data-i18n="captchaPending">Verification pending.</p><button type="button" class="button-text button-control captcha-retry" hidden data-i18n="captchaRetry">Try again</button></div>
     <button type="submit" disabled class="button button-primary button-auth-submit" id="authSubmit">Sign in</button>
     
     <button type="button" class="button-text button-forgot button-control button-forgot-password" id="forgotPassword" data-i18n="forgotPassword">Forgot your password?</button>
@@ -103,6 +101,13 @@
   </form>
   </div>
 </div></div></dialog>
+<dialog id="captchaDialog" class="dialog-base dialog-captcha" aria-labelledby="captchaTitle">
+  <div class="captcha-panel">
+    <h2 id="captchaTitle" class="text-auth-feedback-title" data-i18n="captchaTitle">Security verification</h2>
+    <div class="form-captcha" id="captchaGate"><div class="captcha-widget"></div><p class="captcha-status" role="status" aria-live="polite" data-i18n="captchaPending">Complete the bot verification.</p><button type="button" class="button-text button-control captcha-retry" hidden data-i18n="captchaRetry">Try again</button></div>
+    <button id="captchaCancel" type="button" class="button button-secondary captcha-cancel" data-i18n="captchaCancel">Cancel</button>
+  </div>
+</dialog>
 <dialog id="authFeedbackDialog" class="dialog-base dialog-auth-feedback" data-kind="idle" aria-labelledby="authFeedbackTitle" aria-describedby="authFeedbackDescription">
   <div id="authFeedbackLoader" class="auth-feedback-loader" role="status" aria-busy="true" tabindex="-1" hidden>
     <div class="auth-feedback-spinner" aria-hidden="true"><img src="assets/site-head.webp" class="image-auth-feedback-head" alt="" draggable="false"><span class="auth-feedback-ring"></span></div>

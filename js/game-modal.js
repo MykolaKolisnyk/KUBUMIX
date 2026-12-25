@@ -5,7 +5,7 @@
     const $=id=>document.getElementById(id);
     const dialog=$('gameDialog'),stage=$('gameStage'),loader=$('gameInitialLoading'),button=$('closeGame'),notice=$('gameCloseNotice');
     const gameWindow=dialog.querySelector('.game-window'),fullButton=$('fullscreenGame'),fullIcon=$('gameFullscreenIcon');
-    let frame=null,isGuest=false,guestPermit=false,closing=false,forceClose=false,generation=0,noticeKey='';
+    let frame=null,isGuest=false,guestPermit='',closing=false,forceClose=false,generation=0,noticeKey='';
     const activeFull=()=>document.fullscreenElement===gameWindow;
     const toolbar=gameWindow.querySelector('.game-toolbar'),reveal=$('gameToolbarReveal');
     let hideTimer=0;
@@ -45,9 +45,10 @@
       if(window.KUBUMIXDevice?.mobile())return false;
       dialog.showModal();syncFullscreen();button.focus({preventScroll:true});return true;
     }
-    function mount(guest=false){
+    function mount(guest=false,captchaToken=''){
       if(!dialog.open||frame)return false;
-      const ready=++generation;isGuest=guest===true;guestPermit=isGuest;
+      if(guest===true&&(!captchaToken||typeof captchaToken!=='string'||captchaToken.length>2048||/\s/.test(captchaToken)))return false;
+      const ready=++generation;isGuest=guest===true;guestPermit=isGuest?captchaToken:'';
       const node=document.createElement('iframe');
       node.id='gameFrame';node.className='game-frame';node.title=t('gameWindowTitle');node.allow='autoplay; fullscreen; gamepad';node.referrerPolicy='no-referrer';
       node.addEventListener('load',()=>{if(frame===node&&dialog.open&&generation===ready){loader.hidden=true;node.focus({preventScroll:true})}});
@@ -59,7 +60,7 @@
       clearTimeout(hideTimer);setToolbar(false);
       if(activeFull())document.exitFullscreen().catch(()=>{});
       const mounted=!!frame;++generation;closing=false;forceClose=false;button.disabled=false;setState('');
-      const node=frame;frame=null;isGuest=false;guestPermit=false;
+      const node=frame;frame=null;isGuest=false;guestPermit='';
       if(node){try{const d=node.contentDocument;d?.exitPointerLock?.()}catch{}node.remove()}
       loader.hidden=false;dialog.close();onClosed(reason,mounted);
     }
@@ -85,7 +86,7 @@
       if(!frame||event.origin!==location.origin||event.source!==frame.contentWindow||event.data?.type!=='kubumix:game-return')return;
       const returningGuest=isGuest;dismiss('return');onReturn(returningGuest);
     });
-    window.KUBUMIXClaimGuestLaunch=source=>{if(!isGuest||!guestPermit||source!==frame?.contentWindow)return false;guestPermit=false;return true};
+    window.KUBUMIXClaimGuestLaunch=source=>{if(!isGuest||!guestPermit||source!==frame?.contentWindow)return false;const proof=guestPermit;guestPermit='';return proof};
     return Object.freeze({open,mount,dismiss,requestClose,active:()=>dialog.open,guest:()=>isGuest,translate});
   };
 })();
