@@ -342,3 +342,6 @@ textarea{resize:none}
 .guest-notice .registration-accept{margin:0;align-items:flex-start}
 .guest-notice .guest-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:24px}
 .guest-notice .guest-actions .button{width:100%;min-height:44px;margin:0;white-space:normal}
+
+/* Перевірка Turnstile у формах сайту. */
+.form-captcha{display:grid;gap:4px;min-width:0;width:100%;}.auth-captcha{margin-top:12px}.support-captcha{margin-top:0}.captcha-widget{min-width:0;min-height:65px;width:100%;overflow:hidden}.captcha-status{margin:0;font-size:11px;line-height:1.35;color:var(--muted)}.captcha-retry{justify-self:start;margin:0;padding:0;font-size:12px}.dialog-base.dialog-auth{height:min(850px,calc(100dvh - 24px));max-height:calc(100dvh - 24px)}

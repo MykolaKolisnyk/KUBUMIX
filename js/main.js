@@ -24,7 +24,7 @@
     renderAuthNotice();
     accountHeader.repaint();
     gameModal.translate();
-    renderSupportNotice();
+    renderSupportNotice();authGate.translate();supportGate.translate();
     document.querySelectorAll('input,select,textarea').forEach(el=>el.setCustomValidity?.(''));
     document.dispatchEvent(new CustomEvent('kubumix:site-language-changed',{detail:{locale}}));
   }
@@ -37,6 +37,8 @@
   const accountHeader=window.createKUBUMIXAccountHeader({translate:t,assetBase:'assets/'});
   let token='', mode='login', playAfterAuth=false, loading=false, recoveryToken='', postAuthReturn='', playSequence=0;
   token=browserSession.read();if(!token)accountHeader.hide();
+  const authGate=window.createKUBUMIXTurnstile({container:$('authCaptcha'),translate:t,onChange:updateAuthSubmit});
+  function updateAuthSubmit(){ $('authSubmit').disabled=loading||(mode==='register'&&birthAgeInvalid())||!authGate.ready(); }
   function updatePlayLabel() {const label=$('playButton').querySelector('span');label.dataset.i18n=token?'play':'guestPlay';label.textContent=t(label.dataset.i18n)}
   const storeSession=(value,remember=false)=>{token=TOKEN.test(value||'')?value:'';if(token)browserSession.save(token,remember);else browserSession.clear();updatePlayLabel()};
   const guestDialog=$('guestDialog'),guestAge=$('guestAge'),guestTerms=$('guestTerms'),guestConfirm=$('guestConfirm');
@@ -75,7 +77,7 @@
   for(const select of birthSelects)select.addEventListener('change',()=>{
     if(select!==daySelect)updateBirthDays();
     const underage=birthAgeInvalid();
-    $('authSubmit').disabled=underage||loading;
+    updateAuthSubmit();
     if(underage&&!lastUnderage&&mode==='register')message('underage',true,'birthYear');
     lastUnderage=underage;
   });
@@ -120,7 +122,7 @@
   $('authFeedbackOkay').addEventListener('click',dismissAuthFeedback);
   $('closeAuthFeedback').addEventListener('click',dismissAuthFeedback);
   authFeedbackDialog.addEventListener('cancel',event=>{event.preventDefault();dismissAuthFeedback()});
-  const errorKey=(code)=>({invalid_nickname:'registrationNicknameInvalid',nickname_taken:'registrationNicknameTaken',invalid_birth_date:'invalidBirthDate',invalid_credentials:'invalidCredentials',invalid_email:'invalidEmail',email_not_confirmed:'emailNotConfirmed',account_exists:'accountExists',underage:'underage',weak_password:'weakPassword',terms_required:'termsRequired',rate_limited:'rateLimited',blocked:'blocked',unavailable:'authUnavailable'}[code]||'actionFailed');
+  const errorKey=(code)=>({invalid_nickname:'registrationNicknameInvalid',nickname_taken:'registrationNicknameTaken',invalid_birth_date:'invalidBirthDate',invalid_credentials:'invalidCredentials',invalid_email:'invalidEmail',email_not_confirmed:'emailNotConfirmed',account_exists:'accountExists',underage:'underage',weak_password:'weakPassword',terms_required:'termsRequired',rate_limited:'rateLimited',blocked:'blocked',captcha_required:'captchaRequired',captcha_failed:'captchaFailed',unavailable:'authUnavailable'}[code]||'actionFailed');
   async function request(path,body={},auth='',root=API){
     const headers={'Content-Type':'application/json'};if(auth)headers.Authorization='Bearer '+auth;
     let res,data;
@@ -170,7 +172,7 @@
     for(const select of birthSelects)select.dispatchEvent(new Event('change',{bubbles:true}));
     document.querySelectorAll('[data-password]').forEach(b=>{const input=$(b.dataset.password);input.type='password';b.classList.remove('revealed');b.setAttribute('aria-pressed','false');b.setAttribute('aria-label',t('showPassword'))});
     form.querySelectorAll('input,select').forEach(el=>el.setCustomValidity(''));
-    $('authPanelContent').scrollTop=0;$('authSubmit').disabled=loading;
+    $('authPanelContent').scrollTop=0;updateAuthSubmit();
   }
   function setMode(next){
     mode=next;resetAuthFields();if(next!=='reset')recoveryToken='';
@@ -187,7 +189,7 @@
     $('password').minLength=(reg||reset)?15:1;
     $('passwordRequirements').hidden=!(reg||reset);
     $('repeatPassword').required=reg||reset;birthSelects.forEach(select=>select.required=reg);$('termsAccepted').required=reg;
-    $('authSubmit').disabled=loading||(reg&&birthAgeInvalid());
+    authGate.start(next);updateAuthSubmit();
     renderModeLabels();
   }
   function openAuth(next='login',forPlay=false){
@@ -199,7 +201,7 @@
   $('loginTab').addEventListener('click',()=>{if(!loading)setMode('login')});$('registerTab').addEventListener('click',()=>{if(!loading)setMode('register')});
   $('closeAuth').addEventListener('click',()=>{if(!loading)$('authDialog').close()});
   $('authDialog').addEventListener('cancel',event=>{if(loading)event.preventDefault()});
-  $('authDialog').addEventListener('close',()=>{resetAuthFields();recoveryToken='';postAuthReturn=''});
+  $('authDialog').addEventListener('close',()=>{authGate.stop();resetAuthFields();recoveryToken='';postAuthReturn=''});
   document.querySelectorAll('[data-password]').forEach(b=>b.addEventListener('click',()=>{const input=$(b.dataset.password),show=input.type==='password';input.type=show?'text':'password';b.classList.toggle('revealed',show);b.setAttribute('aria-pressed',String(show));b.setAttribute('aria-label',t(show?'hidePassword':'showPassword'))}));
   for(const form of [$('supportForm')]){
     form.addEventListener('invalid',event=>{
@@ -290,17 +292,18 @@
     const email=$('email').value.trim(),pass=$('password').value,reg=mode==='register',reset=mode==='reset',recover=mode==='recover',remember=$('rememberMe').checked;
     const invalid=validateAuth(email,pass,reg,reset,recover);
     if(invalid){message(invalid[0],true,invalid[1]);return}
-    loading=true;$('authSubmit').disabled=true;
+    const startedMode=mode,captchaToken=authGate.take();if(!captchaToken){message('captchaRequired',true,'authSubmit');return}
+    loading=true;updateAuthSubmit();
     showAuthFeedback('loading',recover?'recoverSending':reset?'resetting':reg?'creatingAccount':'checkingAccount');
     try{
       if(recover){
-        await request('/api/site/recover',{email});resetAuthFields();message('recoverySent',false,'email');return;
+        await request('/api/site/recover',{email,captchaToken});resetAuthFields();message('recoverySent',false,'email');return;
       }
       if(reset){
-        await request('/api/site/reset-password',{accessToken:recoveryToken,password:pass});
+        await request('/api/site/reset-password',{accessToken:recoveryToken,password:pass,captchaToken});
         recoveryToken='';signedOut();setMode('login');message('passwordChanged',false,'email');return;
       }
-      const value=await request(reg?'/api/site/register':'/api/site/login',reg?{email,password:pass,nickname:nicknameInput.value.trim(),birthDate:birthDate(),termsAccepted:$('termsAccepted').checked}:{email,password:pass});
+      const value=await request(reg?'/api/site/register':'/api/site/login',reg?{email,password:pass,nickname:nicknameInput.value.trim(),birthDate:birthDate(),termsAccepted:$('termsAccepted').checked,captchaToken}:{email,password:pass,captchaToken});
        
       if(reg&&value?.pendingConfirmation!==true)throw new Error('unavailable');
       if(value.pendingConfirmation===true){setMode('login');message(value.nicknameDefaulted?'nicknameDefaulted':'pendingConfirmation',false,'email');return}
@@ -314,7 +317,7 @@
     }catch(e){
       const key=errorKey(e.code||e.message);message(key,true,authErrorFocus(key));
     }finally{
-      loading=false;$('authSubmit').disabled=mode==='register'&&birthAgeInvalid();
+      loading=false;if(mode===startedMode&&$('authDialog').open)authGate.reset();updateAuthSubmit();
       if(authNotice.kind==='loading')closeAuthFeedback();
     }
   });
@@ -322,6 +325,11 @@
   $('backToLogin').addEventListener('click',()=>{if(!loading){setMode('login');$('email').focus({preventScroll:true})}});
   const supportForm=$('supportForm'),supportButton=$('supportSubmit'),supportStatus=$('supportStatus');
   let supportSending=false,supportGeneration=0,supportNotice={key:'',error:false};
+  const supportGate=window.createKUBUMIXTurnstile({container:$('supportCaptcha'),translate:t,onChange:updateSupportSubmit});
+  function updateSupportSubmit(){supportButton.disabled=supportSending||!supportGate.ready()}
+  function launchSupportCaptcha(){if(!supportGate.active())supportGate.start('support');updateSupportSubmit()}
+  supportForm.addEventListener('focusin',launchSupportCaptcha);
+  if('IntersectionObserver' in window){const watchCaptcha=new IntersectionObserver(items=>{if(items.some(item=>item.isIntersecting)){launchSupportCaptcha();watchCaptcha.disconnect()}},{rootMargin:'200px'});watchCaptcha.observe($('supportCaptcha'))}else launchSupportCaptcha();
   function renderSupportNotice(){supportStatus.textContent=supportNotice.key?t(supportNotice.key):'';supportStatus.classList.toggle('error',supportNotice.error)}
   function supportMessage(key,error=false){supportNotice={key,error};renderSupportNotice()}
 
@@ -330,18 +338,19 @@
     event.preventDefault();if(supportSending)return;
     const email=$('supportEmail').value.trim(),name=$('supportName').value.trim(),topic=$('supportTopic').value,messageText=$('supportMessage').value.trim(),consent=$('supportConsent').checked,website=$('supportWebsite').value;
     if(messageText.length<20){supportMessage('shortMessage',true);return}
-    const generation=supportGeneration;supportSending=true;supportButton.disabled=true;supportMessage('');showAuthFeedback('loading','sending');
+    const captchaToken=supportGate.take();if(!captchaToken){supportMessage('captchaRequired',true);return}
+    const generation=supportGeneration;supportSending=true;updateSupportSubmit();supportMessage('');showAuthFeedback('loading','sending');
     try{
-      const res=await fetch(API.replace(/account$/,'support'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,name,topic,message:messageText,consent,website}),credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(30000)});
+      const res=await fetch(API.replace(/account$/,'support'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,name,topic,message:messageText,consent,website,captchaToken}),credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(30000)});
       const data=await res.json();
       if(!res.ok||data.ok!==true)throw Object.assign(Error('support'),{code:data.error});
       if(generation===supportGeneration){supportForm.reset();$('supportCounter').textContent='0 / 5000';message('supportSent',false,'supportSubmit')}
-    }catch(e){if(generation===supportGeneration)message(e.code==='rate_limited'?'supportRate':e.code==='invalid'?'checkData':e.code==='consent_required'?'consentRequired':'supportFailed',true,'supportSubmit')}
-    finally{supportSending=false;supportButton.disabled=false;if(authNotice.kind==='loading'&&authNotice.key==='sending')closeAuthFeedback(false)}
+    }catch(e){if(generation===supportGeneration)message(e.code==='rate_limited'?'supportRate':e.code==='invalid'?'checkData':e.code==='consent_required'?'consentRequired':e.code==='captcha_required'||e.code==='captcha_failed'?'captchaFailed':'supportFailed',true,'supportSubmit')}
+    finally{supportSending=false;supportGate.reset();updateSupportSubmit();if(authNotice.kind==='loading'&&authNotice.key==='sending')closeAuthFeedback(false)}
   });
   function resetSupportFields(){
     ++supportGeneration;supportForm.reset();$('supportEmail').value='';$('supportName').value='';$('supportMessage').value='';$('supportWebsite').value='';$('supportTopic').selectedIndex=0;$('supportConsent').checked=false;$('supportCounter').textContent='0 / 5000';supportMessage('');
-    supportForm.querySelectorAll('input,select,textarea').forEach(el=>el.setCustomValidity(''));
+    supportForm.querySelectorAll('input,select,textarea').forEach(el=>el.setCustomValidity(''));if(supportGate.active())supportGate.reset();
   }
   function resetTransientViews(event){
     if(event?.type!=='pagehide'&&gameModal.active())void gameModal.requestClose();
