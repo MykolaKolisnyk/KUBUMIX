@@ -32,14 +32,12 @@
     clear();
     const owner=options.owner?.open?options.owner:null,host=owner||document.body;
     const el=document.createElement('div');el.className='site-toast';el.setAttribute('popover','manual');
-    const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('aria-hidden','true');icon.classList.add('site-toast-icon');
-    const path=document.createElementNS(icon.namespaceURI,'path');path.setAttribute('d','M12 2.7 22 20H2L12 2.7ZM12 8v5m0 3.5v.1');path.setAttribute('fill','none');path.setAttribute('stroke','currentColor');path.setAttribute('stroke-width','1.8');path.setAttribute('stroke-linecap','round');path.setAttribute('stroke-linejoin','round');icon.append(path);
     const copy=document.createElement('div');copy.className='site-toast-copy';copy.setAttribute('role','alert');copy.setAttribute('aria-atomic','true');
     const title=document.createElement('strong'),text=document.createElement('p');copy.append(title,text);
     const button=document.createElement('button');button.type='button';button.className='button-control site-toast-close';
-    const x=document.createElementNS(icon.namespaceURI,'svg');x.setAttribute('viewBox','0 0 24 24');x.setAttribute('aria-hidden','true');
-    const cross=document.createElementNS(icon.namespaceURI,'path');cross.setAttribute('d','M6 6l12 12M18 6 6 18');cross.setAttribute('fill','none');cross.setAttribute('stroke','currentColor');cross.setAttribute('stroke-linecap','round');cross.setAttribute('stroke-width','1.8');x.append(cross);button.append(x);
-    el.append(icon,copy,button);host.append(el);
+    const x=document.createElementNS('http://www.w3.org/2000/svg','svg');x.setAttribute('viewBox','0 0 24 24');x.setAttribute('aria-hidden','true');
+    const cross=document.createElementNS('http://www.w3.org/2000/svg','path');cross.setAttribute('d','M6 6l12 12M18 6 6 18');cross.setAttribute('fill','none');cross.setAttribute('stroke','currentColor');cross.setAttribute('stroke-linecap','round');cross.setAttribute('stroke-width','1.8');x.append(cross);button.append(x);
+    el.append(copy,button);host.append(el);
     const item={el,title,text,button,owner,options,timer:0,exitTimer:0,hovered:false,focused:false,closing:false,onOwnerClose:null};
     current=item;
     item.onOwnerClose=()=>{if(current===item)clear()};
