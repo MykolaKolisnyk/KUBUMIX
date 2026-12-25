@@ -190,6 +190,11 @@ function fpGripContacts(type, model, kind) {
   cache.set(key, result);
   return result;
 }
+function fpTriggerGripPoint(contact) {
+  const point = contact.point.slice();
+  if (contact.part) point[1] -= contact.part.h * 0.22;
+  return point;
+}
 function fpGearSideContact(model, point, sign) {
   const [x, y, z] = point,
     parts = model.filter(
@@ -728,11 +733,8 @@ function drawWeaponPose(observed, player, slot, classDef, ownedEquipmentState) {
           0.2
         )
       : 0;
-  // Віддача моделі отримує тільки часову криву пострілу, а не другий
-  // стрибкоподібний ігровий параметр recoil.
-  float.sharedOffset = sharedOffset;
-  z += visualKick;
-  // Ігровий поштовх рук назад, без підняття моделі.
+  // Візуальний імпульс додається після стабілізації положення,
+  // щоб підгонка моделі не поглинала зміщення під час стрільби.
   let wall = (float.wall || 0) * (1 - 0.65 * adsAiming);
   z += wall * (slot === 1 ? 0.075 : 0.05);
   y -= wall * 0.1;
@@ -774,8 +776,10 @@ function drawWeaponPose(observed, player, slot, classDef, ownedEquipmentState) {
             : v
       )
     : axes;
+  let rearDepth = null, rearOriginZ = z;
   if (model.length) {
     const rearZ = viewRearDepth(model, z, sc, axes, {active:false}, viewmodelSafeShot, type);
+    rearDepth = rearZ;
     if (slot === 1) {
       const local = viewHeelLocal(model);
       const heelZ = z + sc * local.reduce((n, v, i) => n + v * axes[i][2], 0);
@@ -805,19 +809,32 @@ function drawWeaponPose(observed, player, slot, classDef, ownedEquipmentState) {
     ({ x, y, z, sc } = safe);
     for (let i = 0; i < 3; i++) axes[i] = safe.axes[i];
     weaponAxes = axes;
+    rearDepth = null;
     viewModelRecovery++;
   }
+  let recoilOffset = 0, recoilSide = 0;
   if (slot <= 2) {
-    [x, y, z] = closeAdsView(
-      model,
-      type,
-      sc,
-      axes,
-      [x, y, z],
-      adsAiming * (1 - rp.dip) * (1 - viewmodelSafeShot.raise) * (1 - sw),
-      visualKick * 0.18
-    );
+    const aimBlend = adsAiming * (1 - rp.dip) * (1 - viewmodelSafeShot.raise) * (1 - sw);
+    const settled = [x, y, z];
+    const idlePose = closeAdsView(model, type, sc, axes, settled, aimBlend);
+    if (visualKick > 0) {
+      // Зазор береться від уже стабілізованого положення моделі; не запускаємо
+      // повторний обхід GLB на кожному пострілі, якщо базова геометрія незмінна.
+      const rear = rearDepth === null
+        ? viewRearDepth(model, z, sc, axes, {active:false}, viewmodelSafeShot, type)
+        : rearDepth + z - rearOriginZ;
+      const travel = Math.min(visualKick, Math.max(0, -0.09 - rear));
+      [x, y, z] = closeAdsView(model, type, sc, axes, [x, y, z + travel], aimBlend, visualKick * 0.4);
+      recoilOffset = z - idlePose[2];
+      // Невеликий спільний екранний зсув при ADS: рух відчувається
+      // не тільки на ближній частині прицілу. Камера та напрямок пострілу незмінні.
+      recoilSide = recoilOffset * 0.18 * aimBlend;
+      x += recoilSide;
+    } else [x, y, z] = idlePose;
   }
+  // Однакова трансформація зброї та рукавичок. Риг обчислює хват без
+  // імпульсу, який потім додається до всієї групи, тому кисті не ковзають.
+  float.sharedOffset = [sharedOffset[0] + recoilSide, sharedOffset[1], sharedOffset[2] + recoilOffset];
   // Справжня перезарядка обертає зброю навколо контакту правої руки.
   // Положення не залежить від зміни межі рухомого магазина.
   if (rp.active && slot <= 2) {
@@ -829,7 +846,7 @@ function drawWeaponPose(observed, player, slot, classDef, ownedEquipmentState) {
     if(slot===2 && contact.part){
       const h=contact.part;
       grip=[h.x+h.w*.48+.055/sc,h.y+h.h*.72,h.z+h.d*.5];
-    }else if(contact.part) grip[1]-=contact.part.h*.22*(1-adsAiming);
+    }else grip=fpTriggerGripPoint(contact);
     [x,y,z]=reloadGripOrigin([x,y,z],axes,rotated,grip,sc,pose);
     axes=rotated;weaponAxes=axes;
   }

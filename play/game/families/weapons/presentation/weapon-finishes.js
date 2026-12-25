@@ -75,6 +75,12 @@ let raiseAt = -1,
 // Короткі імпульси додаються: новий постріл не обриває попереднє повернення ствола.
 let firearmRecoilPulses = [];
 function recordFirearmRecoil(now, weaponSlot) {
+  // Ініціалізація нового життя має передувати першому візуальному імпульсу,
+  // навіть коли подія пострілу надійшла раніше першого кадру моделі.
+  if (!player || player.dead || player.awaitingDeployment || !Number.isFinite(now) || ![1, 2].includes(weaponSlot)) return;
+  syncSpawnWeaponMotion();
+  shotAtWeaponFinishes = now;
+  shotSlot = weaponSlot;
   firearmRecoilPulses = firearmRecoilPulses.filter(p => now - p.at < 420);
   firearmRecoilPulses.push({at: now, slot: weaponSlot});
   if (firearmRecoilPulses.length > 16) firearmRecoilPulses.shift();
@@ -127,9 +133,7 @@ fire = function () {
     old = mag[s - 1],
     r = fireWeaponFinishes();
   if (s <= 2 && mag[s - 1] < old) {
-    shotAtWeaponFinishes = performance.now();
-    shotSlot = s;
-    recordFirearmRecoil(shotAtWeaponFinishes, s);
+    recordFirearmRecoil(performance.now(), s);
   }
   return r;
 };
@@ -143,9 +147,7 @@ netEvent = function (e) {
     (e.spawn == null || e.spawn === player?.spawn) &&
     predictedShotIndex(e) < 0
   ) {
-    shotAtWeaponFinishes = performance.now();
-    shotSlot = slot;
-    recordFirearmRecoil(shotAtWeaponFinishes, slot);
+    recordFirearmRecoil(performance.now(), slot);
   }
   return netWeaponFinishes(e);
 };

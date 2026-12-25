@@ -240,7 +240,7 @@
     if(valid){gameModal.mount();return}
     gameModal.dismiss('validation');
     if(!token)openAuth('login',true);
-    else {openAuth('login',true);message('sessionFailed',true)}
+    else message('authUnavailable',true);
   }
   $('playButton').addEventListener('click',play);
   $('logout').addEventListener('click',async()=>{

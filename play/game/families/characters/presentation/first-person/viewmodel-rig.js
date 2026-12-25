@@ -69,8 +69,8 @@ const viewmodelRig = (() => {
         tuck358: !pistol && right ? 1 - ads : 0
       };
     }
-    const triggerPoint = grips.right.point.slice();
-    if (!pistol && grips.right.part) triggerPoint[1] -= grips.right.part.h * 0.22 * (1 - ads);
+    // Один локальний контакт на рукоятці для звичайної пози, ADS і перезарядки.
+    const triggerPoint = pistol ? grips.right.point.slice() : fpTriggerGripPoint(grips.right);
     const poses = [arm(true, triggerPoint, grips.right.normal), arm(false, support, leftNormal)];
     // Пістолети: нижню рукоятку тримаємо з фіксованим локальним кадром зап'ястка. Обидві долоні мають сталий квадратний переріз при нахилі зброї.
     if (pistol) {

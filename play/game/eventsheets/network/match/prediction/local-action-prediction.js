@@ -192,8 +192,6 @@ function predictFire(tap = false) {
   if (now < shotAt || mag[slot - 1] <= reserved) return false;
   const period = 1000 * (slot === 1 ? classDef.rate : sideStats().rate);
   shotAt = (tap || now - shotAt > period ? now : Math.max(now - 20, shotAt)) + period;
-  shotAtWeaponFinishes = now;
-  shotSlot = slot;
   recordFirearmRecoil(now, slot);
   const receipt = { at: now, gun, slot, spawn: player.spawn, press: ensureFirePress() };
   predicted.push(receipt);
