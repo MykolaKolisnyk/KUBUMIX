@@ -368,8 +368,11 @@ button :where(strong, b) {
   *::-webkit-scrollbar {
     width: var(--scrollbar-size);
     height: var(--scrollbar-size);
+    /* Opaque base prevents menu textures from showing through the gutter. */
+    background: var(--scrollbar-track);
   }
   *::-webkit-scrollbar-track,
+  *::-webkit-scrollbar-track-piece,
   *::-webkit-scrollbar-corner {
     background: var(--scrollbar-track);
     border-radius: 0;
@@ -402,7 +405,9 @@ button :where(strong, b) {
   * {
     scrollbar-color: auto;
   }
+  *::-webkit-scrollbar,
   *::-webkit-scrollbar-track,
+  *::-webkit-scrollbar-track-piece,
   *::-webkit-scrollbar-corner {
     background: Canvas;
   }

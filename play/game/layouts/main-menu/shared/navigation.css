@@ -915,7 +915,7 @@
   flex-wrap: wrap;
   gap: var(--ui-action-gap);
   padding: var(--nav-content-top) var(--nav-content-inset);
-  border-bottom: var(--section-divider-width) solid var(--section-divider);
+  border-bottom: 0;
   background: var(--ui-surface-panel);
   flex-shrink: 0;
 
@@ -925,7 +925,7 @@
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
-  min-height: calc(var(--menu-toolbar-field-height) + 2 * var(--nav-content-top) + var(--section-divider-width));
+  min-height: calc(var(--menu-toolbar-field-height) + 2 * var(--nav-content-top));
 }
 #mainMenu .menuSectionToolbar > .menuToolbarTitle {
   align-self: center;
