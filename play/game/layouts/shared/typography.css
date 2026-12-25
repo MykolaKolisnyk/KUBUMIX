@@ -57,12 +57,12 @@
   --ui-price-rgb: 255, 159, 16;
   --section-divider: var(--ui-line);
   --section-divider-width: 1px;
-  /* Сіра прокрутка в спокої, темно-помаранчева при наведенні, помаранчева при русі. */
+  /* Фірмовий синій скролбар, світліший при наведенні та русі. */
   --scrollbar-size: 8px;
   --scrollbar-track: #25292d;
-  --scrollbar-thumb: #676b70;
-  --scrollbar-hover: #b9690b;
-  --scrollbar-active: var(--ui-orange);
+  --scrollbar-thumb: var(--ui-blue);
+  --scrollbar-hover: #2876d4;
+  --scrollbar-active: #3985e5;
   --game-font: "Science Gothic", sans-serif;
   --match-table-width: min(94vw, clamp(880px, 70vw, 1320px));
   --match-table-font: clamp(11px, calc(10px + .18vw), 13px);
@@ -349,7 +349,7 @@ button :where(strong, b) {
 @property --scrollbar-current {
   syntax: '<color>';
   inherits: true;
-  initial-value: #676b70;
+  initial-value: #1c63be;
 }
 * {
   --scrollbar-current: var(--scrollbar-thumb);

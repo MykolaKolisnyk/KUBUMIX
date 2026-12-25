@@ -6,8 +6,8 @@ function uiElement(tag, role) {
   return node;
 }
 const GAME_VERSION = '2.0.713'; // Сумісний реліз клієнта й сервера; формат пакетів 184.
-const GAME_PUBLIC_VERSION = '2.0.795';
-const GAME_BUILD_VERSION = '2.0.795-render-cpu'; // Ключ кешу клієнтської збірки, незалежний від мережевого контракту.
+const GAME_PUBLIC_VERSION = '2.0.796';
+const GAME_BUILD_VERSION = '2.0.796-round-ready'; // Ключ кешу клієнтської збірки, незалежний від мережевого контракту.
 function gameCanvasFont(weight, size) {
   return weight + ' ' + size + 'px "Science Gothic", sans-serif';
 }
@@ -19,7 +19,7 @@ const localeDictionaryRequests = new Map();
 async function loadLocaleDictionary(code) {
   if (!supportedStartupLocales.includes(code)) throw Error('Unknown locale: ' + code);
   if (!localeDictionaryRequests.has(code)) {
-    const request = fetch('game/assets/i18n/' + code.toLowerCase() + '.json?v=20261224-58')
+    const request = fetch('game/assets/i18n/' + code.toLowerCase() + '.json?v=20261225-796')
       .then(async response => {
         if (!response.ok) throw Error('Language pack unavailable');
         const dictionary = await response.json();

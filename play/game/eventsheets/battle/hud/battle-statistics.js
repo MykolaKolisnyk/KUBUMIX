@@ -115,6 +115,7 @@ let recordCombatStatistics = () => {},
       if (typeof showBattleResults === 'function') showBattleResults(null, true);
     }
     if (typeof resultsCountdown === 'function') resultsCountdown(m.nextRound ?? ROUND_REVIEW_SECONDS);
+    if (typeof syncResultReady === 'function') syncResultReady(m);
     return result;
   };
 

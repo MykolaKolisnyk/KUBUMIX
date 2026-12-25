@@ -5,11 +5,15 @@
 
 let resultTimer = null,
   resultDeadline = 0;
+let resultReadyButton = null, resultReadyPendingAt = null, resultReadySupported = false;
 // Зупиняє таймер результатів і прибирає колір переможця перед іншим екраном.
 function clearResult() {
   if (resultTimer !== null) clearInterval(resultTimer);
   resultTimer = null;
   resultDeadline = 0;
+  resultReadyButton = null;
+  resultReadyPendingAt = null;
+  resultReadySupported = false;
   $('modal').classList.remove('battleResultsScreen');
   $('modal').style.removeProperty('--result-winner-color');
 }
@@ -21,6 +25,24 @@ function resultsCountdown(seconds) {
   timer.querySelector('b').textContent =
     String(Math.floor(n / 60)).padStart(2, '0') + ':' + String(n % 60).padStart(2, '0');
   timer.style.setProperty('--result-countdown-progress', Math.min(100, (n / ROUND_REVIEW_SECONDS) * 100) + '%');
+}
+// Стан підтвердження належить кімнаті, не локальній кнопці.
+function resultReadyLabel(ready) {
+  return ready
+    ? (gameLanguage === 'uk' ? 'ОЧІКУВАННЯ НОВОГО БОЮ' : localize('READY FOR NEXT MATCH'))
+    : (gameLanguage === 'uk' ? 'ГРАТИ ДАЛІ' : localize('PLAY NEXT'));
+}
+function syncResultReady(m) {
+  if (!resultReadyButton || state !== 'end' || typeof m?.own?.roundReady796 !== 'boolean') return;
+  resultReadySupported = true;
+  const ready = m.own.roundReady796;
+  // Підтвердження від вузла авторитетне; незавершену спробу можна повторити після 2 секунд.
+  if (ready || (resultReadyPendingAt !== null && performance.now() - resultReadyPendingAt >= 2000))
+    resultReadyPendingAt = null;
+  const pending = resultReadyPendingAt !== null;
+  resultReadyButton.disabled = ready || pending;
+  const label = resultReadyLabel(ready || pending);
+  if (resultReadyButton.textContent !== label) resultReadyButton.textContent = label;
 }
 // Запускає наступний локальний матч; в онлайн-бою перезапуск визначає сервер.
 function restartResult() {}
@@ -326,10 +348,18 @@ function showBattleResults(win, online = false) {
     leaveMatchToMenu();
   };
   btn.append(leave);
-  const stay = el('button', 'primary', tr('STAY', 'ЗАЛИШИТИСЯ'));
+  const stay = el('button', 'primary', resultReadyLabel(false));
+  resultReadyButton = stay;
+  resultReadyPendingAt = null;
+  resultReadySupported = false;
   stay.onclick = () => {
-    stay.textContent = tr('READY FOR NEXT MATCH', 'ОЧІКУВАННЯ НОВОГО БОЮ');
+    if (stay.disabled || state !== 'end') return;
+    stay.textContent = resultReadyLabel(true);
     stay.disabled = true;
+    if (online && resultReadySupported && netActive && Number.isSafeInteger(serverRound)) {
+      resultReadyPendingAt = performance.now();
+      send({type:'roundReady796',round:serverRound});
+    }
   };
   btn.append(stay);
   modalEl.hidden = false;
