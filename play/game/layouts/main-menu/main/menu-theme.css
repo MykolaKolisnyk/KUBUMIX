@@ -213,23 +213,19 @@
 #mainMenu .profileHeroTools .mainMenuSecondary{width:auto!important;min-width:0!important;min-height:32px!important;padding:6px 12px!important;font-size:var(--type-compact)}
 #mainMenu .profileMetaItem { background:transparent!important; border:0!important;border-radius:0!important; padding:8px 0!important; border-top:1px solid var(--ui-line-subtle)!important; }
 #mainMenu .profileMeta{gap:14px!important}
-/* Гаманець, нагорода й преміум — одна компактна смуга під профілем у всіх розділах. */
-#mainMenu > .menuTop .shopTopWallet > :is(.shopWalletEarn,.premiumTopButton) {
+/* Гаманець і нагорода — під шапкою; преміум поруч з аватаром у самій шапці. */
+#mainMenu > .menuTop .shopTopWallet > .shopWalletEarn {
   position:relative!important; flex:0 0 auto!important;display:flex!important;align-items:center!important;
   width:auto!important;min-width:0!important;height:32px!important;min-height:32px!important;
   margin:0!important;padding:0 10px!important;gap:6px!important;clip-path:none!important;
   transform:none!important;border:0!important;border-radius:2px!important;box-shadow:none!important;
   background:#303840!important;color:#f2f3f5!important;font-size:var(--type-compact)!important;
 }
-#mainMenu > .menuTop .shopTopWallet > :is(.shopWalletEarn,.premiumTopButton)[hidden] {display:none!important;}
-#mainMenu > .menuTop .shopTopWallet > :is(.shopWalletEarn,.premiumTopButton):hover:not(:disabled) {background:#3c4752!important;}
-#mainMenu > .menuTop .shopTopWallet .shopWalletEarn.rewardReady,
-#mainMenu > .menuTop .shopTopWallet .premiumTopButton.premiumActive {background:#544127!important;color:#ffd07c!important;}
-#mainMenu > .menuTop .shopTopWallet :is(.shopWalletEarnCopy,.premiumTopCopy) {display:flex!important;align-items:center;gap:7px;white-space:nowrap;transform:none!important;}
-#mainMenu > .menuTop .shopTopWallet :is(.premiumTopTitle,.premiumTopStatus,.shopWalletEarnText,.shopWalletEarnTimer) {font-size:clamp(10px,.65vw,12px)!important;overflow:visible!important;}
-#mainMenu > .menuTop .shopTopWallet .premiumCrown {width:17px!important;height:17px!important;color:#ffbf55;display:inline-flex;}
-#mainMenu > .menuTop .shopTopWallet .premiumCrown svg {width:17px!important;height:17px!important;}
-#mainMenu > .menuTop .shopTopWallet .premiumTopStatus {color:#e5c385!important;}
+#mainMenu > .menuTop .shopTopWallet > .shopWalletEarn[hidden] {display:none!important;}
+#mainMenu > .menuTop .shopTopWallet > .shopWalletEarn:hover:not(:disabled) {background:#3c4752!important;}
+#mainMenu > .menuTop .shopTopWallet .shopWalletEarn.rewardReady {background:#544127!important;color:#ffd07c!important;}
+#mainMenu > .menuTop .shopTopWallet .shopWalletEarnCopy {display:flex!important;align-items:center;gap:7px;white-space:nowrap;transform:none!important;}
+#mainMenu > .menuTop .shopTopWallet :is(.shopWalletEarnText,.shopWalletEarnTimer) {font-size:clamp(10px,.65vw,12px)!important;overflow:visible!important;}
 #mainMenu .profileStatsPanel #statCards {grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:8px!important}
 #mainMenu .profileStatsPanel #statCards > .menuStat { grid-column:auto!important;border:0!important; border-radius:2px; padding:12px!important;min-height:74px!important; }
 #mainMenu .profileStatsPanel #statCards strong{font-size:clamp(18px,1.5vw,24px)}
@@ -470,4 +466,36 @@
   #mainMenu:not(.battleSettingsView) .mainMenuSettingsrows:not([data-tab-main-menu="7"]) .gameSettingsCard {
     break-inside:avoid;page-break-inside:avoid;width:100%;margin-bottom:10px;
   }
+}
+
+
+/* Преміум — безпосередньо праворуч від аватара, ніка й клану, не в гаманці. */
+#mainMenu:not(.battleSettingsView) > .menuTop > .headerAccountGroup > #playerRank {
+  flex:0 1 auto!important;width:max-content!important;max-width:100%!important;min-width:0!important;
+}
+#mainMenu:not(.battleSettingsView) > .menuTop > .headerAccountGroup > .premiumTopButton {
+  flex:0 0 auto!important;width:auto!important;max-width:54%!important;min-width:0!important;height:36px!important;min-height:36px!important;
+  padding:0 10px!important;margin:0!important;display:flex!important;gap:7px!important;align-items:center!important;
+  clip-path:none!important;transform:none!important;border:0!important;border-radius:2px!important;
+  background:#303840!important;color:#f2f3f5!important;box-shadow:none!important;overflow:hidden!important;
+}
+#mainMenu:not(.battleSettingsView) > .menuTop > .headerAccountGroup > .premiumTopButton[hidden] {display:none!important;}
+#mainMenu:not(.battleSettingsView) > .menuTop > .headerAccountGroup > .premiumTopButton:hover:not(:disabled) {background:#3c4752!important;}
+#mainMenu:not(.battleSettingsView) > .menuTop > .headerAccountGroup > .premiumTopButton.premiumActive {background:#544127!important;color:#ffd07c!important;}
+#mainMenu:not(.battleSettingsView) > .menuTop .premiumTopButton .premiumCrown {flex:0 0 18px!important;width:18px!important;height:18px!important;color:#ffbf55;display:inline-flex;}
+#mainMenu:not(.battleSettingsView) > .menuTop .premiumTopButton .premiumCrown svg {width:18px!important;height:18px!important;}
+#mainMenu:not(.battleSettingsView) > .menuTop .premiumTopButton .premiumTopCopy {
+  display:flex!important;align-items:center;gap:6px;min-width:0;white-space:nowrap;
+}
+#mainMenu:not(.battleSettingsView) > .menuTop .premiumTopButton :is(.premiumTopTitle,.premiumTopStatus) {
+  font-size:clamp(10px,.68vw,12px)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.1;
+}
+#mainMenu:not(.battleSettingsView) > .menuTop .premiumTopButton .premiumTopStatus {color:#e5c385!important;}
+@media(max-width:1200px){
+  #mainMenu:not(.battleSettingsView) > .menuTop > .headerAccountGroup > .premiumTopButton {padding:0 7px!important;gap:5px!important;}
+  #mainMenu:not(.battleSettingsView) > .menuTop .premiumTopButton .premiumTopCopy {display:flex!important;flex-direction:column;align-items:flex-start;gap:2px;}
+}
+@media(max-width:850px){
+  #mainMenu:not(.battleSettingsView) > .menuTop > .headerAccountGroup > .premiumTopButton {max-width:none!important;width:30px!important;padding:0!important;justify-content:center!important;}
+  #mainMenu:not(.battleSettingsView) > .menuTop .premiumTopButton .premiumTopCopy {display:none!important;}
 }

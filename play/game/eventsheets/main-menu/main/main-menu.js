@@ -185,7 +185,10 @@
     headerPlayerRankNode = q('#playerRank');
   headerPlayerRankNode.before(headerAccountGroup);
   headerAccountGroup.append(headerPlayerRankNode, wallet);
-  if (!window.accountService?.isGuest) wallet.append(earnButton, premiumButton);
+  if (!window.accountService?.isGuest) {
+    headerAccountGroup.append(premiumButton);
+    wallet.append(earnButton);
+  }
   
   window.openPremiumShop = showPremium;
   
