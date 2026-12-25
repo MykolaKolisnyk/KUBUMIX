@@ -26,20 +26,20 @@
 .news-comment-login{color:#ff9f10}.news-discussion-status{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .news-comments-list{display:grid;gap:8px}
 .news-comment{background:#111b26;border:1px solid var(--line);padding:11px 13px;border-radius:9px;min-width:0;display:grid;gap:7px}
-.news-comment-info{display:grid;gap:2px;min-width:0;align-content:center}.news-comment-name{font-size:15px;color:#e6edf5;overflow-wrap:anywhere}.news-comment-clan,.news-comment-date{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
-.news-comment-body{font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;color:#d0dbe6}
+.news-comment-info{grid-area:info;display:grid;gap:2px;min-width:0;align-self:center}.news-comment-name{font-size:15px;color:#e6edf5;overflow-wrap:anywhere}.news-comment-clan,.news-comment-date{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.news-comment-body{font-size:15px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;color:#e6edf5}
 .news-comment-delete{justify-self:end;background:none;border:0;color:var(--muted);font:inherit;font-size:11px;cursor:pointer}.news-comment-delete:hover{color:#ff9f10}
 .news-comments-more{justify-self:center}.news-comment-form .button{font-size:13px}
 @media(max-width:730px){.news-discussion{margin-top:17px;gap:8px}.news-comment{padding:10px}.news-comments-title{font-size:18px}.news-comment-input{font-size:16px}.news-comment-form .button{justify-self:stretch}.news-article-close.button-close{right:8px;top:8px}}
 
-.news-comment-header{display:flex;align-items:center;gap:10px;min-width:0}
-.news-comment-avatar{width:49px;height:49px;flex:0 0 49px;object-fit:cover;border:1px solid var(--line);border-radius:5px;background:#0e1722}
+.news-comment-header{display:grid;grid-template-columns:49px minmax(0,1fr) minmax(0,max-content);grid-template-areas:"avatar info date";align-items:start;gap:0 10px;min-width:0;padding-bottom:7px;border-bottom:1px solid var(--line)}
+.news-comment-avatar{grid-area:avatar;width:49px;height:49px;object-fit:cover;border:1px solid var(--line);border-radius:5px;background:#0e1722}
 .news-comment-name{line-height:1.3}.news-comment-clan,.news-comment-date{line-height:1.35}
-.news-comment-body{padding:0;margin-left:59px}.news-comments-empty{text-align:center;padding:7px 0}
-.news-comment-delete{line-height:1.3}
+.news-comment-date{grid-area:date;justify-self:end;text-align:right;max-width:100%;font-variant-numeric:tabular-nums}.news-comments-empty{text-align:center;padding:7px 0}
+.news-comment-delete{line-height:1.3;padding:2px 0 0 8px}
 .dialog-base.news-delete-dialog{width:min(410px,calc(100% - 32px));padding:24px;border-radius:14px;text-align:center;overflow:visible}
 .news-delete-title{font-size:19px;line-height:1.4;margin:0 0 20px}
 .news-delete-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.news-delete-actions .button{min-width:0;white-space:normal;overflow-wrap:anywhere;font-size:13px;padding:10px 12px}
-@media(max-width:480px){.news-comment-avatar{width:43px;height:43px;flex-basis:43px}.news-comment-body{margin-left:53px}.dialog-base.news-delete-dialog{padding:20px}.news-delete-title{font-size:17px}}
+@media(max-width:480px){.news-comment-header{grid-template-columns:43px minmax(0,1fr);grid-template-areas:"avatar info" "date date";gap:4px 8px}.news-comment-avatar{width:43px;height:43px}.news-comment-body{font-size:14px}.dialog-base.news-delete-dialog{padding:20px}.news-delete-title{font-size:17px}}
 
 .news-comment-limit{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font-size:12px;line-height:1.4}.news-comment-length{flex:none;font-variant-numeric:tabular-nums}

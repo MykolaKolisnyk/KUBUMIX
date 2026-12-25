@@ -153,7 +153,7 @@
       const info=node('div','news-comment-info'),who=node('strong','news-comment-name',(c.nickname||'Player')+' ['+(Number(c.level)||1)+']');
       const clan=node('span','news-comment-clan',c.clan?(c.clan+(c.clanTag?' ['+c.clanTag+']':'')):t('noClan'));
       const timestamp=node('time','news-comment-date',date(c.createdAt));timestamp.dateTime=c.createdAt;
-      info.append(who,clan,timestamp);header.append(avatar,info);row.append(header,node('p','news-comment-body',c.body||''));
+      info.append(who,clan);header.append(avatar,info,timestamp);row.append(header,node('p','news-comment-body',c.body||''));
       if(c.mine&&signedIn){const remove=node('button','news-comment-delete',t('newsDeleteComment'));remove.type='button';remove.addEventListener('click',async()=>{if(await confirmDeletion()&&current())void run('delete',{commentId:c.id})});row.append(remove)}
       return row;
     }

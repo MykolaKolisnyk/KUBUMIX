@@ -26,15 +26,26 @@ window.gameModules = (() => {
     if (broken.has(url)) return Promise.reject(broken.get(url));
     if (resources.has(url)) return resources.get(url);
 
-    const request = new Promise((resolve, reject) => {
+    const originalURL = new URL(url, document.baseURI);
+    const sameOrigin = originalURL.origin === location.origin;
+    const download = attempt => new Promise((resolve, reject) => {
       const node = document.createElement(style ? 'link' : 'script');
+      const attemptURL = new URL(originalURL.href);
+      // Нова адреса лише після невдалої передачі: не повторюємо невдалий preload
+      // із кешу й не змінюємо ідентифікатор модуля в реєстрі завантаження.
+      if (attempt) attemptURL.searchParams.set('kubuModuleRetry', attempt + '-' + Date.now().toString(36));
+      const src = attempt ? attemptURL.href : url;
       let runtimeError = null,
         settled = false;
 
       // Помилка виконання JS відрізняється від помилки мережі.
       const onError = (event) => {
-        if (!style && event.filename && event.filename.split('?')[0].endsWith('/' + url.split('?')[0])) {
-          runtimeError = Error(event.message || url);
+        if (!style && event.filename) {
+          try {
+            const filename = new URL(event.filename, document.baseURI);
+            if (filename.origin === attemptURL.origin && filename.pathname === attemptURL.pathname)
+              runtimeError = Error(event.message || url);
+          } catch {}
         }
       };
 
@@ -45,12 +56,13 @@ window.gameModules = (() => {
         window.removeEventListener('error', onError, true);
         node.onload = node.onerror = null;
 
-        if (error) {
-          node.remove();
-          reject(error);
-        } else if (runtimeError) {
+        if (runtimeError) {
+          // Частково виконаний скрипт не можна запускати повторно.
           broken.set(url, runtimeError);
           reject(runtimeError);
+        } else if (error) {
+          node.remove();
+          reject(error);
         } else {
           loaded.add(url);
           resolve();
@@ -64,21 +76,32 @@ window.gameModules = (() => {
         finish(error);
       }, 25000);
       node.onload = () => finish(null);
-      node.onerror = () => finish(Error('Unable to load ' + url));
+      node.onerror = () => finish(Object.assign(Error('Unable to load ' + url), {moduleRetryable: sameOrigin}));
 
       if (style) {
         // Вставляємо CSS у вихідне місце маніфесту, щоб не змінити каскад.
         node.rel = 'stylesheet';
-        node.href = url;
+        node.href = src;
         marker.before(node);
       } else {
         node.async = false;
         node.dataset.managedGameModule = 'true';
-        node.src = url;
+        node.src = src;
         window.addEventListener('error', onError, true);
         document.body.append(node);
       }
-    }).finally(() => resources.delete(url));
+    });
+    const request = (async () => {
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try { await download(attempt); return; }
+        catch (error) {
+          // Лише мережевий onerror до початку виконання. Тайм-аут та виняток
+          // JavaScript не повторюємо, щоб не отримати подвійні глобальні стани.
+          if (!error.moduleRetryable || broken.has(url) || attempt === 2) throw error;
+          await new Promise(resolve => setTimeout(resolve, 250 * (attempt + 1)));
+        }
+      }
+    })().finally(() => resources.delete(url));
     resources.set(url, request);
     return request;
   }
