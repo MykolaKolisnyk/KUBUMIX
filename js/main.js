@@ -7,6 +7,15 @@
   try{const saved=localStorage.getItem(LOCALE_KEY);if(Object.hasOwn(LANGUAGES,saved))locale=saved}catch{}
   const t=(key,params={})=>(LANGUAGES[locale][key]??LANGUAGES.en[key]??key).replace(/\{([a-zA-Z]+)\}/g,(_,name)=>String(params[name]??''));
   const text=(id,key,params)=>{$(id).textContent=t(key,params)};
+  // Повідомлення називають конкретне поле, а не лише просять його заповнити.
+  const requiredFieldLabels={email:'email',password:'password',repeatPassword:'repeatPassword',birthDay:'birthDay',birthMonth:'birthMonth',birthYear:'birthYearShort',supportEmail:'yourEmail',supportTopic:'topic',supportMessage:'message'};
+  function validationText(key,field=''){
+    if((key==='fieldRequired'||key==='selectRequired')&&requiredFieldLabels[field]){
+      const label=t(requiredFieldLabels[field]);
+      return t('requiredFieldNamed',{field:field.startsWith('birth')?t('birthDate')+' — '+label:label});
+    }
+    return t(key);
+  }
   function translateStatic(){
     document.documentElement.lang=locale;
     document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n)});
@@ -113,7 +122,7 @@
     }else{
       authFeedbackDialog.removeAttribute('aria-label');authFeedbackDialog.setAttribute('aria-labelledby','authFeedbackTitle');authFeedbackDialog.setAttribute('aria-describedby','authFeedbackDescription');
       $('authFeedbackTitle').textContent=authNotice.kind==='error'?t('authErrorTitle'):t(authInfoTitle[authNotice.key]||'authCheckEmailTitle');
-      $('authFeedbackDescription').textContent=authNotice.key?t(authNotice.key):'';
+      $('authFeedbackDescription').textContent=authNotice.key?validationText(authNotice.key,authNotice.focusId):'';
     }
   }
   function showAuthFeedback(kind,key,focusId=''){
@@ -225,7 +234,7 @@
     form.addEventListener('invalid',event=>{
       const el=event.target,valid=el.validity;if(!valid)return;
       const key=el.id==='termsAccepted'?'termsRequired':el.id==='supportConsent'?'consentRequired':valid.valueMissing?(el.tagName==='SELECT'?'selectRequired':'fieldRequired'):valid.typeMismatch?'invalidEmail':valid.tooShort?(el.id==='supportMessage'?'shortMessage':'weakPassword'):'checkData';
-      el.setCustomValidity(t(key));
+      el.setCustomValidity(validationText(key,el.id));
     },true);
     for(const type of ['input','change'])form.addEventListener(type,event=>event.target.setCustomValidity?.(''));
   }
@@ -276,16 +285,18 @@
   $('playButton').addEventListener('click',play);
   $('logout').addEventListener('click',async()=>{
     if(loading)return;loading=true;
-    try{if(token)await request('/api/signout',{},token)}catch{}finally{signedOut();loading=false;location.hash='home'}
+    try{if(token)await request('/api/signout',{},token)}catch{}finally{signedOut();loading=false;window.KUBUMIXNavigateSection?.('home')}
   });
   function validateAuth(email,pass,reg,reset,recover){
-    if(!reset&&(!email||email.length>254||$('email').validity.typeMismatch))return ['invalidEmail','email'];
+    if(!reset&&!email)return ['fieldRequired','email'];
+    if(!reset&&(email.length>254||$('email').validity.typeMismatch))return ['invalidEmail','email'];
     if(!recover){
       if(!pass)return ['fieldRequired','password'];
       if(pass.length>128)return ['checkData','password'];
     }
     if(reg||reset){
       if(pass.length<15)return ['weakPassword','password'];
+      if(!$('repeatPassword').value)return ['fieldRequired','repeatPassword'];
       if(pass!==$('repeatPassword').value)return ['passwordMismatch','repeatPassword'];
       if(reg){
         const nickValidation=nicknameValidationState(nicknameInput.value);
@@ -294,7 +305,7 @@
       }
       if(reg&&!birthDate()){
         const missing=birthSelects.find(select=>!select.value);
-        return ['invalidBirthDate',missing?.id||'birthDay'];
+        return missing?['selectRequired',missing.id]:['invalidBirthDate','birthDay'];
       }
       if(reg&&!checkedAge())return ['underage','birthYear'];
       if(reg&&!$('termsAccepted').checked)return ['termsRequired','termsAccepted'];
@@ -382,7 +393,7 @@
   window.addEventListener('hashchange',resetTransientViews);
   window.addEventListener('pagehide',resetTransientViews);
   window.addEventListener('pageshow',event=>{if(event.persisted)resetTransientViews(event)});
-  for(const link of document.querySelectorAll('a[href^="#"]'))link.addEventListener('click',()=>{if(link.hash===location.hash)resetTransientViews()});
+  document.addEventListener('kubumix:section-navigation',resetTransientViews);
   $('siteLanguage').addEventListener('change',()=>setLocale($('siteLanguage').value,true));
   setLocale(locale);updateAuthSubmit();
    

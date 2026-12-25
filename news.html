@@ -22,23 +22,23 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/sciencegothic-variable.woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css?v=20261225-captcha-modal">
   <link rel="stylesheet" href="css/news.css?v=20261225-comment-structure">
-  <script src="js/locales.js?v=20261225-captcha-modal" defer></script>
+  <script src="js/locales.js?v=20261225-validation" defer></script>
   <script src="js/flags.js?v=20261224-44" defer></script>
   <script src="js/session.js?v=20261224-44" defer></script>
   <script src="js/account-header.js?v=20261224-61" defer></script>
   <script src="js/metadata.js?v=20261225-title" defer></script>
   <script src="js/news.js?v=20261225-title" defer></script>
   <script src="js/select.js?v=20261224-44" defer></script>
-  <script src="js/navigation.js?v=20261224-47" defer></script>
+  <script src="js/navigation.js?v=20261225-clean-url" defer></script>
 </head>
 <body class="site-body news-center-page" data-news-view="center">
 <a class="site-skip-link" href="#newsCenterMain" data-i18n="skipToContent">Skip to content</a>
   <header class="topbar site-header">
     <a href="./" class="link-brand link-brand-logo link" aria-label="KUBUMIX home" data-i18n-aria-label="homeLabel"><img src="assets/site-logo.webp" alt="KUBUMIX" width="112" height="56" class="image-header-logo"></a>
     <nav aria-label="Navigation" data-i18n-aria-label="navigation" class="header-nav">
-      <a href="./#home" data-i18n="home" class="link link-header">Home</a>
+      <a href="./" data-i18n="home" class="link link-header">Home</a>
       <a href="news.html" data-i18n="news" class="link link-header">News</a>
-      <a href="./#support" data-i18n="support" class="link link-header">Support</a>
+      <a href="./?section=support" data-site-section="support" data-i18n="support" class="link link-header">Support</a>
       <a href="documents.html" data-i18n="documents" class="link link-header link-header-documents">Documents</a>
     </nav>
     <div class="header-actions">
@@ -64,7 +64,7 @@
   </header>
   <main id="newsCenterMain" class="site-main news-center-main" tabindex="-1">
     <header class="news-center-heading">
-      <a href="./#news" class="news-center-back link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="m12 19-7-7 7-7m-7 7h14"/></svg><span data-i18n="newsBackHome">Back to home</span></a>
+      <a href="./?section=news" data-site-section="news" class="news-center-back link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="m12 19-7-7 7-7m-7 7h14"/></svg><span data-i18n="newsBackHome">Back to home</span></a>
       <h1 class="news-center-title" data-i18n="newsCenterTitle">News center</h1>
       <p class="news-center-intro" data-i18n="newsCenterIntro">Announcements, updates and news from KUBUMIX.</p>
     </header>
