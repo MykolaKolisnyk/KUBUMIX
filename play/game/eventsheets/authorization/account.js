@@ -287,7 +287,7 @@
     setStatus('expired');
     // Перезапуск зупиняє всі бойові/мережеві модулі й відкриває звичайний вхід.
     // Серверні дані лишаються; незбережені дані відкликаної сесії не можна записати.
-    siteSession.goToSite();
+    siteSession.goToSite(!readSession());
   }
   function saveError(e, session) {
     if (token !== session || blocked) return;
@@ -1117,6 +1117,9 @@
     try {
       const v = await api('/api/session', {}, previous);
       if (id !== attempt) return;
+      // Запит міг завершитися вже після входу в інший акаунт або виходу.
+      // Не відновлюємо старий токен поверх поточного сеансу браузера.
+      if (readSession() !== previous) { siteSession.goToSite(!readSession()); return; }
       hydrate({ ...v, token: previous });
       await launch();
     } catch (e) {
@@ -1124,6 +1127,7 @@
         if (started && id + 1 === attempt && !banScreen) fail(e);
         return;
       }
+      if (readSession() !== previous) { siteSession.goToSite(!readSession()); return; }
       if (e.details?.error === 'blocked') {
         showBan(e.details, { mode: 'session', proof: previous });
         return;

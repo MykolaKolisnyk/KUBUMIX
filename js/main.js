@@ -35,13 +35,13 @@
   const MIN_AGE=16, nowYear=new Date().getUTCFullYear();
   const TOKEN=/^[A-Za-z0-9_-]{43}$/;
   const accountHeader=window.createKUBUMIXAccountHeader({translate:t,assetBase:'assets/'});
-  let token='', mode='login', playAfterAuth=false, loading=false, recoveryToken='', postAuthReturn='';
+  let token='', mode='login', playAfterAuth=false, loading=false, recoveryToken='', postAuthReturn='', playSequence=0;
   token=browserSession.read();if(!token)accountHeader.hide();
   const storeSession=(value,remember=false)=>{token=TOKEN.test(value||'')?value:'';if(token)browserSession.save(token,remember);else browserSession.clear()};
   const gameModal=window.createKUBUMIXGameModal({
     translate:t,
-    onClosed:(reason,mounted)=>{if(reason==='user'&&mounted&&token)void restoreSession(true)},
-    onReturn:()=>{token=browserSession.read();if(!token)accountHeader.hide();openAuth('login',true)}
+    onClosed:(reason,mounted)=>{++playSequence;if(reason==='user'&&mounted&&token)void restoreSession(true)},
+    onReturn:()=>{syncBrowserSession();if(!token){accountHeader.hide();openAuth('login',true)}else void restoreSession(true)}
   });
 
   const yearSelect=$('birthYear'),monthSelect=$('birthMonth'),daySelect=$('birthDay');
@@ -208,7 +208,8 @@
   let sessionRefreshTimer=0;
   function syncBrowserSession(){
     const next=browserSession.read();if(next===token)return false;
-    clearTimeout(sessionRefreshTimer);token=next;accountHeader.hide();
+    clearTimeout(sessionRefreshTimer);++playSequence;token=next;accountHeader.hide();
+    if(gameModal.active()&&(!next||!$('gameFrame')))gameModal.dismiss('session');
     if(next&&!accountHeader.restore(next))sessionRefreshTimer=setTimeout(()=>{if(token===next)void restoreSession()},150);
     return true;
   }
@@ -221,8 +222,8 @@
     if(profileRequest?.session===session)return profileRequest.promise;
     const entry={session,promise:null};profileRequest=entry;
     entry.promise=(async()=>{
-      try{const value=await request('/api/session',{},session);if(session!==token)return false;if(!paintSession(value)){signedOut();return false}return true}
-      catch(e){if(session===token){if(e.status===401||e.status===403)signedOut();else if($('accountProfile').hidden)accountHeader.hide()}return false}
+      try{const value=await request('/api/session',{},session);if(session!==token||browserSession.read()!==session){syncBrowserSession();return false}if(!paintSession(value)){signedOut();return false}return true}
+      catch(e){if(session===token&&browserSession.read()===session){if(e.status===401||e.status===403)signedOut();else if($('accountProfile').hidden)accountHeader.hide()}else syncBrowserSession();return false}
       finally{if(profileRequest===entry)profileRequest=null}
     })();
     return entry.promise;
@@ -232,12 +233,14 @@
   async function play(){
     accountHeader.close();
     if(window.KUBUMIXDevice?.mobile()){message('pcOnly');return;}
+    syncBrowserSession();
     if(gameModal.active())return;
     if(!token){openAuth('login',true);return}
-    gameModal.open();
+    const launch=++playSequence,session=token;
+    if(!gameModal.open())return;
     const valid=await restoreSession(true);
-    if(!gameModal.active())return;
-    if(valid){gameModal.mount();return}
+    if(launch!==playSequence||!gameModal.active())return;
+    if(valid&&token===session&&browserSession.read()===session){gameModal.mount();return}
     gameModal.dismiss('validation');
     if(!token)openAuth('login',true);
     else message('authUnavailable',true);

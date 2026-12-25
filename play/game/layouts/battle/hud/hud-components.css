@@ -573,10 +573,6 @@
   box-shadow: none !important;
 }
 
-#hud #slots .slotTeamDeployment.active {
-  border-color: var(--item-selection) !important;
-  background: linear-gradient(180deg, rgba(var(--ui-blue-dark-rgb), 0.9333), rgba(var(--ui-surface-panel-rgb), 0.9373)) !important;
-}
 
 #hud .ammo #action {
   color: #b5d7eb !important;
@@ -584,10 +580,6 @@
 
 
 
-#hud .slotTeamDeployment.active {
-  outline: 1px solid #abdfff;
-  outline-offset: -2px;
-}
 
 #hud .vitals {
   font-variant-numeric: tabular-nums;
@@ -1310,6 +1302,18 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* У невибраному спорядженні Q/G немає лічильника. Закріплюємо назву
+   внизу плитки, щоб вона не виходила за межі навіть на вузькому екрані. */
+#hud #slots#slots .slotTeamDeployment:has(> small:empty) > span {
+  position: absolute;
+  inset-inline: var(--ui-space-xs);
+  bottom: var(--ui-space-xs);
+}
+
+#hud #slots#slots .slotTeamDeployment > small:empty {
+  display: none !important;
 }
 
 #hud #slots#slots .slot small {
